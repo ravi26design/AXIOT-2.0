@@ -340,6 +340,20 @@
   @keyframes artFlow { to { stroke-dashoffset: -20; } }
   @keyframes artBlink { 50% { opacity: .35; } }
   @media (prefers-reduced-motion: reduce) { .art-float, .art-float2, .art-flow, .art-blink { animation: none; } }
+  /* Login always fits the window: no page scroll */
+  html, body { height: 100%; overflow: hidden; }
+  .auth-wrap { height: 100vh; height: 100dvh; min-height: 0 !important; grid-template-rows: minmax(0, 1fr); overflow: hidden; }
+  .auth-visual, .auth-form { min-height: 0; height: 100%; }
+  .auth-visual { overflow: hidden; padding: clamp(16px, 3.2vh, 32px) clamp(20px, 3vw, 44px) !important; gap: clamp(8px, 1.8vh, 18px); }
+  .auth-art { flex: 1 1 0 !important; height: 0; min-height: 0 !important; }
+  .auth-quote h2 { font-size: clamp(18px, min(2vw, 3.4vh), 26px); }
+  .auth-quote p { font-size: clamp(11.5px, 1.7vh, 14px); line-height: 1.5; }
+  .auth-meta > div { padding: clamp(6px, 1.3vh, 12px) 12px; }
+  .auth-meta .m-val { font-size: clamp(14px, 2.4vh, 20px); margin-bottom: 2px; }
+  .auth-form { overflow-y: auto; padding: clamp(12px, 3vh, 32px) clamp(16px, 3vw, 40px) !important; justify-content: flex-start !important; }
+  .auth-card { margin: auto !important; padding: clamp(16px, 3.4vh, 28px) 30px; }
+  @media (max-height: 640px) { .auth-quote p { display: none; } .auth-card .sub { margin-bottom: 12px; } .auth-card .field { margin-bottom: 8px; } .auth-card .foot { margin-top: 12px; } .auth-card .foot .legal { margin-top: 6px; } .auth-card .row { margin-bottom: 10px; } }
+  @media (max-height: 480px) { .auth-art { display: none; } }
 </style>
 </head>
 <body>
