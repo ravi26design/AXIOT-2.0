@@ -2858,6 +2858,13 @@
   html body.sidebar-collapsed .app .sidebar .nav-group-head .nav-chevron { opacity: 0; }
   .sidebar-collapse { transition: transform .32s cubic-bezier(.4,0,.2,1) !important; }
   @media (prefers-reduced-motion: reduce) { .app, .sidebar-collapse, html body .app .sidebar * { transition: none !important; } }
+  /* Soft transition between pages: content eases in, sidebar stays still */
+  @view-transition { navigation: auto; }
+  @keyframes pageIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes barIn { from { opacity: 0; } to { opacity: 1; } }
+  .screen.active .content, .screen.active #dashCanvasContent { animation: pageIn .45s cubic-bezier(.22,.61,.36,1) backwards; }
+  .screen.active .topbar > * { animation: barIn .45s ease backwards; }
+  @media (prefers-reduced-motion: reduce) { .screen.active .content, .screen.active #dashCanvasContent, .screen.active .topbar > * { animation: none; } }
 </style>
 <body>
 
