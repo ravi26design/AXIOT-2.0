@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Sign in — AXIoT</title>
+<title>Sign in - AXIoT</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -131,7 +131,7 @@
     font-size: var(--fs-base);
   }
 
-  /* Tabs — segmented pill */
+  /* Tabs - segmented pill */
   .tabs {
     display: flex; padding: 4px; gap: 2px;
     background: var(--bg); border: 1px solid var(--border);
@@ -272,6 +272,20 @@
   }
   .foot .legal a { color: var(--text-muted); }
 </style>
+<style id="ui-polish">
+  /* Portal polish: Outlook-style font, smaller type, softer colour */
+  body, button, input, select, textarea { font-family: 'Segoe UI', 'Segoe UI Variable Text', system-ui, -apple-system, 'Helvetica Neue', Roboto, Arial, sans-serif; }
+  body { font-size: 13px; }
+  .auth-quote h2 { font-size: 26px; }
+  .auth-card h1 { font-size: 22px; font-weight: 600; }
+  .auth-card .sub, .label, .btn, .input, .row, .foot { font-size: 12.5px; }
+  .brand-mark { background: linear-gradient(135deg, #1F4E9E, #0EA5A5); }
+  .btn-primary { background: linear-gradient(180deg, #1F4E9E, #1F4E9E); border-color: #1F4E9E; }
+  .auth-visual { background: linear-gradient(160deg, #EEF4FF 0%, #F5F7FA 55%, #E9F7F3 100%); }
+  .m-val, .trust-item strong { font-weight: 600; }
+  .label { font-size: 11.5px; font-weight: 600; letter-spacing: .01em; margin-bottom: 5px; }
+  .help-card, .demo-card, .success-summary { border-radius: 0 !important; }
+</style>
 </head>
 <body>
 
@@ -360,9 +374,9 @@
 
 <script>
 const DEMOS = [
-  { label: 'AXIoT Admin — Full access',  email: 'admin@axiot.io',         target: 'enterprise.html' },
-  { label: 'Enterprise — Dynamic Looms', email: 'priya@dynamiclooms.com', target: 'enterprise.html' },
-  { label: 'Client — Arvind',            email: 'marcus.chen@arvind.com', target: 'arvind.html' }
+  { label: 'AXIoT Admin - Full access',  email: 'admin@axiot.io',         target: 'enterprise.html' },
+  { label: 'Enterprise - Dynamic Looms', email: 'priya@dynamiclooms.com', target: 'enterprise.html' },
+  { label: 'Client - Arvind',            email: 'marcus.chen@arvind.com', target: 'arvind.html' }
 ];
 
 function renderDemos() {
