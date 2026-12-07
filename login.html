@@ -289,6 +289,47 @@
   @keyframes pageIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
   .auth-card, .auth-quote { animation: pageIn .5s cubic-bezier(.22,.61,.36,1) backwards; }
   @media (prefers-reduced-motion: reduce) { .auth-card, .auth-quote { animation: none; } }
+  /* ===== Sign-in pages in the portal style ===== */
+  :root { --primary: #1F4E9E; --primary-hover: #173F82; --primary-soft: #E8F0FE; --border: #E3E8F0; --border-strong: #CBD3E0; }
+  .auth-visual { background: #1F4E9E !important; border-right: none; }
+  .auth-visual::before { background: radial-gradient(circle, rgba(255,255,255,.14), transparent 70%); }
+  .auth-visual::after { background: radial-gradient(circle, rgba(255,255,255,.10), transparent 70%); }
+  .auth-visual, .auth-visual * { color: #FFFFFF; }
+  .auth-visual .auth-quote p, .auth-visual .m-lbl, .auth-visual .trust-item, .auth-visual .s-desc { color: #D5E2FC !important; }
+  .auth-visual .brand-mark { background: #FFFFFF !important; color: #1F4E9E !important; }
+  .auth-meta { border-top: none; padding-top: 0; gap: 12px; max-width: 480px; }
+  .auth-meta > div { background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.18); padding: 12px 14px; }
+  .trust-list, .stepper-block { border-top-color: rgba(255,255,255,.22); }
+  .auth-visual .trust-item strong, .auth-visual .s-title { color: #FFFFFF !important; }
+  .auth-visual .trust-item [data-lucide] { color: #FFFFFF; }
+  .auth-visual .step-dot { background: transparent; border-color: rgba(255,255,255,.5); }
+  .auth-visual .step-row.active .step-dot, .auth-visual .step-row.done .step-dot { background: #FFFFFF; border-color: #FFFFFF; }
+  .auth-visual .step-row.active .step-dot *, .auth-visual .step-row.done .step-dot * { color: #1F4E9E; }
+  .auth-visual .step-row:not(:last-child)::before { background: rgba(255,255,255,.3); }
+  .auth-form { background: #F3F5F9; }
+  .auth-card { background: #FFFFFF; padding: 28px 30px; box-shadow: 0 1px 3px rgba(16,24,40,.08), 0 10px 30px rgba(16,24,40,.05); max-width: 460px; }
+  .auth-card h1 { color: #1F4E9E; }
+  .input, .otp-input { border-radius: 6px; border-color: var(--border-strong); }
+  .input:focus, .otp-input:focus { border-color: #1F4E9E; box-shadow: 0 0 0 3px rgba(31,78,158,.15); }
+  .btn { border-radius: 6px; }
+  .btn-primary { background: #1F4E9E !important; border-color: #1F4E9E !important; box-shadow: none; }
+  .btn-primary:hover:not(:disabled) { background: #173F82 !important; }
+  .demo-card, .help-card { border: none; background: #E8F0FE; }
+  .demo-card .demo-title { color: #1F4E9E; font-weight: 700; font-size: 10.5px; letter-spacing: .08em; }
+  .demo-pill { background: #FFFFFF; border-color: #C5D6F5; }
+  .demo-pill [data-lucide] { color: #1F4E9E; }
+  .demo-pill:hover { background: #1F4E9E; border-color: #1F4E9E; color: #FFFFFF; }
+  .demo-pill:hover [data-lucide] { color: #FFFFFF; }
+  .icon-pill { background: #E8F0FE; color: #1F4E9E; }
+  @media (max-width: 640px) { .auth-card { padding: 22px 18px; } }
+  /* Illustration and tighter spacing */
+  .auth-visual { padding: 32px 44px !important; justify-content: flex-start !important; gap: 18px; }
+  .auth-art { flex: 1 1 auto; min-height: 140px; width: 100%; max-width: 620px; align-self: center; position: relative; z-index: 1; }
+  .auth-visual .auth-brand, .auth-visual .auth-quote, .auth-visual .auth-meta { flex-shrink: 0; }
+  .auth-quote h2 { margin-bottom: 8px; max-width: none; }
+  .auth-quote p { max-width: 520px; }
+  .auth-meta { max-width: none; }
+  .auth-form { padding: 32px 40px !important; }
 </style>
 </head>
 <body>
@@ -300,6 +341,7 @@
       <div class="brand-mark">AX</div>
       AXIoT
     </div>
+    <svg class="auth-art" viewBox="0 0 520 340" fill="none" aria-hidden="true"><circle cx="260" cy="170" r="160" fill="#fff" opacity=".06"/><circle cx="260" cy="170" r="112" fill="#fff" opacity=".06"/><g stroke="#9DB8EC" stroke-width="2" stroke-dasharray="5 6"><path d="M108 70L190 120M412 70L330 120M96 258L180 220M424 258L340 220"/></g><rect x="148" y="92" width="224" height="156" rx="12" fill="#fff"/><path d="M148 104a12 12 0 0 1 12-12h200a12 12 0 0 1 12 12v14H148z" fill="#DCE8FB"/><circle cx="163" cy="105" r="3.5" fill="#1F4E9E"/><circle cx="175" cy="105" r="3.5" fill="#6C8FD0"/><circle cx="187" cy="105" r="3.5" fill="#9DB8EC"/><rect x="162" y="130" width="60" height="30" rx="5" fill="#F1F5FD"/><rect x="170" y="137" width="24" height="4" rx="2" fill="#9DB8EC"/><rect x="170" y="147" width="36" height="7" rx="3" fill="#1F4E9E"/><rect x="230" y="130" width="60" height="30" rx="5" fill="#F1F5FD"/><rect x="238" y="137" width="28" height="4" rx="2" fill="#9DB8EC"/><rect x="238" y="147" width="30" height="7" rx="3" fill="#48ABA0"/><rect x="298" y="130" width="60" height="30" rx="5" fill="#F1F5FD"/><rect x="306" y="137" width="20" height="4" rx="2" fill="#9DB8EC"/><rect x="306" y="147" width="34" height="7" rx="3" fill="#F59E0B"/><path d="M164 224l24-16 22 8 26-32 22 15 22-22 18 8v47H164z" fill="#1F4E9E" opacity=".12"/><path d="M164 224l24-16 22 8 26-32 22 15 22-22 18 8" stroke="#1F4E9E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="332" cy="209" r="17" stroke="#E3E9F5" stroke-width="8"/><path d="M332 192a17 17 0 1 1-15 25" stroke="#48ABA0" stroke-width="8"/><path d="M232 62a20 20 0 0 1 6-39 27 27 0 0 1 51 6 17 17 0 0 1-3 33z" fill="#fff"/><path d="M260 66v22" stroke="#9DB8EC" stroke-width="2" stroke-dasharray="4 5"/><path d="M251 46a13 13 0 0 1 18 0M256 52a6 6 0 0 1 8 0" stroke="#1F4E9E" stroke-width="3" stroke-linecap="round"/><g transform="translate(52 34)"><rect width="64" height="56" rx="10" fill="#fff"/><path d="M28 14a4 4 0 0 1 8 0v18a8 8 0 1 1-8 0z" fill="none" stroke="#1F4E9E" stroke-width="2.5"/><circle cx="32" cy="38" r="4" fill="#EF4444"/><circle cx="54" cy="10" r="4" fill="#34D399"/></g><g transform="translate(404 34)"><rect width="64" height="56" rx="10" fill="#fff"/><path d="M16 38a16 16 0 0 1 32 0" fill="none" stroke="#1F4E9E" stroke-width="4" stroke-linecap="round"/><path d="M32 38l9-11" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="38" r="3.5" fill="#1F4E9E"/><circle cx="54" cy="10" r="4" fill="#34D399"/></g><g transform="translate(40 240)"><rect width="64" height="56" rx="10" fill="#fff"/><rect x="20" y="16" width="24" height="24" rx="4" fill="none" stroke="#1F4E9E" stroke-width="2.5"/><rect x="27" y="23" width="10" height="10" rx="2" fill="#48ABA0"/><path d="M26 10v6M38 10v6M26 40v6M38 40v6M14 22h6M14 34h6M44 22h6M44 34h6" stroke="#1F4E9E" stroke-width="2" stroke-linecap="round"/><circle cx="54" cy="10" r="4" fill="#34D399"/></g><g transform="translate(416 240)"><rect width="64" height="56" rx="10" fill="#fff"/><path d="M32 12c9 11 12 16 12 21a12 12 0 0 1-24 0c0-5 3-10 12-21z" fill="#DCE8FB" stroke="#1F4E9E" stroke-width="2.5"/><circle cx="54" cy="10" r="4" fill="#34D399"/></g><g transform="translate(186 262)"><path d="M0 62V30l30 16V30l30 16V30l30 16V6h18v56h40v-34h20v34z" fill="#fff" opacity=".9"/><rect x="12" y="48" width="9" height="9" fill="#1F4E9E"/><rect x="42" y="48" width="9" height="9" fill="#1F4E9E"/><rect x="72" y="48" width="9" height="9" fill="#1F4E9E"/></g><path d="M150 325h220" stroke="#9DB8EC" stroke-width="2" stroke-linecap="round"/></svg>
     <div class="auth-quote">
       <h2>The operating system for industrial fleets.</h2>
       <p>Monitor 100,000+ connected devices across plants and clients, with enterprise-grade access control and compliance built in.</p>
