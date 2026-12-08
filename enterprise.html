@@ -2875,6 +2875,10 @@
   html body .app .sidebar .nav-section { max-height: 40px; flex-shrink: 0; margin: 0; transition: opacity .2s ease, max-height .32s cubic-bezier(.4,0,.2,1), padding .32s cubic-bezier(.4,0,.2,1); }
   html body.sidebar-collapsed .app .sidebar .nav-section { max-height: 0; padding-top: 0 !important; padding-bottom: 0 !important; }
   html body.sidebar-collapsed .app .sidebar .sidebar-scroll .nav-section { margin-top: -4px; }
+  /* Powered-by mark stays a square and sits centred under the icons */
+  html body .app .sidebar .powered-by { padding: 12px 8px 14px 8px !important; }
+  html body .app .sidebar .powered-by .brand-mark { width: 28px !important; height: 28px !important; min-width: 28px; flex: 0 0 28px; display: grid; place-items: center; font-size: 10px; border-radius: 7px; }
+  html body .app .sidebar .powered-by .nav-label { min-width: 0; overflow: hidden; }
 </style>
 <body>
 
