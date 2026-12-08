@@ -2867,6 +2867,14 @@
   @media (prefers-reduced-motion: reduce) { .screen.active .content, .screen.active #dashCanvasContent, .screen.active .topbar > * { animation: none; } }
   /* Blue line on top of every dashboard card */
   html body #dashCanvasContent .dv-card, html body #dashCanvasContent .dashcv-widget { border-top: 2px solid #1F4E9E !important; }
+  /* Even icon spacing, especially when the sidebar is collapsed */
+  html body .app .sidebar .sidebar-scroll { gap: 4px !important; }
+  html body .app .sidebar .nav-group { margin: 0 !important; padding: 0 !important; display: flex; flex-direction: column; gap: 4px; }
+  html body .app .sidebar a.nav-item { height: 36px; min-height: 36px; margin: 0 !important; flex-shrink: 0; box-sizing: border-box; }
+  html body .app .sidebar a.nav-item:not(.active):not(.child-active) { border: 1px solid transparent; }
+  html body .app .sidebar .nav-section { max-height: 40px; flex-shrink: 0; margin: 0; transition: opacity .2s ease, max-height .32s cubic-bezier(.4,0,.2,1), padding .32s cubic-bezier(.4,0,.2,1); }
+  html body.sidebar-collapsed .app .sidebar .nav-section { max-height: 0; padding-top: 0 !important; padding-bottom: 0 !important; }
+  html body.sidebar-collapsed .app .sidebar .sidebar-scroll .nav-section { margin-top: -4px; }
 </style>
 <body>
 
