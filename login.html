@@ -356,6 +356,22 @@
   @media (max-height: 480px) { .auth-art { display: none; } }
   /* Slightly smaller illustration, same as the verification screen */
   .auth-visual > .auth-art { max-width: 540px; padding: clamp(12px, 4vh, 40px) 16px; box-sizing: border-box; }
+  /* Phones */
+  @media (max-width: 900px) {
+    html, body { overflow-x: hidden; }
+    .auth-wrap { grid-template-columns: minmax(0, 1fr) !important; }
+    .auth-visual { display: none !important; }
+    .auth-form { padding: 20px 14px !important; }
+    .auth-card { max-width: 440px; }
+  }
+  @media (max-width: 480px) {
+    .auth-card { padding: 20px 16px; }
+    .otp-row { gap: 6px; }
+    .otp-input { height: 46px; }
+    .reqs { grid-template-columns: 1fr; }
+    .input { font-size: 16px; }
+    .resend-row, .row { flex-wrap: wrap; gap: 8px; }
+  }
 </style>
 </head>
 <body>
