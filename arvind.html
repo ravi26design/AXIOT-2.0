@@ -2995,8 +2995,8 @@
   html body #dashCanvasContent .dv-card[data-cid="recent"] { border-top-color: #E11D48 !important; }
   html body #dashCanvasContent .dv-card[data-cid="recent"] .dv-card-h > svg, html body #dashCanvasContent .dv-card[data-cid="recent"] .dv-card-h > svg *, html body #dashCanvasContent .dv-card[data-cid="recent"] .dv-card-h > span:not(.dv-actions) { color: #E11D48 !important; stroke: #E11D48; }
   html body #dashCanvasContent .dv-card[data-cid="recent"] .dv-card-h > span:not(.dv-actions) { stroke: none; }
-  html body #dashCanvasContent .dv-card[data-cid="history"] { border-top-color: #65A30D !important; }
-  html body #dashCanvasContent .dv-card[data-cid="history"] .dv-card-h > svg, html body #dashCanvasContent .dv-card[data-cid="history"] .dv-card-h > svg *, html body #dashCanvasContent .dv-card[data-cid="history"] .dv-card-h > span:not(.dv-actions) { color: #65A30D !important; stroke: #65A30D; }
+  html body #dashCanvasContent .dv-card[data-cid="history"] { border-top-color: #4D7C0F !important; }
+  html body #dashCanvasContent .dv-card[data-cid="history"] .dv-card-h > svg, html body #dashCanvasContent .dv-card[data-cid="history"] .dv-card-h > svg *, html body #dashCanvasContent .dv-card[data-cid="history"] .dv-card-h > span:not(.dv-actions) { color: #4D7C0F !important; stroke: #4D7C0F; }
   html body #dashCanvasContent .dv-card[data-cid="history"] .dv-card-h > span:not(.dv-actions) { stroke: none; }
   /* Widgets you add yourself: unique colour for top line and title, cycling through a set */
   html body #dashCanvasContent .dashcv-canvas > .dashcv-widget:nth-child(8n+1) { border-top-color: #0284C7 !important; }
@@ -3015,6 +3015,18 @@
   html body #dashCanvasContent .dashcv-canvas > .dashcv-widget:nth-child(8n+7) .dashcv-widget-title { color: #0F766E !important; }
   html body #dashCanvasContent .dashcv-canvas > .dashcv-widget:nth-child(8n) { border-top-color: #6D28D9 !important; }
   html body #dashCanvasContent .dashcv-canvas > .dashcv-widget:nth-child(8n) .dashcv-widget-title { color: #6D28D9 !important; }
+  /* Table headers take their card colour */
+  html body #dashCanvasContent .dv-card[data-cid="device"] { --cc: #1F4E9E; }
+  html body #dashCanvasContent .dv-card[data-cid="gauge"] { --cc: #0D9488; }
+  html body #dashCanvasContent .dv-card[data-cid="fault"] { --cc: #16A34A; }
+  html body #dashCanvasContent .dv-card[data-cid="avg"] { --cc: #7C3AED; }
+  html body #dashCanvasContent .dv-card[data-cid="latest"] { --cc: #0891B2; }
+  html body #dashCanvasContent .dv-card[data-cid="agg1"] { --cc: #D97706; }
+  html body #dashCanvasContent .dv-card[data-cid="agg2"] { --cc: #DB2777; }
+  html body #dashCanvasContent .dv-card[data-cid="devices"] { --cc: #4F46E5; }
+  html body #dashCanvasContent .dv-card[data-cid="recent"] { --cc: #E11D48; }
+  html body #dashCanvasContent .dv-card[data-cid="history"] { --cc: #4D7C0F; }
+  html body #dashCanvasContent .dv-card .dv-tbl:not(.dv-gtbl) thead th { color: var(--cc) !important; background: color-mix(in srgb, var(--cc) 11%, #FFFFFF) !important; }
 </style>
 <body>
 
