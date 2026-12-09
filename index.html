@@ -2956,6 +2956,17 @@
     #screen-dashboards .dash-desc { max-width: 170px; }
     #screen-dashboards .cell-user-name { display: block; white-space: normal; }
   }
+  /* Card colour by widget type: top line and icon */
+  html body #dashCanvasContent .dv-card[data-ct="tbl"] { border-top-color: #1F4E9E !important; }
+  html body #dashCanvasContent .dv-card[data-ct="tbl"] .dv-card-h > svg, html body #dashCanvasContent .dv-card[data-ct="tbl"] .dv-card-h > svg * { color: #1F4E9E !important; stroke: #1F4E9E !important; }
+  html body #dashCanvasContent .dv-card[data-ct="gauge"] { border-top-color: #0D9488 !important; }
+  html body #dashCanvasContent .dv-card[data-ct="gauge"] .dv-card-h > svg, html body #dashCanvasContent .dv-card[data-ct="gauge"] .dv-card-h > svg * { color: #0D9488 !important; stroke: #0D9488 !important; }
+  html body #dashCanvasContent .dv-card[data-ct="status"] { border-top-color: #16A34A !important; }
+  html body #dashCanvasContent .dv-card[data-ct="status"] .dv-card-h > svg, html body #dashCanvasContent .dv-card[data-ct="status"] .dv-card-h > svg * { color: #16A34A !important; stroke: #16A34A !important; }
+  html body #dashCanvasContent .dv-card[data-ct="chart"] { border-top-color: #7C3AED !important; }
+  html body #dashCanvasContent .dv-card[data-ct="chart"] .dv-card-h > svg, html body #dashCanvasContent .dv-card[data-ct="chart"] .dv-card-h > svg * { color: #7C3AED !important; stroke: #7C3AED !important; }
+  html body #dashCanvasContent .dv-card[data-ct="agg"] { border-top-color: #D97706 !important; }
+  html body #dashCanvasContent .dv-card[data-ct="agg"] .dv-card-h > svg, html body #dashCanvasContent .dv-card[data-ct="agg"] .dv-card-h > svg * { color: #D97706 !important; stroke: #D97706 !important; }
 </style>
 <body>
 
@@ -10992,11 +11003,12 @@ function dvArc(cx, cy, r, a0, a1) {
   const [x0, y0] = p(a0), [x1, y1] = p(a1);
   return `M${x0.toFixed(2)} ${y0.toFixed(2)} A${r} ${r} 0 ${(a1 - a0) > 180 ? 1 : 0} 1 ${x1.toFixed(2)} ${y1.toFixed(2)}`;
 }
+const _CT = { device: 'tbl', latest: 'tbl', devices: 'tbl', recent: 'tbl', history: 'tbl', gauge: 'gauge', fault: 'status', avg: 'chart', agg1: 'agg', agg2: 'agg' };
 function dvCard(title, body, cls, icon, id) {
   if (id && (window._dvRemoved || []).includes(id)) return '';
   const ed = !!window._dvEdit;
   const del = (ed && id) ? `<span class="dv-actions"><span class="dv-cfg" title="Configure" onclick="dashDemoConfig('${id}')">${li('settings')}</span><span class="dv-del" title="Remove widget" onclick="dashDemoRemove('${id}')">${li('trash-2')}</span></span>` : '';
-  return `<div class="dv-card ${cls || ''}${ed ? ' dv-editing' : ''}"><div class="dv-card-h">${li(icon || 'layout-grid')}<span>${((window._dvTitles || {})[id]) || title}</span>${del}</div>${body}</div>`;
+  return `<div class="dv-card ${cls || ''}${ed ? ' dv-editing' : ''}" data-ct="${_CT[id] || 'tbl'}"><div class="dv-card-h">${li(icon || 'layout-grid')}<span>${((window._dvTitles || {})[id]) || title}</span>${del}</div>${body}</div>`;
 }
 const DEMO_IDS = ['device', 'gauge', 'fault', 'avg', 'latest', 'agg1', 'agg2', 'devices', 'recent', 'history'];
 function dashDemoRemove(id) {
