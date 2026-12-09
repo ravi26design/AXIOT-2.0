@@ -3038,6 +3038,28 @@
   html body #dashCanvasContent .dv-card[data-cid="devices"] .dv-card-h > svg, html body #dashCanvasContent .dv-card[data-cid="devices"] .dv-card-h > svg *, html body #dashCanvasContent .dv-card[data-cid="devices"] .dv-card-h > svg path, html body #dashCanvasContent .dv-card[data-cid="devices"] .dv-card-h > svg rect, html body #dashCanvasContent .dv-card[data-cid="devices"] .dv-card-h > svg line, html body #dashCanvasContent .dv-card[data-cid="devices"] .dv-card-h > svg circle { stroke: #4F46E5 !important; color: #4F46E5 !important; }
   html body #dashCanvasContent .dv-card[data-cid="recent"] .dv-card-h > svg, html body #dashCanvasContent .dv-card[data-cid="recent"] .dv-card-h > svg *, html body #dashCanvasContent .dv-card[data-cid="recent"] .dv-card-h > svg path, html body #dashCanvasContent .dv-card[data-cid="recent"] .dv-card-h > svg rect, html body #dashCanvasContent .dv-card[data-cid="recent"] .dv-card-h > svg line, html body #dashCanvasContent .dv-card[data-cid="recent"] .dv-card-h > svg circle { stroke: #E11D48 !important; color: #E11D48 !important; }
   html body #dashCanvasContent .dv-card[data-cid="history"] .dv-card-h > svg, html body #dashCanvasContent .dv-card[data-cid="history"] .dv-card-h > svg *, html body #dashCanvasContent .dv-card[data-cid="history"] .dv-card-h > svg path, html body #dashCanvasContent .dv-card[data-cid="history"] .dv-card-h > svg rect, html body #dashCanvasContent .dv-card[data-cid="history"] .dv-card-h > svg line, html body #dashCanvasContent .dv-card[data-cid="history"] .dv-card-h > svg circle { stroke: #4D7C0F !important; color: #4D7C0F !important; }
+  /* AI Fault Prediction: healthy state */
+  .dv-fault { gap: 0 !important; padding: 18px 0 26px !important; }
+  .dv-fault .ok-wrap { position: relative; width: 112px; height: 112px; display: grid; place-items: center; margin-bottom: 18px; }
+  .dv-fault .ring { position: absolute; border-radius: 50%; background: rgba(22,163,74,.12); animation: faultPulse 2.8s ease-out infinite; }
+  .dv-fault .ring.r2 { inset: 0; }
+  .dv-fault .ring.r3 { inset: 0; animation-delay: -1.4s; }
+  .dv-fault .ok { position: relative; width: 66px; height: 66px; border-radius: 50%; background: #16A34A !important; box-shadow: 0 6px 16px rgba(22,163,74,.35); display: grid; place-items: center; }
+  @keyframes faultPulse { 0% { transform: scale(.62); opacity: .9; } 100% { transform: scale(1.05); opacity: 0; } }
+  .dv-fault .ft { font-size: 16px; font-weight: 700; }
+  html body .dv-fault .ft { color: #15803D !important; }
+  .dv-fault .fs { font-size: 12px; max-width: 250px; line-height: 1.55; margin: 6px 0 16px; }
+  html body .dv-fault .fs { color: #6B7280 !important; }
+  .dv-fault .fstats { display: flex; gap: 8px; margin-bottom: 18px; }
+  .dv-fault .fstats > div { min-width: 82px; padding: 8px 10px; background: #F0FAF4; display: flex; flex-direction: column; gap: 2px; }
+  .dv-fault .fstats b { font-size: 15px; font-weight: 700; }
+  .dv-fault .fstats span { font-size: 10px; }
+  html body .dv-fault .fstats b { color: #15803D !important; }
+  html body .dv-fault .fstats span { color: #6B7280 !important; }
+  .dv-fault .dv-fguide { padding: 7px 14px; border: 1px solid #15803D; background: #fff; }
+  html body #dashCanvasContent .dv-fault .dv-fguide, html body #dashCanvasContent .dv-fault .dv-fguide * { color: #15803D !important; }
+  .dv-fault .dv-fguide:hover { background: #F0FAF4; }
+  @media (prefers-reduced-motion: reduce) { .dv-fault .ring { animation: none; opacity: .5; } }
 </style>
 <body>
 
@@ -11183,9 +11205,10 @@ function dashboardDemoHtml(d, edit) {
     ${['DIVNAME992929', 'Dynamiclooms Load Testing', 'Temp To Be Deleted', 'Temp To Be Deleted 001'].map(n => `<tr><td>${n}</td></tr>`).join('')}</tbody></table></div>`;
   const fault = `<div class="dv-card-b" style="display:flex;flex-direction:column;min-height:420px">
     <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px"><span class="dv-muted">HVAC Unit 1 (simulated)</span><span class="dv-normal">Normal</span></div>
-    <div class="dv-fault"><div class="ok"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#047048" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg></div>
-      <div style="font-size:14px;font-weight:500">No active fault</div><div class="dv-muted" style="font-size:12px">HVAC Run Status is 0.</div>
-      <a class="dv-link">${li('book-open')} View the fault guide</a></div>
+    <div class="dv-fault"><div class="ok-wrap"><span class="ring r3"></span><span class="ring r2"></span><div class="ok"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div></div>
+      <div class="ft">No active fault</div><div class="fs">HVAC Run Status is 0. All systems are running normally.</div>
+      <div class="fstats"><div><b>0</b><span>Active faults</span></div><div><b>0</b><span>Run status</span></div><div><b>15:51</b><span>Last check</span></div></div>
+      <a class="dv-link dv-fguide">${li('book-open')} View the fault guide</a></div>
     <div class="dv-muted" style="margin-top:auto;border-top:1px solid var(--border);padding-top:10px;font-size:11px">HVAC Run Status = 0 &middot; 15:51</div></div>`;
   const latest = `<div class="dv-card-b dv-scroll"><table class="dv-tbl"><thead><tr><th>Trend</th><th>Parameter</th><th>Value</th><th>Unit</th><th>Updated date</th><th>Updated time</th></tr></thead><tbody>
     ${[['Device id', '77.28', '-'], ['Device no', '98.66', '-'], ['Loop rpm', '38.93', 'rpm']].map(r => `<tr><td></td><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>10/10/2026</td><td>21:14:35</td></tr>`).join('')}</tbody></table></div>`;
