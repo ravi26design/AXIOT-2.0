@@ -2948,6 +2948,14 @@
     .dd-metrics-tbl, .dd-panel { max-width: 100%; overflow-x: auto; }
     input, select, textarea { font-size: 16px !important; }
   }
+  /* Phone fixes: menu shows brand name and section labels; dashboard names don't push other columns away */
+  @media (max-width: 768px) {
+    html body .app .sidebar .brand > div:last-child { display: block !important; }
+    html body .app .sidebar .nav-section { display: block !important; }
+    #screen-dashboards .tbl-wrap tbody td:first-child { max-width: 190px; }
+    #screen-dashboards .dash-desc { max-width: 170px; }
+    #screen-dashboards .cell-user-name { display: block; white-space: normal; }
+  }
 </style>
 <body>
 
