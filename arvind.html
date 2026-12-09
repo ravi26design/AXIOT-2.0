@@ -2,11 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
+<script>
+/* Show the page only when it is fully drawn, and never animate the saved layout on load. */
+(function () { var d = document.documentElement; setTimeout(function () { d.classList.add('ready'); }, 2500); })();
+</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>AXIoT - User Management</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 <style>
   :root {
@@ -3061,8 +3063,13 @@
   .dv-fault .dv-fguide:hover { background: #F0FAF4; }
   @media (prefers-reduced-motion: reduce) { .dv-fault .ring { animation: none; opacity: .5; } }
   .dv-trend { display: inline-flex; align-items: center; gap: 6px; }
+  /* Clean first paint: hidden until ready, then a short fade; no layout animation on load */
+  html:not(.ready) body { opacity: 0; }
+  html.ready body { opacity: 1; transition: opacity .3s ease; }
+  html:not(.ready) *, html:not(.ready) *::before, html:not(.ready) *::after { transition: none !important; animation: none !important; }
 </style>
 <body>
+<script>try{ if (innerWidth > 768 && localStorage.getItem('axiot-sidebar-collapsed') === '1') document.body.classList.add('sidebar-collapsed'); }catch(e){}</script>
 
 <!-- =========== SHARED SIDEBAR TEMPLATE (reused by JS) =========== -->
 
@@ -13079,6 +13086,9 @@ document.addEventListener('keydown', e => {
   if (mq.addEventListener) mq.addEventListener('change', sync);
   sync();
 })();
+</script>
+<script>
+requestAnimationFrame(function () { requestAnimationFrame(function () { document.documentElement.classList.add('ready'); }); });
 </script>
 </body>
 </html>
