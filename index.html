@@ -10041,6 +10041,11 @@ function renderDashboardsPage() {
 
 const WGT_COLORS = {'Analogue gauges': '#0D9488', 'Cards': '#16A34A', 'Charts': '#7C3AED', 'Count widgets': '#D97706', 'Date': '#0891B2', 'Maps': '#4F46E5', 'Tables': '#1F4E9E'};
 function wgtColor(n) { return WGT_COLORS[n] || '#1F4E9E'; }
+const WGT_PALETTE = ['#1F4E9E', '#0D9488', '#7C3AED', '#D97706', '#0891B2', '#4F46E5', '#16A34A', '#475569', '#4D7C0F', '#0284C7'];
+function wgtItemColor(bundle, i) {
+  const base = Math.max(0, WGT_PALETTE.indexOf(wgtColor(bundle)));
+  return WGT_PALETTE[(base + i) % WGT_PALETTE.length];
+}
 const WIDGET_BUNDLES = [
   { name: 'Analogue gauges' }, { name: 'Cards' }, { name: 'Charts' }, { name: 'Count widgets' },
   { name: 'Date' }, { name: 'Maps' }, { name: 'Tables' }
@@ -10537,8 +10542,8 @@ function renderWidgetItems(q) {
   if (!grid) return;
   const ql = (q || '').toLowerCase();
   const items = widgetItemsFor(state.widgetBundle).filter(it => it[0].toLowerCase().includes(ql));
-  grid.innerHTML = items.length ? items.map(it => `
-    <div class="wgt-card" style="--wc:${wgtColor(state.widgetBundle)}" onclick="selectWidgetItem('${_kvEscape(it[0])}')">
+  grid.innerHTML = items.length ? items.map((it, i) => `
+    <div class="wgt-card" style="--wc:${wgtItemColor(state.widgetBundle, i)}" onclick="selectWidgetItem('${_kvEscape(it[0])}')">
       <div class="wgt-card-head">
         <div class="wgt-card-name">${_kvEscape(it[0])}</div>
       </div>
