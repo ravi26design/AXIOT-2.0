@@ -3382,11 +3382,13 @@
                   <th style="width:40px"><input type="checkbox" /></th>
                   <th>Client name</th>
                   <th>Email</th>
-                  <th style="white-space:nowrap">Created time</th>
                   <th>Country</th>
                   <th>City</th>
+                  <th style="text-align:center">Users</th>
+                  <th style="text-align:center">Industries</th>
+                  <th style="text-align:center">Devices</th>
                   <th>Status</th>
-                  <th style="width:240px;text-align:right">Actions</th>
+                  <th style="width:190px;text-align:right">Actions</th>
                 </tr>
               </thead>
               <tbody id="customerRows"></tbody>
@@ -7683,6 +7685,12 @@ function toggleClientCityFilter(evt) {
   }, 0);
 }
 
+function _clientCounts(c) {
+  const t = _resolveClientTarget(c.title || '');
+  const n = (arr) => (typeof arr !== 'undefined' && Array.isArray(arr)) ? arr.filter(x => x.client === t).length : 0;
+  return { users: n(typeof users !== 'undefined' ? users : []), industries: n(state && Array.isArray(state.industries) ? state.industries : []), devices: n(typeof DEVICES !== 'undefined' ? DEVICES : []) };
+}
+
 function toggleClientStatusFilter(evt) {
   evt.stopPropagation();
   const existing = document.getElementById('clientStatusPop');
@@ -7766,7 +7774,7 @@ function renderCustomersPage() {
   const tbody = document.getElementById('customerRows');
   if (!tbody) return;
   if (!list.length) {
-    tbody.innerHTML = `<tr><td colspan="8"><div class="empty-state">
+    tbody.innerHTML = `<tr><td colspan="9"><div class="empty-state">
       <div style="font-size:15px;font-weight:500;color:var(--text);margin-bottom:4px">No clients match</div>
       <div style="font-size:13px;color:var(--text-muted)">Try adjusting your search or add a client.</div>
       <div style="margin-top:14px"><button class="btn btn-primary btn-sm" onclick="addCustomer()">+ Add client</button></div>
@@ -7779,9 +7787,9 @@ function renderCustomersPage() {
       <td onclick="event.stopPropagation()"><input type="checkbox" /></td>
       <td>${_kvEscape(c.title)}</td>
       <td style="color:var(--text-muted)">${_kvEscape(c.email || '')}</td>
-      <td style="color:var(--text-muted);white-space:nowrap">${c.createdTime}</td>
       <td style="color:var(--text-muted)">${_kvEscape(c.country || '')}</td>
       <td style="color:var(--text-muted)">${_kvEscape(c.city || '')}</td>
+      ${(() => { const k = _clientCounts(c); return `<td style="text-align:center">${k.users}</td><td style="text-align:center">${k.industries}</td><td style="text-align:center">${k.devices}</td>`; })()}
       <td>${c.active !== false ? '<span class="chip chip-active"><span class="dot"></span>Active</span>' : '<span class="chip chip-inactive"><span class="dot"></span>Inactive</span>'}</td>
       <td onclick="event.stopPropagation()">
         <div class="row-actions">
@@ -7936,6 +7944,7 @@ function addCustomer(existing) {
       <div class="cc-card"><div class="cc-title"><span class="cc-ico c1">${li('building-2')}</span>Client details</div>
       <div class="field"><label class="label">Enterprise <span class="req">*</span></label><select class="select" ${IS_AXIOT_ADMIN ? '' : 'disabled'}>${ENTERPRISES.map(e => `<option>${_kvEscape(e.name)}</option>`).join('')}</select><div class="cc-hint">New clients are created under your enterprise.</div></div>
       <div class="field"><label class="label">Client Name <span class="req">*</span></label><input class="input" id="custTitle" placeholder="e.g. Acme Corp" value="${_kvEscape(state._customerDraft.title)}" oninput="state._customerDraft.title=this.value;validateCustomerForm()" /></div>
+      ${editing && existing && existing.createdTime ? `<div class="field"><label class="label">Created time</label><input class="input" value="${_kvEscape(existing.createdTime)}" disabled /></div>` : ''}
       <div class="field"><label class="label">Description</label><textarea class="textarea" id="custDescription" placeholder="Brief description of this client" oninput="state._customerDraft.description=this.value">${_kvEscape(state._customerDraft.description)}</textarea></div>
       <div class="field"><label class="label">Phone <span class="req">*</span></label><div class="cc-phone"><select class="cust-phone-flag" onchange="state._customerDraft.phoneCountry=this.value"><option value="+1" ${state._customerDraft.phoneCountry==='+1'?'selected':''}>🇺🇸 +1</option><option value="+91" ${state._customerDraft.phoneCountry==='+91'?'selected':''}>🇮🇳 +91</option><option value="+44" ${state._customerDraft.phoneCountry==='+44'?'selected':''}>🇬🇧 +44</option><option value="+86" ${state._customerDraft.phoneCountry==='+86'?'selected':''}>🇨🇳 +86</option><option value="+81" ${state._customerDraft.phoneCountry==='+81'?'selected':''}>🇯🇵 +81</option><option value="+49" ${state._customerDraft.phoneCountry==='+49'?'selected':''}>🇩🇪 +49</option><option value="+33" ${state._customerDraft.phoneCountry==='+33'?'selected':''}>🇫🇷 +33</option><option value="+61" ${state._customerDraft.phoneCountry==='+61'?'selected':''}>🇦🇺 +61</option><option value="+971" ${state._customerDraft.phoneCountry==='+971'?'selected':''}>🇦🇪 +971</option><option value="+65" ${state._customerDraft.phoneCountry==='+65'?'selected':''}>🇸🇬 +65</option></select><input class="input"  placeholder="Phone number" value="${_kvEscape(state._customerDraft.phone)}" oninput="state._customerDraft.phone=this.value;validateCustomerForm()" /></div><div class="cc-hint">National number only (10 digits), e.g. +91 9876543210</div></div>
       <div class="field"><label class="label">Email <span class="req">*</span></label><input class="input" type="email" placeholder="contact@client.com" value="${_kvEscape(state._customerDraft.email)}" oninput="state._customerDraft.email=this.value;validateCustomerForm()" /><div class="cc-hint">An admin user is created with this email.</div></div>
@@ -12336,7 +12345,7 @@ function renderUsers() {
   const tbody = document.getElementById('userRows');
   tbody.innerHTML = list.length
     ? rows
-    : `<tr><td colspan="8"><div class="empty-state">
+    : `<tr><td colspan="9"><div class="empty-state">
          <div style="font-size:15px;font-weight:500;color:var(--text);margin-bottom:4px">No users match your filters</div>
          <div style="font-size:13px">Try adjusting your search or clearing filters.</div>
          <div style="margin-top:14px"><button class="btn btn-secondary btn-sm" onclick="clearAllFilters();clearSearch()">Clear all filters</button></div>
