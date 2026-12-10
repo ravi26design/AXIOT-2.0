@@ -3076,6 +3076,8 @@
   @media (max-width: 480px) { html body .wgt-body { grid-template-columns: 1fr !important; } }
 
   html body .wgt-card-tags { display: none !important; }
+
+  html body #widgetDrawer .wgt-card { border-top: 3px solid var(--wc, #1F4E9E) !important; }
 </style>
 <body>
 <script>try{ if (innerWidth > 768 && localStorage.getItem('axiot-sidebar-collapsed') === '1') document.body.classList.add('sidebar-collapsed'); }catch(e){}</script>
@@ -10037,6 +10039,8 @@ function renderDashboardsPage() {
   if (window.lucide) window.lucide.createIcons();
 }
 
+const WGT_COLORS = {'Analogue gauges': '#0D9488', 'Cards': '#16A34A', 'Charts': '#7C3AED', 'Count widgets': '#D97706', 'Date': '#0891B2', 'Maps': '#4F46E5', 'Tables': '#1F4E9E'};
+function wgtColor(n) { return WGT_COLORS[n] || '#1F4E9E'; }
 const WIDGET_BUNDLES = [
   { name: 'Analogue gauges' }, { name: 'Cards' }, { name: 'Charts' }, { name: 'Count widgets' },
   { name: 'Date' }, { name: 'Maps' }, { name: 'Tables' }
@@ -10275,7 +10279,7 @@ function renderWidgetBundles(q) {
   const ql = (q || '').toLowerCase();
   const list = WIDGET_BUNDLES.filter(b => b.name.toLowerCase().includes(ql));
   grid.innerHTML = list.length ? list.map(b => `
-    <div class="wgt-card" onclick="selectWidgetBundle('${_kvEscape(b.name)}')">
+    <div class="wgt-card" style="--wc:${wgtColor(b.name)}" onclick="selectWidgetBundle('${_kvEscape(b.name)}')">
       <div class="wgt-card-head">
         <div class="wgt-card-name">${_kvEscape(b.name)}</div>
       </div>
@@ -10534,7 +10538,7 @@ function renderWidgetItems(q) {
   const ql = (q || '').toLowerCase();
   const items = widgetItemsFor(state.widgetBundle).filter(it => it[0].toLowerCase().includes(ql));
   grid.innerHTML = items.length ? items.map(it => `
-    <div class="wgt-card" onclick="selectWidgetItem('${_kvEscape(it[0])}')">
+    <div class="wgt-card" style="--wc:${wgtColor(state.widgetBundle)}" onclick="selectWidgetItem('${_kvEscape(it[0])}')">
       <div class="wgt-card-head">
         <div class="wgt-card-name">${_kvEscape(it[0])}</div>
       </div>
