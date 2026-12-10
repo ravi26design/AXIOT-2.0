@@ -3078,6 +3078,10 @@
   html body .wgt-card-tags { display: none !important; }
 
   html body #widgetDrawer .wgt-card { border-top: 3px solid var(--wc, #1F4E9E) !important; }
+
+  html body #widgetDrawer .wgt-card-name { display: flex !important; align-items: center; gap: 9px; }
+  html body #widgetDrawer .wgt-card-name .wgt-ico { display: inline-flex; flex: none; }
+  html body #widgetDrawer .wgt-card-name .wgt-ico svg { width: 18px; height: 18px; stroke: var(--wc, #1F4E9E) !important; stroke-width: 2; }
 </style>
 <body>
 <script>try{ if (innerWidth > 768 && localStorage.getItem('axiot-sidebar-collapsed') === '1') document.body.classList.add('sidebar-collapsed'); }catch(e){}</script>
@@ -10046,6 +10050,8 @@ function wgtItemColor(bundle, i) {
   const base = Math.max(0, WGT_PALETTE.indexOf(wgtColor(bundle)));
   return WGT_PALETTE[(base + i) % WGT_PALETTE.length];
 }
+const WGT_ICONS = {"Analogue gauges": "gauge", "Cards": "credit-card", "Charts": "bar-chart-3", "Count widgets": "hash", "Date": "calendar", "Maps": "map-pin", "Tables": "table", "Radial gauge": "gauge", "Linear gauge": "sliders-horizontal", "Digital gauge": "monitor", "Value card": "hash", "Horizontal value card": "thermometer", "Value and chart card": "trending-up", "Simple value and chart card": "activity", "Label card": "tag", "Label & value card": "tags", "Progress bar": "battery-medium", "Label widget": "type", "Dashboard state widget": "toggle-right", "Multi value card": "list", "Matrix card": "grid-3x3", "Totals card": "sigma", "AI fault prediction": "triangle-alert", "AI prediction": "sparkles", "temp_to_be_deleted": "trending-up", "Line chart": "trending-up", "Bar chart": "bar-chart-3", "Bar chart with labels": "bar-chart-4", "Time series chart": "activity", "Pie chart": "pie-chart", "Count": "hash", "Clock": "clock", "Map (markers)": "map-pin", "Entities table": "table", "Alarms table": "bell", "Time series table": "clock", "Persistent RPC table": "terminal"};
+const wgtIcon = (n) => li(WGT_ICONS[n] || 'layout-grid');
 const WIDGET_BUNDLES = [
   { name: 'Analogue gauges' }, { name: 'Cards' }, { name: 'Charts' }, { name: 'Count widgets' },
   { name: 'Date' }, { name: 'Maps' }, { name: 'Tables' }
@@ -10286,7 +10292,7 @@ function renderWidgetBundles(q) {
   grid.innerHTML = list.length ? list.map(b => `
     <div class="wgt-card" style="--wc:${wgtColor(b.name)}" onclick="selectWidgetBundle('${_kvEscape(b.name)}')">
       <div class="wgt-card-head">
-        <div class="wgt-card-name">${_kvEscape(b.name)}</div>
+        <div class="wgt-card-name"><span class="wgt-ico">${wgtIcon(b.name)}</span><span>${_kvEscape(b.name)}</span></div>
       </div>
       <div class="wgt-preview">${widgetPreview(b.name)}</div>
     </div>`).join('') : '<div class="hint" style="grid-column:1 / -1;padding:30px;text-align:center">No bundles found</div>';
@@ -10545,7 +10551,7 @@ function renderWidgetItems(q) {
   grid.innerHTML = items.length ? items.map((it, i) => `
     <div class="wgt-card" style="--wc:${wgtItemColor(state.widgetBundle, i)}" onclick="selectWidgetItem('${_kvEscape(it[0])}')">
       <div class="wgt-card-head">
-        <div class="wgt-card-name">${_kvEscape(it[0])}</div>
+        <div class="wgt-card-name"><span class="wgt-ico">${wgtIcon(it[0])}</span><span>${_kvEscape(it[0])}</span></div>
       </div>
       <div class="wgt-preview">${wItemPreview(it[2])}</div>
     </div>`).join('') : '<div class="hint" style="grid-column:1 / -1;padding:30px;text-align:center">No widgets found</div>';
