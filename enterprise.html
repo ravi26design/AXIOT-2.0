@@ -7778,6 +7778,18 @@ function addCustomer(existing) {
       #customerDrawer .input,
       #customerDrawer .select,
       #customerDrawer .textarea { padding-left: 16px; padding-right: 16px; }
+      #customerDrawer .drawer-body { background: #F3F5F9; padding: 14px 16px; display: flex; flex-direction: column; gap: 14px; }
+      #customerDrawer .cc-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px 2px; }
+      #customerDrawer .cc-title { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; margin-bottom: 14px; }
+      #customerDrawer .cc-ico { display: inline-flex; }
+      #customerDrawer .cc-ico svg { width: 18px; height: 18px; }
+      html body #customerDrawer .cc-ico.c1 svg { stroke: #1F4E9E !important; }
+      html body #customerDrawer .cc-ico.c2 svg { stroke: #0D9488 !important; }
+      html body #customerDrawer .cc-ico.c3 svg { stroke: #7C3AED !important; }
+      html body #customerDrawer .cc-ico.c4 svg { stroke: #16A34A !important; }
+      #customerDrawer .label { font-size: 12.5px; font-weight: 600; }
+      #customerDrawer .input, #customerDrawer .select, #customerDrawer .cust-phone-flag { height: 38px; padding-top: 0; padding-bottom: 0; font-size: 13.5px; }
+      #customerDrawer .textarea { min-height: 76px; font-size: 13.5px; }
       .cust-phone-row { display:flex;gap:8px;align-items:stretch }
       .cust-phone-flag { width:96px;flex-shrink:0;padding:9px 28px 9px 16px;border:1px solid var(--border-strong);border-radius:5px;background:var(--surface);font-family:inherit;font-size:14px;color:var(--text);cursor:pointer;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 9l6 6 6-6'/></svg>");background-repeat:no-repeat;background-position:right 8px center;outline:none }
       .cust-phone-flag:focus { border-color:var(--primary);box-shadow:0 0 0 3px rgba(31,78,158,0.15) }
@@ -7792,6 +7804,7 @@ function addCustomer(existing) {
       </button>
     </div>
     <div class="drawer-body">
+      <div class="cc-card"><div class="cc-title"><span class="cc-ico c1">${li('building-2')}</span>Client details</div>
       ${IS_AXIOT_ADMIN ? `<div class="field"><label class="label">Enterprise <span class="req">*</span></label><select class="select">${ENTERPRISES.map(e => `<option>${_kvEscape(e.name)}</option>`).join('')}</select></div>` : ''}
       <div class="field">
         <label class="label">Client name <span class="req">*</span></label>
@@ -7801,6 +7814,8 @@ function addCustomer(existing) {
         <label class="label">Description</label>
         <textarea class="textarea" id="custDescription" placeholder="" oninput="state._customerDraft.description=this.value">${_kvEscape(state._customerDraft.description)}</textarea>
       </div>
+      </div>
+      <div class="cc-card"><div class="cc-title"><span class="cc-ico c2">${li('map-pin')}</span>Location</div>
       <div class="field">
         <label class="label">Country</label>
         <select class="select" onchange="state._customerDraft.country=this.value">
@@ -7821,6 +7836,8 @@ function addCustomer(existing) {
         <label class="label">Address 2</label>
         <input class="input" placeholder="" value="${_kvEscape(state._customerDraft.address2)}" oninput="state._customerDraft.address2=this.value" />
       </div>
+      </div>
+      <div class="cc-card"><div class="cc-title"><span class="cc-ico c3">${li('phone')}</span>Contact</div>
       <div class="field">
         <label class="label">Phone</label>
         <div class="cust-phone-row">
@@ -7843,14 +7860,16 @@ function addCustomer(existing) {
         <label class="label">Email</label>
         <input class="input" type="email" placeholder="" value="${_kvEscape(state._customerDraft.email)}" oninput="state._customerDraft.email=this.value" />
       </div>
-      <div class="form-section" style="border-bottom:none;padding-bottom:0;margin-bottom:0;border-top:1px solid var(--border);padding-top:18px;margin-top:18px">
-        <div class="form-section-title">Status</div>
+      </div>
+      <div class="cc-card"><div class="cc-title"><span class="cc-ico c4">${li('toggle-right')}</span>Status</div>
+      <div class="form-section" style="border:none;padding:0;margin:0">
         <div class="field">
           <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px">
             <div><div style="font-size:14px;font-weight:500">Active</div><div class="hint" style="margin-top:4px">Inactive clients are hidden from operational views.</div></div>
             <div class="switch ${state._customerDraft.active !== false ? 'on' : ''}" onclick="this.classList.toggle('on');state._customerDraft.active=this.classList.contains('on')"></div>
           </div>
         </div>
+      </div>
       </div>
     </div>
     <div class="drawer-foot">
