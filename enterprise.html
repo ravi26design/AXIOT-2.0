@@ -3360,7 +3360,7 @@
                   <th>Created time</th>
                   <th>Country</th>
                   <th>City</th>
-                  <th style="width:240px"></th>
+                  <th style="width:240px;text-align:right">Actions</th>
                 </tr>
               </thead>
               <tbody id="customerRows"></tbody>
@@ -7722,6 +7722,7 @@ function renderCustomersPage() {
       <td style="color:var(--text-muted)">${_kvEscape(c.city || '')}</td>
       <td onclick="event.stopPropagation()">
         <div class="row-actions">
+          <button class="icon-btn" title="Edit" onclick="editCustomer('${c.id}')">${li('pencil')}</button>
           <button class="icon-btn" title="Client users" onclick="viewClientUsers('${(c.title || '').replace(/'/g, "\'")}')">${li('user')}</button>
           <button class="icon-btn" title="Client industries" onclick="viewClientIndustries('${(c.title || '').replace(/'/g, "\\'")}')">${li('building-2')}</button>
           <button class="icon-btn" title="Client devices" onclick="viewClientDevices('${(c.title || '').replace(/'/g, "\\'")}')">${li('cpu')}</button>
