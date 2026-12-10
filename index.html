@@ -4555,7 +4555,7 @@ const NAV = [
   { key: 'dashboards', label: 'Dashboard', ico: li('layout-dashboard'), screen: 'dashboards' },
   { section: 'Administration' },
   { key: 'enterprises', label: 'Enterprises', ico: li('building-2'), screen: 'enterprises', adminOnly: true },
-  { key: 'customers',   label: 'Clients',            ico: li('user-round'), screen: 'customers', hideInClientView: true },
+  { key: 'customers',   label: 'Clients',            ico: li('briefcase-business'), screen: 'customers', hideInClientView: true },
   { key: 'users',       label: 'Users',                ico: SVG.users,      screen: 'users' },
   { key: 'roles',       label: 'Roles & permissions',  ico: SVG.roles,      screen: 'roles' },
   { key: 'industries',  label: 'Industries',           ico: SVG.industries, screen: 'industries' },
@@ -5220,7 +5220,7 @@ function renderDeviceDetails() {
           <div class="val mono">${_kvEscape(d.deviceId || d.serial || '-')}</div>
         </div>
         <div class="dd-meta-cell">
-          <div class="lbl">${li('user-round')} Client</div>
+          <div class="lbl">${li('briefcase-business')} Client</div>
           <div class="val">${_kvEscape(d.client || '-')}</div>
         </div>
         <div class="dd-meta-cell">
@@ -8932,7 +8932,7 @@ function renderDeviceProfileDetails() {
           <div class="val mono">${p.id}</div>
         </div>
         <div class="dd-meta-cell">
-          <div class="lbl">${li('user-round')} Client</div>
+          <div class="lbl">${li('briefcase-business')} Client</div>
           <div class="val">${_kvEscape(p.client || '-')}</div>
         </div>
         <div class="dd-meta-cell">
@@ -11881,7 +11881,7 @@ function renderEnterpriseDetails() {
       <div class="dd-meta-grid">
         <div class="dd-meta-cell"><div class="lbl">${li('mail')} Email</div><div class="val">${_kvEscape(e.email || e.admin || '-')}</div></div>
         <div class="dd-meta-cell"><div class="lbl">${li('phone')} Phone</div><div class="val">${e.phone ? _kvEscape(((e.phoneCode || '') + ' ' + e.phone).trim()) : '-'}</div></div>
-        <div class="dd-meta-cell"><div class="lbl">${li('user-round')} Clients</div><div class="val">${e.clients != null ? e.clients : 0}</div></div>
+        <div class="dd-meta-cell"><div class="lbl">${li('briefcase-business')} Clients</div><div class="val">${e.clients != null ? e.clients : 0}</div></div>
         <div class="dd-meta-cell"><div class="lbl">${li('users')} Users</div><div class="val">${e.users != null ? e.users : 0}</div></div>
       </div>
     </div>
