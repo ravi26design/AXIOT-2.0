@@ -7944,6 +7944,7 @@ function addCustomer(existing) {
       #customerDrawer .input,
       #customerDrawer .select,
       #customerDrawer .textarea { padding-left: 16px; padding-right: 16px; }
+      #customerDrawer .drawer-head { align-items: center; min-height: 64px; padding-top: 0; padding-bottom: 0; }
       #customerDrawer .drawer-body { background: #F3F5F9; padding: 14px 16px; display: flex; flex-direction: column; gap: 14px; }
       #customerDrawer .cc-card { background: #fff; border: 1px solid var(--border); border-radius: 0; padding: 14px 16px 2px; }
       #customerDrawer .cc-title { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; margin-bottom: 14px; }
@@ -7976,7 +7977,6 @@ function addCustomer(existing) {
     <div class="drawer-head">
       <div>
         <div class="drawer-title">${editing ? 'Edit' : 'Add'} client</div>
-        <div class="drawer-sub">Client profile and contact details.</div>
       </div>
       <button class="icon-btn" onclick="closeCustomerDrawer()" aria-label="Close">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
