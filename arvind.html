@@ -7726,8 +7726,6 @@ function renderCustomersPage() {
           <button class="icon-btn" title="Client users" onclick="viewClientUsers('${(c.title || '').replace(/'/g, "\\'")}')">${li('user')}</button>
           <button class="icon-btn" title="Client industries" onclick="viewClientIndustries('${(c.title || '').replace(/'/g, "\\'")}')">${li('building-2')}</button>
           <button class="icon-btn" title="Client devices" onclick="viewClientDevices('${(c.title || '').replace(/'/g, "\\'")}')">${li('cpu')}</button>
-          <button class="icon-btn" title="Client dashboards" onclick="toast('Client dashboards - coming soon')">${li('layout-grid')}</button>
-          <button class="icon-btn" title="Client gateways" onclick="toast('Client gateways - coming soon')">${li('share-2')}</button>
           <button class="icon-btn" title="Delete" onclick="deleteCustomer('${c.id}')" style="color:var(--danger)">${li('trash-2')}</button>
         </div>
       </td>
