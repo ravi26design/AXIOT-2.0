@@ -3141,7 +3141,7 @@
   html body #customerRows tr:has(.cc-empty), html body #customerRows tr:has(.cc-empty):hover { background: #fff !important; }
 
   /* Client add / edit flow temporarily disabled */
-  html body [onclick^="addCustomer"], html body [onclick^="editCustomer"], html body [onclick^="viewCustomerEdit"] { opacity: .4 !important; cursor: not-allowed !important; pointer-events: none !important; filter: grayscale(.6); }
+  html body [onclick^="addCustomer"], html body [onclick^="editCustomer"], html body [onclick^="viewCustomerEdit"] { pointer-events: none !important; }
 </style>
 <body>
 <script>try{ if (innerWidth > 768 && localStorage.getItem('axiot-sidebar-collapsed') === '1') document.body.classList.add('sidebar-collapsed'); }catch(e){}</script>
