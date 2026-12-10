@@ -3118,6 +3118,16 @@
   html body .calc-pill-tabs .pill.active, html body .pager button.active,
   html body .pw-step.active .pw-step-num, html body .avatar, html body .user-chip .avatar,
   html body .dash-type.device, html body .dash-client { color: #fff !important; }
+
+  /* Smooth filter transitions on Clients */
+  @keyframes ccRowIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes ccPopIn { from { opacity: 0; transform: translateY(-6px) scale(.98); } to { opacity: 1; transform: none; } }
+  html body #customerRows tr.cc-in { animation: ccRowIn .32s cubic-bezier(.22,.61,.36,1) both; animation-delay: calc(var(--i, 0) * 22ms); }
+  html body #clientCountryPop, html body #clientCityPop, html body #clientStatusPop { animation: ccPopIn .18s ease-out both; transform-origin: top right; }
+  html body #filterClientCountryBtn, html body #filterClientCityBtn, html body #filterClientStatusBtn, html body .search-box input { transition: background-color .22s ease, border-color .22s ease, box-shadow .22s ease; }
+  html body #customerRows tr { transition: background-color .15s ease; }
+  html body #clientCountryPop .filter-opt, html body #clientCityPop .filter-opt, html body #clientStatusPop .filter-opt { transition: background-color .15s ease; }
+  @media (prefers-reduced-motion: reduce) { html body #customerRows tr.cc-in, html body #clientCountryPop, html body #clientCityPop, html body #clientStatusPop { animation: none !important; } }
 </style>
 <body>
 <script>try{ if (innerWidth > 768 && localStorage.getItem('axiot-sidebar-collapsed') === '1') document.body.classList.add('sidebar-collapsed'); }catch(e){}</script>
@@ -7805,6 +7815,7 @@ function renderCustomersPage() {
       </td>
     </tr>
   `).join('');
+  Array.prototype.forEach.call(tbody.children, (tr, i) => { tr.style.setProperty('--i', Math.min(i, 14)); tr.classList.add('cc-in'); });
   if (window.lucide) window.lucide.createIcons();
 }
 
