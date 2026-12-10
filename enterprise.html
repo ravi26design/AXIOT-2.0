@@ -3100,6 +3100,12 @@
   html body #customerRows .icon-btn[data-tip="Client devices"], html body #customerRows .icon-btn[data-tip="Client devices"] svg, html body #customerRows .icon-btn[data-tip="Client devices"] svg * { color: #7C3AED !important; stroke: #7C3AED !important; }
   html body #customerRows .icon-btn[data-tip="Edit"], html body #customerRows .icon-btn[data-tip="Edit"] svg, html body #customerRows .icon-btn[data-tip="Edit"] svg * { color: #1F4E9E !important; stroke: #1F4E9E !important; }
   html body #customerRows .icon-btn[data-tip="Delete"], html body #customerRows .icon-btn[data-tip="Delete"] svg, html body #customerRows .icon-btn[data-tip="Delete"] svg * { color: #DC2626 !important; stroke: #DC2626 !important; }
+
+  html body #clientCountryPop, html body #clientCityPop { left: auto !important; right: 0 !important; max-height: 320px; overflow-y: auto; }
+  html body #clientCountryPop .filter-opt.sel, html body #clientCityPop .filter-opt.sel { background: #EEF3FB; }
+  html body #clientCountryPop .filter-opt.sel span, html body #clientCityPop .filter-opt.sel span { font-weight: 600; color: #1F4E9E !important; }
+  html body #clientCountryPop .filter-opt.sel::after, html body #clientCityPop .filter-opt.sel::after { content: '\2713'; margin-left: auto; color: #1F4E9E; font-weight: 700; }
+  html body #clientCountryPop .filter-opt, html body #clientCityPop .filter-opt { display: flex; align-items: center; }
 </style>
 <body>
 <script>try{ if (innerWidth > 768 && localStorage.getItem('axiot-sidebar-collapsed') === '1') document.body.classList.add('sidebar-collapsed'); }catch(e){}</script>
@@ -7614,7 +7620,7 @@ function toggleClientCountryFilter(evt) {
     <div class="filter-pop open" id="clientCountryPop" style="min-width:220px">
       <div class="filter-pop-head"><span>Filter by country</span></div>
       ${countries.map(c => `
-        <label class="filter-opt" onclick="state.clientCountryFilter='${String(c).replace(/'/g, "\\'")}';document.getElementById('clientCountryPop').remove();renderCustomersPage()">
+        <label class="filter-opt${(state.clientCountryFilter || 'all') === c ? ' sel' : ''}" onclick="state.clientCountryFilter='${String(c).replace(/'/g, "\\'")}';state.clientCityFilter='all';document.getElementById('clientCountryPop').remove();renderCustomersPage()">
           <span>${c === 'all' ? 'All countries' : _kvEscape(c)}</span>
         </label>
       `).join('')}
@@ -7646,7 +7652,7 @@ function toggleClientCityFilter(evt) {
     <div class="filter-pop open" id="clientCityPop" style="min-width:220px">
       <div class="filter-pop-head"><span>Filter by city${state.clientCountryFilter && state.clientCountryFilter !== 'all' ? ' · ' + _kvEscape(state.clientCountryFilter) : ''}</span></div>
       ${cities.map(c => `
-        <label class="filter-opt" onclick="state.clientCityFilter='${String(c).replace(/'/g, "\\'")}';document.getElementById('clientCityPop').remove();renderCustomersPage()">
+        <label class="filter-opt${(state.clientCityFilter || 'all') === c ? ' sel' : ''}" onclick="state.clientCityFilter='${String(c).replace(/'/g, "\\'")}';document.getElementById('clientCityPop').remove();renderCustomersPage()">
           <span>${c === 'all' ? 'All cities' : _kvEscape(c)}</span>
         </label>
       `).join('')}
@@ -7687,6 +7693,9 @@ function renderCustomersPage() {
     (c.title   || '').toLowerCase().includes(q) ||
     (c.email   || '').toLowerCase().includes(q) ||
     (c.country || '').toLowerCase().includes(q) ||
+    (c.state   || '').toLowerCase().includes(q) ||
+    (c.phone   || '').toLowerCase().includes(q) ||
+    (c.description || '').toLowerCase().includes(q) ||
     (c.city    || '').toLowerCase().includes(q));
 
   // Update filter chip labels
