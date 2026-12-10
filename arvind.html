@@ -7824,7 +7824,7 @@ function renderCustomersPage() {
   }
 
   tbody.innerHTML = list.map(c => `
-    <tr class="row-clickable" onclick="editCustomer('${c.id}')">
+    <tr class="row-clickable" onclick="viewCustomer('${c.id}')">
       <td onclick="event.stopPropagation()"><input type="checkbox" /></td>
       <td>${_kvEscape(c.title)}</td>
       <td style="color:var(--text-muted)">${_kvEscape(c.email || '')}</td>
@@ -8068,6 +8068,7 @@ function submitCustomer() {
   const fmt = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
   if (draft.id) {
     const existing = CUSTOMERS.find(c => c.id === draft.id);
+    draft.modifiedTime = fmt;
     if (existing) Object.assign(existing, draft);
     toast('Client updated', 'success');
   } else {
@@ -8077,6 +8078,111 @@ function submitCustomer() {
   }
   closeCustomerDrawer();
   renderCustomersPage();
+}
+
+function _cvDate(s) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/.exec(s || '');
+  if (!m) return s || '—';
+  const mon = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m[2] - 1];
+  return `${+m[3]} ${mon} ${m[1]}, ${m[4]}:${m[5]}`;
+}
+function viewCustomer(id) {
+  const c = CUSTOMERS.find(x => x.id === id); if (!c) return;
+  closeCustomerDrawer();
+  const k = _clientCounts(c);
+  const ent = (typeof ENTERPRISES !== 'undefined' && ENTERPRISES[0]) ? ENTERPRISES[0].name : 'Dynamic Looms';
+  const v = x => (x && String(x).trim()) ? _kvEscape(x) : '<span class="cv-na">—</span>';
+  const initials = (c.title || '?').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+  const cityLine = [c.city, c.state, c.pin || c.zip].filter(Boolean).join(', ');
+  const row = (ico, label, val) => `<div class="cv-row"><div class="cv-lbl">${li(ico)}<span>${label}</span></div><div class="cv-val">${val}</div></div>`;
+  const card = (cls, ico, title, rows) => `<div class="cv-card"><div class="cv-title"><span class="cv-ico ${cls}">${li(ico)}</span>${title}</div>${rows}</div>`;
+  const active = c.active !== false;
+  const backdrop = document.createElement('div');
+  backdrop.className = 'drawer-backdrop'; backdrop.id = 'customerDrawerBackdrop'; backdrop.onclick = closeCustomerDrawer;
+  const drawer = document.createElement('aside');
+  drawer.className = 'drawer'; drawer.id = 'customerDrawer';
+  drawer.innerHTML = `
+    <style>
+      #customerDrawer .drawer-body { background: #F3F5F9; padding: 14px 16px; display: flex; flex-direction: column; gap: 14px; }
+      #customerDrawer .cv-hero { background: #fff; border: 1px solid var(--border); padding: 16px; display: flex; align-items: center; gap: 14px; }
+      html body #customerDrawer .cv-avatar { width: 56px; height: 56px; background: #1F4E9E; color: #fff !important; font-size: 20px; font-weight: 600; display: grid; place-items: center; flex: none; }
+      #customerDrawer .cv-name { font-size: 18px; font-weight: 600; margin-bottom: 6px; }
+      #customerDrawer .cv-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      #customerDrawer .cv-stat { background: #fff; border: 1px solid var(--border); border-top: 3px solid var(--sc); padding: 12px 16px; display: flex; align-items: center; gap: 12px; }
+      #customerDrawer .cv-stat-ico { width: 40px; height: 40px; background: var(--sb); display: grid; place-items: center; flex: none; }
+      html body #customerDrawer .cv-stat-ico svg { width: 20px; height: 20px; stroke: var(--sc) !important; }
+      html body #customerDrawer .cv-stat b { display: block; font-size: 22px; font-weight: 600; color: var(--sc) !important; line-height: 1.2; }
+      html body #customerDrawer .cv-stat span { font-size: 12px; color: #6B7280 !important; }
+      #customerDrawer .cv-card { background: #fff; border: 1px solid var(--border); padding: 14px 16px 6px; }
+      #customerDrawer .cv-title { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+      #customerDrawer .cv-ico { display: inline-flex; }
+      #customerDrawer .cv-ico svg { width: 18px; height: 18px; }
+      html body #customerDrawer .cv-ico.c1 svg { stroke: #1F4E9E !important; }
+      html body #customerDrawer .cv-ico.c2 svg { stroke: #0D9488 !important; }
+      html body #customerDrawer .cv-ico.c3 svg { stroke: #7C3AED !important; }
+      html body #customerDrawer .cv-ico.c4 svg { stroke: #D97706 !important; }
+      #customerDrawer .cv-row { display: grid; grid-template-columns: 190px 1fr; gap: 12px; padding: 9px 0; border-top: 1px solid #EEF1F6; align-items: start; font-size: 13.5px; }
+      #customerDrawer .cv-lbl { display: flex; align-items: center; gap: 9px; }
+      html body #customerDrawer .cv-lbl { color: #6B7280 !important; }
+      html body #customerDrawer .cv-lbl * { color: #6B7280 !important; }
+      html body #customerDrawer .cv-lbl svg { width: 16px; height: 16px; stroke: #8A96A8 !important; flex: none; }
+      #customerDrawer .cv-val { word-break: break-word; font-weight: 500; }
+      html body #customerDrawer .cv-val a { color: #1F4E9E !important; text-decoration: none; }
+      html body #customerDrawer .cv-val a:hover { text-decoration: underline; }
+      html body #customerDrawer .cv-na { color: #9AA5B5 !important; }
+      #customerDrawer .cv-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; }
+      @media (max-width: 520px) { #customerDrawer .cv-row { grid-template-columns: 1fr; gap: 2px; } }
+    </style>
+    <div class="drawer-head">
+      <div>
+        <div class="drawer-title">Client details</div>
+        <div class="drawer-sub">Full profile and contact information.</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <button class="btn btn-secondary btn-sm" onclick="viewCustomerEdit('${c.id}')">${li('pencil')} Edit</button>
+        <button class="icon-btn" onclick="closeCustomerDrawer()" aria-label="Close"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+      </div>
+    </div>
+    <div class="drawer-body">
+      <div class="cv-hero">
+        <div class="cv-avatar">${_kvEscape(initials)}</div>
+        <div><div class="cv-name">${_kvEscape(c.title || '')}</div>${active ? '<span class="chip chip-active"><span class="dot"></span>Active</span>' : '<span class="chip chip-inactive"><span class="dot"></span>Inactive</span>'}</div>
+      </div>
+      <div class="cv-stats">
+        <div class="cv-stat" style="--sc:#0D9488;--sb:#E6F5F3"><div class="cv-stat-ico">${li('users')}</div><div><b>${k.users}</b><span>Users</span></div></div>
+        <div class="cv-stat" style="--sc:#D97706;--sb:#FBF0E0"><div class="cv-stat-ico">${li('building-2')}</div><div><b>${k.industries}</b><span>Industries</span></div></div>
+        <div class="cv-stat" style="--sc:#7C3AED;--sb:#F0EAFD"><div class="cv-stat-ico">${li('cpu')}</div><div><b>${k.devices}</b><span>Devices</span></div></div>
+      </div>
+      ${card('c1', 'network', 'Organization', row('network', 'Enterprise', v(c.enterprise || ent)) + row('align-left', 'Description', v(c.description)))}
+      ${card('c3', 'contact', 'Contact',
+        row('mail', 'Email', c.email ? `<a href="mailto:${_kvEscape(c.email)}">${_kvEscape(c.email)}</a>` : v('')) +
+        row('phone', 'Phone', c.phone ? `<a href="tel:${_kvEscape((c.phoneCountry || '') + c.phone)}">${_kvEscape(((c.phoneCountry || '') + ' ' + c.phone).trim())}</a>` : v('')))}
+      ${card('c2', 'map-pin', 'Address',
+        row('building', 'Company / Building', v(c.building)) +
+        row('signpost', 'Street / Sector', v(c.street || c.address)) +
+        row('map-pin', 'Area', v(c.area || c.address2)) +
+        row('building-2', 'City / State / Pincode', v(cityLine)) +
+        row('flag', 'Country', v(c.country)))}
+      ${card('c4', 'info', 'Metadata',
+        row('hash', 'Client ID', `<span class="cv-mono">${_kvEscape(c.id)}</span>`) +
+        row('user-plus', 'Created by', v(ent)) +
+        row('calendar-plus', 'Created date', v(_cvDate(c.createdTime))) +
+        row('user-cog', 'Last modified by', v('Super Admin')) +
+        row('calendar-check', 'Last modified date', v(_cvDate(c.modifiedTime || c.createdTime))))}
+    </div>
+    <div class="drawer-foot">
+      <button class="btn btn-secondary" onclick="closeCustomerDrawer()">Close</button>
+      <button class="btn btn-primary" onclick="viewCustomerEdit('${c.id}')">${li('pencil')} Edit client</button>
+    </div>`;
+  document.body.appendChild(backdrop);
+  document.body.appendChild(drawer);
+  if (window.lucide) window.lucide.createIcons();
+  requestAnimationFrame(() => { backdrop.classList.add('open'); drawer.classList.add('open'); });
+}
+function viewCustomerEdit(id) {
+  const b = document.getElementById('customerDrawerBackdrop'), d = document.getElementById('customerDrawer');
+  if (b) b.remove(); if (d) d.remove();
+  editCustomer(id);
 }
 
 function editCustomer(id) {
