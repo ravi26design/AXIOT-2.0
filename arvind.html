@@ -8131,15 +8131,25 @@ function viewCustomer(id) {
       html body #customerDrawer .cv-val a:hover { text-decoration: underline; }
       html body #customerDrawer .cv-na { color: #9AA5B5 !important; }
       #customerDrawer .cv-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; }
-      html body #customerDrawer .cv-edit svg { stroke: #1F4E9E !important; }
+      html body #customerDrawer .cv-a-users svg { stroke: #0D9488 !important; }
+      html body #customerDrawer .cv-a-ind svg { stroke: #D97706 !important; }
+      html body #customerDrawer .cv-a-dev svg { stroke: #7C3AED !important; }
+      html body #customerDrawer .cv-a-edit svg { stroke: #1F4E9E !important; }
+      html body #customerDrawer .cv-a-del svg { stroke: #DC2626 !important; }
+      #customerDrawer .cv-a { width: 32px; height: 32px; }
       @media (max-width: 520px) { #customerDrawer .cv-row { grid-template-columns: 1fr; gap: 2px; } }
     </style>
     <div class="drawer-head">
       <div>
         <div class="drawer-title">Client details</div>
       </div>
-      <div style="display:flex;align-items:center;gap:8px">
-        <button class="icon-btn cv-edit" title="Edit client" aria-label="Edit client" onclick="viewCustomerEdit('${c.id}')">${li('pencil')}</button>
+      <div style="display:flex;align-items:center;gap:4px">
+        <button class="icon-btn cv-a cv-a-users" title="Client users" aria-label="Client users" onclick="viewCustomerGo('${c.id}','users')">${li('users')}</button>
+        <button class="icon-btn cv-a cv-a-ind" title="Client industries" aria-label="Client industries" onclick="viewCustomerGo('${c.id}','industries')">${li('building-2')}</button>
+        <button class="icon-btn cv-a cv-a-dev" title="Client devices" aria-label="Client devices" onclick="viewCustomerGo('${c.id}','devices')">${li('cpu')}</button>
+        <button class="icon-btn cv-a cv-a-edit" title="Edit" aria-label="Edit" onclick="viewCustomerEdit('${c.id}')">${li('pencil')}</button>
+        <button class="icon-btn cv-a cv-a-del" title="Delete" aria-label="Delete" onclick="viewCustomerGo('${c.id}','delete')">${li('trash-2')}</button>
+        <span style="width:1px;height:20px;background:var(--border);margin:0 2px"></span>
         <button class="icon-btn" onclick="closeCustomerDrawer()" aria-label="Close"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
       </div>
     </div>
@@ -8174,6 +8184,17 @@ function viewCustomer(id) {
   document.body.appendChild(drawer);
   if (window.lucide) window.lucide.createIcons();
   requestAnimationFrame(() => { backdrop.classList.add('open'); drawer.classList.add('open'); });
+}
+function viewCustomerGo(id, what) {
+  const c = CUSTOMERS.find(x => x.id === id); if (!c) return;
+  closeCustomerDrawer();
+  const t = c.title || '';
+  setTimeout(() => {
+    if (what === 'users') viewClientUsers(t);
+    else if (what === 'industries') viewClientIndustries(t);
+    else if (what === 'devices') viewClientDevices(t);
+    else if (what === 'delete') deleteCustomer(id);
+  }, 270);
 }
 function viewCustomerEdit(id) {
   const b = document.getElementById('customerDrawerBackdrop'), d = document.getElementById('customerDrawer');
