@@ -3094,6 +3094,12 @@
   html body #widgetConfigBody .gc-lbl { font-size: 12.5px; font-weight: 600; }
   html body #widgetConfigBody .gc-in { height: 36px; background: #fff; font-size: 13px; border-radius: 5px; border-color: var(--border-strong, #CBD3E0); }
   html body #widgetConfigBody .gc-color input[type=color] { height: 36px; width: 42px; }
+
+  html body #customerRows .icon-btn[data-tip="Client users"], html body #customerRows .icon-btn[data-tip="Client users"] svg, html body #customerRows .icon-btn[data-tip="Client users"] svg * { color: #0D9488 !important; stroke: #0D9488 !important; }
+  html body #customerRows .icon-btn[data-tip="Client industries"], html body #customerRows .icon-btn[data-tip="Client industries"] svg, html body #customerRows .icon-btn[data-tip="Client industries"] svg * { color: #D97706 !important; stroke: #D97706 !important; }
+  html body #customerRows .icon-btn[data-tip="Client devices"], html body #customerRows .icon-btn[data-tip="Client devices"] svg, html body #customerRows .icon-btn[data-tip="Client devices"] svg * { color: #7C3AED !important; stroke: #7C3AED !important; }
+  html body #customerRows .icon-btn[data-tip="Edit"], html body #customerRows .icon-btn[data-tip="Edit"] svg, html body #customerRows .icon-btn[data-tip="Edit"] svg * { color: #1F4E9E !important; stroke: #1F4E9E !important; }
+  html body #customerRows .icon-btn[data-tip="Delete"], html body #customerRows .icon-btn[data-tip="Delete"] svg, html body #customerRows .icon-btn[data-tip="Delete"] svg * { color: #DC2626 !important; stroke: #DC2626 !important; }
 </style>
 <body>
 <script>try{ if (innerWidth > 768 && localStorage.getItem('axiot-sidebar-collapsed') === '1') document.body.classList.add('sidebar-collapsed'); }catch(e){}</script>
@@ -7723,10 +7729,10 @@ function renderCustomersPage() {
       <td style="color:var(--text-muted)">${_kvEscape(c.city || '')}</td>
       <td onclick="event.stopPropagation()">
         <div class="row-actions">
-          <button class="icon-btn" title="Edit" onclick="editCustomer('${c.id}')">${li('pencil')}</button>
           <button class="icon-btn" title="Client users" onclick="viewClientUsers('${(c.title || '').replace(/'/g, "\\'")}')">${li('user')}</button>
           <button class="icon-btn" title="Client industries" onclick="viewClientIndustries('${(c.title || '').replace(/'/g, "\\'")}')">${li('building-2')}</button>
           <button class="icon-btn" title="Client devices" onclick="viewClientDevices('${(c.title || '').replace(/'/g, "\\'")}')">${li('cpu')}</button>
+          <button class="icon-btn" title="Edit" onclick="editCustomer('${c.id}')">${li('pencil')}</button>
           <button class="icon-btn" title="Delete" onclick="deleteCustomer('${c.id}')" style="color:var(--danger)">${li('trash-2')}</button>
         </div>
       </td>
