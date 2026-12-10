@@ -3128,6 +3128,17 @@
   html body #customerRows tr { transition: background-color .15s ease; }
   html body #clientCountryPop .filter-opt, html body #clientCityPop .filter-opt, html body #clientStatusPop .filter-opt { transition: background-color .15s ease; }
   @media (prefers-reduced-motion: reduce) { html body #customerRows tr.cc-in, html body #clientCountryPop, html body #clientCityPop, html body #clientStatusPop { animation: none !important; } }
+
+  /* Clients empty state */
+  html body .cc-empty { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 64px 20px 72px; animation: ccRowIn .35s cubic-bezier(.22,.61,.36,1) both; }
+  html body .cc-empty-ico { width: 64px; height: 64px; border-radius: 50%; background: #E8F0FE; display: grid; place-items: center; margin-bottom: 18px; }
+  html body .cc-empty-ico svg { width: 28px; height: 28px; stroke: #1F4E9E !important; }
+  html body .cc-empty-title { font-size: 17px; font-weight: 600; margin-bottom: 6px; }
+  html body .cc-empty-sub { font-size: 13.5px; color: #6B7280 !important; max-width: 420px; line-height: 1.5; }
+  html body .cc-empty-tags { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 14px; }
+  html body .cc-empty-tags span { background: #F1F5FB; border: 1px solid #DCE5F2; color: #1F4E9E !important; font-size: 12px; font-weight: 500; padding: 3px 10px; }
+  html body .cc-empty-actions { display: flex; gap: 10px; margin-top: 22px; }
+  html body #customerRows tr:has(.cc-empty), html body #customerRows tr:has(.cc-empty):hover { background: #fff !important; }
 </style>
 <body>
 <script>try{ if (innerWidth > 768 && localStorage.getItem('axiot-sidebar-collapsed') === '1') document.body.classList.add('sidebar-collapsed'); }catch(e){}</script>
@@ -7739,6 +7750,12 @@ const CUSTOMERS = [
   { id: 'cu-8', createdTime: '2026-04-12 10:55:09', title: 'Helio Energies', email: 'plants@helio-energy.ae', country: 'United Arab Emirates', city: 'Dubai', state: 'Dubai',     zip: '00000',    address: 'Sheikh Zayed Rd',            address2: 'Tower B',  phone: '43330000',   phoneCountry: '+971', description: '' }
 ];
 
+function clearClientFilters() {
+  const q = document.getElementById('customerSearch'); if (q) q.value = '';
+  state.clientCountryFilter = 'all'; state.clientCityFilter = 'all'; state.clientStatusFilter = 'all';
+  renderCustomersPage();
+}
+
 function renderCustomersPage() {
   state.clientCountryFilter = state.clientCountryFilter || 'all';
   state.clientCityFilter    = state.clientCityFilter    || 'all';
@@ -7786,11 +7803,23 @@ function renderCustomersPage() {
   const tbody = document.getElementById('customerRows');
   if (!tbody) return;
   if (!list.length) {
-    tbody.innerHTML = `<tr><td colspan="10"><div class="empty-state">
-      <div style="font-size:15px;font-weight:500;color:var(--text);margin-bottom:4px">No clients match</div>
-      <div style="font-size:13px;color:var(--text-muted)">Try adjusting your search or add a client.</div>
-      <div style="margin-top:14px"><button class="btn btn-primary btn-sm" onclick="addCustomer()">+ Add client</button></div>
+    const _tags = [];
+    if (q) _tags.push('\u201c' + _kvEscape(q) + '\u201d');
+    if (cf !== 'all') _tags.push(_kvEscape(cf));
+    if (cityF !== 'all') _tags.push(_kvEscape(cityF));
+    if (stF !== 'all') _tags.push(stF === 'active' ? 'Active' : 'Inactive');
+    const _filtered = _tags.length > 0;
+    tbody.innerHTML = `<tr><td colspan="11"><div class="cc-empty">
+      <div class="cc-empty-ico">${li(_filtered ? 'search-x' : 'users')}</div>
+      <div class="cc-empty-title">${_filtered ? 'No clients match your filters' : 'No clients yet'}</div>
+      <div class="cc-empty-sub">${_filtered ? 'Try a different search or remove a filter to see more clients.' : 'Add your first client to start onboarding users, industries and devices.'}</div>
+      ${_filtered ? `<div class="cc-empty-tags">${_tags.map(t => `<span>${t}</span>`).join('')}</div>` : ''}
+      <div class="cc-empty-actions">
+        ${_filtered ? `<button class="btn btn-secondary" onclick="clearClientFilters()">${li('x')} Clear filters</button>` : ''}
+        <button class="btn btn-primary" onclick="addCustomer()">${li('plus')} Add client</button>
+      </div>
     </div></td></tr>`;
+    if (window.lucide) window.lucide.createIcons();
     return;
   }
 
