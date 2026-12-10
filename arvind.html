@@ -3101,11 +3101,23 @@
   html body #customerRows .icon-btn[data-tip="Edit"], html body #customerRows .icon-btn[data-tip="Edit"] svg, html body #customerRows .icon-btn[data-tip="Edit"] svg * { color: #1F4E9E !important; stroke: #1F4E9E !important; }
   html body #customerRows .icon-btn[data-tip="Delete"], html body #customerRows .icon-btn[data-tip="Delete"] svg, html body #customerRows .icon-btn[data-tip="Delete"] svg * { color: #DC2626 !important; stroke: #DC2626 !important; }
 
-  html body #clientCountryPop, html body #clientCityPop { left: auto !important; right: 0 !important; max-height: 320px; overflow-y: auto; }
-  html body #clientCountryPop .filter-opt.sel, html body #clientCityPop .filter-opt.sel { background: #EEF3FB; }
-  html body #clientCountryPop .filter-opt.sel span, html body #clientCityPop .filter-opt.sel span { font-weight: 600; color: #1F4E9E !important; }
-  html body #clientCountryPop .filter-opt.sel::after, html body #clientCityPop .filter-opt.sel::after { content: '\2713'; margin-left: auto; color: #1F4E9E; font-weight: 700; }
-  html body #clientCountryPop .filter-opt, html body #clientCityPop .filter-opt { display: flex; align-items: center; }
+  html body #clientCountryPop, html body #clientCityPop, html body #clientStatusPop { left: auto !important; right: 0 !important; max-height: 320px; overflow-y: auto; }
+  html body #clientCountryPop .filter-opt.sel, html body #clientCityPop .filter-opt.sel, html body #clientStatusPop .filter-opt.sel { background: #EEF3FB; }
+  html body #clientCountryPop .filter-opt.sel span, html body #clientCityPop .filter-opt.sel span, html body #clientStatusPop .filter-opt.sel span { font-weight: 600; color: #1F4E9E !important; }
+  html body #clientCountryPop .filter-opt.sel::after, html body #clientCityPop .filter-opt.sel::after, html body #clientStatusPop .filter-opt.sel::after { content: '\2713'; margin-left: auto; color: #1F4E9E; font-weight: 700; }
+  html body #clientCountryPop .filter-opt, html body #clientCityPop .filter-opt, html body #clientStatusPop .filter-opt { display: flex; align-items: center; }
+
+  /* White text on every blue / dark-blue background */
+  html body [style*="background:var(--primary)"], html body [style*="background: var(--primary)"],
+  html body [style*="background:#1F4E9E"], html body [style*="background: #1F4E9E"],
+  html body [style*="background:#34465f"], html body [style*="background: #34465f"],
+  html body [style*="background:var(--primary)"] *, html body [style*="background: var(--primary)"] *,
+  html body .chip-select-count, html body .btn-primary, html body .btn-primary *,
+  html body .ab-btn.primary, html body .ab-btn.primary *,
+  html body .wgt-tabs button.active, html body .dw-prev-btn.active, html body .pw-seg button.active,
+  html body .calc-pill-tabs .pill.active, html body .pager button.active,
+  html body .pw-step.active .pw-step-num, html body .avatar, html body .user-chip .avatar,
+  html body .dash-type.device, html body .dash-client { color: #fff !important; }
 </style>
 <body>
 <script>try{ if (innerWidth > 768 && localStorage.getItem('axiot-sidebar-collapsed') === '1') document.body.classList.add('sidebar-collapsed'); }catch(e){}</script>
@@ -3361,6 +3373,7 @@
             </div>
             <div class="filter-wrap"><button class="chip-select" id="filterClientCountryBtn" onclick="toggleClientCountryFilter(event)">Country <span class="caret">${li('chevron-down')}</span></button></div>
             <div class="filter-wrap"><button class="chip-select" id="filterClientCityBtn" onclick="toggleClientCityFilter(event)">City <span class="caret">▾</span></button></div>
+            <div class="filter-wrap"><button class="chip-select" id="filterClientStatusBtn" onclick="toggleClientStatusFilter(event)">Status <span class="caret">▾</span></button></div>
           </div>
           <div class="tbl-wrap">
             <table>
@@ -3369,9 +3382,10 @@
                   <th style="width:40px"><input type="checkbox" /></th>
                   <th>Client name</th>
                   <th>Email</th>
-                  <th>Created time</th>
+                  <th style="white-space:nowrap">Created time</th>
                   <th>Country</th>
                   <th>City</th>
+                  <th>Status</th>
                   <th style="width:240px;text-align:right">Actions</th>
                 </tr>
               </thead>
@@ -7670,6 +7684,31 @@ function toggleClientCityFilter(evt) {
   }, 0);
 }
 
+function toggleClientStatusFilter(evt) {
+  evt.stopPropagation();
+  const existing = document.getElementById('clientStatusPop');
+  if (existing) { existing.remove(); return; }
+  const wrap = evt.currentTarget.parentElement;
+  const cur = state.clientStatusFilter || 'all';
+  const html = `
+    <div class="filter-pop open" id="clientStatusPop" style="min-width:200px">
+      <div class="filter-pop-head"><span>Filter by status</span></div>
+      ${[['all','All statuses'],['active','Active'],['inactive','Inactive']].map(([v, l]) => `
+        <label class="filter-opt${cur === v ? ' sel' : ''}" onclick="state.clientStatusFilter='${v}';document.getElementById('clientStatusPop').remove();renderCustomersPage()"><span>${l}</span></label>
+      `).join('')}
+    </div>`;
+  wrap.insertAdjacentHTML('beforeend', html);
+  setTimeout(() => {
+    const closer = (e) => {
+      if (!e.target.closest('#clientStatusPop') && !e.target.closest('#filterClientStatusBtn')) {
+        const p = document.getElementById('clientStatusPop'); if (p) p.remove();
+        document.removeEventListener('click', closer);
+      }
+    };
+    document.addEventListener('click', closer);
+  }, 0);
+}
+
 const CUSTOMERS = [
   { id: 'cu-1', createdTime: '2026-04-24 11:20:25', title: 'Thara Client', email: 'ops@thara.in',           country: 'India',          city: 'Thara',     state: 'Gujarat',     zip: '385565',   address: '12 Industrial Area',         address2: '',         phone: '9876543210', phoneCountry: '+91',  description: 'Textile manufacturing client in north Gujarat.' },
   { id: 'cu-2', createdTime: '2026-04-22 15:49:05', title: 'Client C',     email: 'support@customer-c.com', country: 'United Kingdom', city: 'London',    state: 'England',     zip: 'EC1A 1BB', address: '24 Tabernacle Street',       address2: '',         phone: '2079460000', phoneCountry: '+44',  description: '' },
@@ -7690,6 +7729,8 @@ function renderCustomersPage() {
   let list = CUSTOMERS;
   if (cf    !== 'all') list = list.filter(c => c.country === cf);
   if (cityF !== 'all') list = list.filter(c => c.city    === cityF);
+  const stF = state.clientStatusFilter || 'all';
+  if (stF !== 'all') list = list.filter(c => (c.active !== false ? 'active' : 'inactive') === stF);
   if (q) list = list.filter(c =>
     (c.title   || '').toLowerCase().includes(q) ||
     (c.email   || '').toLowerCase().includes(q) ||
@@ -7712,6 +7753,12 @@ function renderCustomersPage() {
     cityBtn.innerHTML = (cityF === 'all' ? 'City' : _chipBadge(cityF)) + ' <span class="caret">▾</span>';
   }
 
+  const stBtn = document.getElementById('filterClientStatusBtn');
+  if (stBtn) {
+    stBtn.classList.toggle('active', stF !== 'all');
+    stBtn.innerHTML = (stF === 'all' ? 'Status' : _chipBadge(stF === 'active' ? 'Active' : 'Inactive')) + ' <span class="caret">▾</span>';
+  }
+
   const countEl = document.getElementById('customersCount');
   if (countEl) countEl.textContent = `(${list.length})`;
   const meta = document.getElementById('customerListMeta');
@@ -7720,7 +7767,7 @@ function renderCustomersPage() {
   const tbody = document.getElementById('customerRows');
   if (!tbody) return;
   if (!list.length) {
-    tbody.innerHTML = `<tr><td colspan="7"><div class="empty-state">
+    tbody.innerHTML = `<tr><td colspan="8"><div class="empty-state">
       <div style="font-size:15px;font-weight:500;color:var(--text);margin-bottom:4px">No clients match</div>
       <div style="font-size:13px;color:var(--text-muted)">Try adjusting your search or add a client.</div>
       <div style="margin-top:14px"><button class="btn btn-primary btn-sm" onclick="addCustomer()">+ Add client</button></div>
@@ -7733,12 +7780,13 @@ function renderCustomersPage() {
       <td onclick="event.stopPropagation()"><input type="checkbox" /></td>
       <td>${_kvEscape(c.title)}</td>
       <td style="color:var(--text-muted)">${_kvEscape(c.email || '')}</td>
-      <td style="color:var(--text-muted)">${c.createdTime}</td>
+      <td style="color:var(--text-muted);white-space:nowrap">${c.createdTime}</td>
       <td style="color:var(--text-muted)">${_kvEscape(c.country || '')}</td>
       <td style="color:var(--text-muted)">${_kvEscape(c.city || '')}</td>
+      <td>${c.active !== false ? '<span class="chip chip-active"><span class="dot"></span>Active</span>' : '<span class="chip chip-inactive"><span class="dot"></span>Inactive</span>'}</td>
       <td onclick="event.stopPropagation()">
         <div class="row-actions">
-          <button class="icon-btn" title="Client users" onclick="viewClientUsers('${(c.title || '').replace(/'/g, "\\'")}')">${li('user')}</button>
+          <button class="icon-btn" title="Client users" onclick="viewClientUsers('${(c.title || '').replace(/'/g, "\\'")}')">${li('users')}</button>
           <button class="icon-btn" title="Client industries" onclick="viewClientIndustries('${(c.title || '').replace(/'/g, "\\'")}')">${li('building-2')}</button>
           <button class="icon-btn" title="Client devices" onclick="viewClientDevices('${(c.title || '').replace(/'/g, "\\'")}')">${li('cpu')}</button>
           <button class="icon-btn" title="Edit" onclick="editCustomer('${c.id}')">${li('pencil')}</button>
@@ -11654,7 +11702,7 @@ const ENTERPRISES = [
      ['GreenGrid Solar', 'support@greengrid.energy', 'Australia', 'Perth', 'WA'], ['Coastal Marine Works', 'admin@coastalmarine.sg', 'Singapore', 'Singapore', 'Singapore'],
      ['Everest Cement', 'monitoring@everestcement.in', 'India', 'Jaipur', 'Rajasthan'], ['Alpine Dairy Co', 'hello@alpinedairy.ch', 'Switzerland', 'Bern', 'Bern']
     ].forEach((r, i) => CUSTOMERS.push(Object.assign({}, CUSTOMERS[0], {
-      id: 'cu-s' + (i + 1), createdTime: '2026-04-' + String(11 - (i % 10)).padStart(2, '0') + ' 10:00:00', title: r[0], email: r[1], country: r[2], city: r[3], state: r[4],
+      id: 'cu-s' + (i + 1), active: i % 5 !== 1, createdTime: '2026-04-' + String(11 - (i % 10)).padStart(2, '0') + ' 10:00:00', title: r[0], email: r[1], country: r[2], city: r[3], state: r[4],
       zip: '', address: '', address2: '', phone: '', phoneCountry: '', description: ''
     })));
   }
