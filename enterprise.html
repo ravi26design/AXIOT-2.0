@@ -8130,6 +8130,7 @@ function viewCustomer(id) {
       html body #customerDrawer .cv-val a:hover { text-decoration: underline; }
       html body #customerDrawer .cv-na { color: #9AA5B5 !important; }
       #customerDrawer .cv-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; }
+      html body #customerDrawer .cv-edit svg { stroke: #1F4E9E !important; }
       @media (max-width: 520px) { #customerDrawer .cv-row { grid-template-columns: 1fr; gap: 2px; } }
     </style>
     <div class="drawer-head">
@@ -8138,7 +8139,7 @@ function viewCustomer(id) {
         <div class="drawer-sub">Full profile and contact information.</div>
       </div>
       <div style="display:flex;align-items:center;gap:8px">
-        <button class="btn btn-secondary btn-sm" onclick="viewCustomerEdit('${c.id}')">${li('pencil')} Edit</button>
+        <button class="icon-btn cv-edit" title="Edit client" aria-label="Edit client" onclick="viewCustomerEdit('${c.id}')">${li('pencil')}</button>
         <button class="icon-btn" onclick="closeCustomerDrawer()" aria-label="Close"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
       </div>
     </div>
@@ -8168,10 +8169,6 @@ function viewCustomer(id) {
         row('calendar-plus', 'Created date', v(_cvDate(c.createdTime))) +
         row('user-cog', 'Last modified by', v('Super Admin')) +
         row('calendar-check', 'Last modified date', v(_cvDate(c.modifiedTime || c.createdTime))))}
-    </div>
-    <div class="drawer-foot">
-      <button class="btn btn-secondary" onclick="closeCustomerDrawer()">Close</button>
-      <button class="btn btn-primary" onclick="viewCustomerEdit('${c.id}')">${li('pencil')} Edit client</button>
     </div>`;
   document.body.appendChild(backdrop);
   document.body.appendChild(drawer);
