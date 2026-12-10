@@ -3074,6 +3074,8 @@
   html body .wgt-preview { height: 200px !important; }
   @media (max-width: 760px) { html body .drawer, html body .drawer.wgt-drawer { width: 100% !important; } html body .wgt-body { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
   @media (max-width: 480px) { html body .wgt-body { grid-template-columns: 1fr !important; } }
+
+  html body .wgt-card-tags { display: none !important; }
 </style>
 <body>
 <script>try{ if (innerWidth > 768 && localStorage.getItem('axiot-sidebar-collapsed') === '1') document.body.classList.add('sidebar-collapsed'); }catch(e){}</script>
@@ -10277,7 +10279,6 @@ function renderWidgetBundles(q) {
     <div class="wgt-card" onclick="selectWidgetBundle('${_kvEscape(b.name)}')">
       <div class="wgt-card-head">
         <div class="wgt-card-name">${_kvEscape(b.name)}</div>
-        <div class="wgt-card-tags"><span class="wgt-sys">sys</span><span class="wgt-info">${li('info')}</span></div>
       </div>
       <div class="wgt-preview">${widgetPreview(b.name)}</div>
     </div>`).join('') : '<div class="hint" style="grid-column:1 / -1;padding:30px;text-align:center">No bundles found</div>';
@@ -10533,7 +10534,6 @@ function renderWidgetItems(q) {
     <div class="wgt-card" onclick="selectWidgetItem('${_kvEscape(it[0])}')">
       <div class="wgt-card-head">
         <div class="wgt-card-name">${_kvEscape(it[0])}</div>
-        <div class="wgt-card-tags"><span class="wgt-sys">${_kvEscape(it[1])}</span><span class="wgt-info">${li('info')}</span></div>
       </div>
       <div class="wgt-preview">${wItemPreview(it[2])}</div>
     </div>`).join('') : '<div class="hint" style="grid-column:1 / -1;padding:30px;text-align:center">No widgets found</div>';
