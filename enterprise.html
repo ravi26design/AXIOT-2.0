@@ -7740,6 +7740,59 @@ function renderCustomersPage() {
   if (window.lucide) window.lucide.createIcons();
 }
 
+
+/* client-onboarding-v1 */
+const CC_GEO = {
+  'India': { 'Maharashtra': ['Mumbai','Pune','Nagpur','Nashik'], 'Gujarat': ['Ahmedabad','Surat','Vadodara','Rajkot'], 'Karnataka': ['Bengaluru','Mysuru'], 'Tamil Nadu': ['Chennai','Coimbatore'], 'Telangana': ['Hyderabad'], 'Delhi': ['New Delhi'], 'Rajasthan': ['Jaipur','Jodhpur'] },
+  'United States': { 'Texas': ['Austin','Dallas','Houston'], 'California': ['Los Angeles','San Francisco'], 'Illinois': ['Chicago'], 'New York': ['New York City'] },
+  'United Kingdom': { 'England': ['London','Manchester','Birmingham'], 'Scotland': ['Edinburgh','Glasgow'] },
+  'Germany': { 'Berlin': ['Berlin'], 'Bavaria': ['Munich','Nuremberg'] },
+  'Japan': { 'Osaka': ['Osaka'], 'Tokyo': ['Tokyo'] },
+  'United Arab Emirates': { 'Dubai': ['Dubai'], 'Abu Dhabi': ['Abu Dhabi'] },
+  'Canada': { 'Ontario': ['Toronto','Ottawa'], 'British Columbia': ['Vancouver'] },
+  'Australia': { 'New South Wales': ['Sydney'], 'Victoria': ['Melbourne'] },
+  'Singapore': { 'Singapore': ['Singapore'] }
+};
+function ccOpts(list, sel, ph) { return `<option value="">${ph}</option>` + list.map(x => `<option value="${_kvEscape(x)}" ${x === sel ? 'selected' : ''}>${_kvEscape(x)}</option>`).join(''); }
+function ccCountryChange(v) {
+  const d = state._customerDraft; d.country = v; d.state = ''; d.city = '';
+  const st = document.getElementById('ccState'), ci = document.getElementById('ccCity');
+  const states = Object.keys(CC_GEO[v] || {});
+  st.innerHTML = ccOpts(states, '', states.length ? 'Select state' : 'Select country first'); st.disabled = !states.length;
+  ci.innerHTML = ccOpts([], '', 'Select state first'); ci.disabled = true;
+  validateCustomerForm();
+}
+function ccStateChange(v) {
+  const d = state._customerDraft; d.state = v; d.city = '';
+  const ci = document.getElementById('ccCity'); const cities = (CC_GEO[d.country] || {})[v] || [];
+  ci.innerHTML = ccOpts(cities, '', cities.length ? 'Select city' : 'Select state first'); ci.disabled = !cities.length;
+  validateCustomerForm();
+}
+function ccPhotoSet(file) {
+  const err = document.getElementById('ccPhotoErr'); err.textContent = '';
+  if (!file) return;
+  if (!/^image\/(png|jpeg|svg\+xml|webp)$/.test(file.type)) { err.textContent = 'Use a PNG, JPG, SVG or WEBP image.'; return; }
+  if (file.size > 2 * 1024 * 1024) { err.textContent = 'Image must be 2 MB or smaller.'; return; }
+  const r = new FileReader();
+  r.onload = () => { state._customerDraft.photo = r.result; ccPhotoRender(); };
+  r.readAsDataURL(file);
+}
+function ccPhotoRender() {
+  const z = document.getElementById('ccDrop'); if (!z) return;
+  const p = state._customerDraft.photo;
+  z.innerHTML = p
+    ? `<img src="${p}" alt="Client photo" style="max-height:110px;max-width:100%;border-radius:8px"><div class="cc-drop-sub" style="margin-top:8px"><a href="#" onclick="event.preventDefault();event.stopPropagation();state._customerDraft.photo='';ccPhotoRender()">Remove photo</a></div>`
+    : `${li('upload-cloud')}<div class="cc-drop-main"><b>Click to upload</b> or drag and drop</div><div class="cc-drop-sub">PNG, JPG, SVG or WEBP — up to 2 MB</div>`;
+  if (window.lucide) window.lucide.createIcons();
+}
+function ccValid() {
+  const d = state._customerDraft; if (!d || !(d.title || '').trim()) return false;
+  if (d.id) return true;
+  const t = k => (d[k] || '').toString().trim();
+  return /^\d{6,15}$/.test(t('phone').replace(/[\s-]/g, '')) && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(t('email')) &&
+    !!(t('building') && t('street') && t('area') && t('country') && t('state') && t('city') && t('pin'));
+}
+
 function addCustomer(existing) {
   closeCustomerDrawer();
   const editing = !!existing;
@@ -7753,8 +7806,14 @@ function addCustomer(existing) {
     zip:          existing && existing.zip          || '',
     address:      existing && existing.address      || '',
     address2:     existing && existing.address2     || '',
+    building:     existing && existing.building     || '',
+    street:       existing && existing.street       || '',
+    landmark:     existing && existing.landmark     || '',
+    area:         existing && existing.area         || '',
+    pin:          existing && (existing.pin || existing.zip) || '',
+    photo:        existing && existing.photo        || '',
     phone:        existing && existing.phone        || '',
-    phoneCountry: existing && existing.phoneCountry || '+1',
+    phoneCountry: existing && existing.phoneCountry || '+91',
     email:        existing && existing.email        || '',
     active:       existing ? (existing.active !== false) : true
   };
@@ -7790,6 +7849,19 @@ function addCustomer(existing) {
       #customerDrawer .label { font-size: 12.5px; font-weight: 600; }
       #customerDrawer .input, #customerDrawer .select, #customerDrawer .cust-phone-flag { height: 38px; padding-top: 0; padding-bottom: 0; font-size: 13.5px; }
       #customerDrawer .textarea { min-height: 76px; font-size: 13.5px; }
+      #customerDrawer .cc-hint { font-size: 12px; color: #6B7280 !important; margin-top: 2px; }
+      #customerDrawer .cc-phone { display: flex; }
+      #customerDrawer .cc-phone .cust-phone-flag { width: 92px; border-radius: 6px 0 0 6px; border-right: none; background: #F3F5F9; padding-left: 12px; }
+      #customerDrawer .cc-phone .input { border-radius: 0 6px 6px 0; }
+      #customerDrawer .cc-drop { border: 1.5px dashed #CBD3E0; border-radius: 10px; padding: 22px 12px; text-align: center; cursor: pointer; margin-bottom: 14px; background: #FAFBFD; }
+      #customerDrawer .cc-drop.over { border-color: #1F4E9E; background: #EEF3FB; }
+      #customerDrawer .cc-drop svg { width: 26px; height: 26px; margin-bottom: 8px; }
+      html body #customerDrawer .cc-drop svg { stroke: #1F4E9E !important; }
+      html body #customerDrawer .cc-drop b { color: #1F4E9E !important; font-weight: 500; }
+      #customerDrawer .cc-drop-main { font-size: 13.5px; }
+      html body #customerDrawer .cc-drop-sub { font-size: 12px; color: #6B7280 !important; margin-top: 4px; }
+      html body #customerDrawer .cc-err { color: #DC2626 !important; font-size: 12px; margin: -8px 0 12px; }
+      #customerDrawer .select:disabled, #customerDrawer .input:disabled { background: #F3F5F9; opacity: .75; cursor: not-allowed; }
       .cust-phone-row { display:flex;gap:8px;align-items:stretch }
       .cust-phone-flag { width:96px;flex-shrink:0;padding:9px 28px 9px 16px;border:1px solid var(--border-strong);border-radius:5px;background:var(--surface);font-family:inherit;font-size:14px;color:var(--text);cursor:pointer;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 9l6 6 6-6'/></svg>");background-repeat:no-repeat;background-position:right 8px center;outline:none }
       .cust-phone-flag:focus { border-color:var(--primary);box-shadow:0 0 0 3px rgba(31,78,158,0.15) }
@@ -7805,67 +7877,32 @@ function addCustomer(existing) {
     </div>
     <div class="drawer-body">
       <div class="cc-card"><div class="cc-title"><span class="cc-ico c1">${li('building-2')}</span>Client details</div>
-      ${IS_AXIOT_ADMIN ? `<div class="field"><label class="label">Enterprise <span class="req">*</span></label><select class="select">${ENTERPRISES.map(e => `<option>${_kvEscape(e.name)}</option>`).join('')}</select></div>` : ''}
-      <div class="field">
-        <label class="label">Client name <span class="req">*</span></label>
-        <input class="input" id="custTitle" placeholder="e.g. Acme Corp" value="${_kvEscape(state._customerDraft.title)}" oninput="state._customerDraft.title=this.value;validateCustomerForm()" />
+      <div class="field"><label class="label">Enterprise <span class="req">*</span></label><select class="select" ${IS_AXIOT_ADMIN ? '' : 'disabled'}>${ENTERPRISES.map(e => `<option>${_kvEscape(e.name)}</option>`).join('')}</select><div class="cc-hint">New clients are created under your enterprise.</div></div>
+      <div class="field"><label class="label">Client Name <span class="req">*</span></label><input class="input" id="custTitle" placeholder="e.g. Acme Corp" value="${_kvEscape(state._customerDraft.title)}" oninput="state._customerDraft.title=this.value;validateCustomerForm()" /></div>
+      <div class="field"><label class="label">Description</label><textarea class="textarea" id="custDescription" placeholder="Brief description of this client" oninput="state._customerDraft.description=this.value">${_kvEscape(state._customerDraft.description)}</textarea></div>
+      <div class="field"><label class="label">Phone <span class="req">*</span></label><div class="cc-phone"><select class="cust-phone-flag" onchange="state._customerDraft.phoneCountry=this.value"><option value="+1" ${state._customerDraft.phoneCountry==='+1'?'selected':''}>🇺🇸 +1</option><option value="+91" ${state._customerDraft.phoneCountry==='+91'?'selected':''}>🇮🇳 +91</option><option value="+44" ${state._customerDraft.phoneCountry==='+44'?'selected':''}>🇬🇧 +44</option><option value="+86" ${state._customerDraft.phoneCountry==='+86'?'selected':''}>🇨🇳 +86</option><option value="+81" ${state._customerDraft.phoneCountry==='+81'?'selected':''}>🇯🇵 +81</option><option value="+49" ${state._customerDraft.phoneCountry==='+49'?'selected':''}>🇩🇪 +49</option><option value="+33" ${state._customerDraft.phoneCountry==='+33'?'selected':''}>🇫🇷 +33</option><option value="+61" ${state._customerDraft.phoneCountry==='+61'?'selected':''}>🇦🇺 +61</option><option value="+971" ${state._customerDraft.phoneCountry==='+971'?'selected':''}>🇦🇪 +971</option><option value="+65" ${state._customerDraft.phoneCountry==='+65'?'selected':''}>🇸🇬 +65</option></select><input class="input"  placeholder="Phone number" value="${_kvEscape(state._customerDraft.phone)}" oninput="state._customerDraft.phone=this.value;validateCustomerForm()" /></div><div class="cc-hint">National number only (10 digits), e.g. +91 9876543210</div></div>
+      <div class="field"><label class="label">Email <span class="req">*</span></label><input class="input" type="email" placeholder="contact@client.com" value="${_kvEscape(state._customerDraft.email)}" oninput="state._customerDraft.email=this.value;validateCustomerForm()" /><div class="cc-hint">An admin user is created with this email.</div></div>
       </div>
-      <div class="field">
-        <label class="label">Description</label>
-        <textarea class="textarea" id="custDescription" placeholder="" oninput="state._customerDraft.description=this.value">${_kvEscape(state._customerDraft.description)}</textarea>
+      <div class="cc-card"><div class="cc-title"><span class="cc-ico c3">${li('image')}</span>Photo</div>
+      <label class="label" style="margin-bottom:6px;display:block">Client Photo</label>
+      <input type="file" id="ccFile" accept="image/png,image/jpeg,image/svg+xml,image/webp" style="display:none" onchange="ccPhotoSet(this.files[0])">
+      <div class="cc-drop" id="ccDrop" onclick="document.getElementById('ccFile').click()" ondragover="event.preventDefault();this.classList.add('over')" ondragleave="this.classList.remove('over')" ondrop="event.preventDefault();this.classList.remove('over');ccPhotoSet(event.dataTransfer.files[0])"></div>
+      <div class="cc-err" id="ccPhotoErr"></div>
       </div>
+      <div class="cc-card"><div class="cc-title"><span class="cc-ico c2">${li('map-pin')}</span>Address</div>
+      <div class="field"><label class="label">Company / Building <span class="req">*</span></label><input class="input"  placeholder="e.g. Acme Tower, 4th floor" value="${_kvEscape(state._customerDraft.building)}" oninput="state._customerDraft.building=this.value;validateCustomerForm()" /></div><div class="field"><label class="label">Street / Sector <span class="req">*</span></label><input class="input"  placeholder="e.g. MG Road, Sector 21" value="${_kvEscape(state._customerDraft.street)}" oninput="state._customerDraft.street=this.value;validateCustomerForm()" /></div><div class="field"><label class="label">Landmark</label><input class="input"  placeholder="e.g. Near City Mall" value="${_kvEscape(state._customerDraft.landmark)}" oninput="state._customerDraft.landmark=this.value;validateCustomerForm()" /></div><div class="field"><label class="label">Area <span class="req">*</span></label><input class="input"  placeholder="e.g. Andheri East" value="${_kvEscape(state._customerDraft.area)}" oninput="state._customerDraft.area=this.value;validateCustomerForm()" /></div>
+      <div class="field"><label class="label">Country <span class="req">*</span></label><select class="select" onchange="ccCountryChange(this.value)">${ccOpts(Object.keys(CC_GEO), state._customerDraft.country, 'Select country…')}</select></div>
+      <div class="field-row" style="grid-template-columns:1fr 1fr">
+        <div class="field"><label class="label">State / Province <span class="req">*</span></label><select class="select" id="ccState" onchange="ccStateChange(this.value)" ${CC_GEO[state._customerDraft.country] ? '' : 'disabled'}>${ccOpts(Object.keys(CC_GEO[state._customerDraft.country] || {}), state._customerDraft.state, CC_GEO[state._customerDraft.country] ? 'Select state' : 'Select country first')}</select></div>
+        <div class="field"><label class="label">City <span class="req">*</span></label><select class="select" id="ccCity" onchange="state._customerDraft.city=this.value;validateCustomerForm()" ${((CC_GEO[state._customerDraft.country] || {})[state._customerDraft.state]) ? '' : 'disabled'}>${ccOpts((CC_GEO[state._customerDraft.country] || {})[state._customerDraft.state] || [], state._customerDraft.city, (CC_GEO[state._customerDraft.country] || {})[state._customerDraft.state] ? 'Select city' : 'Select state first')}</select></div>
       </div>
-      <div class="cc-card"><div class="cc-title"><span class="cc-ico c2">${li('map-pin')}</span>Location</div>
-      <div class="field">
-        <label class="label">Country</label>
-        <select class="select" onchange="state._customerDraft.country=this.value">
-          ${['', 'Australia', 'Brazil', 'Canada', 'China', 'France', 'Germany', 'India', 'Indonesia', 'Italy', 'Japan', 'Malaysia', 'Mexico', 'Netherlands', 'Philippines', 'Saudi Arabia', 'Singapore', 'South Africa', 'South Korea', 'Spain', 'Sweden', 'Switzerland', 'Thailand', 'Türkiye', 'United Arab Emirates', 'United Kingdom', 'United States', 'Vietnam']
-            .map(c => `<option value="${c}" ${state._customerDraft.country===c?'selected':''}>${c || 'Select country…'}</option>`).join('')}
-        </select>
-      </div>
-      <div class="field-row" style="grid-template-columns:1fr 1fr 1fr">
-        <div class="field"><label class="label">City</label><input class="input" placeholder="" value="${_kvEscape(state._customerDraft.city)}" oninput="state._customerDraft.city=this.value" /></div>
-        <div class="field"><label class="label">State / Province</label><input class="input" placeholder="" value="${_kvEscape(state._customerDraft.state)}" oninput="state._customerDraft.state=this.value" /></div>
-        <div class="field"><label class="label">Zip / Postal Code</label><input class="input" placeholder="" value="${_kvEscape(state._customerDraft.zip)}" oninput="state._customerDraft.zip=this.value" /></div>
-      </div>
-      <div class="field">
-        <label class="label">Address</label>
-        <input class="input" placeholder="" value="${_kvEscape(state._customerDraft.address)}" oninput="state._customerDraft.address=this.value" />
-      </div>
-      <div class="field">
-        <label class="label">Address 2</label>
-        <input class="input" placeholder="" value="${_kvEscape(state._customerDraft.address2)}" oninput="state._customerDraft.address2=this.value" />
-      </div>
-      </div>
-      <div class="cc-card"><div class="cc-title"><span class="cc-ico c3">${li('phone')}</span>Contact</div>
-      <div class="field">
-        <label class="label">Phone</label>
-        <div class="cust-phone-row">
-          <select class="cust-phone-flag" onchange="state._customerDraft.phoneCountry=this.value">
-            <option value="+1"   ${state._customerDraft.phoneCountry==='+1'  ?'selected':''}>🇺🇸 +1</option>
-            <option value="+91"  ${state._customerDraft.phoneCountry==='+91' ?'selected':''}>🇮🇳 +91</option>
-            <option value="+44"  ${state._customerDraft.phoneCountry==='+44' ?'selected':''}>🇬🇧 +44</option>
-            <option value="+86"  ${state._customerDraft.phoneCountry==='+86' ?'selected':''}>🇨🇳 +86</option>
-            <option value="+81"  ${state._customerDraft.phoneCountry==='+81' ?'selected':''}>🇯🇵 +81</option>
-            <option value="+49"  ${state._customerDraft.phoneCountry==='+49' ?'selected':''}>🇩🇪 +49</option>
-            <option value="+33"  ${state._customerDraft.phoneCountry==='+33' ?'selected':''}>🇫🇷 +33</option>
-            <option value="+61"  ${state._customerDraft.phoneCountry==='+61' ?'selected':''}>🇦🇺 +61</option>
-            <option value="+971" ${state._customerDraft.phoneCountry==='+971'?'selected':''}>🇦🇪 +971</option>
-          </select>
-          <input class="input" placeholder="Phone" value="${_kvEscape(state._customerDraft.phone)}" oninput="state._customerDraft.phone=this.value" />
-        </div>
-        <div class="hint">Phone number in E.164 format, ex. +12015550123</div>
-      </div>
-      <div class="field">
-        <label class="label">Email</label>
-        <input class="input" type="email" placeholder="" value="${_kvEscape(state._customerDraft.email)}" oninput="state._customerDraft.email=this.value" />
-      </div>
+      <div class="field"><label class="label">Pin Code <span class="req">*</span></label><input class="input"  placeholder="Pin Code" value="${_kvEscape(state._customerDraft.pin)}" oninput="state._customerDraft.pin=this.value;validateCustomerForm()" /></div>
       </div>
       <div class="cc-card"><div class="cc-title"><span class="cc-ico c4">${li('toggle-right')}</span>Status</div>
       <div class="form-section" style="border:none;padding:0;margin:0">
         <div class="field">
           <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px">
-            <div><div style="font-size:14px;font-weight:500">Active</div><div class="hint" style="margin-top:4px">Inactive clients are hidden from operational views.</div></div>
+            <div><div style="font-size:14px;font-weight:500">Active</div><div class="hint" style="margin-top:4px">Inactive clients are hidden from selection and can't sign in.</div></div>
             <div class="switch ${state._customerDraft.active !== false ? 'on' : ''}" onclick="this.classList.toggle('on');state._customerDraft.active=this.classList.contains('on')"></div>
           </div>
         </div>
@@ -7886,6 +7923,7 @@ function addCustomer(existing) {
     drawer.classList.add('open');
   });
 
+  ccPhotoRender();
   setTimeout(() => { const t = document.getElementById('custTitle'); if (t) t.focus(); }, 280);
   validateCustomerForm();
   if (window.lucide) window.lucide.createIcons();
@@ -7907,14 +7945,15 @@ function closeCustomerDrawer() {
 
 function validateCustomerForm() {
   const draft = state._customerDraft;
-  const valid = !!(draft && draft.title && draft.title.trim());
+  const valid = ccValid();
   const btn = document.getElementById('custAddBtn');
   if (btn) btn.disabled = !valid;
 }
 
 function submitCustomer() {
   const draft = state._customerDraft;
-  if (!draft || !draft.title.trim()) return;
+  if (!draft || !ccValid()) return;
+  draft.zip = draft.pin || draft.zip; draft.address = [draft.building, draft.street].filter(Boolean).join(', ') || draft.address; draft.address2 = draft.area || draft.address2;
   const pad = n => String(n).padStart(2, '0');
   const now = new Date();
   const fmt = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
