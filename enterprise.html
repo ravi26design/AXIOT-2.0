@@ -3383,6 +3383,7 @@
                   <th>Client name</th>
                   <th>Email</th>
                   <th>Country</th>
+                  <th>State</th>
                   <th>City</th>
                   <th>Status</th>
                   <th style="text-align:center">Users</th>
@@ -7774,7 +7775,7 @@ function renderCustomersPage() {
   const tbody = document.getElementById('customerRows');
   if (!tbody) return;
   if (!list.length) {
-    tbody.innerHTML = `<tr><td colspan="9"><div class="empty-state">
+    tbody.innerHTML = `<tr><td colspan="10"><div class="empty-state">
       <div style="font-size:15px;font-weight:500;color:var(--text);margin-bottom:4px">No clients match</div>
       <div style="font-size:13px;color:var(--text-muted)">Try adjusting your search or add a client.</div>
       <div style="margin-top:14px"><button class="btn btn-primary btn-sm" onclick="addCustomer()">+ Add client</button></div>
@@ -7788,6 +7789,7 @@ function renderCustomersPage() {
       <td>${_kvEscape(c.title)}</td>
       <td style="color:var(--text-muted)">${_kvEscape(c.email || '')}</td>
       <td style="color:var(--text-muted)">${_kvEscape(c.country || '')}</td>
+      <td style="color:var(--text-muted)">${_kvEscape(c.state || '')}</td>
       <td style="color:var(--text-muted)">${_kvEscape(c.city || '')}</td>
       <td>${c.active !== false ? '<span class="chip chip-active"><span class="dot"></span>Active</span>' : '<span class="chip chip-inactive"><span class="dot"></span>Inactive</span>'}</td>
       ${(() => { const k = _clientCounts(c); return `<td style="text-align:center">${k.users}</td><td style="text-align:center">${k.industries}</td><td style="text-align:center">${k.devices}</td>`; })()}
@@ -12345,7 +12347,7 @@ function renderUsers() {
   const tbody = document.getElementById('userRows');
   tbody.innerHTML = list.length
     ? rows
-    : `<tr><td colspan="9"><div class="empty-state">
+    : `<tr><td colspan="10"><div class="empty-state">
          <div style="font-size:15px;font-weight:500;color:var(--text);margin-bottom:4px">No users match your filters</div>
          <div style="font-size:13px">Try adjusting your search or clearing filters.</div>
          <div style="margin-top:14px"><button class="btn btn-secondary btn-sm" onclick="clearAllFilters();clearSearch()">Clear all filters</button></div>
