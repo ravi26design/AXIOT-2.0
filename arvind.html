@@ -3067,6 +3067,13 @@
   html:not(.ready) body { opacity: 0; }
   html.ready body { opacity: 1; transition: opacity .3s ease; }
   html:not(.ready) *, html:not(.ready) *::before, html:not(.ready) *::after { transition: none !important; animation: none !important; }
+
+  /* One consistent side-panel width everywhere */
+  html body .drawer, html body .drawer.wgt-drawer { width: 680px !important; min-width: 0 !important; max-width: 100% !important; }
+  html body .wgt-body { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 10px !important; }
+  html body .wgt-preview { height: 200px !important; }
+  @media (max-width: 760px) { html body .drawer, html body .drawer.wgt-drawer { width: 100% !important; } html body .wgt-body { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+  @media (max-width: 480px) { html body .wgt-body { grid-template-columns: 1fr !important; } }
 </style>
 <body>
 <script>try{ if (innerWidth > 768 && localStorage.getItem('axiot-sidebar-collapsed') === '1') document.body.classList.add('sidebar-collapsed'); }catch(e){}</script>
@@ -6008,7 +6015,7 @@ function addCalculatedField(existing) {
   const drawer = document.createElement('aside');
   drawer.className = 'drawer';
   drawer.id = 'calcAddDrawer';
-  drawer.style.width = '50%';
+  
   drawer.innerHTML = `
     <style>
       .calc-arg { display:grid;grid-template-columns:1fr 160px 1fr 36px;gap:8px;align-items:center;margin-bottom:8px }
@@ -7736,7 +7743,7 @@ function addCustomer(existing) {
   const drawer = document.createElement('aside');
   drawer.className = 'drawer';
   drawer.id = 'customerDrawer';
-  drawer.style.width = '50%';
+  
   drawer.innerHTML = `
     <style>
       /* Auto-layout fields: stack with consistent vertical rhythm and 16px L/R padding */
@@ -9568,7 +9575,7 @@ function addGateway(existing) {
   const drawer = document.createElement('aside');
   drawer.className = 'drawer';
   drawer.id = 'gatewayDrawer';
-  drawer.style.width = '50%';
+  
 
   const profileNames = (typeof DEVICE_PROFILES !== 'undefined') ? DEVICE_PROFILES.map(p => p.name) : ['default'];
 
