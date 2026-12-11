@@ -3122,7 +3122,7 @@
   /* Smooth filter transitions on Clients */
   @keyframes ccRowIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
   @keyframes ccPopIn { from { opacity: 0; transform: translateY(-6px) scale(.98); } to { opacity: 1; transform: none; } }
-  html body #customerRows tr.cc-in { animation: ccRowIn .32s cubic-bezier(.22,.61,.36,1) both; animation-delay: calc(var(--i, 0) * 22ms); }
+  html body #customerRows tr.cc-in { animation: ccRowIn .32s cubic-bezier(.22,.61,.36,1) backwards; animation-delay: calc(var(--i, 0) * 22ms); }
   html body #clientCountryPop, html body #clientCityPop, html body #clientStatusPop { animation: ccPopIn .18s ease-out both; transform-origin: top right; }
   html body #filterClientCountryBtn, html body #filterClientCityBtn, html body #filterClientStatusBtn, html body .search-box input { transition: background-color .22s ease, border-color .22s ease, box-shadow .22s ease; }
   html body #customerRows tr { transition: background-color .15s ease; }
@@ -3217,6 +3217,18 @@
   html body .tbl-wrap.is-scrolled:has(#userRows) th:nth-child(2), html body .tbl-wrap.is-scrolled #userRows td:nth-child(2) { border-right-color: #C5D0E0 !important; }
   html body .tbl-wrap:has(#userRows) th:nth-child(2)::after, html body #userRows td:nth-child(2)::after { content: ""; position: absolute; top: 0; bottom: 0; right: -9px; width: 9px; pointer-events: none; opacity: 0; transition: opacity .15s; background: linear-gradient(90deg, rgba(16,24,40,.16), rgba(16,24,40,0)); }
   html body .tbl-wrap.is-scrolled:has(#userRows) th:nth-child(2)::after, html body .tbl-wrap.is-scrolled #userRows td:nth-child(2)::after { opacity: 1; }
+
+  /* Clients table: checkbox + Name stay fixed while the table scrolls sideways */
+  html body .tbl-wrap:has(#customerRows) th:nth-child(1), html body #customerRows td:nth-child(1) { position: sticky; left: 0; z-index: 3; width: 44px; min-width: 44px; max-width: 44px; box-sizing: border-box; }
+  html body .tbl-wrap:has(#customerRows) th:nth-child(2), html body #customerRows td:nth-child(2) { position: sticky; left: 44px; z-index: 3; min-width: 230px; border-right: 1px solid transparent !important; }
+  html body .tbl-wrap.is-scrolled:has(#customerRows) th:nth-child(2), html body .tbl-wrap.is-scrolled #customerRows td:nth-child(2) { border-right-color: #C5D0E0 !important; }
+  html body .tbl-wrap:has(#customerRows) th:nth-child(2)::after, html body #customerRows td:nth-child(2)::after { content: ""; position: absolute; top: 0; bottom: 0; right: -9px; width: 9px; pointer-events: none; opacity: 0; transition: opacity .15s; background: linear-gradient(90deg, rgba(16,24,40,.16), rgba(16,24,40,0)); }
+  html body .tbl-wrap.is-scrolled:has(#customerRows) th:nth-child(2)::after, html body .tbl-wrap.is-scrolled #customerRows td:nth-child(2)::after { opacity: 1; }
+  html body #customerRows td { white-space: nowrap; }
+  html body #customerRows td:nth-child(1), html body #customerRows td:nth-child(2) { background: #fff; }
+  html body #customerRows tr:nth-child(even) td:nth-child(1), html body #customerRows tr:nth-child(even) td:nth-child(2) { background: #F7F9FC; }
+  html body #customerRows tr:hover td:nth-child(1), html body #customerRows tr:hover td:nth-child(2) { background: #EEF3FC; }
+  html body .tbl-wrap:has(#customerRows) th:nth-child(1), html body .tbl-wrap:has(#customerRows) th:nth-child(2) { background: #E1EAF8 !important; z-index: 4; }
   html body #userRows td:nth-child(1), html body #userRows td:nth-child(2) { background: #fff; }
   html body #userRows tr:nth-child(even) td:nth-child(1), html body #userRows tr:nth-child(even) td:nth-child(2) { background: #F7F9FC; }
   html body #userRows tr:hover td:nth-child(1), html body #userRows tr:hover td:nth-child(2) { background: #EEF3FC; }
@@ -13435,13 +13447,15 @@ renderTopbar();
 })();
 (function bindUserScrollShadow() {
   const attach = () => {
-    const body = document.getElementById('userRows');
-    const wrap = body && body.closest('.tbl-wrap');
-    if (!wrap || wrap._shadowBound) return;
-    wrap._shadowBound = true;
-    const sync = () => wrap.classList.toggle('is-scrolled', wrap.scrollLeft > 0);
-    wrap.addEventListener('scroll', sync, { passive: true });
-    sync();
+    ['userRows', 'customerRows'].forEach(id => {
+      const body = document.getElementById(id);
+      const wrap = body && body.closest('.tbl-wrap');
+      if (!wrap || wrap._shadowBound) return;
+      wrap._shadowBound = true;
+      const sync = () => wrap.classList.toggle('is-scrolled', wrap.scrollLeft > 0);
+      wrap.addEventListener('scroll', sync, { passive: true });
+      sync();
+    });
   };
   attach();
   document.addEventListener('DOMContentLoaded', attach);
