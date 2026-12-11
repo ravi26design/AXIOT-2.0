@@ -3195,7 +3195,6 @@
   html body .prof-menu button[onclick="profileAction('signout')"] { color: #DC2626 !important; }
 
   /* Notifications side panel */
-  html body #notifDrawer { width: 440px !important; min-width: 0 !important; max-width: 100% !important; }
   html body #notifDrawer .drawer-head { align-items: center; min-height: 64px; }
   html body #notifDrawer .drawer-body.nd-body { padding: 0; }
   html body #notifDrawer .notif { padding: 14px 22px 14px 26px; }
@@ -3207,6 +3206,10 @@
   html body #notifDrawer .nd-count { font-size: 11px; font-weight: 600; background: #1F4E9E; padding: 2px 8px; border-radius: 999px; }
   html body #notifDrawer .nd-count, html body #notifDrawer .nd-count * { color: #fff !important; }
   html body #notifDrawer .nd-empty { padding: 48px 22px; text-align: center; color: var(--text-muted); font-size: 13px; }
+
+  /* Users table: keep wide columns on one line; the table scrolls sideways when narrow */
+  html body #userRows td { white-space: nowrap; }
+  html body #userRows td .cell-user-sub { max-width: none; }
 </style>
 <body>
 <script>try{ if (innerWidth > 768 && localStorage.getItem('axiot-sidebar-collapsed') === '1') document.body.classList.add('sidebar-collapsed'); }catch(e){}</script>
@@ -3256,11 +3259,14 @@
               <thead><tr>
                 <th style="width:36px"><input type="checkbox" class="check" onchange="toggleAll(this)" /></th>
                 <th>Name <span class="sort">▲</span></th>
+                <th>Enterprise</th>
                 <th class="client-col">Client</th>
                 <th>Industry</th>
                 <th>Role</th>
                 <th>Status</th>
-                <th>Last active</th>
+                <th style="white-space:nowrap">Last active</th>
+                <th style="white-space:nowrap">Created date</th>
+                <th style="white-space:nowrap">Last modified date</th>
                 <th style="width:190px;text-align:right">Actions</th>
               </tr></thead>
               <tbody id="userRows"></tbody>
@@ -12596,6 +12602,20 @@ function filteredUsers() {
   });
 }
 
+function _userStamp(d) {
+  const p = n => String(n).padStart(2, '0');
+  return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+}
+function _userDates(u, idx) {
+  if (!u.created) {
+    const base = new Date(2026, 11, 4, 11, 15, 51).getTime();
+    const created = new Date(base - idx * 9.3 * 86400000 - (idx * 7919 % 40000) * 1000);
+    const modified = new Date(created.getTime() + ((idx * 37) % 11 + 1) * 3600000 + (idx * 613 % 3000) * 1000);
+    u.created = _userStamp(created);
+    u.modified = _userStamp(modified > new Date(base) ? new Date(base) : modified);
+  }
+  return u;
+}
 function renderUsers() {
   // sync search input value -> state
   const searchEl = document.getElementById('userSearch');
@@ -12610,11 +12630,14 @@ function renderUsers() {
     <tr class="row-clickable" onclick="openUserDetails(${idx})">
       <td onclick="event.stopPropagation()"><input type="checkbox" class="check" onchange="rowSelect()" /></td>
       <td><div class="cell-user"><div class="avatar avatar-28" style="--av:${avatarColor(u.name)}">${u.init}</div><div><div class="cell-user-name">${u.name}</div><div class="cell-user-sub">${u.email}</div></div></div></td>
+      <td style="color:var(--text-muted)">${u.enterprise || 'Dynamic Looms'}</td>
       <td class="client-col" style="color:var(--text-muted)">${u.client}</td>
       <td style="color:var(--text-muted)">${u.location || '-'}</td>
       <td>${roleTag(u.role)}</td>
       <td>${statusChip(u.status)}</td>
-      <td style="color:var(--text-muted)">${u.last}</td>
+      <td style="color:var(--text-muted);white-space:nowrap">${u.last}</td>
+      <td style="color:var(--text-muted);white-space:nowrap">${_userDates(u, idx).created}</td>
+      <td style="color:var(--text-muted);white-space:nowrap">${u.modified}</td>
       <td onclick="event.stopPropagation()"><div class="row-actions">
         <button class="icon-btn" title="Edit user" onclick="openUserDrawer(${idx})">${SVG.edit}</button>
         <button class="icon-btn" title="Reset password" onclick="resetPassword(${idx})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></button>
@@ -12628,7 +12651,7 @@ function renderUsers() {
   const tbody = document.getElementById('userRows');
   tbody.innerHTML = list.length
     ? rows
-    : `<tr><td colspan="10"><div class="empty-state">
+    : `<tr><td colspan="12"><div class="empty-state">
          <div style="font-size:15px;font-weight:500;color:var(--text);margin-bottom:4px">No users match your filters</div>
          <div style="font-size:13px">Try adjusting your search or clearing filters.</div>
          <div style="margin-top:14px"><button class="btn btn-secondary btn-sm" onclick="clearAllFilters();clearSearch()">Clear all filters</button></div>
@@ -12797,6 +12820,7 @@ function viewSessions(idx) {
 function toggleStatus(idx) {
   document.querySelectorAll('.row-menu').forEach(m => m.remove());
   const u = users[idx];
+  u.modified = _userStamp(new Date());
   if (u.status === 'active') { u.status = 'inactive'; toast(u.name + ' deactivated'); }
   else { u.status = 'active'; toast(u.name + ' activated', 'success'); }
   renderUsers();
