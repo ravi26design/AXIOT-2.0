@@ -3140,6 +3140,17 @@
   html body .cc-empty-actions { display: flex; gap: 10px; margin-top: 22px; }
   html body #customerRows tr:has(.cc-empty), html body #customerRows tr:has(.cc-empty):hover { background: #fff !important; }
 
+
+  /* Role pills: each role has its own colour (text included) */
+  .role-readonly { background: #E0F4F8; color: #0E7490; border-color: #B4E1EC; }
+  .role-readonly::before { background: #0E7490; }
+  html body .role-tag.role-super { color: #9F1A0F !important; }
+  html body .role-tag.role-owner { color: #5B21B6 !important; }
+  html body .role-tag.role-admin { color: #1F4E9E !important; }
+  html body .role-tag.role-operator { color: #047048 !important; }
+  html body .role-tag.role-tech { color: #8A3A05 !important; }
+  html body .role-tag.role-readonly { color: #0E7490 !important; }
+  html body .role-tag.role-viewer { color: #4B5563 !important; }
 </style>
 <body>
 <script>try{ if (innerWidth > 768 && localStorage.getItem('axiot-sidebar-collapsed') === '1') document.body.classList.add('sidebar-collapsed'); }catch(e){}</script>
@@ -12472,6 +12483,8 @@ function roleTag(role) {
     'Administrator': 'role-admin',
     'Admin': 'role-admin',
     'Plant Operator': 'role-operator',
+    'Operator': 'role-operator',
+    'Read-Only': 'role-readonly',
     'Maintenance Tech': 'role-tech',
     'Maintenance Technician': 'role-tech',
     'Viewer': 'role-viewer'
