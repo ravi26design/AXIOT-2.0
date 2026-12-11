@@ -3151,6 +3151,19 @@
   html body .role-tag.role-tech { color: #8A3A05 !important; }
   html body .role-tag.role-readonly { color: #0E7490 !important; }
   html body .role-tag.role-viewer { color: #4B5563 !important; }
+
+  /* Avatars coloured per person (same name = same colour) */
+  html body .avatar[style*="--av"], html body .user-hero-avatar[style*="--av"] { background: var(--av) !important; background-image: none !important; color: #fff !important; border: none !important; }
+
+  /* Edit icon in every table row: same blue as the Clients list */
+  html body td .icon-btn[data-tip="Edit"], html body td .icon-btn[data-tip="Edit"] svg, html body td .icon-btn[data-tip="Edit"] svg * { color: #1F4E9E !important; stroke: #1F4E9E !important; }
+
+  /* User row menu: each action has its own colour */
+  html body .row-menu button[onclick^="openUserDrawer"], html body .row-menu button[onclick^="openUserDrawer"] svg, html body .row-menu button[onclick^="openUserDrawer"] svg * { color: #1F4E9E !important; stroke: #1F4E9E !important; }
+  html body .row-menu button[onclick^="resetPassword"], html body .row-menu button[onclick^="resetPassword"] svg, html body .row-menu button[onclick^="resetPassword"] svg * { color: #D97706 !important; stroke: #D97706 !important; }
+  html body .row-menu button[onclick^="viewSessions"], html body .row-menu button[onclick^="viewSessions"] svg, html body .row-menu button[onclick^="viewSessions"] svg * { color: #0D9488 !important; stroke: #0D9488 !important; }
+  html body .row-menu button[onclick^="toggleStatus"], html body .row-menu button[onclick^="toggleStatus"] svg, html body .row-menu button[onclick^="toggleStatus"] svg * { color: #7C3AED !important; stroke: #7C3AED !important; }
+  html body .row-menu button[onclick^="deleteUser"], html body .row-menu button[onclick^="deleteUser"] svg, html body .row-menu button[onclick^="deleteUser"] svg * { color: #DC2626 !important; stroke: #DC2626 !important; }
 </style>
 <body>
 <script>try{ if (innerWidth > 768 && localStorage.getItem('axiot-sidebar-collapsed') === '1') document.body.classList.add('sidebar-collapsed'); }catch(e){}</script>
@@ -12174,7 +12187,7 @@ function renderUserDetails() {
     </div>
 
     <div class="user-hero">
-      <div class="user-hero-avatar ${avColor}">${u.init}</div>
+      <div class="user-hero-avatar ${avColor}" style="--av:${avatarColor(u.name)}">${u.init}</div>
       <div class="user-hero-main">
         <div class="user-hero-name">${u.name}</div>
         <div class="user-hero-contact">
@@ -12477,6 +12490,12 @@ function statusChip(s) {
     pending: '<span class="chip chip-pending"><span class="dot"></span>Pending</span>'
   })[s];
 }
+const AVATAR_COLORS = ['#1F4E9E','#0D9488','#7C3AED','#D97706','#DC2626','#0891B2','#4F46E5','#16A34A','#BE185D','#475569'];
+function avatarColor(name) {
+  let h = 0; const s = String(name || '').trim().toLowerCase();
+  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+  return AVATAR_COLORS[h % AVATAR_COLORS.length];
+}
 function roleTag(role) {
   const map = {
     'Super Admin': 'role-super',
@@ -12523,7 +12542,7 @@ function renderUsers() {
     return `
     <tr class="row-clickable" onclick="openUserDetails(${idx})">
       <td onclick="event.stopPropagation()"><input type="checkbox" class="check" onchange="rowSelect()" /></td>
-      <td><div class="cell-user"><div class="avatar avatar-28">${u.init}</div><div><div class="cell-user-name">${u.name}</div><div class="cell-user-sub">${u.email}</div></div></div></td>
+      <td><div class="cell-user"><div class="avatar avatar-28" style="--av:${avatarColor(u.name)}">${u.init}</div><div><div class="cell-user-name">${u.name}</div><div class="cell-user-sub">${u.email}</div></div></div></td>
       <td class="client-col" style="color:var(--text-muted)">${u.client}</td>
       <td style="color:var(--text-muted)">${u.location || '-'}</td>
       <td>${roleTag(u.role)}</td>
