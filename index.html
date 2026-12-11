@@ -3233,6 +3233,13 @@
   html body #userRows tr:nth-child(even) td:nth-child(1), html body #userRows tr:nth-child(even) td:nth-child(2) { background: #F7F9FC; }
   html body #userRows tr:hover td:nth-child(1), html body #userRows tr:hover td:nth-child(2) { background: #EEF3FC; }
   html body .tbl-wrap:has(#userRows) th:nth-child(1), html body .tbl-wrap:has(#userRows) th:nth-child(2) { background: #E1EAF8 !important; z-index: 4; }
+
+  /* Client avatar: coloured initials, or the uploaded logo */
+  html body .cl-av { width: var(--sz, 28px); height: var(--sz, 28px); border-radius: 50%; flex: none; display: inline-grid; place-items: center; overflow: hidden; background: var(--av, #1F4E9E); font-size: calc(var(--sz, 28px) * .38); font-weight: 600; letter-spacing: .2px; }
+  html body .cl-av, html body .cl-av * { color: #fff !important; }
+  html body .cl-av.cl-av-logo { background: #fff; border: 1px solid #DCE4F0; }
+  html body .cl-av.cl-av-logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  html body #customerRows .cell-user-name { font-weight: 600; }
 </style>
 <body>
 <script>try{ if (innerWidth > 768 && localStorage.getItem('axiot-sidebar-collapsed') === '1') document.body.classList.add('sidebar-collapsed'); }catch(e){}</script>
@@ -7944,7 +7951,7 @@ function renderCustomersPage() {
   tbody.innerHTML = list.map(c => `
     <tr class="row-clickable" onclick="viewCustomer('${c.id}')">
       <td onclick="event.stopPropagation()"><input type="checkbox" /></td>
-      <td>${_kvEscape(c.title)}</td>
+      <td><div class="cell-user">${clientAvatar(c, 28)}<div class="cell-user-name">${_kvEscape(c.title)}</div></div></td>
       <td style="color:var(--text-muted)">${_kvEscape(c.email || '')}</td>
       <td style="color:var(--text-muted)">${_kvEscape(c.country || '')}</td>
       <td style="color:var(--text-muted)">${_kvEscape(c.state || '')}</td>
@@ -8214,6 +8221,13 @@ function _cvDate(s) {
   const mon = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m[2] - 1];
   return `${+m[3]} ${mon} ${m[1]}, ${m[4]}:${m[5]}`;
 }
+function clientAvatar(c, size) {
+  const sz = size || 28;
+  const name = (c && c.title) || '?';
+  const ini = _kvEscape(name.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase());
+  if (c && c.photo) return `<span class="cl-av cl-av-logo" style="--sz:${sz}px"><img src="${c.photo}" alt=""></span>`;
+  return `<span class="cl-av" style="--sz:${sz}px;--av:${avatarColor(name)}">${ini}</span>`;
+}
 function viewCustomer(id) {
   const c = CUSTOMERS.find(x => x.id === id); if (!c) return;
   closeCustomerDrawer();
@@ -8288,7 +8302,7 @@ function viewCustomer(id) {
     </div>
     <div class="drawer-body">
       <div class="cv-hero">
-        <div class="cv-avatar">${_kvEscape(initials)}</div>
+        ${clientAvatar(c, 56)}
         <div><div class="cv-name">${_kvEscape(c.title || '')}</div>${active ? '<span class="chip chip-active"><span class="dot"></span>Active</span>' : '<span class="chip chip-inactive"><span class="dot"></span>Inactive</span>'}</div>
       </div>
       <div class="cv-stats">
