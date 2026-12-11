@@ -3164,6 +3164,15 @@
   html body .row-menu button[onclick^="viewSessions"], html body .row-menu button[onclick^="viewSessions"] svg, html body .row-menu button[onclick^="viewSessions"] svg * { color: #0D9488 !important; stroke: #0D9488 !important; }
   html body .row-menu button[onclick^="toggleStatus"], html body .row-menu button[onclick^="toggleStatus"] svg, html body .row-menu button[onclick^="toggleStatus"] svg * { color: #7C3AED !important; stroke: #7C3AED !important; }
   html body .row-menu button[onclick^="deleteUser"], html body .row-menu button[onclick^="deleteUser"] svg, html body .row-menu button[onclick^="deleteUser"] svg * { color: #DC2626 !important; stroke: #DC2626 !important; }
+
+  /* Users table: all row actions inline, each with its own colour */
+  html body #userRows .row-actions { gap: 4px; }
+  html body #userRows .row-actions .icon-btn svg { width: 16px !important; height: 16px !important; }
+  html body .row-actions .icon-btn[onclick^="openUserDrawer"], html body .row-actions .icon-btn[onclick^="openUserDrawer"] svg, html body .row-actions .icon-btn[onclick^="openUserDrawer"] svg * { color: #1F4E9E !important; stroke: #1F4E9E !important; }
+  html body .row-actions .icon-btn[onclick^="resetPassword"], html body .row-actions .icon-btn[onclick^="resetPassword"] svg, html body .row-actions .icon-btn[onclick^="resetPassword"] svg * { color: #D97706 !important; stroke: #D97706 !important; }
+  html body .row-actions .icon-btn[onclick^="viewSessions"], html body .row-actions .icon-btn[onclick^="viewSessions"] svg, html body .row-actions .icon-btn[onclick^="viewSessions"] svg * { color: #0D9488 !important; stroke: #0D9488 !important; }
+  html body .row-actions .icon-btn[onclick^="toggleStatus"], html body .row-actions .icon-btn[onclick^="toggleStatus"] svg, html body .row-actions .icon-btn[onclick^="toggleStatus"] svg * { color: #7C3AED !important; stroke: #7C3AED !important; }
+  html body .row-actions .icon-btn[onclick^="deleteUser"], html body .row-actions .icon-btn[onclick^="deleteUser"] svg, html body .row-actions .icon-btn[onclick^="deleteUser"] svg * { color: #DC2626 !important; stroke: #DC2626 !important; }
 </style>
 <body>
 <script>try{ if (innerWidth > 768 && localStorage.getItem('axiot-sidebar-collapsed') === '1') document.body.classList.add('sidebar-collapsed'); }catch(e){}</script>
@@ -12550,8 +12559,11 @@ function renderUsers() {
       <td>${statusChip(u.status)}</td>
       <td style="color:var(--text-muted)">${u.last}</td>
       <td onclick="event.stopPropagation()"><div class="row-actions">
-        <button class="icon-btn" title="Edit" onclick="openUserDrawer(${idx})">${SVG.edit}</button>
-        <button class="icon-btn" title="More" onclick="openRowMenu(event, ${idx})">${SVG.dots}</button>
+        <button class="icon-btn" title="Edit user" onclick="openUserDrawer(${idx})">${SVG.edit}</button>
+        <button class="icon-btn" title="Reset password" onclick="resetPassword(${idx})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></button>
+        <button class="icon-btn" title="View sessions" onclick="viewSessions(${idx})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></button>
+        <button class="icon-btn" title="${u.status === 'active' ? 'Deactivate' : 'Activate'}" onclick="toggleStatus(${idx})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg></button>
+        <button class="icon-btn" title="Delete user" onclick="deleteUser(${idx})">${SVG.trash}</button>
       </div></td>
     </tr>
     `;
