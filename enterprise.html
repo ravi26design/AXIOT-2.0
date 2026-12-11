@@ -3213,8 +3213,10 @@
 
   /* Users table: checkbox + Name stay fixed while the table scrolls sideways */
   html body .tbl-wrap:has(#userRows) th:nth-child(1), html body #userRows td:nth-child(1) { position: sticky; left: 0; z-index: 3; width: 44px; min-width: 44px; max-width: 44px; box-sizing: border-box; }
-  html body .tbl-wrap:has(#userRows) th:nth-child(2), html body #userRows td:nth-child(2) { position: sticky; left: 44px; z-index: 3; min-width: 230px; border-right: 1px solid #C5D0E0 !important; }
-  html body .tbl-wrap:has(#userRows) th:nth-child(2)::after, html body #userRows td:nth-child(2)::after { content: ""; position: absolute; top: 0; bottom: 0; right: -9px; width: 9px; pointer-events: none; background: linear-gradient(90deg, rgba(16,24,40,.16), rgba(16,24,40,0)); }
+  html body .tbl-wrap:has(#userRows) th:nth-child(2), html body #userRows td:nth-child(2) { position: sticky; left: 44px; z-index: 3; min-width: 230px; border-right: 1px solid transparent !important; }
+  html body .tbl-wrap.is-scrolled:has(#userRows) th:nth-child(2), html body .tbl-wrap.is-scrolled #userRows td:nth-child(2) { border-right-color: #C5D0E0 !important; }
+  html body .tbl-wrap:has(#userRows) th:nth-child(2)::after, html body #userRows td:nth-child(2)::after { content: ""; position: absolute; top: 0; bottom: 0; right: -9px; width: 9px; pointer-events: none; opacity: 0; transition: opacity .15s; background: linear-gradient(90deg, rgba(16,24,40,.16), rgba(16,24,40,0)); }
+  html body .tbl-wrap.is-scrolled:has(#userRows) th:nth-child(2)::after, html body .tbl-wrap.is-scrolled #userRows td:nth-child(2)::after { opacity: 1; }
   html body #userRows td:nth-child(1), html body #userRows td:nth-child(2) { background: #fff; }
   html body #userRows tr:nth-child(even) td:nth-child(1), html body #userRows tr:nth-child(even) td:nth-child(2) { background: #F7F9FC; }
   html body #userRows tr:hover td:nth-child(1), html body #userRows tr:hover td:nth-child(2) { background: #EEF3FC; }
@@ -13431,6 +13433,20 @@ renderTopbar();
   fill(DEVICE_PROFILES, (p, i) => Object.assign(p, { id: 'dp-s' + i, name: ['Energy-Meter', 'Temp-Probe', 'Pump-Controller', 'Boiler-Monitor', 'HVAC-Unit', 'Tank-Level'][i % 6] + '-' + pad(i + 1), isDefault: false }));
   fill(GATEWAYS, (g, i) => Object.assign(g, { id: 'gw-s' + i, name: ['Plant Gateway', 'Substation GW', 'Edge Gateway', 'Boiler House GW'][i % 4] + ' ' + pad(i + 6), status: i % 4 === 3 ? 'Inactive' : 'Active' }));
   fill(ENTERPRISES, (e, i) => Object.assign(e, { id: 'e-p' + i, name: ['Sterling Industries', 'Lotus Chemicals', 'Pioneer Packaging', 'Summit Steel'][i % 4] + ' ' + (i + 1), admin: 'admin' + i + '@example.com' }));
+})();
+(function bindUserScrollShadow() {
+  const attach = () => {
+    const body = document.getElementById('userRows');
+    const wrap = body && body.closest('.tbl-wrap');
+    if (!wrap || wrap._shadowBound) return;
+    wrap._shadowBound = true;
+    const sync = () => wrap.classList.toggle('is-scrolled', wrap.scrollLeft > 0);
+    wrap.addEventListener('scroll', sync, { passive: true });
+    sync();
+  };
+  attach();
+  document.addEventListener('DOMContentLoaded', attach);
+  window.addEventListener('load', attach);
 })();
 renderUsers();
 fillEnterpriseSelects();
