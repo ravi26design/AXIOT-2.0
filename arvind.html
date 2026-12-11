@@ -3193,6 +3193,20 @@
   html body .prof-menu button[onclick="profileAction('client')"] { color: #D97706 !important; }
   html body .prof-menu button[onclick="profileAction('help')"] { color: #0891B2 !important; }
   html body .prof-menu button[onclick="profileAction('signout')"] { color: #DC2626 !important; }
+
+  /* Notifications side panel */
+  html body #notifDrawer { width: 440px !important; min-width: 0 !important; max-width: 100% !important; }
+  html body #notifDrawer .drawer-head { align-items: center; min-height: 64px; }
+  html body #notifDrawer .drawer-body.nd-body { padding: 0; }
+  html body #notifDrawer .notif { padding: 14px 22px 14px 26px; }
+  html body #notifDrawer .notif.unread { background: #F3F7FE; }
+  html body #notifDrawer .notif.unread::before { left: 10px; top: 21px; }
+  html body #notifDrawer .notif:hover { background: #EAF1FD; }
+  html body #notifDrawer .nd-mark { font-size: 12.5px; color: #1F4E9E !important; font-weight: 500; cursor: pointer; }
+  html body #notifDrawer .nd-mark:hover { text-decoration: underline; }
+  html body #notifDrawer .nd-count { font-size: 11px; font-weight: 600; background: #1F4E9E; padding: 2px 8px; border-radius: 999px; }
+  html body #notifDrawer .nd-count, html body #notifDrawer .nd-count * { color: #fff !important; }
+  html body #notifDrawer .nd-empty { padding: 48px 22px; text-align: center; color: var(--text-muted); font-size: 13px; }
 </style>
 <body>
 <script>try{ if (innerWidth > 768 && localStorage.getItem('axiot-sidebar-collapsed') === '1') document.body.classList.add('sidebar-collapsed'); }catch(e){}</script>
@@ -4976,49 +4990,74 @@ function closeAllPopovers() {
   document.querySelectorAll('.popover').forEach(p => p.remove());
 }
 
+function closeNotifDrawer() {
+  const b = document.getElementById('notifDrawerBackdrop'), d = document.getElementById('notifDrawer');
+  if (!b && !d) return;
+  if (b) b.classList.remove('open');
+  if (d) d.classList.remove('open');
+  setTimeout(() => {
+    const b2 = document.getElementById('notifDrawerBackdrop'), d2 = document.getElementById('notifDrawer');
+    if (b2) b2.remove();
+    if (d2) d2.remove();
+  }, 260);
+}
+function _notifDrawerList() {
+  if (!NOTIFS.length) return '<div class="nd-empty">You\'re all caught up</div>';
+  return NOTIFS.map(n => `
+    <div class="notif ${n.unread ? 'unread' : ''}" onclick="openNotif(${n.id})">
+      <div class="notif-ico ${n.type}">${NOTIF_ICONS[n.ico]}</div>
+      <div class="notif-body">
+        <div class="title">${n.title}</div>
+        <div class="msg">${n.msg}</div>
+        <div class="time">${n.time}</div>
+      </div>
+    </div>`).join('');
+}
 function openNotifs(evt) {
-  evt.stopPropagation();
-  if (document.getElementById('popNotifs')) { closeAllPopovers(); return; }
+  if (evt && evt.stopPropagation) evt.stopPropagation();
   closeAllPopovers();
-  const rect = evt.currentTarget.getBoundingClientRect();
-  const pop = document.createElement('div');
-  pop.className = 'popover';
-  pop.id = 'popNotifs';
-  pop.style.top = (rect.bottom + 8) + 'px';
-  pop.style.right = (window.innerWidth - rect.right) + 'px';
-  pop.innerHTML = `
-    <div class="pop-head">
-      <span class="title">Notifications</span>
-      <span class="link" onclick="markAllRead()">Mark all as read</span>
+  if (document.getElementById('notifDrawer')) { closeNotifDrawer(); return; }
+  const unread = NOTIFS.filter(n => n.unread).length;
+  const backdrop = document.createElement('div');
+  backdrop.className = 'drawer-backdrop'; backdrop.id = 'notifDrawerBackdrop'; backdrop.onclick = closeNotifDrawer;
+  const drawer = document.createElement('aside');
+  drawer.className = 'drawer'; drawer.id = 'notifDrawer';
+  drawer.innerHTML = `
+    <div class="drawer-head">
+      <div style="display:flex;align-items:center;gap:10px">
+        <div class="drawer-title">Notifications</div>
+        <span class="nd-count" id="ndCount" style="${unread ? '' : 'display:none'}">${unread} new</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <span class="link nd-mark" onclick="markAllRead()">Mark all as read</span>
+        <button class="icon-btn" onclick="closeNotifDrawer()" aria-label="Close"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      </div>
     </div>
-    <div class="pop-notifs">
-      ${NOTIFS.map(n => `
-        <div class="notif ${n.unread ? 'unread' : ''}" onclick="openNotif(${n.id})">
-          <div class="notif-ico ${n.type}">${NOTIF_ICONS[n.ico]}</div>
-          <div class="notif-body">
-            <div class="title">${n.title}</div>
-            <div class="msg">${n.msg}</div>
-            <div class="time">${n.time}</div>
-          </div>
-        </div>
-      `).join('')}
-    </div>
-    <div class="pop-foot" onclick="toast('Opening all notifications');closeAllPopovers()">View all notifications</div>
-  `;
-  document.body.appendChild(pop);
+    <div class="drawer-body nd-body" id="ndBody">${_notifDrawerList()}</div>`;
+  document.body.appendChild(backdrop);
+  document.body.appendChild(drawer);
+  requestAnimationFrame(() => requestAnimationFrame(() => { backdrop.classList.add('open'); drawer.classList.add('open'); }));
+}
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeNotifDrawer(); });
+function _notifDrawerRefresh() {
+  const body = document.getElementById('ndBody');
+  if (body) body.innerHTML = _notifDrawerList();
+  const unread = NOTIFS.filter(n => n.unread).length;
+  const c = document.getElementById('ndCount');
+  if (c) { c.textContent = unread + ' new'; c.style.display = unread ? '' : 'none'; }
 }
 
 function markAllRead() {
   NOTIFS.forEach(n => n.unread = false);
-  closeAllPopovers();
   renderTopbar();
+  _notifDrawerRefresh();
   toast('All notifications marked as read');
 }
 function openNotif(id) {
   const n = NOTIFS.find(x => x.id === id);
   n.unread = false;
-  closeAllPopovers();
   renderTopbar();
+  _notifDrawerRefresh();
   toast('Opening: ' + n.title);
 }
 
