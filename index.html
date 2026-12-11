@@ -3173,6 +3173,10 @@
   html body .row-actions .icon-btn[onclick^="viewSessions"], html body .row-actions .icon-btn[onclick^="viewSessions"] svg, html body .row-actions .icon-btn[onclick^="viewSessions"] svg * { color: #0D9488 !important; stroke: #0D9488 !important; }
   html body .row-actions .icon-btn[onclick^="toggleStatus"], html body .row-actions .icon-btn[onclick^="toggleStatus"] svg, html body .row-actions .icon-btn[onclick^="toggleStatus"] svg * { color: #7C3AED !important; stroke: #7C3AED !important; }
   html body .row-actions .icon-btn[onclick^="deleteUser"], html body .row-actions .icon-btn[onclick^="deleteUser"] svg, html body .row-actions .icon-btn[onclick^="deleteUser"] svg * { color: #DC2626 !important; stroke: #DC2626 !important; }
+
+  /* Users refresh button: white with outline like Export / filters */
+  html body .page-head .icon-btn[onclick="renderUsers()"] { background: #fff !important; border: 1px solid var(--border-strong) !important; border-radius: 8px !important; width: 31px; height: 31px; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 1px 2px rgba(16,24,40,.05); }
+  html body .page-head .icon-btn[onclick="renderUsers()"]:hover { background: #F4F7FB !important; }
 </style>
 <body>
 <script>try{ if (innerWidth > 768 && localStorage.getItem('axiot-sidebar-collapsed') === '1') document.body.classList.add('sidebar-collapsed'); }catch(e){}</script>
