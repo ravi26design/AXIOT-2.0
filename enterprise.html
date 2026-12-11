@@ -3210,6 +3210,14 @@
   /* Users table: keep wide columns on one line; the table scrolls sideways when narrow */
   html body #userRows td { white-space: nowrap; }
   html body #userRows td .cell-user-sub { max-width: none; }
+
+  /* Users table: checkbox + Name stay fixed while the table scrolls sideways */
+  html body .tbl-wrap:has(#userRows) th:nth-child(1), html body #userRows td:nth-child(1) { position: sticky; left: 0; z-index: 3; width: 44px; min-width: 44px; max-width: 44px; box-sizing: border-box; }
+  html body .tbl-wrap:has(#userRows) th:nth-child(2), html body #userRows td:nth-child(2) { position: sticky; left: 44px; z-index: 3; min-width: 230px; box-shadow: 1px 0 0 #E4EAF3, 6px 0 8px -6px rgba(16,24,40,.12); }
+  html body #userRows td:nth-child(1), html body #userRows td:nth-child(2) { background: #fff; }
+  html body #userRows tr:nth-child(even) td:nth-child(1), html body #userRows tr:nth-child(even) td:nth-child(2) { background: #F7F9FC; }
+  html body #userRows tr:hover td:nth-child(1), html body #userRows tr:hover td:nth-child(2) { background: #EEF3FC; }
+  html body .tbl-wrap:has(#userRows) th:nth-child(1), html body .tbl-wrap:has(#userRows) th:nth-child(2) { background: #E1EAF8 !important; z-index: 4; }
 </style>
 <body>
 <script>try{ if (innerWidth > 768 && localStorage.getItem('axiot-sidebar-collapsed') === '1') document.body.classList.add('sidebar-collapsed'); }catch(e){}</script>
