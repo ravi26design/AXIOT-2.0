@@ -3140,8 +3140,6 @@
   html body .cc-empty-actions { display: flex; gap: 10px; margin-top: 22px; }
   html body #customerRows tr:has(.cc-empty), html body #customerRows tr:has(.cc-empty):hover { background: #fff !important; }
 
-  /* Client add / edit flow temporarily disabled */
-  html body [onclick^="addCustomer"], html body [onclick^="editCustomer"], html body [onclick^="viewCustomerEdit"] { pointer-events: none !important; }
 </style>
 <body>
 <script>try{ if (innerWidth > 768 && localStorage.getItem('axiot-sidebar-collapsed') === '1') document.body.classList.add('sidebar-collapsed'); }catch(e){}</script>
@@ -7904,7 +7902,7 @@ function ccValid() {
     !!(t('building') && t('street') && t('area') && t('country') && t('state') && t('city') && t('pin'));
 }
 
-const CLIENT_FLOW_ENABLED = false; // add / edit client flow is switched off for now
+const CLIENT_FLOW_ENABLED = true; // set to false to switch the add / edit client flow off
 function addCustomer(existing) {
   if (!CLIENT_FLOW_ENABLED) return;
   closeCustomerDrawer();
