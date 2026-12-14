@@ -3427,12 +3427,6 @@
   html body #userDetailsContent .ac-text span { display:flex;align-items:center;gap:10px;margin-top:6px;font-size:11px;color:#6B7280 !important; }
   html body #userDetailsContent .ac-text em { font-style:normal;font-size:10.5px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--tb);color:var(--t) !important; }
   @media (max-width: 700px) { html body #userDetailsContent .ac-group { grid-template-columns: 1fr; gap: 10px; } }
-
-  /* User details: device sessions */
-  html body #userDetailsContent .ud-sub { display:block;font-size:10.5px;margin-top:2px;color:#6B7280 !important; }
-  html body #userDetailsContent .ud-act { display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--tb);color:var(--t) !important; }
-  html body #userDetailsContent .ud-act svg { width:12px;height:12px;stroke:var(--t) !important; }
-  html body #userDetailsContent .ud-table td.ud-empty { text-align:center;padding:32px 16px;color:#6B7280 !important; }
 </style>
 <body>
 <script>try{ if (innerWidth > 768 && localStorage.getItem('axiot-sidebar-collapsed') === '1') document.body.classList.add('sidebar-collapsed'); }catch(e){}</script>
@@ -12643,7 +12637,7 @@ function renderUserDetails() {
 
     <div class="ud-stats">
       ${stat('t-purple', 'cpu', deviceCount, 'Devices')}
-      ${stat('t-teal', 'monitor', userSessions(u).length, 'Active sessions')}
+      ${stat('t-teal', 'monitor', 3, 'Active sessions')}
       ${stat('t-green', 'shield-check', 'Enabled', 'Two-factor auth')}
       ${stat('t-amber', 'clock', u.last, 'Last active')}
     </div>
@@ -12651,7 +12645,7 @@ function renderUserDetails() {
     <div class="ud-tabs">
       ${tab('overview', 't-blue', 'user-round', 'Overview')}
       ${tab('devices', 't-purple', 'cpu', 'Device access', deviceCount)}
-      ${tab('sessions', 't-teal', 'monitor', 'Sessions', userSessions(u).length)}
+      ${tab('sessions', 't-teal', 'monitor', 'Sessions', 3)}
       ${tab('activity', 't-amber', 'activity', 'Activity')}
     </div>
     <div id="detailsTabContent">${renderDetailsTab(u)}</div>
@@ -12757,52 +12751,21 @@ function resetAllOverrides(userIdx) {
   });
 }
 
-// A session exists for each device the user has activity on: in scope, online and permitted.
-function userSessions(u) {
-  if (u.status !== 'active') return [];
-  const from = [['MacBook Pro', 'Chrome 131', '10.2.3.4'], ['iPhone 15', 'Safari Mobile', '49.207.x.x'], ['Windows PC', 'Edge 121', '10.2.3.12']];
-  const when = [u.last, '3 hours ago', '2 days ago'];
-  const acts = { configure: ['settings', 't-purple', 'Configured device'], control: ['sliders-horizontal', 't-amber', 'Controlled device'], view: ['eye', 't-blue', 'Viewed live data'] };
-  return DEVICES.filter(d => deviceInScope(u, d) && d.active !== false && !(u.endedSessions || {})[d.id])
-    .map(d => ({ d, level: ['configure', 'control', 'view'].find(a => effectivePerm(u, d, a)) }))
-    .filter(s => s.level)
-    .map((s, i) => ({ device: s.d, act: acts[s.level], from: from[i % from.length], last: when[i % when.length] }));
-}
-
-function revokeSession(userIdx, deviceId) {
-  const u = users[userIdx];
-  (u.endedSessions = u.endedSessions || {})[deviceId] = true;
-  renderUserDetails();
-  toast('Session revoked');
-}
-function revokeAllSessions(userIdx) {
-  const u = users[userIdx];
-  confirmDialog('Revoke all sessions?', u.name + ' will be disconnected from every device session.', () => {
-    const ended = u.endedSessions = u.endedSessions || {};
-    userSessions(u).forEach(s => { ended[s.device.id] = true; });
-    renderUserDetails();
-    toast('All sessions revoked', 'success');
-  });
-}
-
 function renderSessionsTab(u) {
-  const idx = state.detailsUserIdx;
-  const sessions = userSessions(u);
-  const icons = { Gateway: 'router', Server: 'server', Sensor: 'thermometer', Camera: 'camera', Motor: 'fan', Network: 'network' };
-  const rows = sessions.map(s => `
-      <tr>
-        <td><div class="ud-dev"><span class="ud-dev-ico">${li(icons[s.device.type] || 'cpu')}</span><div><b>${s.device.name}</b><span class="ud-sub">${s.device.type} · ${s.device.location}</span></div></div></td>
-        <td><span class="ud-act ${s.act[1]}">${li(s.act[0])}${s.act[2]}</span></td>
-        <td>${s.from[0]}<span class="ud-sub">${s.from[1]}</span></td>
-        <td class="ud-mono">${s.from[2]}</td>
-        <td>${s.last}</td>
-        <td style="text-align:right"><button type="button" class="ud-revoke" onclick="revokeSession(${idx},'${s.device.id}')">${li('log-out')}Revoke</button></td>
-      </tr>`).join('');
+  const sessions = [
+    { icon: 'laptop', device: 'MacBook Pro', browser: 'Chrome 131', ip: '10.2.3.4', location: 'Pune, IN', last: '2 min ago', current: true },
+    { icon: 'smartphone', device: 'iPhone 15', browser: 'Safari Mobile', ip: '49.207.x.x', location: 'Pune, IN', last: '3 hours ago', current: false },
+    { icon: 'monitor', device: 'Windows PC', browser: 'Edge 121', ip: '10.2.3.12', location: 'Chennai, IN', last: '2 days ago', current: false }
+  ];
   const body = `<div class="tbl-wrap"><table class="ud-table">
-    <thead><tr><th>Device</th><th>Activity</th><th>Accessed from</th><th>IP address</th><th>Last activity</th><th style="text-align:right">Actions</th></tr></thead>
-    <tbody>${rows || '<tr><td colspan="6" class="ud-empty">No active sessions. A session appears here when this user has activity on a device.</td></tr>'}</tbody></table></div>`;
-  return _udCard('t-teal', 'monitor', `${sessions.length} active session${sessions.length === 1 ? '' : 's'}`, body,
-    sessions.length ? `<button type="button" class="ud-revoke ud-revoke-all" onclick="revokeAllSessions(${idx})">Revoke all sessions</button>` : '');
+    <thead><tr><th>Device</th><th>Browser</th><th>IP address</th><th>Location</th><th>Last active</th><th style="text-align:right">Actions</th></tr></thead>
+    <tbody>${sessions.map(s => `
+      <tr>
+        <td><div class="ud-dev"><span class="ud-dev-ico">${li(s.icon)}</span><b>${s.device}</b>${s.current ? '<span class="chip chip-active"><span class="dot"></span>Current</span>' : ''}</div></td>
+        <td>${s.browser}</td><td class="ud-mono">${s.ip}</td><td>${s.location}</td><td>${s.last}</td>
+        <td style="text-align:right">${s.current ? '<span class="ud-na">—</span>' : `<button class="ud-revoke">${li('log-out')}Revoke</button>`}</td>
+      </tr>`).join('')}</tbody></table></div>`;
+  return _udCard('t-teal', 'monitor', `${sessions.length} active sessions`, body, '<button class="ud-revoke ud-revoke-all">Revoke all sessions</button>');
 }
 
 function renderActivityTab(u) {
