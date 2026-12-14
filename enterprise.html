@@ -3462,6 +3462,16 @@
   html body #userDrawer .ms-option.on span { color:#1F4E9E !important; font-weight:600; }
   html body #userDrawer .ms-option svg { width:14px; height:14px; stroke:#1F4E9E !important; }
   html body #userDrawer .ms-none { padding:8px 10px; font-size:12px; color:#6B7280 !important; }
+
+  /* Create / edit role: same cards as the user drawer */
+  html body #roleDrawer .drawer-head { align-items: center; min-height: 64px; padding: 0 22px; }
+  html body #roleDrawer .drawer-body { background: #F3F5F9; padding: 14px 16px; display: flex; flex-direction: column; gap: 14px; }
+  html body #roleDrawer .cc-card { flex: none; background: #fff; border: 1px solid var(--border); border-radius: 0; padding: 14px 16px 2px; margin: 0; }
+  html body #roleDrawer .cc-title { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; margin-bottom: 14px; }
+  html body #roleDrawer .cc-title.t1, html body #roleDrawer .cc-title.t1 * { color: #1F4E9E !important; stroke: #1F4E9E; }
+  html body #roleDrawer .cc-title.t2, html body #roleDrawer .cc-title.t2 * { color: #0D9488 !important; stroke: #0D9488; }
+  html body #roleDrawer .cc-title.t4, html body #roleDrawer .cc-title.t4 * { color: #16A34A !important; stroke: #16A34A; }
+  html body #roleDrawer .cc-title svg { width: 18px; height: 18px; }
 </style>
 <body>
 <script>try{ if (innerWidth > 768 && localStorage.getItem('axiot-sidebar-collapsed') === '1') document.body.classList.add('sidebar-collapsed'); }catch(e){}</script>
@@ -4318,13 +4328,12 @@
   <div class="drawer-head">
     <div>
       <div class="drawer-title" id="roleDrawerTitle">Create new role</div>
-      <div class="drawer-sub">Define what users with this role can do.</div>
     </div>
     <button class="icon-btn" title="Close" onclick="closeRoleDrawer()"><i data-lucide="x"></i></button>
   </div>
   <div class="drawer-body">
-    <div class="form-section">
-      <div class="form-section-title">Role details</div>
+    <div class="cc-card">
+      <div class="cc-title t1"><i data-lucide="shield"></i>Role details</div>
       <div class="field">
         <label class="label">Role name <span class="req">*</span></label>
         <input class="input" id="newRoleName" placeholder="e.g. Line Supervisor" />
@@ -4333,6 +4342,9 @@
         <label class="label">Description</label>
         <textarea class="textarea" id="newRoleDesc" placeholder="What does this role do?"></textarea>
       </div>
+    </div>
+    <div class="cc-card">
+      <div class="cc-title t2"><i data-lucide="network"></i>Assignment</div>
       <div class="field ent-scope-field">
         <label class="label">Enterprise <span class="req">*</span></label>
         <select class="select ent-scope-select"></select>
