@@ -3436,13 +3436,32 @@
   html body #userDrawer #inviteEmail[readonly] { background:#F1F4F8 !important; color:#6B7280 !important; cursor:default; pointer-events:none; }
 
   /* Invite / edit user: fields */
-  html body #userDrawer .ent-scope-field, html body #userDrawer .field:has(#inviteLocation), html body #userDrawer .cc-card:has(#inviteActive) { display:none !important; }
+  html body #userDrawer .ent-scope-field, html body #userDrawer .field:has(#inviteLocation) { display:none !important; }
   html body #userDrawer .inv-phone { display:flex; }
   html body #userDrawer .inv-phone #inviteCode { width:92px; flex:none; background-color:#F1F4F8; border-top-right-radius:0; border-bottom-right-radius:0; border-right:0; }
   html body #userDrawer .inv-phone #invitePhone { flex:1; min-width:0; border-top-left-radius:0; border-bottom-left-radius:0; }
   html body #userDrawer .inv-err { display:none; }
   html body #userDrawer .field.has-error .inv-err { display:block; margin-top:5px; font-size:11.5px; color:#DC2626 !important; }
   html body #userDrawer .field.has-error .input, html body #userDrawer .field.has-error .select { border-color:#DC2626 !important; }
+
+  /* Edit user: industries, locked role, status */
+  html body #userDrawer:not(.is-edit) .inv-ind-field, html body #userDrawer:not(.is-edit) .cc-card:has(#inviteActive) { display:none !important; }
+  html body #userDrawer #inviteRole:disabled { background-color:#F1F4F8 !important; background-image:none !important; color:#6B7280 !important; opacity:1; cursor:default; }
+  html body #userDrawer .ms-control { display:flex; align-items:center; gap:8px; min-height:38px; padding:5px 12px; border:1px solid var(--border); border-radius:var(--radius, 8px); background:#fff; cursor:pointer; }
+  html body #userDrawer .ms.open .ms-control { border-color:#1F4E9E; }
+  html body #userDrawer .ms-control > svg { width:15px; height:15px; flex:none; stroke:#6B7280 !important; }
+  html body #userDrawer .ms-chips { display:flex; flex-wrap:wrap; gap:6px; flex:1; min-width:0; }
+  html body #userDrawer .ms-chip { display:inline-flex; align-items:center; gap:4px; font-size:11.5px; font-weight:500; padding:3px 5px 3px 10px; border-radius:999px; background:#E9F0FB; color:#1F4E9E !important; }
+  html body #userDrawer .ms-chip button { display:grid; place-items:center; width:16px; height:16px; padding:0; border:0; border-radius:50%; background:transparent; cursor:pointer; }
+  html body #userDrawer .ms-chip button:hover { background:#CFDDF3; }
+  html body #userDrawer .ms-chip svg { width:11px; height:11px; stroke:#1F4E9E !important; }
+  html body #userDrawer .ms-empty { font-size:12.5px; color:#6B7280 !important; }
+  html body #userDrawer .ms-menu { margin-top:4px; border:1px solid var(--border); border-radius:8px; background:#fff; padding:4px; max-height:200px; overflow:auto; }
+  html body #userDrawer .ms-option { display:flex; align-items:center; justify-content:space-between; width:100%; padding:8px 10px; border:0; border-radius:6px; background:transparent; font-size:12.5px; text-align:left; cursor:pointer; }
+  html body #userDrawer .ms-option:hover { background:#F4F7FD; }
+  html body #userDrawer .ms-option.on span { color:#1F4E9E !important; font-weight:600; }
+  html body #userDrawer .ms-option svg { width:14px; height:14px; stroke:#1F4E9E !important; }
+  html body #userDrawer .ms-none { padding:8px 10px; font-size:12px; color:#6B7280 !important; }
 </style>
 <body>
 <script>try{ if (innerWidth > 768 && localStorage.getItem('axiot-sidebar-collapsed') === '1') document.body.classList.add('sidebar-collapsed'); }catch(e){}</script>
@@ -4258,8 +4277,13 @@
       </div>
       <div class="field invite-client-field">
         <label class="label">Client <span class="req">*</span></label>
-        <select class="select" id="inviteClient" onchange="refreshInviteLocations()"></select>
+        <select class="select" id="inviteClient" onchange="refreshInviteLocations();state._invInds=[];renderInviteIndustries(false)"></select>
         <div class="hint">Which client this user belongs to.</div>
+      </div>
+      <div class="field inv-ind-field">
+        <label class="label">Industries</label>
+        <div class="ms" id="inviteIndustries"></div>
+        <div class="hint">Industries define which locations' devices this user can manage. Leave empty for access to all of the client's industries.</div>
       </div>
       <div class="field">
         <label class="label">Industry <span class="req">*</span></label>
@@ -4276,7 +4300,7 @@
       <div class="cc-title t4"><i data-lucide="toggle-right"></i>Status</div>
       <div class="field">
         <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px">
-          <div><div style="font-size:14px;font-weight:500">Active</div><div class="hint" style="margin-top:4px">Inactive users cannot sign in.</div></div>
+          <div><div style="font-size:14px;font-weight:500">Active</div><div class="hint" style="margin-top:4px">Inactive users are hidden from selection and can't sign in.</div></div>
           <div class="switch on" id="inviteActive" onclick="this.classList.toggle('on')"></div>
         </div>
       </div>
@@ -13103,12 +13127,50 @@ function openUserDrawer(idx) {
   }
   document.getElementById('inviteActive').classList.toggle('on', !u || u.status !== 'inactive');
   document.getElementById('userDrawerTitle').textContent = u ? 'Edit user' : 'Invite new user';
-  document.getElementById('inviteEmail').nextElementSibling.style.display = u ? 'none' : '';
+  document.getElementById('userDrawer').classList.toggle('is-edit', !!u);
+  document.getElementById('inviteEmail').nextElementSibling.textContent = u ? 'Email cannot be changed.' : 'An invitation link will be sent to this address.';
+  roleSel.disabled = !!u;
+  roleSel.closest('.field').querySelector('.hint').textContent = u ? "Role can't be changed after the user is invited." : 'Determines what this user can view and manage.';
+  state._invInds = u ? (u.industries || [u.location]).filter(n => _indOptions().includes(n)) : [];
+  renderInviteIndustries(false);
   document.getElementById('inviteSubmit').textContent = u ? 'Save changes' : 'Send invite';
   if (window.lucide) window.lucide.createIcons();
   document.getElementById('userDrawer').classList.add('open');
   document.getElementById('userDrawerBackdrop').classList.add('open');
 }
+// Edit user: industries multi-select (empty means all of the client's industries)
+function _indOptions() { return LOCATIONS_BY_CLIENT[document.getElementById('inviteClient').value] || []; }
+function renderInviteIndustries(open) {
+  const box = document.getElementById('inviteIndustries');
+  if (!box) return;
+  const opts = _indOptions();
+  const picked = state._invInds || [];
+  if (open === undefined) open = box.classList.contains('open');
+  box.classList.toggle('open', open);
+  box.innerHTML = `
+    <div class="ms-control" tabindex="0" role="button" aria-expanded="${open}" onclick="renderInviteIndustries(${!open})" onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();this.click()}">
+      <div class="ms-chips">${picked.length
+        ? picked.map(n => `<span class="ms-chip">${n}<button type="button" aria-label="Remove ${n}" onclick="event.stopPropagation();toggleInviteIndustry(${opts.indexOf(n)})">${li('x')}</button></span>`).join('')
+        : '<span class="ms-empty">All industries</span>'}</div>
+      ${li('chevron-down')}
+    </div>
+    ${open ? `<div class="ms-menu">${opts.length
+      ? opts.map((n, i) => `<button type="button" class="ms-option ${picked.includes(n) ? 'on' : ''}" onclick="toggleInviteIndustry(${i})"><span>${n}</span>${picked.includes(n) ? li('check') : ''}</button>`).join('')
+      : '<div class="ms-none">This client has no industries yet.</div>'}</div>` : ''}`;
+  if (window.lucide) window.lucide.createIcons();
+}
+function toggleInviteIndustry(i) {
+  const name = _indOptions()[i];
+  const picked = state._invInds || [];
+  state._invInds = picked.includes(name) ? picked.filter(n => n !== name) : [...picked, name];
+  renderInviteIndustries();
+}
+document.addEventListener('click', e => {
+  const box = document.getElementById('inviteIndustries');
+  // composedPath still includes the box after a re-render has replaced the clicked node
+  if (box && box.classList.contains('open') && !e.composedPath().includes(box)) renderInviteIndustries(false);
+});
+
 function refreshInviteLocations() {
   const clientSel = document.getElementById('inviteClient');
   const locSel = document.getElementById('inviteLocation');
