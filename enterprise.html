@@ -3431,6 +3431,9 @@
   /* User details: permissions heading */
   html body #userDetailsContent .pm-head-ico { background:transparent; width:18px; height:18px; align-self:flex-start; }
   html body #userDetailsContent .pm-head-text b { color:#7C3AED !important; }
+
+  /* Edit user: email is read-only */
+  html body #userDrawer #inviteEmail[readonly] { background:#F1F4F8 !important; color:#6B7280 !important; cursor:default; pointer-events:none; }
 </style>
 <body>
 <script>try{ if (innerWidth > 768 && localStorage.getItem('axiot-sidebar-collapsed') === '1') document.body.classList.add('sidebar-collapsed'); }catch(e){}</script>
@@ -13074,6 +13077,8 @@ function openUserDrawer(idx) {
   const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
   const parts = u ? u.name.split(' ') : [];
   set('inviteFirst', parts[0]); set('inviteLast', parts.slice(1).join(' ')); set('inviteEmail', u && u.email); set('invitePhone', u && u.phone);
+  const emailEl = document.getElementById('inviteEmail');
+  emailEl.readOnly = !!u; emailEl.tabIndex = u ? -1 : 0; // email is the sign-in id, so it is fixed once invited
   if (u) {
     clientSel.value = u.client; refreshInviteLocations();
     set('inviteLocation', u.location);
