@@ -3294,6 +3294,12 @@
   html body #userDrawer .label { font-size: 12.5px; font-weight: 600; }
   html body #userDrawer .input, html body #userDrawer .select { height: 38px; padding: 0 16px; font-size: 13.5px; }
   html body #userDrawer .hint { font-size: 12px; margin-top: 2px; color: #6B7280 !important; }
+
+  /* Client scorecard dashboard widget */
+  html body .scw { height: 100%; overflow: auto; }
+  html body .scw .sc-row { column-gap: 10px; padding: 7px 12px; }
+  html body .scw-empty { padding: 24px; text-align: center; font-size: 12px; color: #6B7280 !important; }
+  html body .dashcv-widget-body:has(.scw) { padding: 0; align-items: stretch; justify-content: stretch; display: block; overflow: hidden; }
 </style>
 <body>
 <script>try{ if (innerWidth > 768 && localStorage.getItem('axiot-sidebar-collapsed') === '1') document.body.classList.add('sidebar-collapsed'); }catch(e){}</script>
@@ -11175,6 +11181,78 @@ function backFromWidgetConfig() {
   renderWidgetItems('');
   setWidgetView('widgets');
 }
+/* Client scorecard dashboard widget */
+const SCW_DEFAULTS = { show: 'all', clients: [], sort: 'devices', limit: 5, green: 80, avatar: true, parts: true, bar: true, inds: true };
+NEW_ITEM_PREVIEWS.n_scorecard = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 170" preserveAspectRatio="xMidYMid meet" font-family="Segoe UI, system-ui, sans-serif"><rect x="14" y="20" width="192" height="130" rx="12" fill="#fff" stroke="#DCE3EE" stroke-width="2"/>${[['#16A34A', 76], ['#F97316', 56], ['#16A34A', 88]].map((r, i) => { const y = 45 + i * 40; return `<circle cx="32" cy="${y}" r="5" fill="${r[0]}"/><rect x="46" y="${y - 9}" width="52" height="7" rx="3.5" fill="#334155"/><rect x="46" y="${y + 3}" width="36" height="5" rx="2.5" fill="#CBD5E1"/><rect x="106" y="${y - 3}" width="88" height="7" rx="3.5" fill="#E6E9EE"/><rect x="106" y="${y - 3}" width="${r[1]}" height="7" rx="3.5" fill="${r[0]}"/>`; }).join('')}</svg>`;
+WIDGET_ITEMS['Tables'] = (WIDGET_ITEMS['Tables'] || []).concat([['Client scorecard', 'latest', 'n_scorecard']]);
+
+function _scwIsActive() {
+  const d = DASHBOARDS.find(x => x.id === state.canvasDashId);
+  const w = state.editingWidgetId && d && d.widgets && d.widgets.find(x => x.id === state.editingWidgetId);
+  return w ? w.type === 'n_scorecard' : (!state.editingWidgetId && state.widgetItem === 'Client scorecard');
+}
+function scwHTML(cfg) {
+  const o = Object.assign({}, SCW_DEFAULTS, cfg || {});
+  let rows = CUSTOMERS.filter(c => !o.clients.length || o.clients.includes(c.id)).map(c => ({ c, s: _scStats(c) }));
+  if (o.show === 'active') rows = rows.filter(r => r.c.active !== false);
+  if (o.show === 'devices') rows = rows.filter(r => r.s.total > 0);
+  const by = {
+    devices: (a, b) => b.s.total - a.s.total,
+    lowest: (a, b) => (a.s.total ? a.s.pct : 101) - (b.s.total ? b.s.pct : 101),
+    name: (a, b) => a.c.title.localeCompare(b.c.title)
+  };
+  rows.sort(by[o.sort] || by.devices);
+  if (o.limit > 0) rows = rows.slice(0, o.limit);
+  if (!rows.length) return '<div class="scw-empty">No clients match these settings</div>';
+  const cols = ['9px', o.avatar ? '26px' : '', 'minmax(90px,1.2fr)', 'minmax(120px,1fr)', o.inds ? '56px' : ''].filter(Boolean).join(' ');
+  return '<div class="scw">' + rows.map(({ c, s }) => {
+    const tone = s.tone === 'off' ? 'off' : (s.pct >= o.green ? 'ok' : 'warn');
+    return `<div class="sc-row sc-${tone}" style="grid-template-columns:${cols}" onclick="viewCustomer('${c.id}')">
+      <span class="sc-dot"></span>${o.avatar ? clientAvatar(c, 26) : ''}
+      <div class="sc-who"><div class="sc-name">${_kvEscape(c.title)}</div>${o.parts ? `<div class="sc-parts">${_kvEscape(s.parts)}</div>` : ''}</div>
+      <div class="sc-metric"><div class="sc-line"><b>${s.total} ${s.total === 1 ? 'device' : 'devices'}</b><span class="sc-note">${s.note}</span></div>${o.bar ? `<div class="sc-bar"><i style="width:${s.pct}%"></i></div>` : ''}</div>
+      ${o.inds ? `<div class="sc-sites"><b>${s.indsOn}/${s.inds}</b><span>industries</span></div>` : ''}
+    </div>`;
+  }).join('') + '</div>';
+}
+function _scwConfigHTML() {
+  const d = DASHBOARDS.find(x => x.id === state.canvasDashId);
+  const w = state.editingWidgetId && d && d.widgets && d.widgets.find(x => x.id === state.editingWidgetId);
+  const o = Object.assign({}, SCW_DEFAULTS, (w && w.cfg) || {});
+  const opt = (v, cur, label) => `<option value="${v}" ${String(v) === String(cur) ? 'selected' : ''}>${label}</option>`;
+  const sw = (id, on, label) => `<div class="wcfg-line"><div class="switch ${on ? 'on' : ''}" id="${id}" onclick="wcfgToggle(this)"></div><span class="lbl" style="min-width:auto">${label}</span></div>`;
+  const line = (label, ctl) => `<div class="wcfg-line"><span class="lbl" style="flex:1">${label}</span>${ctl}</div>`;
+  const withDevices = CUSTOMERS.filter(c => _scStats(c).total > 0);
+  return `
+    <div class="wcfg-section"><div class="wcfg-card">
+      <div class="wcfg-card-title">Title</div>
+      <input class="wcfg-in" id="wcfgTitleInput" style="width:100%" value="${_kvEscape(w ? w.title : 'Client scorecard')}">
+    </div></div>
+    <div class="wcfg-section"><div class="wcfg-card">
+      <div class="wcfg-card-title">Data</div>
+      ${line('Clients to show', `<select class="wcfg-in" id="scwShow" style="width:240px">${opt('all', o.show, 'All clients')}${opt('active', o.show, 'Active clients only')}${opt('devices', o.show, 'Clients with devices')}</select>`)}
+      ${line('Sort by', `<select class="wcfg-in" id="scwSort" style="width:240px">${opt('devices', o.sort, 'Most devices')}${opt('lowest', o.sort, 'Lowest reporting first')}${opt('name', o.sort, 'Client name')}</select>`)}
+      ${line('Rows', `<select class="wcfg-in" id="scwLimit" style="width:240px">${opt(3, o.limit, '3')}${opt(5, o.limit, '5')}${opt(10, o.limit, '10')}${opt(0, o.limit, 'All')}</select>`)}
+      ${line('Green when reporting at least (%)', `<input class="wcfg-in" id="scwGreen" type="number" min="1" max="100" style="width:240px" value="${o.green}">`)}
+      <div class="wcfg-line" style="align-items:flex-start"><span class="lbl" style="flex:1">Only these clients<br><small>None selected means all</small></span><div class="wcfg-chips" id="scwClients" style="max-width:340px;flex-wrap:wrap">${withDevices.map(c => `<span class="wcfg-chip ${o.clients.includes(c.id) ? 'on' : ''}" data-id="${c.id}" onclick="wcfgChip(this)">${_kvEscape(c.title)}</span>`).join('')}</div></div>
+    </div></div>
+    <div class="wcfg-section"><div class="wcfg-card">
+      <div class="wcfg-card-title">Columns</div>
+      ${sw('scwAvatar', o.avatar, 'Avatar or logo')}
+      ${sw('scwParts', o.parts, 'Device breakdown')}
+      ${sw('scwBar', o.bar, 'Reporting bar')}
+      ${sw('scwInds', o.inds, 'Industries reporting')}
+    </div></div>`;
+}
+function _scwCollect() {
+  const val = id => document.getElementById(id).value;
+  const on = id => document.getElementById(id).classList.contains('on');
+  const green = Math.min(100, Math.max(1, parseInt(val('scwGreen'), 10) || SCW_DEFAULTS.green));
+  return { show: val('scwShow'), sort: val('scwSort'), limit: parseInt(val('scwLimit'), 10), green,
+    clients: Array.from(document.querySelectorAll('#scwClients .wcfg-chip.on')).map(el => el.dataset.id),
+    avatar: on('scwAvatar'), parts: on('scwParts'), bar: on('scwBar'), inds: on('scwInds') };
+}
+
 function wcfgAdd() {
   const d = DASHBOARDS.find(x => x.id === state.canvasDashId);
   const ti = document.getElementById('wcfgTitleInput');
@@ -11195,7 +11273,7 @@ function wcfgAdd() {
   }
   if (state.editingWidgetId) {
     const ew = d && d.widgets && d.widgets.find(x => x.id === state.editingWidgetId);
-    if (ew) ew.title = title;
+    if (ew) { ew.title = title; if (ew.type === 'n_scorecard') ew.cfg = _scwCollect(); }
     state.editingWidgetId = null;
     closeWidgetModal();
     renderDashboardCanvas();
@@ -11208,7 +11286,9 @@ function wcfgAdd() {
   if (d) {
     if (!d.widgets) d.widgets = [];
     state._widgetSeq = (state._widgetSeq || 0) + 1;
-    d.widgets.push({ id: 'w' + state._widgetSeq, title: title, type: type, bundle: state.widgetBundle });
+    const nw = { id: 'w' + state._widgetSeq, title: title, type: type, bundle: state.widgetBundle };
+    if (type === 'n_scorecard') { nw.cfg = _scwCollect(); nw.w = 780; nw.h = 320; }
+    d.widgets.push(nw);
   }
   closeWidgetModal();
   renderDashboardCanvas();
@@ -11672,6 +11752,7 @@ function renderWidgetConfig() {
   const body = document.getElementById('widgetConfigBody');
   if (!body) return;
   if (state.editingWidgetId === 'demo:gauge') { body.innerHTML = _gaugeConfigHTML(); if (window.lucide) window.lucide.createIcons(); gcValidate(); return; }
+  if (_scwIsActive()) { body.innerHTML = _scwConfigHTML(); if (window.lucide) window.lucide.createIcons(); return; }
   if (state.widgetBundle === 'Cards') { body.innerHTML = _cardConfigHTML(); if (window.lucide) window.lucide.createIcons(); return; }
   if (state.widgetBundle === 'Alarm widgets') { body.innerHTML = _alarmTableConfigHTML(); if (window.lucide) window.lucide.createIcons(); return; }
   if (state.widgetBundle === 'Count widgets') { body.innerHTML = _alarmCountConfigHTML(); if (window.lucide) window.lucide.createIcons(); return; }
@@ -11931,7 +12012,7 @@ function renderDashboardCanvas() {
               <span class="dashcv-widget-title">${_kvEscape(w.title)}</span>
               ${edit ? `<span class="dashcv-widget-actions"><span class="dashcv-widget-cfg" title="Configure" onclick="dashConfigWidget('${w.id}')">${li('settings')}</span><span class="dashcv-widget-del" title="Remove" onclick="dashRemoveWidget('${w.id}')">${li('x')}</span></span>` : ''}
             </div>
-            <div class="dashcv-widget-body">${wItemPreview(w.type) || ''}</div>
+            <div class="dashcv-widget-body">${w.type === 'n_scorecard' ? scwHTML(w.cfg) : (wItemPreview(w.type) || '')}</div>
             ${edit ? `<span class="dashcv-resize" title="Drag to resize" onmousedown="dashResizeStart(event,'${w.id}')"></span>` : ''}
           </div>`;
   const addTile = `<button class="dashcv-addtile" style="width:380px;height:280px" onclick="dashCanvasAddWidget()"><span style="display:flex;flex-direction:column;align-items:center;gap:8px"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>Add new widget</span></span></button>`;
