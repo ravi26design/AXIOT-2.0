@@ -3406,6 +3406,30 @@
   html body #userDetailsContent .pm-legend .pm { width:16px;height:16px;border-radius:4px; }
   html body #userDetailsContent .pm-legend .pm svg { width:10px;height:10px; }
   html body #userDetailsContent .pm-table td.pm-empty { text-align:center;padding:28px !important;font-size:12px;color:#6B7280 !important; }
+
+  /* User details: spacing and activity */
+  html body #userDetailsContent .ud-hero { padding:22px 24px;margin-bottom:20px;gap:20px; }
+  html body #userDetailsContent .ud-stats { gap:20px;margin-bottom:20px; }
+  html body #userDetailsContent .ud-stat { padding:18px 20px;gap:14px; }
+  html body #userDetailsContent .ud-tabs { margin-bottom:20px;padding:0 14px;gap:12px; }
+  html body #userDetailsContent .ud-tab { padding:15px 14px; }
+  html body #userDetailsContent .ud-grid { gap:20px; }
+  html body #userDetailsContent .ac-total { margin-left:auto;font-size:11px;font-weight:500;color:#6B7280 !important; }
+  html body #userDetailsContent .ud-title > span.ac-total { color:#6B7280 !important; }
+  html body #userDetailsContent .ac-body { padding:8px 28px 14px; }
+  html body #userDetailsContent .ac-group { display:grid;grid-template-columns:110px minmax(0,1fr);gap:20px;padding:20px 0; }
+  html body #userDetailsContent .ac-group + .ac-group { border-top:1px solid #EDF0F5; }
+  html body #userDetailsContent .ac-day { font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding-top:11px;color:#94A3B8 !important; }
+  html body #userDetailsContent .ac-item { position:relative;display:flex;align-items:flex-start;gap:16px;padding-bottom:28px; }
+  html body #userDetailsContent .ac-item:last-child { padding-bottom:0; }
+  html body #userDetailsContent .ac-item:not(:last-child)::after { content:"";position:absolute;left:17px;top:42px;bottom:6px;width:1px;background:#E2E8F0; }
+  html body #userDetailsContent .ac-ico { width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--tb);flex:none; }
+  html body #userDetailsContent .ac-ico svg { width:16px;height:16px;stroke:var(--t) !important; }
+  html body #userDetailsContent .ac-text { padding-top:2px;min-width:0; }
+  html body #userDetailsContent .ac-text b { display:block;font-size:12.5px;font-weight:500; }
+  html body #userDetailsContent .ac-text span { display:flex;align-items:center;gap:10px;margin-top:6px;font-size:11px;color:#6B7280 !important; }
+  html body #userDetailsContent .ac-text em { font-style:normal;font-size:10.5px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--tb);color:var(--t) !important; }
+  @media (max-width: 700px) { html body #userDetailsContent .ac-group { grid-template-columns: 1fr; gap: 10px; } }
 </style>
 <body>
 <script>try{ if (innerWidth > 768 && localStorage.getItem('axiot-sidebar-collapsed') === '1') document.body.classList.add('sidebar-collapsed'); }catch(e){}</script>
@@ -12749,15 +12773,31 @@ function renderSessionsTab(u) {
 }
 
 function renderActivityTab(u) {
-  const activity = [
-    { tone: 't-blue', icon: 'log-in', when: '2 min ago', what: 'Logged in from MacBook Pro · Pune, IN' },
-    { tone: 't-amber', icon: 'bell-ring', when: '1 hour ago', what: 'Acknowledged alert "Compressor #4 pressure high"' },
-    { tone: 't-purple', icon: 'settings', when: '3 hours ago', what: 'Updated device configuration: Valve Cluster V12' },
-    { tone: 't-teal', icon: 'download', when: 'Yesterday', what: 'Exported report: Line A Weekly Summary' },
-    { tone: 't-green', icon: 'user-cog', when: '3 days ago', what: 'Role changed from Plant Operator to Administrator by R. Prasad' }
+  const groups = [
+    { day: 'Today', items: [
+      { tone: 't-blue', icon: 'log-in', type: 'Sign-in', when: '2 min ago', what: 'Logged in from MacBook Pro · Pune, IN' },
+      { tone: 't-amber', icon: 'bell-ring', type: 'Alert', when: '1 hour ago', what: 'Acknowledged alert "Compressor #4 pressure high"' },
+      { tone: 't-purple', icon: 'settings', type: 'Configuration', when: '3 hours ago', what: 'Updated device configuration: Valve Cluster V12' }
+    ] },
+    { day: 'Yesterday', items: [
+      { tone: 't-teal', icon: 'download', type: 'Report', when: 'Yesterday', what: 'Exported report: Line A Weekly Summary' }
+    ] },
+    { day: 'Earlier', items: [
+      { tone: 't-green', icon: 'user-cog', type: 'Access', when: '3 days ago', what: 'Role changed from Plant Operator to Administrator by R. Prasad' }
+    ] }
   ];
-  return _udCard('t-amber', 'activity', 'Recent activity', `<div class="ud-timeline">${activity.map(a => `
-    <div class="ud-event ${a.tone}"><span class="ud-event-ico">${li(a.icon)}</span><div class="ud-event-what">${a.what}</div><div class="ud-event-when">${a.when}</div></div>`).join('')}</div>`);
+  const total = groups.reduce((n, g) => n + g.items.length, 0);
+  const body = `<div class="ac-body">${groups.map(g => `
+    <section class="ac-group">
+      <div class="ac-day">${g.day}</div>
+      <div>${g.items.map(a => `
+        <div class="ac-item ${a.tone}">
+          <span class="ac-ico">${li(a.icon)}</span>
+          <div class="ac-text"><b>${a.what}</b><span><em>${a.type}</em>${a.when}</span></div>
+        </div>`).join('')}
+      </div>
+    </section>`).join('')}</div>`;
+  return _udCard('t-amber', 'activity', 'Recent activity', body, `<span class="ac-total">${total} events</span>`);
 }
 
 function toggleDetailsMenu(evt) {
