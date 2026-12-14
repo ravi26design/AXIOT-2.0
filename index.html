@@ -3240,6 +3240,44 @@
   html body .cl-av.cl-av-logo { background: #fff; border: 1px solid #DCE4F0; }
   html body .cl-av.cl-av-logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
   html body #customerRows .cell-user-name { font-weight: 600; }
+
+  /* Clients scorecard view */
+  html body .panel.sc-mode > .tbl-wrap, html body .panel.sc-mode > .tbl-footer { display: none !important; }
+  html body #clientScorecard:empty { display: none; }
+  html body #clientScorecard { display: flex; flex-direction: column; min-height: 0; flex: 1; background: #fff; }
+  html body .sc-head { display: flex; align-items: baseline; gap: 12px; padding: 16px 24px; border-bottom: 1px solid #E6EBF2; }
+  html body .sc-head b { font-size: 16px; }
+  html body .sc-head span { font-size: 12.5px; color: #6B7280 !important; }
+  html body .sc-list { overflow: auto; flex: 1; min-height: 0; }
+  html body .sc-row { display: grid; grid-template-columns: 14px 36px minmax(180px, 1.2fr) minmax(200px, 1fr) 130px 20px; align-items: center; column-gap: 16px; padding: 14px 24px; border-bottom: 1px solid #EDF0F5; cursor: pointer; --tone: #6B7280; }
+  html body .sc-row:hover, html body .sc-row:focus-visible { background: #F7FAFF; }
+  html body .sc-row.sc-ok { --tone: #23804A; }
+  html body .sc-row.sc-warn { --tone: #B26B00; }
+  html body .sc-dot { width: 14px; height: 14px; border-radius: 50%; background: var(--tone); }
+  html body .sc-name { font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+  html body .sc-tag { font-size: 10.5px; font-weight: 600; padding: 1px 7px; border-radius: 999px; background: #F2F4F7; color: #6B7280 !important; }
+  html body .sc-parts { font-size: 12px; margin-top: 3px; color: #6B7280 !important; }
+  html body .sc-line { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px; }
+  html body .sc-line b { font-size: 18px; font-weight: 700; letter-spacing: -.2px; }
+  html body .sc-note { font-size: 12px; font-weight: 600; color: var(--tone) !important; }
+  html body .sc-bar { height: 7px; border-radius: 4px; background: #E6E9EE; margin-top: 8px; overflow: hidden; }
+  html body .sc-bar i { display: block; height: 100%; border-radius: 4px; background: var(--tone); }
+  html body .sc-sites b { display: block; font-size: 16px; }
+  html body .sc-sites span { font-size: 12px; color: #6B7280 !important; }
+  html body .sc-go svg { width: 18px; height: 18px; color: #6B7280 !important; stroke: #6B7280 !important; }
+  html body .sc-toggle { display: inline-flex; border: 1px solid var(--border-strong); border-radius: 8px; overflow: hidden; background: #fff; height: 31px; }
+  html body .sc-toggle button { width: 34px; display: grid; place-items: center; background: #fff; }
+  html body .sc-toggle button svg { width: 15px; height: 15px; }
+  html body .sc-toggle button.on { background: #1F4E9E; }
+  html body .sc-toggle button.on svg, html body .sc-toggle button.on svg * { color: #fff !important; stroke: #fff !important; }
+  @media (max-width: 900px) { html body .sc-row { grid-template-columns: 14px 36px 1fr 20px; row-gap: 10px; } html body .sc-metric, html body .sc-sites { grid-column: 3; } html body .sc-go { grid-column: 4; grid-row: 1; } }
+
+  /* Client details: same device health as the scorecard list */
+  html body #customerDrawer .cv-health { background: #fff; border: 1px solid #E6EBF2; padding: 16px 18px; margin-bottom: 14px; --tone: #6B7280; }
+  html body #customerDrawer .cv-health.sc-ok { --tone: #23804A; }
+  html body #customerDrawer .cv-health.sc-warn { --tone: #B26B00; }
+  html body #customerDrawer .cv-health .sc-parts { margin-top: 10px; }
+  html body #customerDrawer .cv-health-ind { display: flex; justify-content: space-between; margin-top: 12px; padding-top: 12px; border-top: 1px solid #EDF0F5; font-size: 13px; }
 </style>
 <body>
 <script>try{ if (innerWidth > 768 && localStorage.getItem('axiot-sidebar-collapsed') === '1') document.body.classList.add('sidebar-collapsed'); }catch(e){}</script>
@@ -3497,6 +3535,7 @@
             <div class="filter-wrap"><button class="chip-select" id="filterClientCountryBtn" onclick="toggleClientCountryFilter(event)">Country <span class="caret">${li('chevron-down')}</span></button></div>
             <div class="filter-wrap"><button class="chip-select" id="filterClientCityBtn" onclick="toggleClientCityFilter(event)">City <span class="caret">▾</span></button></div>
             <div class="filter-wrap"><button class="chip-select" id="filterClientStatusBtn" onclick="toggleClientStatusFilter(event)">Status <span class="caret">▾</span></button></div>
+            <div class="sc-toggle" role="group" aria-label="View"><button type="button" data-v="cards" title="Scorecard view" onclick="setClientView('cards')"><i data-lucide="layout-list"></i></button><button type="button" data-v="table" title="Table view" onclick="setClientView('table')"><i data-lucide="table"></i></button></div>
           </div>
           <div class="tbl-wrap">
             <table>
@@ -7881,6 +7920,77 @@ function clearClientFilters() {
   renderCustomersPage();
 }
 
+function setClientView(v) {
+  state.clientView = v;
+  renderCustomersPage();
+}
+function _scPlural(type, n) {
+  const many = { 'Press': 'presses', 'Cooling': 'cooling units', 'Network': 'network devices' };
+  const one = { 'Cooling': 'cooling unit', 'Network': 'network device' };
+  return n + ' ' + (n === 1 ? (one[type] || type.toLowerCase()) : (many[type] || type.toLowerCase() + 's'));
+}
+function _scStats(c) {
+  const t = _resolveClientTarget(c.title || '');
+  const devs = DEVICES.filter(d => d.client === t);
+  const on = devs.filter(d => d.active !== false);
+  const inds = (state.industries || []).filter(x => x.client === t);
+  const indsOn = inds.filter(x => on.some(d => d.location === x.name)).length;
+  const types = {};
+  devs.forEach(d => { types[d.type] = (types[d.type] || 0) + 1; });
+  const sorted = Object.keys(types).sort((a, b) => types[b] - types[a]);
+  const parts = sorted.slice(0, 4).map(k => _scPlural(k, types[k]));
+  const rest = sorted.slice(4).reduce((s, k) => s + types[k], 0);
+  if (rest) parts.push(rest + ' other');
+  const pct = devs.length ? Math.round(on.length / devs.length * 100) : 0;
+  const tone = !on.length ? 'off' : (pct >= 80 ? 'ok' : 'warn');
+  const note = !devs.length ? 'no devices yet' : !on.length ? 'monitoring offline'
+    : on.length === devs.length ? 'all reporting' : on.length + ' reporting (' + pct + '%)';
+  return { total: devs.length, pct, tone, note, parts: parts.join(' · ') || 'No devices added', inds: inds.length, indsOn };
+}
+function renderClientScorecard(list) {
+  const tbody = document.getElementById('customerRows');
+  const wrap = tbody && tbody.closest('.tbl-wrap');
+  if (!wrap) return;
+  const panel = wrap.parentElement;
+  const cards = (state.clientView || 'cards') === 'cards';
+  panel.classList.toggle('sc-mode', cards);
+  document.querySelectorAll('.sc-toggle button').forEach(b => {
+    const on = b.dataset.v === (cards ? 'cards' : 'table');
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on);
+  });
+  let box = document.getElementById('clientScorecard');
+  if (!box) {
+    box = document.createElement('div');
+    box.id = 'clientScorecard';
+    panel.insertBefore(box, wrap);
+  }
+  if (!cards) { box.innerHTML = ''; return; }
+  const rows = list.map(c => ({ c, s: _scStats(c) })).sort((a, b) => b.s.total - a.s.total);
+  const body = rows.length ? rows.map(({ c, s }) => `
+    <div class="sc-row sc-${s.tone}" role="button" tabindex="0" onclick="viewCustomer('${c.id}')" onkeydown="if(event.key==='Enter')viewCustomer('${c.id}')">
+      <span class="sc-dot"></span>
+      ${clientAvatar(c, 36)}
+      <div class="sc-who">
+        <div class="sc-name">${_kvEscape(c.title)}${c.active === false ? '<span class="sc-tag">Inactive</span>' : ''}</div>
+        <div class="sc-parts">${_kvEscape(s.parts)}</div>
+      </div>
+      <div class="sc-metric">
+        <div class="sc-line"><b>${s.total} ${s.total === 1 ? 'device' : 'devices'}</b><span class="sc-note">${s.note}</span></div>
+        <div class="sc-bar"><i style="width:${s.pct}%"></i></div>
+      </div>
+      <div class="sc-sites"><b>${s.indsOn}/${s.inds}</b><span>industries reporting</span></div>
+      <span class="sc-go">${li('chevron-right')}</span>
+    </div>`).join('') : `
+    <div class="cc-empty">
+      <div class="cc-empty-ico">${li('search-x')}</div>
+      <div class="cc-empty-title">No clients match your filters</div>
+      <div class="cc-empty-sub">Try a different search or remove a filter to see more clients.</div>
+      <div class="cc-empty-actions"><button class="btn btn-secondary" onclick="document.getElementById('customerSearch').value='';clearClientFilters()">${li('x')} Clear filters</button></div>
+    </div>`;
+  box.innerHTML = `<div class="sc-head"><b>Client scorecard</b><span>select a client for its details</span></div><div class="sc-list">${body}</div>`;
+  if (window.lucide) window.lucide.createIcons();
+}
 function renderCustomersPage() {
   state.clientCountryFilter = state.clientCountryFilter || 'all';
   state.clientCityFilter    = state.clientCityFilter    || 'all';
@@ -7927,6 +8037,7 @@ function renderCustomersPage() {
 
   const tbody = document.getElementById('customerRows');
   if (!tbody) return;
+  renderClientScorecard(list);
   if (!list.length) {
     const _tags = [];
     if (q) _tags.push('\u201c' + _kvEscape(q) + '\u201d');
@@ -8310,6 +8421,12 @@ function viewCustomer(id) {
         <div class="cv-stat" style="--sc:#D97706;--sb:#FBF0E0"><div class="cv-stat-ico">${li('building-2')}</div><div><b>${k.industries}</b><span>Industries</span></div></div>
         <div class="cv-stat" style="--sc:#7C3AED;--sb:#F0EAFD"><div class="cv-stat-ico">${li('cpu')}</div><div><b>${k.devices}</b><span>Devices</span></div></div>
       </div>
+      ${(() => { const s = _scStats(c); return `<div class="cv-health sc-${s.tone}">
+        <div class="sc-line"><b>${s.total} ${s.total === 1 ? 'device' : 'devices'}</b><span class="sc-note">${s.note}</span></div>
+        <div class="sc-bar"><i style="width:${s.pct}%"></i></div>
+        <div class="sc-parts">${_kvEscape(s.parts)}</div>
+        <div class="cv-health-ind"><span>Industries reporting</span><b>${s.indsOn}/${s.inds}</b></div>
+      </div>`; })()}
       ${card('c1', 'network', 'Organization', row('network', 'Enterprise', v(c.enterprise || ent)) + row('align-left', 'Description', v(c.description)))}
       ${card('c3', 'contact', 'Contact',
         row('mail', 'Email', c.email ? `<a href="mailto:${_kvEscape(c.email)}">${_kvEscape(c.email)}</a>` : v('')) +
