@@ -3245,39 +3245,39 @@
   html body .panel.sc-mode > .tbl-wrap, html body .panel.sc-mode > .tbl-footer { display: none !important; }
   html body #clientScorecard:empty { display: none; }
   html body #clientScorecard { display: flex; flex-direction: column; min-height: 0; flex: 1; background: #fff; }
-  html body .sc-head { display: flex; align-items: baseline; gap: 12px; padding: 16px 24px; border-bottom: 1px solid #E6EBF2; }
-  html body .sc-head b { font-size: 16px; }
-  html body .sc-head span { font-size: 12.5px; color: #6B7280 !important; }
+  html body .sc-head { display: flex; align-items: baseline; gap: 10px; padding: 11px 20px; border-bottom: 1px solid #E6EBF2; }
+  html body .sc-head b { font-size: 13px; font-weight: 600; }
+  html body .sc-head span { font-size: 11px; color: #6B7280 !important; }
   html body .sc-list { overflow: auto; flex: 1; min-height: 0; }
-  html body .sc-row { display: grid; grid-template-columns: 14px 36px minmax(180px, 1.2fr) minmax(200px, 1fr) 130px 20px; align-items: center; column-gap: 16px; padding: 14px 24px; border-bottom: 1px solid #EDF0F5; cursor: pointer; --tone: #6B7280; }
+  html body .sc-row { display: grid; grid-template-columns: 10px 28px minmax(180px, 1.2fr) minmax(200px, 1fr) 130px 16px; align-items: center; column-gap: 14px; padding: 8px 20px; border-bottom: 1px solid #EDF0F5; cursor: pointer; --tone: #6B7280; }
   html body .sc-row:hover, html body .sc-row:focus-visible { background: #F7FAFF; }
   html body .sc-row.sc-ok { --tone: #16A34A; --tone-text: #15803D; }
   html body .sc-row.sc-warn { --tone: #F97316; --tone-text: #EA580C; }
-  html body .sc-dot { width: 14px; height: 14px; border-radius: 50%; background: var(--tone); }
-  html body .sc-name { font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
-  html body .sc-tag { font-size: 10.5px; font-weight: 600; padding: 1px 7px; border-radius: 999px; background: #F2F4F7; color: #6B7280 !important; }
-  html body .sc-parts { font-size: 12px; margin-top: 3px; color: #6B7280 !important; }
-  html body .sc-line { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px; }
-  html body .sc-line b { font-size: 18px; font-weight: 700; letter-spacing: -.2px; }
-  html body .sc-note { font-size: 12px; font-weight: 600; color: var(--tone-text, var(--tone)) !important; }
-  html body .sc-bar { height: 7px; border-radius: 4px; background: #E6E9EE; margin-top: 8px; overflow: hidden; }
+  html body .sc-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--tone); }
+  html body .sc-name { font-size: 12px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+  html body .sc-tag { font-size: 10px; font-weight: 600; padding: 1px 7px; border-radius: 999px; background: #F2F4F7; color: #6B7280 !important; }
+  html body .sc-parts { font-size: 10.5px; margin-top: 1px; color: #6B7280 !important; }
+  html body .sc-line { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+  html body .sc-line b { font-size: 12px; font-weight: 600; }
+  html body .sc-note { font-size: 11px; font-weight: 500; color: var(--tone-text, var(--tone)) !important; }
+  html body .sc-bar { height: 5px; border-radius: 4px; background: #E6E9EE; margin-top: 5px; overflow: hidden; }
   html body .sc-bar i { display: block; height: 100%; border-radius: 4px; background: var(--tone); }
-  html body .sc-sites b { display: block; font-size: 16px; }
-  html body .sc-sites span { font-size: 12px; color: #6B7280 !important; }
-  html body .sc-go svg { width: 18px; height: 18px; color: #6B7280 !important; stroke: #6B7280 !important; }
+  html body .sc-sites b { display: block; font-size: 12px; font-weight: 600; }
+  html body .sc-sites span { font-size: 10.5px; color: #6B7280 !important; }
+  html body .sc-go svg { width: 15px; height: 15px; color: #6B7280 !important; stroke: #6B7280 !important; }
   html body .sc-toggle { display: inline-flex; border: 1px solid var(--border-strong); border-radius: 8px; overflow: hidden; background: #fff; height: 31px; }
   html body .sc-toggle button { width: 34px; display: grid; place-items: center; background: #fff; }
   html body .sc-toggle button svg { width: 15px; height: 15px; }
   html body .sc-toggle button.on { background: #1F4E9E; }
   html body .sc-toggle button.on svg, html body .sc-toggle button.on svg * { color: #fff !important; stroke: #fff !important; }
-  @media (max-width: 900px) { html body .sc-row { grid-template-columns: 14px 36px 1fr 20px; row-gap: 10px; } html body .sc-metric, html body .sc-sites { grid-column: 3; } html body .sc-go { grid-column: 4; grid-row: 1; } }
+  @media (max-width: 900px) { html body .sc-row { grid-template-columns: 10px 28px 1fr 16px; row-gap: 10px; } html body .sc-metric, html body .sc-sites { grid-column: 3; } html body .sc-go { grid-column: 4; grid-row: 1; } }
 
   /* Client details: same device health as the scorecard list */
   html body #customerDrawer .cv-health { background: #fff; border: 1px solid #E6EBF2; padding: 16px 18px; margin-bottom: 14px; --tone: #6B7280; }
   html body #customerDrawer .cv-health.sc-ok { --tone: #16A34A; --tone-text: #15803D; }
   html body #customerDrawer .cv-health.sc-warn { --tone: #F97316; --tone-text: #EA580C; }
   html body #customerDrawer .cv-health .sc-parts { margin-top: 10px; }
-  html body #customerDrawer .cv-health-ind { display: flex; justify-content: space-between; margin-top: 12px; padding-top: 12px; border-top: 1px solid #EDF0F5; font-size: 13px; }
+  html body #customerDrawer .cv-health-ind { display: flex; justify-content: space-between; margin-top: 12px; padding-top: 12px; border-top: 1px solid #EDF0F5; font-size: 12px; }
 </style>
 <body>
 <script>try{ if (innerWidth > 768 && localStorage.getItem('axiot-sidebar-collapsed') === '1') document.body.classList.add('sidebar-collapsed'); }catch(e){}</script>
@@ -7971,7 +7971,7 @@ function renderClientScorecard(list) {
   const body = rows.length ? rows.map(({ c, s }) => `
     <div class="sc-row sc-${s.tone}" role="button" tabindex="0" onclick="viewCustomer('${c.id}')" onkeydown="if(event.key==='Enter')viewCustomer('${c.id}')">
       <span class="sc-dot"></span>
-      ${clientAvatar(c, 36)}
+      ${clientAvatar(c, 28)}
       <div class="sc-who">
         <div class="sc-name">${_kvEscape(c.title)}${c.active === false ? '<span class="sc-tag">Inactive</span>' : ''}</div>
         <div class="sc-parts">${_kvEscape(s.parts)}</div>
