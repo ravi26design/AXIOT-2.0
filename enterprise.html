@@ -3434,6 +3434,15 @@
 
   /* Edit user: email is read-only */
   html body #userDrawer #inviteEmail[readonly] { background:#F1F4F8 !important; color:#6B7280 !important; cursor:default; pointer-events:none; }
+
+  /* Invite / edit user: fields */
+  html body #userDrawer .ent-scope-field, html body #userDrawer .field:has(#inviteLocation), html body #userDrawer .cc-card:has(#inviteActive) { display:none !important; }
+  html body #userDrawer .inv-phone { display:flex; }
+  html body #userDrawer .inv-phone #inviteCode { width:92px; flex:none; background-color:#F1F4F8; border-top-right-radius:0; border-bottom-right-radius:0; border-right:0; }
+  html body #userDrawer .inv-phone #invitePhone { flex:1; min-width:0; border-top-left-radius:0; border-bottom-left-radius:0; }
+  html body #userDrawer .inv-err { display:none; }
+  html body #userDrawer .field.has-error .inv-err { display:block; margin-top:5px; font-size:11.5px; color:#DC2626 !important; }
+  html body #userDrawer .field.has-error .input, html body #userDrawer .field.has-error .select { border-color:#DC2626 !important; }
 </style>
 <body>
 <script>try{ if (innerWidth > 768 && localStorage.getItem('axiot-sidebar-collapsed') === '1') document.body.classList.add('sidebar-collapsed'); }catch(e){}</script>
@@ -4239,7 +4248,7 @@
         <div class="field"><label class="label">Last name <span class="req">*</span></label><input class="input" id="inviteLast" placeholder="Last name" /></div>
       </div>
       <div class="field"><label class="label">Work email <span class="req">*</span></label><input class="input" id="inviteEmail" type="email" placeholder="name@company.com" /><div class="hint">An invitation link will be sent to this address.</div></div>
-      <div class="field"><label class="label">Phone <span style="color:var(--text-subtle);font-weight:400">(optional)</span></label><input class="input" id="invitePhone" placeholder="+91 98000 00000" /></div>
+      <div class="field"><label class="label">Phone <span style="color:var(--text-subtle);font-weight:400">(optional)</span></label><div class="inv-phone"><select class="select" id="inviteCode" aria-label="Country code"><option>+91</option><option>+1</option><option>+44</option><option>+49</option><option>+81</option></select><input class="input" id="invitePhone" type="tel" inputmode="numeric" placeholder="Phone number" /></div><div class="hint">National number only (10 digits for +91), e.g. +91 9876543210</div></div>
     </div>
     <div class="cc-card">
       <div class="cc-title t2"><i data-lucide="network"></i>Assignment</div>
@@ -13062,9 +13071,9 @@ function openUserDrawer(idx) {
   // Scope roles/clients based on view mode
   const roleSel = document.getElementById('inviteRole');
   const rolesForScope = VIEW_CLIENT ? state.roles.filter(r => r.client === VIEW_CLIENT) : state.roles;
-  roleSel.innerHTML = rolesForScope.map(r => `<option value="${r.id}">${r.name}</option>`).join('');
+  roleSel.innerHTML = '<option value="">Select a role</option>' + rolesForScope.map(r => `<option value="${r.id}">${r.name}</option>`).join('');
   const clientSel = document.getElementById('inviteClient');
-  clientSel.innerHTML = CLIENTS.map(c => `<option value="${c}">${c}</option>`).join('');
+  clientSel.innerHTML = '<option value="">Select client…</option>' + CLIENTS.map(c => `<option value="${c}">${c}</option>`).join('');
   if (VIEW_CLIENT) {
     clientSel.value = VIEW_CLIENT;
     clientSel.disabled = true;
@@ -13076,13 +13085,20 @@ function openUserDrawer(idx) {
   state._editUserIdx = u ? idx : null;
   const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
   const parts = u ? u.name.split(' ') : [];
-  set('inviteFirst', parts[0]); set('inviteLast', parts.slice(1).join(' ')); set('inviteEmail', u && u.email); set('invitePhone', u && u.phone);
+  set('inviteFirst', parts[0]); set('inviteLast', parts.slice(1).join(' ')); set('inviteEmail', u && u.email); const phone = (u && u.phone || '').match(/^(\+\d+)?\s*(.*)$/);
+  const codeSel = document.getElementById('inviteCode');
+  if (phone[1] && ![...codeSel.options].some(o => o.value === phone[1])) codeSel.add(new Option(phone[1]));
+  codeSel.value = phone[1] || '+91';
+  set('invitePhone', phone[2].replace(/\s/g, ''));
+  document.querySelectorAll('#userDrawer .field.has-error').forEach(el => el.classList.remove('has-error'));
   const emailEl = document.getElementById('inviteEmail');
   emailEl.readOnly = !!u; emailEl.tabIndex = u ? -1 : 0; // email is the sign-in id, so it is fixed once invited
   if (u) {
     clientSel.value = u.client; refreshInviteLocations();
     set('inviteLocation', u.location);
-    const role = rolesForScope.find(r => r.name === u.role); if (role) roleSel.value = role.id;
+    let role = rolesForScope.find(r => r.name === u.role);
+    if (!role) { role = { id: u.role }; roleSel.add(new Option(u.role, u.role)); } // keep the role the user already has
+    roleSel.value = role.id;
   }
   document.getElementById('inviteActive').classList.toggle('on', !u || u.status !== 'inactive');
   document.getElementById('userDrawerTitle').textContent = u ? 'Edit user' : 'Invite new user';
@@ -13551,9 +13567,36 @@ function closeUserDrawer() {
   document.getElementById('userDrawer').classList.remove('open');
   document.getElementById('userDrawerBackdrop').classList.remove('open');
 }
+// Invite / edit user validation
+function _invError(id, msg) {
+  const el = document.getElementById(id);
+  const field = el && el.closest('.field');
+  if (!field) return;
+  let err = field.querySelector('.inv-err');
+  if (!err) { err = document.createElement('div'); err.className = 'inv-err'; field.appendChild(err); }
+  err.textContent = msg || '';
+  field.classList.toggle('has-error', !!msg);
+}
+document.addEventListener('input', e => { if (e.target.closest && e.target.closest('#userDrawer')) _invError(e.target.id, ''); });
+document.addEventListener('change', e => { if (e.target.closest && e.target.closest('#userDrawer')) _invError(e.target.id === 'inviteCode' ? 'invitePhone' : e.target.id, ''); });
+
 function submitInvite() {
+  const val = id => (document.getElementById(id).value || '').trim();
+  const editing = !(state._editUserIdx === null || state._editUserIdx === undefined);
+  const email = val('inviteEmail'), phone = val('invitePhone').replace(/[\s-]/g, '');
+  const errors = {
+    inviteFirst: val('inviteFirst') ? '' : 'First name is required.',
+    inviteLast: val('inviteLast') ? '' : 'Last name is required.',
+    inviteEmail: editing ? '' : !email ? 'Work email is required.' : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? '' : 'Enter a valid email address.',
+    invitePhone: !phone ? '' : val('inviteCode') === '+91' ? (/^\d{10}$/.test(phone) ? '' : 'Enter a 10-digit phone number.') : (/^\d{6,15}$/.test(phone) ? '' : 'Enter a valid phone number.'),
+    inviteClient: val('inviteClient') ? '' : 'Client is required.',
+    inviteRole: val('inviteRole') ? '' : 'Role is required.'
+  };
+  Object.keys(errors).forEach(id => _invError(id, errors[id]));
+  const first = Object.keys(errors).find(id => errors[id]);
+  if (first) { document.getElementById(first).focus(); return; }
   closeUserDrawer();
-  toast(state._editUserIdx === null || state._editUserIdx === undefined ? 'Invitation sent' : 'Changes saved', 'success');
+  toast(editing ? 'Changes saved' : 'Invitation sent', 'success');
 }
 
 function openNewRoleDrawer() {
