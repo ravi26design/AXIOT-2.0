@@ -7990,7 +7990,7 @@ function renderClientScorecard(list) {
       <div class="cc-empty-sub">Try a different search or remove a filter to see more clients.</div>
       <div class="cc-empty-actions"><button class="btn btn-secondary" onclick="document.getElementById('customerSearch').value='';clearClientFilters()">${li('x')} Clear filters</button></div>
     </div>`;
-  box.innerHTML = `<div class="sc-head"><b>Client scorecard</b><span>select a client for its details</span></div><div class="sc-list">${body}</div>`;
+  box.innerHTML = `<div class="sc-list">${body}</div>`;
   if (window.lucide) window.lucide.createIcons();
 }
 function renderCustomersPage() {
