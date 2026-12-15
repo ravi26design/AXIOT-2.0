@@ -3235,6 +3235,9 @@
   html body .tbl-wrap:has(#userRows) th:nth-child(1), html body .tbl-wrap:has(#userRows) th:nth-child(2) { background: #E1EAF8 !important; z-index: 4; }
   /* Users table: Actions stay fixed on the right while the table scrolls sideways */
   html body .tbl-wrap:has(#userRows) th:last-child, html body #userRows td:last-child { position: sticky; right: 0; z-index: 3; width: 150px; min-width: 150px; box-sizing: border-box; border-left: 1px solid #DDE4EF !important; }
+  html body .tbl-wrap:has(#userRows) th:last-child { text-align: left !important; }
+  html body #userRows td:last-child .row-actions { justify-content: flex-start !important; margin-left: -6px; }
+  html body .tbl-wrap:has(#userRows) th:last-child, html body #userRows td:last-child { width: 190px; min-width: 190px; }
   html body #userRows td:last-child { background: #fff; }
   html body #userRows tr:nth-child(even) td:last-child { background: #F7F9FC; }
   html body #userRows tr:hover td:last-child { background: #EEF3FC; }
