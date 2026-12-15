@@ -3512,7 +3512,10 @@
   /* Form fields: one soft focus ring (no thick outline on top of the border) */
   html body .select:focus, html body .select:focus-visible, html body .input:focus, html body .input:focus-visible, html body .textarea:focus, html body .textarea:focus-visible { outline: none !important; border-color: #1F4E9E !important; box-shadow: 0 0 0 3px rgba(31,78,158,.14) !important; border-radius: 8px; }
   /* Permission matrix: smaller checkboxes */
-  html body .matrix .check, html body .matrix input[type=checkbox] { width: 13px !important; height: 13px !important; }
+  html body .matrix input[type=checkbox] { -webkit-appearance: none; appearance: none; width: 15px !important; height: 15px !important; margin: 0; border: 1.5px solid #8A97AE; border-radius: 3px; background: #fff; cursor: pointer; vertical-align: middle; }
+  html body .matrix input[type=checkbox]:checked { background: #1F4E9E url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M2.5 6.4l2.4 2.4 4.6-5'/></svg>") center / 9px 9px no-repeat; border-color: #1F4E9E; }
+  html body .matrix input[type=checkbox]:indeterminate { background: #1F4E9E url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'><path d='M3 6h6'/></svg>") center / 9px 9px no-repeat; border-color: #1F4E9E; }
+  html body .matrix input[type=checkbox]:disabled { opacity: .5; cursor: not-allowed; }
 </style>
 <body>
 <script>try{ if (innerWidth > 768 && localStorage.getItem('axiot-sidebar-collapsed') === '1') document.body.classList.add('sidebar-collapsed'); }catch(e){}</script>
