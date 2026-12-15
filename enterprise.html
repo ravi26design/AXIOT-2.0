@@ -3250,6 +3250,7 @@
   html body .sc-head span { font-size: 11px; color: #6B7280 !important; }
   html body .sc-list { overflow: auto; flex: 1; min-height: 0; }
   html body .sc-row { display: grid; grid-template-columns: 10px 28px minmax(180px, 1.2fr) minmax(200px, 1fr) 130px 16px; align-items: center; column-gap: 14px; padding: 8px 20px; border-bottom: 1px solid #EDF0F5; cursor: pointer; --tone: #6B7280; }
+  @media (min-width: 1101px) { html body .sc-row { grid-template-columns: 10px 28px 300px minmax(220px, 440px) 150px 1fr 16px; } html body .sc-row .sc-go { grid-column: 7; } html body .scw .sc-row { grid-template-columns: 10px 28px minmax(180px, 1.2fr) minmax(200px, 1fr) 130px 16px; } html body .scw .sc-row .sc-go { grid-column: auto; } }
   html body .sc-row:hover, html body .sc-row:focus-visible { background: #F7FAFF; }
   html body .sc-row.sc-ok { --tone: #16A34A; --tone-text: #15803D; }
   html body .sc-row.sc-warn { --tone: #F97316; --tone-text: #EA580C; }
