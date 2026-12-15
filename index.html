@@ -3498,7 +3498,11 @@
   html body .rl-add:hover { background: #DBE7FD; }
   html body .rl-add svg { width: 15px; height: 15px; color: #1F4E9E !important; stroke: #1F4E9E !important; }
   /* Roles: panels run edge to edge (no top, left or right page spacing) */
-  html body #screen-roles .content { padding: 0 0 24px !important; }
+  html body #screen-roles .content { padding: 0 !important; }
+  @media (min-width: 1101px) {
+    html body #screen-roles .role-list { position: sticky; top: 0; height: calc(100vh - 47px); display: flex; flex-direction: column; border-bottom: 0 !important; }
+    html body #screen-roles .role-list-items { flex: 1 1 auto; min-height: 0; max-height: none !important; overflow-y: auto; }
+  }
   html body #screen-roles .two-col { gap: 0; }
   html body #screen-roles .role-list, html body #screen-roles .matrix { border-radius: 0 !important; }
 </style>
