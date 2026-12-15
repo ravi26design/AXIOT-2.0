@@ -3491,6 +3491,12 @@
   html body .role-item .ri-tag svg { width:11px; height:11px; stroke:var(--tag) !important; stroke-width:2.4; }
   html body .role-item .ri-tag.client { --tag:#1F4E9E; --tag-bg:#EDF3FD; --tag-line:#C9D9F4; color:#1F4E9E !important; }
   html body .role-item .ri-tag.industry { --tag:#B45309; --tag-bg:#FDF4E7; --tag-line:#F3D9B1; color:#B45309 !important; }
+  /* Roles: New role moves into the list header as a + next to the title */
+  html body #screen-roles .page-head { display: none; }
+  html body .rl-title { display: inline-flex; align-items: center; gap: 10px; }
+  html body .rl-add { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; padding: 0; border: 1px solid #C9D9F4; border-radius: 7px; background: #EDF3FD; cursor: pointer; }
+  html body .rl-add:hover { background: #DBE7FD; }
+  html body .rl-add svg { width: 15px; height: 15px; color: #1F4E9E !important; stroke: #1F4E9E !important; }
 </style>
 <body>
 <script>try{ if (innerWidth > 768 && localStorage.getItem('axiot-sidebar-collapsed') === '1') document.body.classList.add('sidebar-collapsed'); }catch(e){}</script>
@@ -3583,7 +3589,7 @@
         <div class="two-col">
           <div class="role-list">
             <div class="role-list-head">
-              <span>Roles</span>
+              <span class="rl-title">Roles<button type="button" class="rl-add" title="New role" aria-label="New role" onclick="openNewRoleDrawer()"><i data-lucide="plus"></i></button></span>
               <span class="count" id="roleCount">-</span>
             </div>
             <div class="role-list-items" id="roleList"></div>
