@@ -3508,7 +3508,9 @@
   html body #screen-roles .two-col { gap: 0; }
   html body #screen-roles .role-list, html body #screen-roles .matrix { border-radius: 0 !important; }
   /* Sidebar collapse button stays above page panels that touch the sidebar edge */
-  html body .app > .sidebar { position: relative; z-index: 20; }
+  html body .app > .sidebar { position: sticky; top: 0; align-self: start; height: 100vh; z-index: 20; }
+  /* Form fields: one soft focus ring (no thick outline on top of the border) */
+  html body .select:focus, html body .select:focus-visible, html body .input:focus, html body .input:focus-visible, html body .textarea:focus, html body .textarea:focus-visible { outline: none !important; border-color: #1F4E9E !important; box-shadow: 0 0 0 3px rgba(31,78,158,.14) !important; border-radius: 8px; }
 </style>
 <body>
 <script>try{ if (innerWidth > 768 && localStorage.getItem('axiot-sidebar-collapsed') === '1') document.body.classList.add('sidebar-collapsed'); }catch(e){}</script>
