@@ -3523,6 +3523,8 @@
   html body #deviceProfileRows .proto-chip { border: 1px solid; font-weight: 600; letter-spacing: .3px; }
   html body #deviceProfileRows .proto-mqtt { background: #F3EEFE !important; border-color: #D9CBFB !important; color: #6D28D9 !important; }
   html body #deviceProfileRows .proto-http { background: #E6F6F4 !important; border-color: #B5E3DD !important; color: #0F766E !important; }
+  /* Device profiles: green download icon (title becomes data-tip at runtime) */
+  html body #deviceProfileRows .icon-btn[onclick^="exportDeviceProfile"], html body #deviceProfileRows .icon-btn[onclick^="exportDeviceProfile"] svg, html body #deviceProfileRows .icon-btn[onclick^="exportDeviceProfile"] svg * { color: #15803D !important; stroke: #15803D !important; }
 </style>
 <body>
 <script>try{ if (innerWidth > 768 && localStorage.getItem('axiot-sidebar-collapsed') === '1') document.body.classList.add('sidebar-collapsed'); }catch(e){}</script>
