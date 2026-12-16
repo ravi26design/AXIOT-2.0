@@ -3484,6 +3484,17 @@
   html body #roleDrawer .cc-title.t2, html body #roleDrawer .cc-title.t2 * { color: #0D9488 !important; stroke: #0D9488; }
   html body #roleDrawer .cc-title.t4, html body #roleDrawer .cc-title.t4 * { color: #16A34A !important; stroke: #16A34A; }
   html body #roleDrawer .cc-title svg { width: 18px; height: 18px; }
+  /* Add / Edit industry drawer: same card style as the role drawer */
+  html body #industryDrawer .drawer-head { align-items: center; min-height: 64px; padding: 0 22px; }
+  html body #industryDrawer .drawer-body { background: #F3F5F9; padding: 14px 16px; display: flex; flex-direction: column; gap: 14px; }
+  html body #industryDrawer .cc-card { flex: none; background: #fff; border: 1px solid var(--border); border-radius: 0; padding: 14px 16px 2px; margin: 0; }
+  html body #industryDrawer .cc-title { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; margin-bottom: 14px; }
+  html body #industryDrawer .cc-title.t1, html body #industryDrawer .cc-title.t1 * { color: #1F4E9E !important; stroke: #1F4E9E; }
+  html body #industryDrawer .cc-title.t2, html body #industryDrawer .cc-title.t2 * { color: #0D9488 !important; stroke: #0D9488; }
+  html body #industryDrawer .cc-title.t4, html body #industryDrawer .cc-title.t4 * { color: #16A34A !important; stroke: #16A34A; }
+  html body #industryDrawer .cc-title svg { width: 18px; height: 18px; }
+  html body #industryDrawer .cc-title.t2, html body #industryDrawer .cc-title.t2 * { color: #0D9488 !important; }
+  html body #industryDrawer .cc-card { padding-bottom: 14px; }
 
   /* Roles list: accent line on the selected role */
   html body .role-item.active { box-shadow: inset 4px 0 0 #1F4E9E !important; }
@@ -4524,13 +4535,12 @@
   <div class="drawer-head">
     <div>
       <div class="drawer-title" id="industryDrawerTitle">Add industry</div>
-      <div class="drawer-sub">An industry represents a physical or business location for a client.</div>
     </div>
     <button class="icon-btn" title="Close" onclick="closeIndustryDrawer()"><i data-lucide="x"></i></button>
   </div>
   <div class="drawer-body">
-    <div class="form-section">
-      <div class="form-section-title">Details</div>
+    <div class="cc-card">
+      <div class="cc-title t1"><i data-lucide="map-pin"></i>Details</div>
       <div class="field">
         <label class="label">Industry name <span class="req">*</span></label>
         <input class="input" id="industryName" placeholder="e.g. Pune Plant - Line A" />
@@ -4564,8 +4574,8 @@
         <div class="hint">Vertical or sector this industry operates in.</div>
       </div>
     </div>
-    <div class="form-section">
-      <div class="form-section-title">Address</div>
+    <div class="cc-card">
+      <div class="cc-title t2"><i data-lucide="map"></i>Address</div>
       <div class="field">
         <label class="label">Address line</label>
         <input class="input" id="industryAddress" placeholder="Street, area" />
@@ -4575,8 +4585,8 @@
         <div class="field"><label class="label">Country</label><input class="input" id="industryCountry" placeholder="Country" /></div>
       </div>
     </div>
-    <div class="form-section">
-      <div class="form-section-title">Status</div>
+    <div class="cc-card">
+      <div class="cc-title t4"><i data-lucide="toggle-right"></i>Status</div>
       <div class="field">
         <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px">
           <div>
