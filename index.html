@@ -3519,6 +3519,10 @@
   /* Industries list: blue location icon */
   html body #industryRows .dev-ico { background: #EDF3FD !important; border-color: #C9D9F4 !important; }
   html body #industryRows .dev-ico, html body #industryRows .dev-ico svg, html body #industryRows .dev-ico svg * { color: #1F4E9E !important; stroke: #1F4E9E !important; }
+  /* Device profiles: colour-coded protocol chips */
+  html body #deviceProfileRows .proto-chip { border: 1px solid; font-weight: 600; letter-spacing: .3px; }
+  html body #deviceProfileRows .proto-mqtt { background: #F3EEFE !important; border-color: #D9CBFB !important; color: #6D28D9 !important; }
+  html body #deviceProfileRows .proto-http { background: #E6F6F4 !important; border-color: #B5E3DD !important; color: #0F766E !important; }
 </style>
 <body>
 <script>try{ if (innerWidth > 768 && localStorage.getItem('axiot-sidebar-collapsed') === '1') document.body.classList.add('sidebar-collapsed'); }catch(e){}</script>
@@ -8781,7 +8785,7 @@ function renderDeviceProfilesPage() {
       <td onclick="event.stopPropagation()"><input type="checkbox" /></td>
       <td>${_kvEscape(p.name)}</td>
       <td style="color:var(--text-muted)">${_kvEscape(p.client || '-')}</td>
-      <td><span class="chip chip-role">${protocolOf(p)}</span></td>
+      <td><span class="chip proto-chip proto-${protocolOf(p).toLowerCase()}">${protocolOf(p)}</span></td>
       <td style="color:var(--text-muted)">${p.createdTime}</td>
       <td onclick="event.stopPropagation()">
         <div class="row-actions">
