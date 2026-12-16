@@ -3536,6 +3536,65 @@
   html body #deviceProfileRows .proto-http { background: #E6F6F4 !important; border-color: #B5E3DD !important; color: #0F766E !important; }
   /* Device profiles: green download icon (title becomes data-tip at runtime) */
   html body #deviceProfileRows .icon-btn[onclick^="exportDeviceProfile"], html body #deviceProfileRows .icon-btn[onclick^="exportDeviceProfile"] svg, html body #deviceProfileRows .icon-btn[onclick^="exportDeviceProfile"] svg * { color: #15803D !important; stroke: #15803D !important; }
+  /* Device profile wizard: six steps, card style */
+  html body #pwDrawer { width: min(860px, 100vw) !important; max-width: 100vw !important; }
+  html body #pwDrawer .drawer-head { align-items: center; min-height: 64px; padding: 0 22px; }
+  html body #pwDrawer .drawer-body { background: #F3F5F9; padding: 0 0 16px; }
+  html body #pwDrawer #pwSteps { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; gap: 4px; margin: 0; padding: 0 16px; background: #fff; border-bottom: 1px solid var(--border); overflow-x: auto; }
+  html body #pwDrawer .pw-step { padding: 11px 4px 9px; border-bottom: 2px solid transparent; gap: 6px; }
+  html body #pwDrawer .pw-step.active { border-bottom-color: #1F4E9E; }
+  html body #pwDrawer .pw-step .pw-step-num { width: 22px; height: 22px; font-size: 11px; }
+  html body #pwDrawer .pw-step-label { font-size: 12.5px; }
+  html body #pwDrawer #pwBody { display: flex; flex-direction: column; gap: 14px; padding: 14px 16px 0; }
+  html body #pwDrawer .cc-card { background: #fff; border: 1px solid var(--border); border-radius: 0; padding: 14px 16px; margin: 0; }
+  html body #pwDrawer .cc-title { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; margin-bottom: 14px; }
+  html body #pwDrawer .cc-title svg { width: 18px; height: 18px; }
+  html body #pwDrawer .cc-title.t1, html body #pwDrawer .cc-title.t1 * { color: #1F4E9E !important; stroke: #1F4E9E; }
+  html body #pwDrawer .cc-title.t2, html body #pwDrawer .cc-title.t2 * { color: #0D9488 !important; }
+  html body #pwDrawer .cc-title.t3, html body #pwDrawer .cc-title.t3 * { color: #7C3AED !important; }
+  html body #pwDrawer .cc-title.t4, html body #pwDrawer .cc-title.t4 * { color: #16A34A !important; }
+  html body #pwDrawer .cc-card > .field:last-child, html body #pwDrawer .cc-card > .field-row:last-child .field { margin-bottom: 0; }
+  html body #pwDrawer .pw-cols3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  html body #pwDrawer .pw-drop { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 20px; border: 1.5px dashed #B8C0CC; border-radius: 8px; background: #F7F9FC; cursor: pointer; font-size: 13px; }
+  html body #pwDrawer .pw-drop.over { border-color: #1F4E9E; background: #E8EEF8; }
+  html body #pwDrawer .pw-drop svg { width: 24px; height: 24px; color: #1F4E9E !important; }
+  html body #pwDrawer .pw-drop img { width: 88px; height: 88px; object-fit: cover; border-radius: 8px; }
+  html body #pwDrawer .pw-blue { color: #1F4E9E !important; font-weight: 600; }
+  html body #pwDrawer .pw-link { border: none; background: none; cursor: pointer; font-size: 12.5px; font-weight: 600; }
+  html body #pwDrawer .pw-link.danger { color: #DC2626 !important; }
+  html body #pwDrawer .pw-toggle { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  html body #pwDrawer .pw-toggle .switch { flex: none; }
+  html body #pwDrawer .pw-toggle-title { font-size: 14px; font-weight: 500; }
+  html body #pwDrawer .pw-mono { font-family: 'SF Mono', Menlo, monospace; font-size: 12.5px; }
+  html body #pwDrawer .btn:disabled { opacity: .45; cursor: not-allowed; }
+  html body #pwDrawer .btn svg { width: 14px; height: 14px; }
+  html body #pwDrawer .btn-primary, html body #pwDrawer .btn-primary * { color: #fff !important; }
+  html body #pwDrawer .pw-note { margin: 0 0 12px; }
+  html body #pwDrawer .pw-note svg { width: 15px; height: 15px; flex: none; color: #B45309 !important; }
+  html body #pwDrawer .pw-maptable { overflow-x: auto; border-radius: 0; }
+  html body #pwDrawer .pw-maphead, html body #pwDrawer .pw-maprow { display: grid; grid-template-columns: 1.4fr 1.3fr 62px 70px 70px 80px 30px; gap: 8px; align-items: center; min-width: 620px; padding: 9px 12px; }
+  html body #pwDrawer .pw-maphead { background: #E1EAF8; font-size: 11.5px; font-weight: 700; letter-spacing: 0; }
+  html body #pwDrawer .pw-maphead span { color: #1F4E9E !important; }
+  html body #pwDrawer .pw-maprow .select { padding-left: 8px; padding-right: 22px; background-position: right 6px center; }
+  html body #pwDrawer .pw-prev { font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  html body #pwDrawer .pw-nomap { padding: 18px 12px; text-align: center; font-size: 13px; }
+  html body #pwDrawer .pw-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+  html body #pwDrawer .pw-actions .hint { margin: 0; }
+  html body #pwDrawer .pw-result { margin-top: 12px; border: 1px solid var(--border); }
+  html body #pwDrawer .pw-result div { display: flex; justify-content: space-between; padding: 8px 12px; font-size: 13px; border-bottom: 1px solid var(--border); }
+  html body #pwDrawer .pw-result div:last-child { border-bottom: 0; }
+  html body #pwDrawer .pw-empty { border: 1px dashed #B8C0CC; padding: 24px 16px; text-align: center; font-size: 13px; }
+  html body #pwDrawer .pw-empty-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  html body #pwDrawer .pw-calcrow { display: grid; grid-template-columns: 1.4fr 1fr 1fr 30px; gap: 8px; align-items: center; margin-bottom: 10px; }
+  html body #pwDrawer .pw-cmdrow { display: grid; grid-template-columns: 1fr 1.6fr 30px; gap: 8px; align-items: center; margin-bottom: 10px; }
+  html body #pwDrawer .cc-card .pw-review-row { padding: 9px 0; justify-content: flex-start; gap: 16px; }
+  html body #pwDrawer .cc-card .pw-review-row:last-child { padding-bottom: 0; }
+  html body #pwDrawer .cc-card .pw-review-l { flex: 0 0 180px; }
+  html body #pwDrawer .cc-card .pw-review-v { text-align: left; min-width: 0; overflow-wrap: anywhere; }
+  @media (max-width: 640px) { html body #pwDrawer .pw-cols3, html body #pwDrawer .pw-calcrow, html body #pwDrawer .pw-cmdrow { grid-template-columns: 1fr; } }
+  /* Sidebar collapse arrow: brighter blue */
+  html body .app .sidebar .sidebar-collapse, html body .app .sidebar .sidebar-collapse svg, html body .app .sidebar .sidebar-collapse svg * { color: #2563EB !important; stroke: #2563EB !important; }
+  html body .app .sidebar .sidebar-collapse svg { stroke-width: 2.5; }
 </style>
 <body>
 <script>try{ if (innerWidth > 768 && localStorage.getItem('axiot-sidebar-collapsed') === '1') document.body.classList.add('sidebar-collapsed'); }catch(e){}</script>
@@ -4656,7 +4715,6 @@
   <div class="drawer-head">
     <div>
       <div class="drawer-title" id="pwTitle">New device profile</div>
-      <div class="drawer-sub">A reusable template - set it up once, every device of this type connects instantly.</div>
     </div>
     <button class="icon-btn" title="Close" onclick="closeProfileWizard()"><i data-lucide="x"></i></button>
   </div>
@@ -9656,12 +9714,21 @@ function copyProfileId(id) {
 }
 
 /* ============================================================
-   Device profile wizard (4 steps)
+   Device profile wizard (6 steps)
    ============================================================ */
-const PW_STEPS = ['Basics', 'Protocol setup', 'Decode & calculate', 'Review'];
+const PW_STEPS = ['Basics', 'Protocol setup', 'Decode & calculate', 'Calculations', 'Commands', 'Review'];
 const PW_OPS = [
   { v: '*', t: '×' }, { v: '/', t: '÷' }, { v: '+', t: '+' }, { v: '-', t: '−' }
 ];
+const PW_QOS = [['0', '0 — At most once'], ['1', '1 — At least once'], ['2', '2 — Exactly once']];
+const PW_READING = {
+  received: ['When received', 'The time the platform receives the packet.'],
+  payload: ['From the payload', 'The time sent by the device inside the packet.']
+};
+const PW_PERIODS = ['Today', 'Yesterday', 'This month', 'Last month'];
+const PW_DEFAULT_SCRIPT = 'function decode(raw) {\n  return {\n    temperature: raw.t1 * 0.1,\n    pressure: raw.p1\n  };\n}';
+const PW_PAYLOAD_HINT = '{"deviceId":"DEV001","data":[{"PH":7.01,"FLOW":0.00}],"time":1779213621}';
+
 function _pwNormMap(m) {
   const c = { output: m.output || '', unit: m.unit || '', input: m.input || '' };
   if (m.val !== undefined) { c.op = m.op || '*'; c.val = m.val; }
@@ -9670,36 +9737,31 @@ function _pwNormMap(m) {
   if (isNaN(parseFloat(c.val))) c.val = 1;
   return c;
 }
-const PW_DEFAULT_SCRIPT = 'function decode(raw) {\n  return {\n    temperature: raw.t1 * 0.1,\n    pressure: raw.p1\n  };\n}';
-const PW_EXAMPLES = {
-  registersum: { payload: '{"r1":120,"r2":80}', mode: 'code', script: 'function decode(raw) {\n  return {\n    total: raw.r1 + raw.r2\n  };\n}' },
-  scale: { payload: '{"t1":923,"p1":85.3}', mode: 'visual' },
-  hex: { payload: '01A40B99', mode: 'code', script: 'function decode(raw) {\n  const b = raw.match(/.{2}/g).map(h => parseInt(h, 16));\n  return {\n    temperature: ((b[0] << 8) | b[1]) * 0.1,\n    pressure: ((b[2] << 8) | b[3]) * 0.1\n  };\n}' }
-};
+function _pwCopy(a) { return a ? JSON.parse(JSON.stringify(a)) : []; }
 
 function _pwNewDraft(p) {
-  const editing = !!p;
+  const e = !!p; const d = p || {};
   return {
-    step: 1, editing: editing, id: editing ? p.id : null,
-    name: editing ? (p.name || '') : '',
-    client: editing ? (p.client || CLIENTS[0]) : (VIEW_CLIENT || CLIENTS[0]),
-    enterprise: editing ? (p.enterprise || '') : '',
-    industry: editing ? (p.industry || '') : '',
-    description: editing ? (p.description || '') : '',
-    image: editing ? (p.image || null) : null,
-    imageName: editing ? (p.imageName || '') : '',
-    imageSize: editing ? (p.imageSize || '') : '',
-    protocol: editing ? protocolOf(p) : 'MQTT',
-    direction: editing ? (p.direction || 'push') : 'push',
-    qos: editing ? (p.qos || '1') : '1',
-    payloadFormat: editing ? (p.payloadFormat || 'JSON') : 'JSON',
-    decodeMode: editing ? (p.decodeMode || 'visual') : 'visual',
-    payload: editing ? (p.samplePayload || '{"t1":923,"p1":85.3}') : '{"t1":923,"p1":85.3}',
-    script: editing ? (p.decodeScript || PW_DEFAULT_SCRIPT) : PW_DEFAULT_SCRIPT,
-    maps: editing && p.decodeMaps ? p.decodeMaps.map(_pwNormMap) : [
-      { output: 'temperature', unit: '°C', input: 't1', op: '*', val: 0.1 },
-      { output: 'pressure', unit: 'bar', input: 'p1', op: '*', val: 1 }
-    ]
+    step: 1, editing: e, id: e ? d.id : null,
+    name: d.name || '',
+    client: e ? (d.client || '') : (VIEW_CLIENT || ''),
+    enterprise: d.enterprise || '',
+    industry: d.industry || '',
+    description: d.description || '',
+    image: d.image || null, imageName: d.imageName || '', imageSize: d.imageSize || '',
+    active: d.active !== false,
+    protocol: e ? protocolOf(d) : 'MQTT',
+    direction: d.direction || 'push',
+    qos: d.qos || '1',
+    payloadFormat: d.payloadFormat || 'JSON',
+    readingTime: d.readingTime || 'received',
+    decodeMode: d.decodeMode || 'visual',
+    payload: d.samplePayload || '',
+    script: d.decodeScript || PW_DEFAULT_SCRIPT,
+    maps: d.decodeMaps ? d.decodeMaps.map(_pwNormMap) : [],
+    calcs: _pwCopy(d.calculations),
+    twoWay: !!d.twoWay,
+    commands: _pwCopy(d.commands)
   };
 }
 
@@ -9721,10 +9783,11 @@ function pwGoto(s) { if (s < state._pw.step) { state._pw.step = s; renderProfile
 function pwNext() {
   const w = state._pw;
   if (w.step === 1) {
-    if (!w.name.trim()) { toast('Device profile name is required', 'danger'); return; }
+    if (!w.name.trim()) { toast('Profile name is required', 'danger'); return; }
     if (!w.client) { toast('Please select a client', 'danger'); return; }
   }
-  if (w.step < 4) { w.step++; renderProfileWizard(); }
+  if (w.step === 3 && !w.editing && !w.payload.trim()) { toast('Sample payload is required', 'danger'); return; }
+  if (w.step < PW_STEPS.length) { w.step++; renderProfileWizard(); }
 }
 
 const _PW_CHECK = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
@@ -9733,108 +9796,98 @@ function renderProfileWizard() {
   const w = state._pw;
   const body = document.getElementById('pwBody');
   if (!body) return;
-  document.getElementById('pwTitle').textContent = w.name ? w.name : 'New device profile';
+  document.getElementById('pwTitle').textContent = w.editing ? 'Edit device profile' : 'New device profile';
 
   document.getElementById('pwSteps').innerHTML = PW_STEPS.map((label, i) => {
     const n = i + 1;
     const st = n < w.step ? 'done' : (n === w.step ? 'active' : 'idle');
     const num = st === 'done' ? _PW_CHECK : String(n);
-    const line = i < PW_STEPS.length - 1 ? '<div class="pw-step-line"></div>' : '';
     const click = n < w.step ? `onclick="pwGoto(${n})"` : '';
-    return `<div class="pw-step ${st}" ${click}><span class="pw-step-num">${num}</span><span class="pw-step-label">${label}</span></div>${line}`;
+    return `<div class="pw-step ${st}" ${click}><span class="pw-step-num">${num}</span><span class="pw-step-label">${label}</span></div>`;
   }).join('');
 
-  body.innerHTML = [pwStep1, pwStep2, pwStep3, pwStep4][w.step - 1]();
+  const scroller = body.closest('.drawer-body');
+  const keep = scroller && w._shown === w.step ? scroller.scrollTop : 0;
+  body.innerHTML = [pwStep1, pwStep2, pwStep3, pwStep4, pwStep5, pwStep6][w.step - 1]();
+  if (scroller) scroller.scrollTop = keep;
+  w._shown = w.step;
 
+  const last = w.step === PW_STEPS.length;
   document.getElementById('pwFoot').innerHTML = `
-    <div style="display:flex;align-items:center;gap:14px">
-      ${w.step > 1 ? '<button class="btn btn-secondary" onclick="pwBack()">← Back</button>' : ''}
-    </div>
-    ${w.step < 4
-      ? '<button class="btn btn-primary" onclick="pwNext()">Continue →</button>'
-      : '<button class="btn btn-primary" onclick="pwSave()">✓ Save profile</button>'}`;
+    <div>${w.step > 1 ? '<button class="btn btn-secondary" onclick="pwBack()">Back</button>' : ''}</div>
+    <div style="display:flex;gap:10px">
+      <button class="btn btn-ghost" onclick="closeProfileWizard()">Cancel</button>
+      <button class="btn btn-primary" onclick="${last ? 'pwSave()' : 'pwNext()'}">${last ? (w.editing ? 'Save changes' : 'Create profile') : 'Next'}</button>
+    </div>`;
 
   if (w.step === 1 && IS_AXIOT_ADMIN) {
     fillEnterpriseSelects();
     const es = document.querySelector('#pwBody .ent-scope-select');
     if (es && w.enterprise) es.value = w.enterprise;
   }
-  if (w.step === 3) pwUpdateLive();
   if (window.lucide) window.lucide.createIcons();
+}
+
+function pwCard(tone, icon, title, inner) {
+  return `<div class="cc-card"><div class="cc-title ${tone}">${li(icon)}${title}</div>${inner}</div>`;
+}
+function pwToggleRow(title, hint, on, fn) {
+  return `<div class="pw-toggle"><div><div class="pw-toggle-title">${title}</div><div class="hint">${hint}</div></div>
+    <div class="switch ${on ? 'on' : ''}" role="switch" aria-checked="${on}" tabindex="0" onclick="${fn}"></div></div>`;
+}
+function pwEmpty(title, text, extra) {
+  return `<div class="pw-empty"><div class="pw-empty-title">${title}</div><div>${text}</div>${extra || ''}</div>`;
 }
 
 /* ---- Step 1: Basics ---- */
 function pwStep1() {
   const w = state._pw;
   const inds = state.industries.filter(i => i.client === w.client && i.active !== false);
-  if (!w.industry && inds.length) w.industry = inds[0].name;
-  const industryOpts = inds.length
-    ? inds.map(i => `<option ${w.industry === i.name ? 'selected' : ''}>${_kvEscape(i.name)}</option>`).join('')
-    : '<option value="" disabled>No industries - add one first</option>';
-  return `
-    <div>
-      <div style="font-weight:600;font-size:15px;margin-bottom:16px">What is this profile for?</div>
+  return pwCard('t1', 'file-text', 'Basic information', `
       <div class="field">
-        <label class="label">Device profile name <span class="req">*</span></label>
-        <input class="input" id="pwName" value="${_kvEscape(w.name)}" placeholder="e.g. Pressure & temperature sensor"
-          oninput="state._pw.name=this.value;document.getElementById('pwTitle').textContent=this.value||'New device profile'" />
+        <label class="label">Profile name <span class="req">*</span></label>
+        <input class="input" id="pwName" value="${_kvEscape(w.name)}" placeholder="e.g. Temperature Sensor v2" oninput="state._pw.name=this.value" />
       </div>
       ${IS_AXIOT_ADMIN ? `<div class="field"><label class="label">Enterprise <span class="req">*</span></label><select class="select ent-scope-select" onchange="state._pw.enterprise=this.value"></select></div>` : ''}
       ${VIEW_CLIENT ? '' : `<div class="field">
         <label class="label">Client <span class="req">*</span></label>
         <select class="select" id="pwClient" onchange="state._pw.client=this.value;state._pw.industry='';renderProfileWizard()">
+          <option value="">Select client...</option>
           ${CLIENTS.map(c => `<option ${w.client === c ? 'selected' : ''}>${_kvEscape(c)}</option>`).join('')}
         </select>
-        <div class="hint">Which client this profile belongs to.</div>
       </div>`}
       <div class="field">
-        <label class="label">Industry <span class="req">*</span></label>
-        <select class="select" onchange="state._pw.industry=this.value">${industryOpts}</select>
-        <div class="hint">Industry segment this profile serves.</div>
-      </div>
-      <div class="field">
-        <label class="label">Protocol <span class="req">*</span></label>
-        <select class="select" onchange="state._pw.protocol=this.value">
-          <option value="MQTT" ${w.protocol === 'MQTT' ? 'selected' : ''}>MQTT</option>
-          <option value="HTTP" ${w.protocol === 'HTTP' ? 'selected' : ''}>HTTP</option>
+        <label class="label">Industry</label>
+        <select class="select" id="pwIndustry" ${w.client ? '' : 'disabled'} onchange="state._pw.industry=this.value">
+          <option value="">Select industry (optional)...</option>
+          ${inds.map(i => `<option ${w.industry === i.name ? 'selected' : ''}>${_kvEscape(i.name)}</option>`).join('')}
         </select>
-        <div class="hint">Transport protocol devices use to connect.</div>
       </div>
       <div class="field">
         <label class="label">Description</label>
-        <textarea class="textarea" placeholder="What kind of device uses this template?" oninput="state._pw.description=this.value">${_kvEscape(w.description)}</textarea>
+        <textarea class="textarea" placeholder="What does this profile monitor?" oninput="state._pw.description=this.value">${_kvEscape(w.description)}</textarea>
       </div>
       <div class="field">
-        <label class="label">Device profile image</label>
-        <input type="file" id="pwImgInput" accept="image/png,image/jpeg,image/jpg,image/webp" style="display:none" onchange="pwImageSelect(event)" />
-        <div style="display:flex;gap:14px;align-items:flex-start">
-          <div id="pwImgFrame" style="width:120px;height:120px;border-radius:10px;flex-shrink:0;cursor:pointer;position:relative;overflow:hidden;border:2px dashed #B8C0CC;background:#F5F7FA;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px"
-            onclick="document.getElementById('pwImgInput').click()"
-            ondragover="event.preventDefault();event.stopPropagation();this.style.borderColor='#1F4E9E';this.style.background='#E8EEF8'"
-            ondragleave="this.style.borderColor='#B8C0CC';this.style.background='#F5F7FA'"
-            ondrop="pwImageDrop(event)">
-            ${w.image
-              ? `<img src="${w.image}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" />`
-              : `<div style="display:flex;flex-direction:column;align-items:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1F4E9E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><div style="font-size:11px;font-weight:500;color:#0B1220;margin-top:6px">Click or drag</div></div>`}
-          </div>
-          <div style="flex:1;min-width:0;padding-top:4px">
-            <div style="font-size:13px;font-weight:500;color:var(--text)">Square preview (1:1)</div>
-            <div class="hint" style="margin-top:4px">Optional. PNG · JPG · WEBP, up to 5 MB.</div>
-            ${w.image ? `<div style="margin-top:10px;font-size:12px"><div style="font-weight:500;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${_kvEscape(w.imageName)}</div><div style="color:var(--text-muted);margin-top:2px">${_kvEscape(w.imageSize)}</div><div style="margin-top:8px;display:flex;gap:14px"><button type="button" style="font-size:12px;font-weight:500;color:var(--primary);background:none;border:none;padding:0;cursor:pointer" onclick="document.getElementById('pwImgInput').click()">Replace</button><button type="button" style="font-size:12px;font-weight:500;color:var(--danger);background:none;border:none;padding:0;cursor:pointer" onclick="pwRemoveImage()">Remove</button></div></div>` : ''}
-          </div>
+        <label class="label">Profile image</label>
+        <input type="file" id="pwImgInput" accept="image/png,image/jpeg,image/svg+xml,image/webp" style="display:none" onchange="pwImageSelect(event)" />
+        <div class="pw-drop" id="pwImgFrame" onclick="document.getElementById('pwImgInput').click()"
+          ondragover="event.preventDefault();this.classList.add('over')" ondragleave="this.classList.remove('over')" ondrop="pwImageDrop(event)">
+          ${w.image
+            ? `<img src="${w.image}" alt="" /><div>${_kvEscape(w.imageName)} ${w.imageSize ? '· ' + _kvEscape(w.imageSize) : ''}</div><button type="button" class="pw-link danger" onclick="event.stopPropagation();pwRemoveImage()">Remove</button>`
+            : `${li('cloud-upload')}<div><span class="pw-blue">Click to upload</span> or drag and drop</div><div class="hint">PNG, JPG, SVG or WEBP — up to 2 MB</div>`}
         </div>
-      </div>
-    </div>`;
+      </div>`)
+    + pwCard('t4', 'toggle-right', 'Status', pwToggleRow('Active', 'Inactive profiles cannot be used for new devices.', w.active, 'state._pw.active=!state._pw.active;renderProfileWizard()'));
 }
 function pwImageSelect(e) { const f = e.target.files && e.target.files[0]; if (f) pwReadImage(f); }
 function pwImageDrop(e) {
   e.preventDefault(); e.stopPropagation();
-  const fr = document.getElementById('pwImgFrame'); if (fr) { fr.style.borderColor = '#B8C0CC'; fr.style.background = '#F5F7FA'; }
+  const fr = document.getElementById('pwImgFrame'); if (fr) fr.classList.remove('over');
   const f = e.dataTransfer.files && e.dataTransfer.files[0]; if (f) pwReadImage(f);
 }
 function pwReadImage(file) {
   if (!file.type.startsWith('image/')) { toast('Please choose an image file', 'danger'); return; }
-  if (file.size > 5 * 1024 * 1024) { toast('Image must be under 5 MB', 'danger'); return; }
+  if (file.size > 2 * 1024 * 1024) { toast('Image must be under 2 MB', 'danger'); return; }
   const r = new FileReader();
   r.onload = ev => { state._pw.image = ev.target.result; state._pw.imageName = file.name; state._pw.imageSize = _formatBytes(file.size); renderProfileWizard(); };
   r.readAsDataURL(file);
@@ -9849,35 +9902,34 @@ function pwEnsureCreds() {
   else { if (!w.accessToken) w.accessToken = genAccessToken(); }
 }
 function pwBrokerFor(proto) { return proto === 'MQTT' ? 'mqtt.axiot.io:8883' : 'http.axiot.io/api/v1'; }
+function pwSetProtocol(v) { state._pw.protocol = v; state._pw.qos = v === 'MQTT' ? '1' : 'POST'; renderProfileWizard(); }
 function pwStep2() {
   const w = state._pw;
-  if (w.qos === undefined) w.qos = '1';
-  if (!w.payloadFormat) w.payloadFormat = 'JSON';
-  pwEnsureCreds();
   const isMqtt = w.protocol === 'MQTT';
-  const broker = pwBrokerFor(w.protocol);
-  const tok = '<span style="color:var(--primary);font-weight:600">{deviceId}</span>';
-  const dataTopic = isMqtt ? `devices/${tok}/telemetry` : `/api/v1/${tok}/telemetry`;
-  const firstCol = isMqtt
-    ? `<div class="field"><label class="label">QoS</label><select class="select" onchange="state._pw.qos=this.value">${['0', '1', '2'].map(q => `<option ${w.qos === q ? 'selected' : ''}>${q}</option>`).join('')}</select></div>`
-    : `<div class="field"><label class="label">Method</label><select class="select" onchange="state._pw.qos=this.value">${['POST', 'PUT'].map(q => `<option ${w.qos === q ? 'selected' : ''}>${q}</option>`).join('')}</select></div>`;
-  return `
-    <div style="display:flex;align-items:center;gap:10px;margin-bottom:18px">
-      <div style="font-weight:600;font-size:15px">${_kvEscape(w.protocol)} setup</div>
-      <span style="display:inline-flex;align-items:center;font-size:10px;font-weight:700;letter-spacing:.5px;color:var(--primary);background:var(--primary-soft);border-radius:4px;padding:2px 7px;text-transform:uppercase">${_kvEscape(w.direction)}</span>
-    </div>
-    <div class="field-row" style="grid-template-columns:1fr 1fr 1fr">
-      ${firstCol}
-      <div class="field"><label class="label">Payload format</label>
-        <select class="select" onchange="state._pw.payloadFormat=this.value">
-          ${['JSON', 'Hex string', 'Binary'].map(f => `<option ${w.payloadFormat === f ? 'selected' : ''}>${_kvEscape(f)}</option>`).join('')}
-        </select></div>
-      <div class="field"><label class="label">${isMqtt ? 'Broker' : 'Endpoint'}</label>
-        <input class="input" value="${_kvEscape(broker)}" readonly style="background:var(--bg);font-family:'SF Mono',Menlo,monospace;font-size:13px" /></div>
-    </div>
-    <div class="field"><label class="label">${isMqtt ? 'Data topic' : 'Data endpoint'}</label>
-      <div class="pw-topic">${dataTopic}</div></div>
-    <div class="pw-note" style="background:var(--primary-soft);border-color:rgba(31,78,158,.18);color:var(--primary)">${li('info')} <span><b>{deviceId}</b> fills in per device automatically - topics and credentials are generated dynamically.</span></div>`;
+  const opts = isMqtt ? PW_QOS : [['POST', 'POST'], ['PUT', 'PUT']];
+  return pwCard('t2', 'radio-tower', 'Connection protocol', `
+      <div class="field">
+        <label class="label">Protocol <span class="req">*</span></label>
+        <select class="select" id="pwProtocol" onchange="pwSetProtocol(this.value)">
+          ${['MQTT', 'HTTP'].map(p => `<option ${w.protocol === p ? 'selected' : ''}>${p}</option>`).join('')}
+        </select>
+      </div>
+      <div class="field-row pw-cols3">
+        <div class="field"><label class="label">${isMqtt ? 'QoS' : 'Method'}</label>
+          <select class="select" onchange="state._pw.qos=this.value">${opts.map(o => `<option value="${o[0]}" ${w.qos === o[0] ? 'selected' : ''}>${o[1]}</option>`).join('')}</select></div>
+        <div class="field"><label class="label">Payload format</label>
+          <select class="select" onchange="state._pw.payloadFormat=this.value">${['JSON', 'Hex string', 'Binary'].map(f => `<option ${w.payloadFormat === f ? 'selected' : ''}>${f}</option>`).join('')}</select></div>
+        <div class="field"><label class="label">${isMqtt ? 'Broker' : 'Endpoint'}</label>
+          <input class="input" value="${_kvEscape(pwBrokerFor(w.protocol))}" readonly style="background:#F3F5F9" /></div>
+      </div>`)
+    + pwCard('t3', 'clock', 'Reading time', `
+      <div class="field" style="max-width:280px">
+        <label class="label">Time of each reading</label>
+        <select class="select" onchange="state._pw.readingTime=this.value;renderProfileWizard()">
+          ${Object.keys(PW_READING).map(k => `<option value="${k}" ${w.readingTime === k ? 'selected' : ''}>${PW_READING[k][0]}</option>`).join('')}
+        </select>
+        <div class="hint">${PW_READING[w.readingTime][1]}</div>
+      </div>`);
 }
 
 /* ---- Step 3: Decode & calculate ---- */
@@ -9886,15 +9938,20 @@ function pwParsePayload() {
   if (!t) return null;
   try { return JSON.parse(t); } catch (e) { return t; }
 }
-function pwPayloadKeys() {
+/* nested objects and arrays become dotted keys, e.g. data.0.PH */
+function pwFlatten(v, prefix, out) {
+  if (v && typeof v === 'object') { Object.keys(v).forEach(k => pwFlatten(v[k], prefix ? prefix + '.' + k : k, out)); }
+  else if (prefix) out[prefix] = v;
+  return out;
+}
+function pwFlat() {
   const r = pwParsePayload();
-  if (r && typeof r === 'object' && !Array.isArray(r)) return Object.keys(r);
-  return [];
+  return (r && typeof r === 'object') ? pwFlatten(r, '', {}) : {};
 }
 function pwApplyOp(v, op, val) {
   if (v === undefined || v === null) return v;
   const n = parseFloat(v);
-  if (isNaN(n)) return NaN;
+  if (isNaN(n)) return v;
   const num = parseFloat(val);
   if (isNaN(num)) return n;
   switch (op) {
@@ -9905,178 +9962,191 @@ function pwApplyOp(v, op, val) {
   }
 }
 function pwFmt(v) {
-  if (v === undefined) return 'undefined';
+  if (v === undefined) return '—';
   if (v === null) return 'null';
   if (typeof v === 'number') { if (isNaN(v)) return 'NaN'; return String(+v.toFixed(6)); }
   return String(v);
 }
-function pwUnitFor(k) { const m = state._pw.maps.find(x => x.output === k); return m ? m.unit : ''; }
+function pwMapValue(m) { return pwApplyOp(pwFlat()[m.input], m.op, m.val); }
 function pwCompute() {
   const w = state._pw;
   const raw = pwParsePayload();
   if (raw === null) return { ok: false, error: 'Sample payload is empty' };
-  const out = [];
   if (w.decodeMode === 'code') {
     try {
       const decode = new Function(w.script + '\nreturn decode;')();
       const r = decode(raw);
-      if (r && typeof r === 'object') { for (const k in r) out.push({ name: k, value: r[k], unit: pwUnitFor(k) }); }
+      const out = [];
+      if (r && typeof r === 'object') { for (const k in r) out.push({ name: k, value: r[k], unit: '' }); }
       return { ok: true, out: out };
     } catch (e) { return { ok: false, error: e.message }; }
   }
-  for (const m of w.maps) {
-    let v = (raw && typeof raw === 'object') ? raw[m.input] : undefined;
-    v = pwApplyOp(v, m.op, m.val);
-    out.push({ name: m.output, value: v, unit: m.unit });
-  }
-  return { ok: true, out: out };
+  return { ok: true, out: w.maps.map(m => ({ name: m.output, value: pwMapValue(m), unit: m.unit })) };
 }
-function pwUpdateLive() {
-  const el = document.getElementById('pwLive');
-  if (!el) return;
+function pwNumberOutputs() {
   const res = pwCompute();
-  if (!res.ok) {
-    el.innerHTML = `<div class="pw-live err"><div class="pw-live-head">${li('circle-x')} Decode failed</div><div style="font-size:13px;margin-top:8px;color:var(--text)">${_kvEscape(res.error || 'Could not decode')}</div></div>`;
-  } else {
-    const rows = res.out.map(o => {
-      const showUnit = o.value !== undefined && o.unit;
-      return `<div class="pw-live-row"><span>${_kvEscape(o.name)}</span><span>${_kvEscape(pwFmt(o.value))}${showUnit ? ' ' + _kvEscape(o.unit) : ''}</span></div>`;
-    }).join('');
-    el.innerHTML = `<div class="pw-live"><div class="pw-live-head">${li('circle-check-big')} Decoded OK</div>${rows}</div>`;
-  }
-  if (window.lucide) window.lucide.createIcons();
+  return res.ok ? res.out.filter(o => o.name && typeof o.value === 'number' && !isNaN(o.value)).map(o => o.name) : [];
 }
-function pwSyncMapsToPayload() {
+/* Calculate: parse the payload and fill the mapper with its fields */
+function pwCalculate() {
   const w = state._pw;
-  const keys = pwPayloadKeys();
-  if (!keys.length) return; // payload isn't a JSON object (e.g. hex) - leave the table untouched
-  const byInput = {};
-  w.maps.forEach(m => { byInput[m.input] = m; });
-  w.maps = keys.map(k => byInput[k] || { output: k, unit: '', input: k, op: '*', val: 1 });
-}
-function pwRunTest() {
-  if (state._pw.decodeMode === 'visual') {
-    pwSyncMapsToPayload();
-    renderProfileWizard(); // re-render so rows are added/removed to match the payload
-  } else {
-    pwUpdateLive();
-  }
-  toast('Sample decoded', 'success');
-}
-function pwLoadExample(key) {
-  const w = state._pw; const ex = PW_EXAMPLES[key]; if (!ex) return;
-  w.payload = ex.payload; w.decodeMode = ex.mode;
-  if (ex.script) w.script = ex.script;
-  if (key === 'scale') w.maps = [{ output: 'temperature', unit: '°C', input: 't1', op: '*0.1' }, { output: 'pressure', unit: 'bar', input: 'p1', op: '*1' }];
+  const keys = Object.keys(pwFlat());
+  if (!keys.length) { toast(w.payload.trim() ? 'Payload is not a JSON object. Use the code editor.' : 'Paste a sample payload first', 'danger'); return; }
+  const by = {};
+  w.maps.forEach(m => { by[m.input] = m; });
+  w.maps = keys.map(k => by[k] || { output: k.split('.').pop(), unit: '', input: k, op: '*', val: 1 });
   renderProfileWizard();
+  toast(`${keys.length} field${keys.length === 1 ? '' : 's'} added to the mapper`, 'success');
 }
-function pwAddMap() { const keys = pwPayloadKeys(); state._pw.maps.push({ output: '', unit: '', input: keys[0] || '', op: '*', val: 1 }); renderProfileWizard(); }
+function pwTestDecode() {
+  if (!state._pw.payload.trim()) return;
+  state._pw.tested = true;
+  const res = pwCompute();
+  renderProfileWizard();
+  toast(res.ok ? 'Sample decoded' : 'Decode failed: ' + res.error, res.ok ? 'success' : 'danger');
+}
+function pwPayloadInput(el) {
+  state._pw.payload = el.value;
+  const has = !!el.value.trim();
+  const b = document.getElementById('pwTestBtn'); if (b) b.disabled = !has;
+  const h = document.getElementById('pwTestHint'); if (h) h.hidden = has;
+  pwRefreshPreview();
+}
+function pwRefreshPreview() {
+  state._pw.maps.forEach((m, i) => { const c = document.getElementById('pwPrev' + i); if (c) c.textContent = pwFmt(pwMapValue(m)); });
+}
+function pwAddMap() { state._pw.maps.push({ output: '', unit: '', input: '', op: '*', val: 1 }); renderProfileWizard(); }
 function pwDelMap(i) { state._pw.maps.splice(i, 1); renderProfileWizard(); }
-function pwMapTable() {
+function pwMapper() {
   const w = state._pw;
-  const keys = pwPayloadKeys();
+  const has = !!w.payload.trim();
   const rows = w.maps.map((m, i) => `
     <div class="pw-maprow">
-      <input class="input" value="${_kvEscape(m.output)}" placeholder="output" oninput="state._pw.maps[${i}].output=this.value;pwUpdateLive()" />
-      <input class="input" value="${_kvEscape(m.unit)}" placeholder="unit" oninput="state._pw.maps[${i}].unit=this.value;pwUpdateLive()" />
-      <div style="display:flex;gap:8px">
-        <select class="select" onchange="state._pw.maps[${i}].input=this.value;pwUpdateLive()">
-          ${keys.map(k => `<option ${m.input === k ? 'selected' : ''}>${_kvEscape(k)}</option>`).join('')}
-          ${keys.includes(m.input) ? '' : `<option selected>${_kvEscape(m.input)}</option>`}
-        </select>
-        <select class="select" style="flex:0 0 58px" onchange="state._pw.maps[${i}].op=this.value;pwUpdateLive()">
-          ${PW_OPS.map(o => `<option value="${o.v}" ${m.op === o.v ? 'selected' : ''}>${o.t}</option>`).join('')}
-        </select>
-        <input class="input" style="flex:0 0 80px" value="${_kvEscape(String(m.val))}" inputmode="decimal" placeholder="value" oninput="this.value=this.value.replace(/[^0-9.-]/g,'');state._pw.maps[${i}].val=this.value;pwUpdateLive()" />
-      </div>
+      <input class="input" value="${_kvEscape(m.input)}" placeholder="e.g. temp" aria-label="Input field" oninput="state._pw.maps[${i}].input=this.value;pwRefreshPreview()" />
+      <input class="input" value="${_kvEscape(m.output)}" placeholder="output" aria-label="Output name" oninput="state._pw.maps[${i}].output=this.value" />
+      <select class="select" aria-label="Op" onchange="state._pw.maps[${i}].op=this.value;pwRefreshPreview()">${PW_OPS.map(o => `<option value="${o.v}" ${m.op === o.v ? 'selected' : ''}>${o.t}</option>`).join('')}</select>
+      <input class="input" value="${_kvEscape(String(m.val))}" inputmode="decimal" aria-label="Scalar" oninput="this.value=this.value.replace(/[^0-9.-]/g,'');state._pw.maps[${i}].val=this.value;pwRefreshPreview()" />
+      <input class="input" value="${_kvEscape(m.unit)}" placeholder="unit" aria-label="Unit" oninput="state._pw.maps[${i}].unit=this.value" />
+      <span class="pw-prev" id="pwPrev${i}">${_kvEscape(pwFmt(pwMapValue(m)))}</span>
       <button class="icon-btn" title="Remove" onclick="pwDelMap(${i})" style="color:var(--danger)">${li('trash-2')}</button>
     </div>`).join('');
   return `
+    <div class="pw-note">${li('lightbulb')}<span><b>No calculation?</b> Set Op to × and Scalar to 1. For complex multi-field expressions switch to <b>Code editor</b>.</span></div>
     <div class="pw-maptable">
-      <div class="pw-maphead"><span>OUTPUT</span><span>UNIT</span><span>DEFINITION</span><span></span></div>
-      ${rows}
-    </div>
-    <div style="display:flex;gap:10px;margin-top:14px">
-      <button class="btn btn-secondary btn-sm" onclick="pwAddMap()">+ Direct field</button>
+      <div class="pw-maphead"><span>Input field</span><span>Output name</span><span>Op</span><span>Scalar</span><span>Unit</span><span>Preview</span><span></span></div>
+      ${rows || '<div class="pw-nomap">No mappings yet. Add a row and type the JSON key from your payload (e.g. <code>temp</code>).</div>'}
     </div>`;
 }
 function pwStep3() {
   const w = state._pw;
-  const seg = `<div class="pw-seg"><button class="${w.decodeMode === 'visual' ? 'active' : ''}" onclick="state._pw.decodeMode='visual';renderProfileWizard()">Visual</button><button class="${w.decodeMode === 'code' ? 'active' : ''}" onclick="state._pw.decodeMode='code';renderProfileWizard()">Write code</button></div>`;
-  const examples = `<div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap"><span style="font-size:11px;font-weight:600;letter-spacing:.4px;color:var(--text-subtle)">LOAD EXAMPLE:</span>
-      <button class="pw-chip" onclick="pwLoadExample('registersum')">Register sum</button>
-      <button class="pw-chip" onclick="pwLoadExample('scale')">Scale a value</button>
-      <button class="pw-chip" onclick="pwLoadExample('hex')">Decode hex</button></div>`;
-  const payloadRow = `
-      <div class="field"><label class="label">Sample payload</label>
-        <div class="hint" style="margin-bottom:8px;display:flex;align-items:center;gap:6px">${li('clipboard')} Paste a real payload - the connection screen's decode-fail state hands you this.</div>
-        <div style="display:flex">
-          <input class="input" id="pwPayload" value="${_kvEscape(w.payload)}" style="border-top-right-radius:0;border-bottom-right-radius:0" oninput="state._pw.payload=this.value" />
-          <button class="btn btn-primary" style="border-top-left-radius:0;border-bottom-left-radius:0;white-space:nowrap" onclick="pwRunTest()">▶ Run test</button>
-        </div></div>`;
-  const editor = w.decodeMode === 'code'
-    ? `<div class="field"><label class="label">Decode function (JavaScript)</label>
-        <textarea class="pw-codearea" id="pwScript" spellcheck="false" oninput="state._pw.script=this.value;pwUpdateLive()">${_kvEscape(w.script)}</textarea>
-        <div class="pw-hintbox">${li('shield')} Runs in a V8 sandbox (PyMiniRacer). Use for hex/binary or conditional logic.</div></div>`
-    : pwMapTable();
-  return `
-    <div class="pw-grid">
-      <div>
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
-          <div style="font-weight:600;font-size:15px">Turn raw data into readable values</div>
-          ${seg}
-        </div>
-        ${examples}
-        ${payloadRow}
-        ${editor}
-      </div>
-      <div>
-        <div style="font-size:12px;font-weight:600;color:var(--text-muted);margin-bottom:8px">Live result</div>
-        <div id="pwLive"></div>
-      </div>
+  const code = w.decodeMode === 'code';
+  const has = !!w.payload.trim();
+  const res = code && w.tested ? pwCompute() : null;
+  const actions = `
+    <div class="pw-actions">
+      ${code ? '' : '<button class="btn btn-secondary btn-sm" onclick="pwAddMap()">+ Add row</button>'}
+      <button class="btn btn-secondary btn-sm" id="pwTestBtn" ${has ? '' : 'disabled'} onclick="pwTestDecode()">${li('play')} Test decode</button>
+      <span class="hint" id="pwTestHint" ${has ? 'hidden' : ''}>Add a sample payload above to enable testing.</span>
     </div>`;
+  return pwCard('t1', 'braces', 'Sample payload', `
+      <div class="field">
+        <label class="label">Sample payload <span class="req">*</span></label>
+        <textarea class="textarea pw-mono" id="pwPayload" rows="6" spellcheck="false" placeholder='e.g. ${PW_PAYLOAD_HINT}' oninput="pwPayloadInput(this)">${_kvEscape(w.payload)}</textarea>
+        <div class="hint">Paste a real payload from your device — nested objects and arrays are flattened automatically (e.g. <code>data.0.PH</code>).</div>
+      </div>
+      <div class="field">
+        <button class="btn btn-primary" onclick="pwCalculate()">${li('calculator')} Calculate</button>
+        <div class="hint">Parses the payload and fills the mapper below with its fields.</div>
+      </div>`)
+    + pwCard('t2', 'shuffle', 'Decode mode', `
+      <div class="pw-seg" style="margin-bottom:14px">
+        <button class="${code ? '' : 'active'}" onclick="state._pw.decodeMode='visual';renderProfileWizard()">Visual mapper</button>
+        <button class="${code ? 'active' : ''}" onclick="state._pw.decodeMode='code';renderProfileWizard()">Code editor</button>
+      </div>
+      ${code ? `<div class="field"><label class="label">Decode function (JavaScript)</label>
+          <textarea class="pw-codearea" id="pwScript" spellcheck="false" oninput="state._pw.script=this.value">${_kvEscape(w.script)}</textarea></div>` : pwMapper()}
+      ${actions}
+      ${res ? `<div class="pw-result">${res.ok ? res.out.map(o => `<div><span>${_kvEscape(o.name)}</span><b>${_kvEscape(pwFmt(o.value))}</b></div>`).join('') : `<div><span>Decode failed: ${_kvEscape(res.error)}</span></div>`}</div>` : ''}`);
 }
 
-/* ---- Step 4: Review ---- */
-function pwReviewRow(l, v) { return `<div class="pw-review-row"><span class="pw-review-l">${l}</span><span class="pw-review-v">${v}</span></div>`; }
+/* ---- Step 4: Calculations ---- */
+function pwAddCalc() { state._pw.calcs.push({ name: '', source: pwNumberOutputs()[0] || '', period: 'Yesterday' }); renderProfileWizard(); }
+function pwDelCalc(i) { state._pw.calcs.splice(i, 1); renderProfileWizard(); }
 function pwStep4() {
   const w = state._pw;
-  const res = pwCompute();
-  const outputs = (w.decodeMode === 'code' && res.ok) ? res.out.map(o => o.name) : w.maps.map(m => m.output).filter(Boolean);
-  const decodeMethod = w.decodeMode === 'code' ? 'Custom code (V8)' : 'Visual mapping';
-  const sampleLine = res.ok
-    ? res.out.map(o => `${_kvEscape(o.name)}: ${_kvEscape(pwFmt(o.value))}${(o.value !== undefined && o.unit) ? ' ' + _kvEscape(o.unit) : ''}`).join('  ·  ')
-    : _kvEscape(res.error || 'Decode failed');
-  const availableTo = w.client ? (_kvEscape(w.client) + ' only') : 'All clients';
-  return `
-    <div class="pw-grid">
-      <div>
-        <div style="font-weight:600;font-size:15px;margin-bottom:16px">Review & save</div>
-        <div class="pw-review">
-          ${pwReviewRow('Profile name', _kvEscape(w.name || '-'))}
-          ${pwReviewRow('Industry', _kvEscape(w.industry || '-'))}
-          ${pwReviewRow('Protocol', _kvEscape(w.protocol) + ' · ' + _kvEscape(w.direction) + ' · ' + _kvEscape(w.payloadFormat))}
-          ${pwReviewRow('Decode method', decodeMethod)}
-          ${pwReviewRow('Outputs', outputs.length ? _kvEscape(outputs.join(', ')) : '-')}
-          ${pwReviewRow('Available to', availableTo)}
-        </div>
-      </div>
-      <div>
-        <div style="font-size:12px;font-weight:600;color:var(--text-muted);margin-bottom:8px">Verified with sample</div>
-        <div class="pw-live ${res.ok ? '' : 'err'}" style="font-family:'SF Mono',Menlo,monospace;font-size:12.5px;color:var(--text)">${sampleLine}</div>
-      </div>
-    </div>`;
+  const outs = pwNumberOutputs();
+  const add = `<button class="btn btn-primary btn-sm" id="pwAddCalcBtn" ${outs.length ? '' : 'disabled'} onclick="pwAddCalc()">+ Add calculation</button>`;
+  const rows = w.calcs.map((c, i) => `
+    <div class="pw-calcrow">
+      <input class="input" value="${_kvEscape(c.name)}" placeholder="e.g. Yesterday Flow" aria-label="Calculation name" oninput="state._pw.calcs[${i}].name=this.value" />
+      <select class="select" aria-label="Source output" onchange="state._pw.calcs[${i}].source=this.value">${[...new Set([c.source, ...outs])].filter(Boolean).map(o => `<option ${c.source === o ? 'selected' : ''}>${_kvEscape(o)}</option>`).join('')}</select>
+      <select class="select" aria-label="Period" onchange="state._pw.calcs[${i}].period=this.value">${PW_PERIODS.map(p => `<option ${c.period === p ? 'selected' : ''}>${p}</option>`).join('')}</select>
+      <button class="icon-btn" title="Remove" onclick="pwDelCalc(${i})" style="color:var(--danger)">${li('trash-2')}</button>
+    </div>`).join('');
+  return pwCard('t3', 'calculator', 'Calculations', w.calcs.length
+    ? `${rows}<div class="field">${add}</div>`
+    : pwEmpty('No calculations yet', 'Turn a reading into a daily or monthly value, such as Yesterday Flow.',
+        `<div style="margin:12px 0 8px">${add}</div>${outs.length ? '' : '<div class="hint">Add a number output in Decode &amp; calculate first.</div>'}`));
+}
+
+/* ---- Step 5: Commands ---- */
+function pwAddCommand() { state._pw.commands.push({ name: '', payload: '' }); renderProfileWizard(); }
+function pwDelCommand(i) { state._pw.commands.splice(i, 1); renderProfileWizard(); }
+function pwStep5() {
+  const w = state._pw;
+  const rows = w.commands.map((c, i) => `
+    <div class="pw-cmdrow">
+      <input class="input" value="${_kvEscape(c.name)}" placeholder="e.g. Register Write" aria-label="Command name" oninput="state._pw.commands[${i}].name=this.value" />
+      <input class="input pw-mono" value="${_kvEscape(c.payload)}" placeholder='{"register":1,"value":0}' aria-label="Command payload" oninput="state._pw.commands[${i}].payload=this.value" />
+      <button class="icon-btn" title="Remove" onclick="pwDelCommand(${i})" style="color:var(--danger)">${li('trash-2')}</button>
+    </div>`).join('');
+  const add = '<button class="btn btn-secondary btn-sm" onclick="pwAddCommand()">+ Add command</button>';
+  const defs = !w.editing
+    ? pwEmpty('Add commands after the profile is created', 'Create the profile, then edit it to add commands such as Register Write.')
+    : (w.commands.length ? `${rows}<div class="field">${add}</div>`
+      : pwEmpty('No commands yet', 'Add commands such as Register Write.', `<div style="margin-top:12px">${add}</div>`));
+  return pwCard('t2', 'arrow-left-right', 'Command communication',
+      pwToggleRow('Enable two-way communication', "Let this profile's devices receive commands and send back an acknowledgement.", w.twoWay, 'state._pw.twoWay=!state._pw.twoWay;renderProfileWizard()'))
+    + pwCard('t1', 'terminal', 'Command definitions',
+      `<div class="hint" style="margin:-6px 0 12px">Reusable commands. Operators send them from a device's Commands tab; nothing is sent from here.</div>${defs}`);
+}
+
+/* ---- Step 6: Review ---- */
+function pwReviewRow(l, v) { return `<div class="pw-review-row"><span class="pw-review-l">${l}</span><span class="pw-review-v">${v}</span></div>`; }
+function pwStep6() {
+  const w = state._pw;
+  const status = w.active ? '<span class="chip chip-active">Active</span>' : '<span class="chip chip-inactive">Inactive</span>';
+  const mapped = w.maps.length;
+  return pwCard('t1', 'file-text', 'Basics',
+      pwReviewRow('Name', _kvEscape(w.name || '-'))
+      + pwReviewRow('Client', _kvEscape(w.client || '-'))
+      + (w.industry ? pwReviewRow('Industry', _kvEscape(w.industry)) : '')
+      + pwReviewRow('Status', status))
+    + pwCard('t2', 'radio-tower', 'Protocol',
+      pwReviewRow('Protocol', _kvEscape(w.protocol))
+      + pwReviewRow('Payload format', _kvEscape(w.payloadFormat))
+      + pwReviewRow('Reading time', PW_READING[w.readingTime][0])
+      + pwReviewRow(w.protocol === 'MQTT' ? 'QoS' : 'Method', _kvEscape(w.qos)))
+    + pwCard('t3', 'braces', 'Decode &amp; calculate',
+      pwReviewRow('Mode', w.decodeMode === 'code' ? 'Code editor' : 'Visual mapper')
+      + (w.decodeMode === 'code' ? '' : pwReviewRow('Mappings', `${mapped} row${mapped === 1 ? '' : 's'}`))
+      + (w.calcs.length ? pwReviewRow('Calculations', _kvEscape(w.calcs.map(c => c.name || c.source).join(', '))) : ''))
+    + pwCard('t4', 'arrow-left-right', 'Commands',
+      pwReviewRow('Two-way communication', w.twoWay ? 'On' : 'Off')
+      + (w.commands.length ? pwReviewRow('Commands', _kvEscape(w.commands.map(c => c.name).filter(Boolean).join(', ') || '-')) : ''));
 }
 
 function pwSave() {
   const w = state._pw;
-  if (!w.name.trim()) { toast('Device profile name is required', 'danger'); w.step = 1; renderProfileWizard(); return; }
+  if (!w.name.trim()) { toast('Profile name is required', 'danger'); w.step = 1; renderProfileWizard(); return; }
   pwEnsureCreds();
   const extra = {
     decodeMode: w.decodeMode, samplePayload: w.payload, decodeScript: w.script,
-    decodeMaps: JSON.parse(JSON.stringify(w.maps)), direction: w.direction,
+    decodeMaps: _pwCopy(w.maps), direction: w.direction,
     qos: w.qos, payloadFormat: w.payloadFormat, broker: pwBrokerFor(w.protocol), industry: w.industry,
-    image: w.image || '', imageName: w.imageName || '', imageSize: w.imageSize || ''
+    image: w.image || '', imageName: w.imageName || '', imageSize: w.imageSize || '',
+    description: w.description, active: w.active, readingTime: w.readingTime,
+    calculations: _pwCopy(w.calcs), twoWay: w.twoWay, commands: _pwCopy(w.commands)
   };
   if (w.editing) {
     const p = DEVICE_PROFILES.find(x => x.id === w.id);
@@ -10095,8 +10165,7 @@ function pwSave() {
   const createdTime = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
   const profile = {
     id: 'dp-' + Date.now(), name: w.name.trim(), client: w.client, createdTime: createdTime,
-    profileType: 'Default', transportType: w.protocol, description: w.description || '', isDefault: false,
-    host: hostFor(w.protocol)
+    profileType: 'Default', transportType: w.protocol, isDefault: false, host: hostFor(w.protocol)
   };
   Object.assign(profile, extra);
   if (w.protocol === 'MQTT') { profile.username = w.username; profile.password = w.password; } else { profile.accessToken = w.accessToken; }
