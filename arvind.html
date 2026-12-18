@@ -11816,6 +11816,12 @@ function persistDashboards() {
     let max = 0;
     DASHBOARDS.forEach(d => (d.widgets || []).forEach(w => { const n = parseInt(String(w.id).replace(/\D/g, ''), 10); if (n > max) max = n; }));
     state._widgetSeq = Math.max(state._widgetSeq || 0, max);
+    /* one-time clean-up: Radial gauge and Value card were removed from the Dynamicloms dashboard */
+    if (!localStorage.getItem('axiot_mig_rm_radial_value')) {
+      const d1 = DASHBOARDS.find(x => x.id === 'db-s1');
+      if (d1 && d1.widgets) d1.widgets = d1.widgets.filter(w => !((w.type === 'n_radial' && w.title === 'Radial gauge') || (w.type === 'n_valuecard' && w.title === 'Value card')));
+      localStorage.setItem('axiot_mig_rm_radial_value', '1'); persistDashboards();
+    }
   } catch (e) {}
 })();
 
@@ -11828,6 +11834,7 @@ function persistDashboards() {
     widgetItemsFor(b.name).forEach(it => {
       const key = it[0] + '|' + it[2];
       if (seen[key] || /to_be_deleted/i.test(it[0])) return; // skip repeats and the leftover test entry
+      if (it[2] === 'n_radial' || it[2] === 'n_valuecard') return; // Radial gauge and Value card are not shown on this dashboard
       seen[key] = 1;
       state._widgetSeq = (state._widgetSeq || 0) + 1;
       const w = { id: 'w' + state._widgetSeq, title: it[0], type: it[2], bundle: b.name };
