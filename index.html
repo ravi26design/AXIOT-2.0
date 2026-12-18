@@ -3841,6 +3841,28 @@
   html body .wtbl thead tr:first-child th:first-child, html body .dv-scroll .dv-tbl thead tr:first-child th:first-child { position: sticky; left: 0; z-index: 4; background: #E4EAF6 !important; min-width: 84px; box-sizing: border-box; vertical-align: bottom; }
   html body .wtbl tbody td:first-child, html body .dv-scroll .dv-tbl tbody td:first-child { min-width: 84px; box-sizing: border-box; z-index: 3; }
   html body .wtbl tbody td:first-child { background-clip: padding-box; }
+
+  /* AI fault card: square corners + spacing */
+  html body .dv-fault.is-fault .fstats > div, html body .dv-fault .factive .fa, html body .dv-fault .factive .sev, html body .dv-fault.is-fault .fbtns > *, html body .dv-fault.is-fault .fbtns .dv-fack, html body #dashCanvasContent .dv-card .dv-normal.bad, html body .dv-fault .frisks .fr i, html body .dv-fault .frisks .fr u { border-radius: 0 !important; }
+  html body .dv-fault.is-fault { padding: 18px 16px 8px !important; column-gap: 14px; }
+  html body .dv-fault.is-fault .ok-wrap { width: 56px; height: 56px; }
+  html body .dv-fault.is-fault .ok-wrap .ring { inset: 0; }
+  html body .dv-fault.is-fault .ok { width: 40px; height: 40px; box-shadow: none; }
+  html body .dv-fault.is-fault .ok svg { width: 20px; height: 20px; }
+  html body .dv-fault.is-fault .fs { margin-top: 3px !important; }
+  html body .dv-fault.is-fault .fstats { margin: 20px 0 22px !important; }
+  html body .dv-fault.is-fault .fstats > div { padding: 12px 6px 10px; }
+  html body .dv-fault.is-fault .factive, html body .dv-fault.is-fault .frisks { margin: 0 0 22px !important; }
+  html body .dv-fault .factive .fh, html body .dv-fault .frisks .fh { margin-bottom: 10px; }
+  html body .dv-fault .factive .fa { padding: 12px 14px; margin-bottom: 8px; }
+  html body .dv-fault .factive .sev { padding: 2px 8px; }
+  html body .dv-fault.is-fault .frisks .fr { padding: 10px 0; }
+  html body .dv-fault.is-fault .frisks .fr:nth-child(3) u { background: #16A34A; }
+  html body #dashCanvasContent .dv-fault.is-fault .frisks .fr:nth-child(3) em { color: #15803D !important; }
+  html body .dv-fault.is-fault .frisks .fr.hi u { background: #F59E0B !important; }
+  html body #dashCanvasContent .dv-fault.is-fault .frisks .fr.hi em { color: #B45309 !important; }
+  html body .dv-fault.is-fault .fbtns { margin: 0 0 14px; }
+  html body .dv-fault.is-fault .fbtns > * { height: 38px; }
 </style>
 <body>
 <script>try{ if (innerWidth > 768 && localStorage.getItem('axiot-sidebar-collapsed') === '1') document.body.classList.add('sidebar-collapsed'); }catch(e){}</script>
@@ -12080,7 +12102,7 @@ function liveTick() {
     const lc = f.querySelector('.fstats > div:last-child b'); if (lc) lc.textContent = hm;
     f.querySelectorAll('.frisks .fr').forEach(r => {
       const em = r.querySelector('em'), u = r.querySelector('u'); let v = parseFloat(em.textContent);
-      v = _lclamp(v + _lr() * 4, 2, 40); em.textContent = Math.round(v) + '%'; u.style.width = Math.round(v * 2.2) + '%';
+      v = _lclamp(v + _lr() * 4, 2, 40); em.textContent = Math.round(v) + '%'; u.style.width = Math.round(v * 2.2) + '%'; r.classList.toggle('hi', v >= 20);
     });
     const card = f.closest('.dv-card-b'); const ft = card && card.querySelector('.dv-muted:last-child'); if (ft && /Run Status/.test(ft.textContent)) ft.innerHTML = 'HVAC Run Status = ' + (f.classList.contains('is-fault') ? 1 : 0) + ' &middot; ' + hm;
     liveFaultTimes(f);
@@ -12946,7 +12968,7 @@ function dashboardDemoHtml(d, edit) {
       <div class="factive"><div class="fh">Active faults</div>
         <div class="fa"><span class="sev crit">Critical</span><b>High discharge pressure</b><small>Compressor 01 &middot; since <span data-since="18">15:33</span> &middot; <span data-dur="18">18 min</span></small></div>
         <div class="fa w"><span class="sev warn">Warning</span><b>Low refrigerant level</b><small>Chiller 02 &middot; since <span data-since="52">14:59</span> &middot; <span data-dur="52">52 min</span></small></div></div>
-      <div class="frisks"><div class="fh">Predicted risks &middot; next 24 h</div><div class="fr"><span>Compressor bearing wear</span><i><u style="width:26%"></u></i><em>12%</em></div><div class="fr"><span>Filter clogging</span><i><u style="width:59%"></u></i><em>27%</em></div><div class="fr"><span>Refrigerant leak</span><i><u style="width:13%"></u></i><em>6%</em></div></div>
+      <div class="frisks"><div class="fh">Predicted risks &middot; next 24 h</div><div class="fr"><span>Compressor bearing wear</span><i><u style="width:26%"></u></i><em>12%</em></div><div class="fr hi"><span>Filter clogging</span><i><u style="width:59%"></u></i><em>27%</em></div><div class="fr"><span>Refrigerant leak</span><i><u style="width:13%"></u></i><em>6%</em></div></div>
       <div class="fbtns"><a class="dv-link dv-fguide">${li('book-open')} View the fault guide</a><button class="dv-fack" onclick="dvAckFaults(this)">Acknowledge</button></div></div>
     <div class="dv-muted" style="margin-top:auto;border-top:1px solid var(--border);padding-top:10px;font-size:11px">HVAC Run Status = 1 &middot; 15:51</div></div>`;
   const latest = `<div class="dv-card-b dv-scroll"><table class="dv-tbl"><thead><tr><th>Trend</th><th>Parameter</th><th>Value</th><th>Unit</th><th>Updated date</th><th>Updated time</th></tr></thead><tbody>
