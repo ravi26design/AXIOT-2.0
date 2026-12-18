@@ -3681,6 +3681,8 @@
   html body .wmc-top em { font-style: normal; font-size: 11.5px; font-weight: 700; color: var(--c) !important; display: inline-flex; align-items: center; gap: 5px; }
   html body .wmc-top em i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); display: inline-block; }
   html body .wmc-sub { margin-top: 3px; font-size: 12.5px; color: #6B7280 !important; }
+  html body .wm-tip { padding: 0; border: 0; border-radius: 16px; overflow: hidden; width: 250px; white-space: normal; background: #fff; box-shadow: 0 10px 30px rgba(15,23,42,.28); }
+  html body .wm-tip:before { display: none; }
 </style>
 <body>
 <script>try{ if (innerWidth > 768 && localStorage.getItem('axiot-sidebar-collapsed') === '1') document.body.classList.add('sidebar-collapsed'); }catch(e){}</script>
@@ -11746,10 +11748,21 @@ function initWidgetMaps() {
     const main = WMAP_POINTS.map(p => {
       const pin = `<div class="wm-pinp"><svg width="36" height="48" viewBox="0 0 36 48"><path d="M18 46C18 46 3 29 3 17.5a15 15 0 0 1 30 0C33 29 18 46 18 46z" fill="#4F2BC8" stroke="#fff" stroke-width="2.2"/><circle cx="18" cy="17.5" r="10.5" fill="#fff"/><g transform="translate(6 5.5)">${svg(p.k)}</g></svg></div>`;
       const m = L.marker(p.ll, { icon: L.divIcon({ className: 'wm-icon', html: pin, iconSize: [36, 48], iconAnchor: [18, 46] }) }).addTo(map);
-      const card = `<div style="--c:${p.c}"><div class="wmc-img"><span class="wmc-km">${p.km}</span>${svg(p.k).replace('#4F2BC8', '#fff').replace('#4F2BC8', '#fff')}</div><div class="wmc-body"><div class="wmc-top"><b>${p.n}</b><em><i></i>${p.s}</em></div><div class="wmc-sub">${p.sub}</div></div></div>`;
+      const card = `<div style="--c:${p.c}"><div class="wmc-img"><span class="wmc-km">${p.km}</span>${svg(p.k).replace('#4F2BC8', '#fff').replace('#4F2BC8', '#fff')}</div><div class="wmc-body"><div class="wmc-top"><b>${p.n}</b><em><i></i>${p.s}</em></div><div class="wmc-sub">${p.sub}</div><div class="wmc-sub" style="font-size:11.5px;margin-top:5px;color:#9CA3AF !important">Last seen 2 min ago</div></div></div>`;
       m.bindPopup(card, { className: 'wm-card', closeButton: false, offset: [0, -40], autoPanPadding: [16, 16], minWidth: 250 });
-      m.on('popupopen', () => m._icon && m._icon.classList.add('sel'));
-      m.on('popupclose', () => m._icon && m._icon.classList.remove('sel'));
+      /* hovering a pin previews the device card; clicking pins it open */
+      m.bindTooltip(card, { className: 'wm-tip', direction: 'top', offset: [0, -42], opacity: 1 });
+      /* keep the hover card inside the map: open it below / beside the pin when the pin is near an edge */
+      m.on('mouseover', () => {
+        const t = m.getTooltip(); if (!t) return;
+        const pt = map.latLngToContainerPoint(m.getLatLng()), w = el.clientWidth;
+        let dir = 'top', off = [0, -42];
+        if (pt.y < 215) { dir = 'bottom'; off = [0, 4]; }
+        if (pt.x < 135) { dir = 'right'; off = [22, -24]; } else if (pt.x > w - 135) { dir = 'left'; off = [-22, -24]; }
+        if (t.options.direction !== dir) { t.options.direction = dir; t.options.offset = L.point(off[0], off[1]); m.closeTooltip(); m.openTooltip(); }
+      });
+      m.on('popupopen', () => { m.closeTooltip(); m.unbindTooltip(); m._icon && m._icon.classList.add('sel'); });
+      m.on('popupclose', () => { m._icon && m._icon.classList.remove('sel'); m.bindTooltip(card, { className: 'wm-tip', direction: 'top', offset: [0, -42], opacity: 1 }); });
       return m;
     });
     const all = L.featureGroup(main);
