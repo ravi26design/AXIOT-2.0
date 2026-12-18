@@ -3666,12 +3666,9 @@
   html body .wmap .leaflet-control-zoom { box-shadow: none; background: none; display: flex; flex-direction: column; gap: 6px; }
   html body .wmap .leaflet-control-zoom a { width: 34px; height: 34px; line-height: 34px; border: 0; border-radius: 10px !important; box-shadow: 0 2px 10px rgba(15,23,42,.16); font-size: 20px; }
   html body .wm-icon { background: none; border: 0; }
-  html body .wm-dot { width: 40px; height: 40px; border-radius: 50%; border: 3px solid #fff; background: var(--c); box-shadow: 0 3px 10px rgba(15,23,42,.35); display: flex; align-items: center; justify-content: center; transition: transform .15s; }
-  html body .wm-dot svg { width: 19px; height: 19px; stroke: #fff; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  html body .wm-dot:hover, html body .wm-icon.sel .wm-dot { transform: scale(1.12); box-shadow: 0 0 0 3px #1F4E9E, 0 3px 10px rgba(15,23,42,.35); }
-  html body .wm-dot.sm { width: 26px; height: 26px; border-width: 2px; }
-  html body .wm-dot.sm svg { width: 13px; height: 13px; }
-  html body .wm-more { width: 34px; height: 34px; border-radius: 50%; background: #fff; box-shadow: 0 2px 8px rgba(15,23,42,.28); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: #111827 !important; }
+  html body .wm-pinp { width: 36px; height: 48px; transition: transform .15s; transform-origin: 50% 100%; filter: drop-shadow(0 3px 3px rgba(15,23,42,.35)); }
+  html body .wm-pinp svg { display: block; }
+  html body .wm-pinp:hover, html body .wm-icon.sel .wm-pinp { transform: scale(1.15); }
   html body .wm-card .leaflet-popup-content-wrapper { padding: 0; border-radius: 16px; box-shadow: 0 10px 30px rgba(15,23,42,.28); overflow: hidden; }
   html body .wm-card .leaflet-popup-content { margin: 0; width: 250px !important; }
   html body .wm-card .leaflet-popup-tip-container { display: none; }
@@ -11715,23 +11712,20 @@ Object.defineProperty(NEW_ITEM_PREVIEWS, 'n_bar', { enumerable: true, configurab
 /* Map widget: wrap the static preview (kept as the offline fallback) and turn it into a real map inside the dashboard */
 NEW_ITEM_PREVIEWS.n_mapm = '<div class="wmap">' + NEW_ITEM_PREVIEWS.n_mapm + '</div>';
 const WMAP_ICONS = {
-  gateway: '<rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 17h.01M11 17h.01M8 10a6 6 0 0 1 8 0M5.5 7.5a10 10 0 0 1 13 0"/>',
-  pump: '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
-  valve: '<circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>',
-  tank: '<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/>',
-  chiller: '<path d="M12 2v20M4.9 7l14.2 10M4.9 17L19.1 7"/>'
+  gateway: '<path d="M8 12.2a5.6 5.6 0 0 1 8 0M10 14.4a2.8 2.8 0 0 1 4 0"/><circle cx="12" cy="16.4" r=".9" fill="currentColor"/><path d="M12 17.6V20M9.5 20h5"/>',
+  pump: '<path d="M12 6.5s4.2 4.6 4.2 7.8a4.2 4.2 0 0 1-8.4 0C7.8 11.1 12 6.5 12 6.5z"/>',
+  valve: '<circle cx="12" cy="13" r="2.4"/><path d="M12 6v4.2M12 15.8V20M5 13h4.6M14.4 13H19"/>',
+  tank: '<ellipse cx="12" cy="8" rx="4.8" ry="2"/><path d="M7.2 8v8c0 1.1 2.1 2 4.8 2s4.8-.9 4.8-2V8"/>',
+  chiller: '<path d="M12 5.5v15M5.5 9.2l13 7.6M5.5 16.8l13-7.6"/>'
 };
 const WMAP_POINTS = [
-  { n: 'Pump A1',       k: 'pump',    s: 'Online',  c: '#16A34A', sub: 'Water pump · 72.4 °C',   km: '0.4 km', ll: [22.9672, 72.6402] },
-  { n: 'Gateway GW-02', k: 'gateway', s: 'Online',  c: '#16A34A', sub: 'LoRa gateway · 12 nodes', km: '0.9 km', ll: [22.9692, 72.6438] },
-  { n: 'Valve 3',       k: 'valve',   s: 'Warning', c: '#D97706', sub: 'Control valve · 45.1 bar', km: '1.3 km', ll: [22.9660, 72.6486] },
-  { n: 'Tank 02',       k: 'tank',    s: 'Online',  c: '#1F4E9E', sub: 'Storage tank · 18.9 m',  km: '0.7 km', ll: [22.9632, 72.6442] },
-  { n: 'Chiller 01',    k: 'chiller', s: 'Fault',   c: '#DC2626', sub: 'Chiller · Compressor trip', km: '1.6 km', ll: [22.9628, 72.6500] }
-];
-const WMAP_EXTRA = [
-  { k: 'pump', c: '#16A34A', ll: [22.9702, 72.6392] }, { k: 'tank', c: '#1F4E9E', ll: [22.9640, 72.6398] },
-  { k: 'valve', c: '#16A34A', ll: [22.9684, 72.6470] }, { k: 'gateway', c: '#16A34A', ll: [22.9612, 72.6470] },
-  { more: '+7', ll: [22.9706, 72.6456] }, { more: '+13', ll: [22.9650, 72.6368] }
+  { n: 'Pump A1',       k: 'pump',    s: 'Online',  c: '#16A34A', sub: 'Water pump · Vatva GIDC',        km: '12 km', ll: [22.9660, 72.6480] },
+  { n: 'Gateway GW-02', k: 'gateway', s: 'Online',  c: '#16A34A', sub: 'LoRa gateway · Naroda',          km: '13 km', ll: [23.0700, 72.6700] },
+  { n: 'Valve 3',       k: 'valve',   s: 'Warning', c: '#D97706', sub: 'Control valve · Gandhinagar',    km: '25 km', ll: [23.2156, 72.6369] },
+  { n: 'Tank 02',       k: 'tank',    s: 'Online',  c: '#1F4E9E', sub: 'Storage tank · Sanand',          km: '21 km', ll: [22.9920, 72.3800] },
+  { n: 'Chiller 01',    k: 'chiller', s: 'Fault',   c: '#DC2626', sub: 'Chiller · Kalol',                km: '30 km', ll: [23.2430, 72.4950] },
+  { n: 'Gateway GW-03', k: 'gateway', s: 'Online',  c: '#16A34A', sub: 'LoRa gateway · Bavla',           km: '38 km', ll: [22.8330, 72.3670] },
+  { n: 'Pump B2',       k: 'pump',    s: 'Online',  c: '#16A34A', sub: 'Water pump · Dholka',            km: '45 km', ll: [22.7270, 72.4420] }
 ];
 function initWidgetMaps() {
   if (!window.L) return;
@@ -11742,28 +11736,22 @@ function initWidgetMaps() {
     const map = L.map(el, { zoomControl: false, attributionControl: true, scrollWheelZoom: false, zoomSnap: .25 });
     el._wm = map;
     L.control.zoom({ position: 'topright' }).addTo(map);
-    const E = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/';
-    const base = L.tileLayer(E + 'World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', { maxZoom: 16, attribution: 'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors' }).addTo(map);
-    L.tileLayer(E + 'World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}', { maxZoom: 16 }).addTo(map);
+    const base = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors' }).addTo(map);
     let ok = 0, bad = 0;
     base.on('tileload', () => ok++);
     base.on('tileerror', () => { if (++bad >= 4 && !ok && el._wm) { /* tiles unreachable (offline / blocked): show the drawn map instead */ map.remove(); el._wm = null; el._wmFailed = true; el.className = 'wmap'; el.innerHTML = el._wmFallback || ''; } });
-    const svg = k => `<svg viewBox="0 0 24 24">${WMAP_ICONS[k]}</svg>`;
-    const mk = (p, cls, size) => L.marker(p.ll, { icon: L.divIcon({ className: 'wm-icon', html: `<div class="wm-dot ${cls}" style="--c:${p.c}">${svg(p.k)}</div>`, iconSize: [size, size], iconAnchor: [size / 2, size / 2] }) }).addTo(map);
-    WMAP_EXTRA.forEach(p => {
-      if (p.more) L.marker(p.ll, { icon: L.divIcon({ className: 'wm-icon', html: `<div class="wm-more">${p.more}</div>`, iconSize: [34, 34], iconAnchor: [17, 17] }) }).addTo(map);
-      else mk(p, 'sm', 26);
-    });
+    const svg = k => `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#4F2BC8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="color:#4F2BC8">${WMAP_ICONS[k]}</svg>`;
     const main = WMAP_POINTS.map(p => {
-      const m = mk(p, '', 40);
-      const card = `<div style="--c:${p.c}"><div class="wmc-img"><span class="wmc-km">${p.km}</span>${svg(p.k)}</div><div class="wmc-body"><div class="wmc-top"><b>${p.n}</b><em><i></i>${p.s}</em></div><div class="wmc-sub">${p.sub}</div></div></div>`;
-      m.bindPopup(card, { className: 'wm-card', closeButton: false, offset: [0, -14], autoPanPadding: [16, 16], minWidth: 250 });
+      const pin = `<div class="wm-pinp"><svg width="36" height="48" viewBox="0 0 36 48"><path d="M18 46C18 46 3 29 3 17.5a15 15 0 0 1 30 0C33 29 18 46 18 46z" fill="#4F2BC8" stroke="#fff" stroke-width="2.2"/><circle cx="18" cy="17.5" r="10.5" fill="#fff"/><g transform="translate(6 5.5)">${svg(p.k)}</g></svg></div>`;
+      const m = L.marker(p.ll, { icon: L.divIcon({ className: 'wm-icon', html: pin, iconSize: [36, 48], iconAnchor: [18, 46] }) }).addTo(map);
+      const card = `<div style="--c:${p.c}"><div class="wmc-img"><span class="wmc-km">${p.km}</span>${svg(p.k).replace('#4F2BC8', '#fff').replace('#4F2BC8', '#fff')}</div><div class="wmc-body"><div class="wmc-top"><b>${p.n}</b><em><i></i>${p.s}</em></div><div class="wmc-sub">${p.sub}</div></div></div>`;
+      m.bindPopup(card, { className: 'wm-card', closeButton: false, offset: [0, -40], autoPanPadding: [16, 16], minWidth: 250 });
       m.on('popupopen', () => m._icon && m._icon.classList.add('sel'));
       m.on('popupclose', () => m._icon && m._icon.classList.remove('sel'));
       return m;
     });
-    const all = L.featureGroup(main.concat(WMAP_EXTRA.map(p => L.marker(p.ll))));
-    setTimeout(() => { map.invalidateSize(); map.fitBounds(all.getBounds(), { paddingTopLeft: [30, 150], paddingBottomRight: [30, 24], maxZoom: 16 }); main[0].openPopup(); }, 150);
+    const all = L.featureGroup(main);
+    setTimeout(() => { map.invalidateSize(); map.fitBounds(all.getBounds(), { padding: [50, 50], maxZoom: 12 }); }, 150);
   });
 }
 
