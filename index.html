@@ -3669,44 +3669,54 @@
   html body .wm-pinp { width: 36px; height: 48px; transition: transform .15s; transform-origin: 50% 100%; filter: drop-shadow(0 3px 3px rgba(15,23,42,.35)); }
   html body .wm-pinp svg { display: block; }
   html body .wm-pinp:hover, html body .wm-icon.sel .wm-pinp { transform: scale(1.15); }
-  html body .wm-card .leaflet-popup-content-wrapper { padding: 0; border-radius: 16px; box-shadow: 0 10px 30px rgba(15,23,42,.28); overflow: hidden; }
+  html body .wm-card .leaflet-popup-content-wrapper { padding: 0; border-radius: 8px; border: 1px solid #D8DEE5; box-shadow: 0 6px 20px rgba(15,23,42,.16); overflow: hidden; }
+  html body .wm-card .leaflet-popup-content { margin: 0; width: 280px !important; }
   html body .wm-card .leaflet-popup-tip-container { display: none; }
-  html body .wmc-img { position: relative; height: 112px; background: radial-gradient(circle at 50% 120%, #DDE7F8 0%, #EEF3FB 55%, #F6F8FD 100%); display: flex; align-items: center; justify-content: center; overflow: hidden; }
-  html body .wmc-img::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(#C9D5EA 1px, transparent 1px); background-size: 14px 14px; opacity: .55; }
-  html body .wmc-img svg { position: relative; width: 150px; height: 98px; stroke: none; fill: none; opacity: 1; }
-  html body .wmc-km { position: absolute; left: 10px; top: 10px; background: #fff; border-radius: 999px; padding: 3px 10px; font-size: 11px; font-weight: 600; color: #111827 !important; box-shadow: 0 1px 4px rgba(15,23,42,.12); }
-  html body .wmc-st { position: absolute; right: 10px; top: 10px; display: inline-flex; align-items: center; gap: 5px; background: #fff; border-radius: 999px; padding: 3px 10px; font-size: 11px; font-weight: 700; color: var(--c) !important; box-shadow: 0 1px 4px rgba(15,23,42,.12); }
-  html body .wmc-st i { width: 7px; height: 7px; border-radius: 50%; background: var(--c); display: inline-block; }
-  html body .wmc-body { padding: 12px 14px 12px; }
-  html body .wmc-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  html body .wmc-top b { font-size: 15px; font-weight: 700; color: #111827 !important; }
-  html body .wmc-sub { margin-top: 2px; font-size: 12.5px; color: #6B7280 !important; }
-  html body .wmc-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 11px; }
-  html body .wmc-stats div { background: #F5F7FB; border-radius: 9px; padding: 6px 8px; }
-  html body .wmc-stats small { display: block; font-size: 10px; color: #6B7280 !important; font-weight: 600; }
-  html body .wmc-stats b { display: block; font-size: 13.5px; font-weight: 700; color: #111827 !important; margin-top: 1px; }
-  html body .wmc-stats b u { text-decoration: none; font-size: 10px; font-weight: 600; color: #6B7280 !important; margin-left: 2px; }
-  html body .wmc-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 11px; padding-top: 9px; border-top: 1px solid #EEF1F6; font-size: 11px; color: #9CA3AF !important; }
-  html body .wmc-foot a { color: #1F4E9E !important; font-weight: 700; text-decoration: none; cursor: pointer; }
-  html body .wm-card .leaflet-popup-content { margin: 0; width: 296px !important; }
-  html body .wm-tip { width: 296px; }
-  html body .wmc-img { height: 128px; background: linear-gradient(165deg, color-mix(in srgb, var(--c) 14%, #fff) 0%, #EEF3FB 60%, #F7F9FD 100%); }
-  html body .wmc-img::after { content: ''; position: absolute; width: 190px; height: 190px; border-radius: 50%; left: 50%; top: 52%; transform: translate(-50%, -50%); background: radial-gradient(circle, rgba(255,255,255,.95) 0%, rgba(255,255,255,0) 68%); }
-  html body .wmc-img svg { z-index: 1; width: 168px; height: 110px; filter: drop-shadow(0 6px 8px rgba(15,23,42,.18)); }
-  html body .wmc-id { position: absolute; left: 10px; bottom: 9px; z-index: 2; font-size: 10.5px; font-weight: 700; letter-spacing: .6px; color: #64748B !important; background: rgba(255,255,255,.7); border-radius: 6px; padding: 2px 7px; }
-  html body .wmc-body { padding: 14px 16px 14px; }
-  html body .wmc-top b { font-size: 16px; }
-  html body .wmc-stats { gap: 8px; margin-top: 13px; }
-  html body .wmc-stats div { position: relative; padding: 8px 10px 9px; border: 1px solid #EDF1F7; background: #F8FAFD; border-radius: 11px; overflow: hidden; }
-  html body .wmc-stats div svg { position: absolute; right: 7px; top: 9px; width: 34px; height: 14px; }
-  html body .wmc-stats small { font-size: 10.5px; }
-  html body .wmc-stats b { font-size: 15px; margin-top: 2px; }
-  html body .wmc-foot { margin-top: 13px; padding-top: 11px; }
-  html body .wmc-foot span { display: inline-flex; align-items: center; gap: 6px; color: #6B7280 !important; font-size: 11.5px; }
-  html body .wmc-foot span i { width: 7px; height: 7px; border-radius: 50%; background: #16A34A; box-shadow: 0 0 0 3px rgba(22,163,74,.18); display: inline-block; }
-  html body .wmc-foot a { background: #1F4E9E; color: #fff !important; border-radius: 999px; padding: 6px 13px; font-size: 11.5px; box-shadow: 0 2px 6px rgba(31,78,158,.3); }
-  html body .wm-tip { padding: 0; border: 0; border-radius: 16px; overflow: hidden; white-space: normal; background: #fff; box-shadow: 0 10px 30px rgba(15,23,42,.28); }
+  html body .wm-tip { width: 280px; padding: 0; border: 1px solid #D8DEE5; border-radius: 8px; overflow: hidden; white-space: normal; background: #fff; box-shadow: 0 6px 20px rgba(15,23,42,.16); }
   html body .wm-tip:before { display: none; }
+  html body .wmc-img { position: relative; height: 112px; background: #F4F6FA; border-bottom: 1px solid #E5EAF1; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  html body .wmc-img svg { width: 140px; height: 92px; display: block; }
+  html body .wmc-chip { position: absolute; display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 4px; font-size: 12px; font-weight: 500; white-space: nowrap; border: 1px solid; }
+  html body .wmc-chip i { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
+  html body .wmc-km { left: 10px; top: 10px; background: #fff; border-color: #DDE3EC; color: #4B5563 !important; }
+  html body .wmc-id { left: 10px; bottom: 10px; background: #EEF1F6; border-color: #DDE3EC; color: #4B5563 !important; font-size: 11px; padding: 2px 7px; }
+  html body .wmc-st { right: 10px; top: 10px; }
+  html body .wmc-st.ok { background: #E3F6EA; border-color: #BFE8CF; color: #0B7A3B !important; }
+  html body .wmc-st.ok i { background: #16A34A; }
+  html body .wmc-st.warn { background: #FFF1DB; border-color: #F6D9A8; color: #A15C07 !important; }
+  html body .wmc-st.warn i { background: #D97706; }
+  html body .wmc-st.danger { background: #FDE9E9; border-color: #F5C2C2; color: #B91C1C !important; }
+  html body .wmc-st.danger i { background: #DC2626; }
+  html body .wmc-body { padding: 12px 14px 12px; background: #fff; }
+  html body .wmc-top b { font-size: 14px; font-weight: 600; color: #111827 !important; }
+  html body .wmc-sub { margin-top: 2px; font-size: 12px; color: #6B7280 !important; }
+  html body .wmc-stats { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 11px; border: 1px solid #E5EAF1; border-radius: 6px; }
+  html body .wmc-stats div { padding: 7px 10px 8px; border-left: 1px solid #E5EAF1; background: #fff; }
+  html body .wmc-stats div:first-child { border-left: 0; }
+  html body .wmc-stats small { display: block; font-size: 10px; font-weight: 600; letter-spacing: .5px; text-transform: uppercase; color: #6B7280 !important; }
+  html body .wmc-stats b { display: block; margin-top: 2px; font-size: 14px; font-weight: 600; color: #111827 !important; }
+  html body .wmc-stats b u { text-decoration: none; font-size: 10.5px; font-weight: 500; color: #6B7280 !important; margin-left: 2px; }
+  html body .wmc-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 11px; padding-top: 10px; border-top: 1px solid #E5EAF1; }
+  html body .wmc-foot span { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #6B7280 !important; }
+  html body .wmc-foot span i { width: 6px; height: 6px; border-radius: 50%; background: #16A34A; display: inline-block; }
+  html body .wmc-foot a { background: #1F4E9E; color: #fff !important; border: 1px solid #1F4E9E; border-radius: 6px; padding: 5px 12px; font-size: 12px; font-weight: 500; text-decoration: none; cursor: pointer; }
+  html body .wmc-foot a:hover { background: #18407F; }
+
+  /* Live data badge + AI fault predicted risks */
+  html body .live-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 4px; border: 1px solid #BFE8CF; background: #E3F6EA; font-size: 12px; font-weight: 500; cursor: pointer; margin-right: 6px; color: #0B7A3B !important; }
+  html body .live-badge * { color: inherit !important; }
+  html body .live-badge i { width: 7px; height: 7px; border-radius: 50%; background: #16A34A; display: inline-block; animation: livepulse 1.4s ease-in-out infinite; }
+  html body .live-badge b { font-weight: 600; font-variant-numeric: tabular-nums; }
+  html body .live-badge.off { background: #EEF1F6; border-color: #DDE3EC; color: #4B5563 !important; }
+  html body .live-badge.off i { background: #9CA3AF; animation: none; }
+  @keyframes livepulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(22,163,74,.45); } 50% { box-shadow: 0 0 0 4px rgba(22,163,74,0); } }
+  html body .dv-fault .frisks { width: 100%; max-width: 330px; margin: 0 0 16px; text-align: left; }
+  html body .dv-fault .frisks .fh { font-size: 11px; font-weight: 600; letter-spacing: .4px; text-transform: uppercase; color: #6B7280 !important; margin-bottom: 6px; }
+  html body .dv-fault .frisks .fr { display: grid; grid-template-columns: 1fr 78px 40px; align-items: center; gap: 10px; padding: 6px 0; border-top: 1px solid #EEF1F6; font-size: 12px; }
+  html body .dv-fault .frisks .fr span { color: #374151 !important; }
+  html body .dv-fault .frisks .fr i { display: block; height: 5px; border-radius: 3px; background: #E8EDF4; overflow: hidden; }
+  html body .dv-fault .frisks .fr i u { display: block; height: 100%; background: #16A34A; border-radius: 3px; transition: width .8s; }
+  html body .dv-fault .frisks .fr em { font-style: normal; font-weight: 600; text-align: right; color: #15803D !important; }
 </style>
 <body>
 <script>try{ if (innerWidth > 768 && localStorage.getItem('axiot-sidebar-collapsed') === '1') document.body.classList.add('sidebar-collapsed'); }catch(e){}</script>
@@ -11789,14 +11799,14 @@ function initWidgetMaps() {
       const pin = `<div class="wm-pinp"><svg width="36" height="48" viewBox="0 0 36 48"><path d="M18 46C18 46 3 29 3 17.5a15 15 0 0 1 30 0C33 29 18 46 18 46z" fill="#4F2BC8" stroke="#fff" stroke-width="2.2"/><circle cx="18" cy="17.5" r="10.5" fill="#fff"/><g transform="translate(6 5.5)">${svg(p.k)}</g></svg></div>`;
       const m = L.marker(p.ll, { icon: L.divIcon({ className: 'wm-icon', html: pin, iconSize: [36, 48], iconAnchor: [18, 46] }) }).addTo(map);
       const sc = { Online: '#16A34A', Warning: '#D97706', Fault: '#DC2626' }[p.s] || p.c;
-      const card = `<div style="--c:${sc}"><div class="wmc-img"><span class="wmc-km">${p.km}</span><span class="wmc-st"><i></i>${p.s}</span>${WMAP_ART[p.k](sc)}<span class="wmc-id">${p.id}</span></div><div class="wmc-body"><div class="wmc-top"><b>${p.n}</b></div><div class="wmc-sub">${p.sub}</div><div class="wmc-stats">${WMAP_STATS[p.k].map((x, n) => `<div><small>${x[0]}</small><b>${x[1]}<u>${x[2]}</u></b>${wmSpark(n, sc)}</div>`).join('')}</div><div class="wmc-foot"><span><i></i>Last seen 2 min ago</span><a>View details &rarr;</a></div></div></div>`;
-      m.bindPopup(card, { className: 'wm-card', closeButton: false, offset: [0, -40], autoPanPadding: [16, 16], minWidth: 296 });
+      const card = `<div style="--c:${sc}"><div class="wmc-img"><span class="wmc-chip wmc-km">${p.km}</span><span class="wmc-chip wmc-st ${ {Online:'ok',Warning:'warn',Fault:'danger'}[p.s] }"><i></i>${p.s}</span>${WMAP_ART[p.k](sc)}<span class="wmc-chip wmc-id">${p.id}</span></div><div class="wmc-body"><div class="wmc-top"><b>${p.n}</b></div><div class="wmc-sub">${p.sub}</div><div class="wmc-stats">${WMAP_STATS[p.k].map((x, n) => `<div><small>${x[0]}</small><b>${x[1]}<u>${x[2]}</u></b></div>`).join('')}</div><div class="wmc-foot"><span><i></i>Last seen 2 min ago</span><a>View details &rarr;</a></div></div></div>`;
+      m.bindPopup(card, { className: 'wm-card', closeButton: false, offset: [0, -40], autoPanPadding: [16, 16], minWidth: 280 });
       /* hovering a pin previews the device card; clicking pins it open */
       m.bindTooltip(card, { className: 'wm-tip', direction: 'top', offset: [0, -42], opacity: 1 });
       /* keep the hover card inside the map: open it below / beside the pin when the pin is near an edge */
       m.on('mouseover', () => {
         const t = m.getTooltip(); if (!t) return;
-        const pt = map.latLngToContainerPoint(m.getLatLng()), w = el.clientWidth, h = el.clientHeight, H = 330;
+        const pt = map.latLngToContainerPoint(m.getLatLng()), w = el.clientWidth, h = el.clientHeight, H = 300;
         let dir = 'top', off = [0, -42];
         if (pt.x < 150 || pt.x > w - 150) {
           dir = pt.x < w / 2 ? 'right' : 'left';
@@ -11817,6 +11827,122 @@ function initWidgetMaps() {
     });
     const all = L.featureGroup(main);
     setTimeout(() => { map.invalidateSize(); map.fitBounds(all.getBounds(), { padding: [50, 50], maxZoom: 12 }); }, 150);
+  });
+}
+
+
+/* Live data: values, charts, bars, gauges and tables on the dashboard update every couple of seconds (sample data) */
+const LIVE = { on: true, timer: null, reg: null };
+const _lr = () => Math.random() - 0.5;
+const _lclamp = (v, a, b) => Math.max(a, Math.min(b, v));
+function liveBadgeHTML() {
+  return `<button class="live-badge${LIVE.on ? '' : ' off'}" id="liveBadge" onclick="liveToggle()" title="Click to pause / resume live data"><i></i><span>${LIVE.on ? 'Live' : 'Paused'}</span><b id="liveClock">${new Date().toLocaleTimeString('en-GB')}</b></button>`;
+}
+function liveToggle() {
+  LIVE.on = !LIVE.on;
+  const b = document.getElementById('liveBadge');
+  if (b) { b.classList.toggle('off', !LIVE.on); b.querySelector('span').textContent = LIVE.on ? 'Live' : 'Paused'; }
+}
+function liveBind() {
+  const root = document.getElementById('dashCanvasContent'); if (!root) return;
+  const R = { root, nums: [], lines: [], bars: [], cells: [], times: [] };
+  const NUM = /^\s*(-?[\d,]*\.?\d+)(%?)\s*$/;
+  root.querySelectorAll('svg text').forEach(t => {
+    if (t.closest('.wmap') || t.closest('svg[data-gc]')) return;
+    if (parseFloat(t.getAttribute('font-size') || 0) < 14) return;
+    for (const n of t.childNodes) {
+      if (n.nodeType !== 3) continue;
+      const m = NUM.exec(n.nodeValue); if (!m) continue;
+      const base = parseFloat(m[1].replace(/,/g, '')); if (!base) continue;
+      const dec = (m[1].split('.')[1] || '').length;
+      R.nums.push({ node: n, base, cur: base, dec, pct: m[2] === '%', svg: t.ownerSVGElement });
+      break;
+    }
+  });
+  root.querySelectorAll('table').forEach(tb => {
+    if (tb.closest('.wmap')) return;
+    const tile = tb.closest('.dashcv-widget'), title = tile ? (tile.querySelector('.dashcv-widget-title') || {}).textContent || '' : '';
+    if (/history|aggregation/i.test(title)) return;
+    const heads = [...tb.querySelectorAll('thead tr:last-child th')].map(h => h.textContent.trim());
+    const valCols = [], timeCols = [];
+    heads.forEach((h, i) => { if (/^(value|cod|bod|tss|ph|do|temp|flow|pressure|level|current|voltage|power|load|rpm)/i.test(h)) valCols.push(i); if (/updated time/i.test(h)) timeCols.push(i); });
+    tb.querySelectorAll('tbody tr').forEach(tr => {
+      const tds = tr.children;
+      valCols.forEach(i => { const td = tds[i]; if (!td) return; const m = NUM.exec(td.textContent); if (!m) return; const base = parseFloat(m[1].replace(/,/g, '')); if (!base) return; R.cells.push({ td, base, cur: base, dec: (m[1].split('.')[1] || '').length }); });
+      timeCols.forEach(i => { if (tds[i]) R.times.push(tds[i]); });
+    });
+  });
+  root.querySelectorAll('svg').forEach(svg => {
+    const vb = (svg.getAttribute('viewBox') || '').split(/\s+/).map(Number);
+    if (!(vb[2] >= 300) || svg.closest('.wmap')) return;
+    svg.querySelectorAll('polyline').forEach(pl => {
+      const pts = pl.getAttribute('points').trim().split(/\s+/).map(p => p.split(',').map(Number));
+      if (pts.length < 6 || pts.some(p => p.length !== 2 || isNaN(p[0]) || isNaN(p[1]))) return;
+      const ys = pts.map(p => p[1]), mn = Math.min(...ys), mx = Math.max(...ys);
+      R.lines.push({ pl, svg, xs: pts.map(p => p[0]), ys, mn, mx, str0: pl.getAttribute('points') });
+    });
+  });
+  root.querySelectorAll('path[fill^="url(#pfg"], path[fill^="url(#ampg"]').forEach(p => { p.style.transformBox = 'fill-box'; p.style.transformOrigin = '50% 100%'; p.style.transition = 'transform 1s ease'; R.bars.push({ el: p, s: 1 }); });
+  LIVE.reg = R;
+  if (!LIVE.timer) LIVE.timer = setInterval(liveTick, 2000);
+}
+function liveTick() {
+  const R = LIVE.reg;
+  if (!LIVE.on || document.hidden || !R || !R.root.isConnected) return;
+  const sc = document.getElementById('screen-dashboardCanvas');
+  if (!sc || !sc.classList.contains('active')) return;
+  const now = new Date(), hms = now.toLocaleTimeString('en-GB'), hm = hms.slice(0, 5);
+  const ck = document.getElementById('liveClock'); if (ck) ck.textContent = hms;
+  const step = (o, cap) => { o.cur = _lclamp(o.cur + _lr() * o.base * 0.015, o.base * 0.95, o.base * 1.05); if (cap) o.cur = Math.min(o.cur, cap); return o.cur; };
+  const fmt = (v, dec) => dec > 0 ? v.toFixed(dec) : Math.round(v).toLocaleString('en-US');
+  /* big numbers in cards / gauges */
+  R.nums.forEach(o => { o.node.nodeValue = fmt(step(o, o.pct ? 100 : 0), o.dec) + (o.pct ? '%' : ''); });
+  /* linear gauge + progress bar follow their number */
+  R.root.querySelectorAll('svg').forEach(svg => {
+    const lg = svg.querySelector('rect[fill="url(#lgg)"]'), pg = svg.querySelector('rect[fill="url(#pgg)"]');
+    const o = R.nums.find(n => n.svg === svg); if (!o || !(lg || pg)) return;
+    const w = _lclamp(o.cur, 0, 100) * 3.44;
+    if (lg) { lg.setAttribute('width', w.toFixed(1)); const c = svg.querySelector('circle[r="11"]'); if (c) c.setAttribute('cx', (18 + w).toFixed(1)); }
+    if (pg) pg.setAttribute('width', w.toFixed(1));
+  });
+  /* table values + update times */
+  R.cells.forEach(o => { o.td.textContent = fmt(step(o), o.dec); });
+  R.times.forEach(td => { td.textContent = hms; });
+  /* line charts scroll to the left with a new point on the right */
+  R.lines.forEach(L => {
+    const rng = (L.mx - L.mn) || 1, last = L.ys[L.ys.length - 1], mid = (L.mx + L.mn) / 2;
+    const ny = _lclamp(last + _lr() * rng * 0.5 + (mid - last) * 0.12, L.mn - rng * 0.08, L.mx + rng * 0.08);
+    L.ys.shift(); L.ys.push(ny);
+    const str = L.xs.map((x, i) => x + ',' + L.ys[i].toFixed(1)).join(' ');
+    L.pl.setAttribute('points', str);
+    L.svg.querySelectorAll('polygon').forEach(pg => { const p = pg.getAttribute('points'); if (p.indexOf(L.str0) > -1) pg.setAttribute('points', p.replace(L.str0, str)); });
+    L.svg.querySelectorAll('circle').forEach(c => { if (Math.abs(parseFloat(c.getAttribute('cx')) - L.xs[L.xs.length - 1]) < 0.6) c.setAttribute('cy', ny.toFixed(1)); });
+    L.str0 = str;
+  });
+  /* bar charts breathe */
+  R.bars.forEach(b => { b.s = _lclamp(b.s + _lr() * 0.12, 0.86, 1.1); b.el.style.transform = 'scaleY(' + b.s.toFixed(3) + ')'; });
+  /* bar chart with labels */
+  R.root.querySelectorAll('svg rect[rx="3"][width="27.9"]').forEach(r => {
+    const lab = r.nextElementSibling; if (!lab || lab.tagName !== 'text') return;
+    let v = parseFloat(lab.textContent); if (isNaN(v)) return;
+    v = _lclamp(v + _lr() * 8, 20, 100);
+    const h = v * 1.42; r.setAttribute('y', (176 - h).toFixed(1)); r.setAttribute('height', h.toFixed(1));
+    lab.setAttribute('y', (176 - h - 5).toFixed(1)); lab.textContent = Math.round(v);
+  });
+  /* radial gauge */
+  R.root.querySelectorAll('svg[data-gc]').forEach(svg => {
+    const c = JSON.parse(svg.getAttribute('data-gc')); let v = parseFloat(svg.getAttribute('data-v')) || 77.28;
+    v = _lclamp(v + _lr() * 3, (c.min || 0) + (c.max - c.min) * 0.55, (c.min || 0) + (c.max - c.min) * 0.92);
+    svg.outerHTML = dvGaugeBig(Object.assign({}, c, { value: v }));
+  });
+  /* AI fault prediction */
+  R.root.querySelectorAll('.dv-fault').forEach(f => {
+    const lc = f.querySelector('.fstats > div:last-child b'); if (lc) lc.textContent = hm;
+    f.querySelectorAll('.frisks .fr').forEach(r => {
+      const em = r.querySelector('em'), u = r.querySelector('u'); let v = parseFloat(em.textContent);
+      v = _lclamp(v + _lr() * 4, 2, 40); em.textContent = Math.round(v) + '%'; u.style.width = Math.round(v * 2.2) + '%';
+    });
+    const card = f.closest('.dv-card-b'); const ft = card && card.querySelector('.dv-muted:last-child'); if (ft && /Run Status/.test(ft.textContent)) ft.innerHTML = 'HVAC Run Status = 0 &middot; ' + hm;
   });
 }
 
@@ -12394,7 +12520,7 @@ function gcValidate() {
 }
 function dvGaugeBig(c) {
   const cx = 200, cy = 170, R = 128, a0 = 135, span = 270;
-  const v = 77.28, pct = Math.max(0, Math.min(1, (v - c.min) / ((c.max - c.min) || 1)));
+  const v = c.value != null ? c.value : 77.28, pct = Math.max(0, Math.min(1, (v - c.min) / ((c.max - c.min) || 1)));
   const rad = a => a * Math.PI / 180;
   const pt = (r, a) => [(cx + r * Math.cos(rad(a))).toFixed(1), (cy + r * Math.sin(rad(a))).toFixed(1)];
   const fmt = n => { const r = Math.round(n * 10) / 10; return String(Number.isInteger(r) ? r : r.toFixed(1)); };
@@ -12404,12 +12530,12 @@ function dvGaugeBig(c) {
     ticks += `<line x1="${p1[0]}" y1="${p1[1]}" x2="${p2[0]}" y2="${p2[1]}" stroke="#6B7280" stroke-width="1.6"/><text x="${t[0]}" y="${(+t[1] + 4).toFixed(1)}" text-anchor="middle" font-size="12" fill="${c.fg}" opacity=".75">${fmt(c.min + (c.max - c.min) * i / 10)}</text>`;
   }
   const na = a0 + span * pct, tip = pt(R - 56, na), b1 = pt(7, na + 90), b2 = pt(7, na - 90);
-  return `<svg viewBox="0 0 400 290" style="width:100%;height:auto;display:block" font-family="Segoe UI, system-ui, sans-serif">
+  return `<svg viewBox="0 0 400 290" data-v="${v}" data-gc='${JSON.stringify({ min: c.min, max: c.max, fg: c.fg, bg: c.bg }).replace(/'/g, "")}' style="width:100%;height:auto;display:block" font-family="Segoe UI, system-ui, sans-serif">
     <path d="${dvArc(cx, cy, R, a0, a0 + span)}" fill="none" stroke="#E5E9F0" stroke-width="18" stroke-linecap="round"/>
     ${pct > 0 ? `<path d="${dvArc(cx, cy, R, a0, Math.max(a0 + span * pct, a0 + 0.5))}" fill="none" stroke="#1F4E9E" stroke-width="18" stroke-linecap="round"/>` : ''}
     ${ticks}
     <polygon points="${tip[0]},${tip[1]} ${b1[0]},${b1[1]} ${b2[0]},${b2[1]}" fill="#1F4E9E"/><circle cx="${cx}" cy="${cy}" r="5" fill="#1F4E9E"/>
-    <text x="${cx}" y="${cy + 80}" text-anchor="middle" font-size="30" font-weight="700" fill="${c.fg}">77.28</text></svg>`;
+    <text x="${cx}" y="${cy + 80}" text-anchor="middle" font-size="30" font-weight="700" fill="${c.fg}">${fmt(v)}</text></svg>`;
 }
 function gcOpenPreview(c) {
   const esc = t => String(t).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
@@ -12665,6 +12791,7 @@ function dashboardDemoHtml(d, edit) {
     <div class="dv-fault"><div class="ok-wrap"><span class="ring r3"></span><span class="ring r2"></span><div class="ok"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div></div>
       <div class="ft">No active fault</div><div class="fs">HVAC Run Status is 0. All systems are running normally.</div>
       <div class="fstats"><div><b>0</b><span>Active faults</span></div><div><b>0</b><span>Run status</span></div><div><b>15:51</b><span>Last check</span></div></div>
+      <div class="frisks"><div class="fh">Predicted risks &middot; next 24 h</div><div class="fr"><span>Compressor bearing wear</span><i><u style="width:26%"></u></i><em>12%</em></div><div class="fr"><span>Filter clogging</span><i><u style="width:59%"></u></i><em>27%</em></div><div class="fr"><span>Refrigerant leak</span><i><u style="width:13%"></u></i><em>6%</em></div></div>
       <a class="dv-link dv-fguide">${li('book-open')} View the fault guide</a></div>
     <div class="dv-muted" style="margin-top:auto;border-top:1px solid var(--border);padding-top:10px;font-size:11px">HVAC Run Status = 0 &middot; 15:51</div></div>`;
   const latest = `<div class="dv-card-b dv-scroll"><table class="dv-tbl"><thead><tr><th>Trend</th><th>Parameter</th><th>Value</th><th>Unit</th><th>Updated date</th><th>Updated time</th></tr></thead><tbody>
@@ -12692,13 +12819,13 @@ function renderDashboardCanvas() {
   if (!c) return;
   const widgets = (d && d.widgets) || [];
   const edit = state.canvasEdit !== false;
-  const rightBar = edit ? `
+  const rightBar = liveBadgeHTML() + (edit ? `
         <button class="btn btn-primary btn-sm" onclick="dashCanvasAddWidget()">${li('plus')} Add widget</button>
         ${(d && d.demoRemoved && d.demoRemoved.length) ? `<button class="btn btn-ghost btn-sm" onclick="dashDemoRestore()">${li('rotate-ccw')} Restore removed</button>` : ''}
         <div class="dashcv-sep"></div>
         <button class="btn btn-ghost btn-sm" onclick="dashCanvasCancel()">Cancel</button>
         <button class="btn btn-primary btn-sm" onclick="saveDashboardCanvas()">${li('check')} Save</button>` : `
-        <button class="btn btn-secondary btn-sm" onclick="dashCanvasEdit()">${li('pencil')} Edit layout</button>`;
+        <button class="btn btn-secondary btn-sm" onclick="dashCanvasEdit()">${li('pencil')} Edit layout</button>`);
   const tile = w => `
           <div class="dashcv-widget${/^n_tbl_|^n_mapm$|^n_(radial|linear|digital|barlabel|ts|pie|count|clock|multi|matrix|totals|aifault|aipred|valuecard|hvalue|valuechart|simplechart|labelcard|labelvalue|progress|labelwidget|state)$/.test(w.type) ? ' dashcv-tbl' : ''}" style="width:${w.w||380}px;height:${w.h||280}px"${edit ? ` draggable="true" data-wid="${w.id}" ondragstart="dashDragStart(event,'${w.id}')" ondragover="dashDragOver(event)" ondrop="dashDrop(event,'${w.id}')" ondragend="dashDragEnd(event)"` : ''}>
             <div class="dashcv-widget-head">
@@ -12726,6 +12853,7 @@ function renderDashboardCanvas() {
     </div>`;
   if (window.lucide) window.lucide.createIcons();
   try { initWidgetMaps(); } catch (e) {}
+  try { liveBind(); } catch (e) {}
 }
 function openDashboardCanvas(id) {
   state.canvasDashId = id;
