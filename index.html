@@ -3808,6 +3808,12 @@
   html body .dvd-w b { white-space: normal; }
   html body .dvd-n i { flex: none; }
   html body .dvd-w { text-align: left; }
+
+  /* Sticky first column when tables scroll horizontally */
+  html body .wtbl th:first-child, html body .wtbl td:first-child, html body .dv-scroll .dv-tbl th:first-child, html body .dv-scroll .dv-tbl td:first-child { position: sticky; left: 0; z-index: 2; }
+  html body .wtbl tbody td:first-child, html body .dv-scroll .dv-tbl tbody td:first-child { background: #fff; box-shadow: 1px 0 0 #E6EBF2; }
+  html body .wtbl tbody tr:nth-child(even) td:first-child, html body .dv-scroll .dv-tbl tbody tr:nth-child(even) td:first-child { background: #F7F9FC; }
+  html body .wtbl thead th:first-child, html body .dv-scroll .dv-tbl thead th:first-child { z-index: 3; background: #E4EAF6; box-shadow: 1px 0 0 #D5DDEB; }
 </style>
 <body>
 <script>try{ if (innerWidth > 768 && localStorage.getItem('axiot-sidebar-collapsed') === '1') document.body.classList.add('sidebar-collapsed'); }catch(e){}</script>
