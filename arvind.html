@@ -3814,6 +3814,27 @@
   html body .wtbl tbody td:first-child, html body .dv-scroll .dv-tbl tbody td:first-child { background: #fff; box-shadow: 1px 0 0 #E6EBF2; }
   html body .wtbl tbody tr:nth-child(even) td:first-child, html body .dv-scroll .dv-tbl tbody tr:nth-child(even) td:first-child { background: #F7F9FC; }
   html body .wtbl thead th:first-child, html body .dv-scroll .dv-tbl thead th:first-child { z-index: 3; background: #E4EAF6; box-shadow: 1px 0 0 #D5DDEB; }
+
+  /* AI fault card: compact hero layout */
+  html body .dv-fault.is-fault { display: grid !important; grid-template-columns: 64px 1fr; column-gap: 14px; row-gap: 0; align-content: start; padding: 16px 16px 6px !important; flex: 1; }
+  html body .dv-fault.is-fault > * { grid-column: 1 / -1; }
+  html body .dv-fault.is-fault .ok-wrap { grid-column: 1; grid-row: 1 / span 2; width: 64px; height: 64px; margin: 0 !important; align-self: center; }
+  html body .dv-fault.is-fault .ok { width: 44px; height: 44px; box-shadow: 0 4px 12px rgba(220,38,38,.3); }
+  html body .dv-fault.is-fault .ok svg { width: 22px; height: 22px; }
+  html body .dv-fault.is-fault .ft { grid-column: 2; grid-row: 1; text-align: left; align-self: end; font-size: 17px; }
+  html body .dv-fault.is-fault .fs { grid-column: 2; grid-row: 2; text-align: left; max-width: none; margin: 2px 0 0 !important; align-self: start; font-size: 12px; }
+  html body .dv-fault.is-fault .fstats { margin: 16px 0 18px !important; gap: 8px; }
+  html body .dv-fault.is-fault .fstats > div { background: #fff; border: 1px solid #E6EBF2; border-radius: 8px; padding: 10px 6px; position: relative; overflow: hidden; }
+  html body .dv-fault.is-fault .fstats > div::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: #DC2626; }
+  html body .dv-fault.is-fault .fstats > div:nth-child(2)::before { background: #F59E0B; }
+  html body .dv-fault.is-fault .fstats > div:nth-child(3)::before { background: #9CA3AF; }
+  html body #dashCanvasContent .dv-fault.is-fault .fstats > div:nth-child(3) b { color: #111827 !important; }
+  html body #dashCanvasContent .dv-fault.is-fault .fstats > div:nth-child(2) b { color: #B45309 !important; }
+  html body .dv-fault.is-fault .fstats b { font-size: 18px; }
+  html body .dv-fault .factive .fa { box-shadow: none; }
+  html body .dv-fault.is-fault .frisks .fr { padding: 10px 0; }
+  html body .dv-fault.is-fault .frisks .fr i { height: 6px; }
+  html body .dv-fault.is-fault .fbtns { margin: 2px 0 10px; }
 </style>
 <body>
 <script>try{ if (innerWidth > 768 && localStorage.getItem('axiot-sidebar-collapsed') === '1') document.body.classList.add('sidebar-collapsed'); }catch(e){}</script>
