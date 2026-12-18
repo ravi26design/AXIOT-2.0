@@ -11814,6 +11814,14 @@ function wcfgAdd() {
     state._widgetSeq = (state._widgetSeq || 0) + 1;
     const nw = { id: 'w' + state._widgetSeq, title: title, type: type, bundle: state.widgetBundle };
     if (type === 'n_scorecard') { nw.cfg = _scwCollect(); nw.w = 780; nw.h = 320; }
+    else {
+      /* same default size as the widgets already on the dashboard, so an added widget looks identical */
+      const bn = state.widgetBundle;
+      if (bn === 'Tables' || bn === 'Maps') { nw.w = 580; nw.h = 320; }
+      else if (type === 'n_line' || type === 'n_line_temp') { nw.w = 600; nw.h = 360; }
+      else if (type === 'n_amp_bar') { nw.w = 1180; nw.h = 400; }
+      else if (type === 'n_bar') { nw.w = 1180; nw.h = 350; }
+    }
     d.widgets.push(nw);
   }
   closeWidgetModal();
