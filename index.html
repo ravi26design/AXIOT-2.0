@@ -10,6 +10,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>AXIoT - User Management</title>
 <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
   :root {
     --primary: #1F4E9E;
@@ -3650,6 +3652,28 @@
   html body .wgt-preview .wtbl .wchip { padding: 1px 6px; font-size: 9px; }
   html body #dashCanvasContent .dashcv-tbl .dashcv-widget-body > svg { width: 100%; height: 100%; display: block; }
   html body .wgt-preview svg[viewBox="0 0 580 252"] { max-height: none; height: 100%; }
+
+  /* Map widget: real map (Leaflet + OpenStreetMap tiles) */
+  html body .wmap .leaflet-attribution-flag { display: none !important; }
+  html body .wmap { width: 100%; height: 100%; min-height: 240px; position: relative; background: #EEF2F8; }
+  html body .wmap > svg { width: 100%; height: 100%; display: block; }
+  html body .dashcv-widget[draggable="true"] .wmap .leaflet-container { pointer-events: none; }
+  html body .wmap .leaflet-container { width: 100%; height: 100%; font-family: inherit; background: #EEF2F8; }
+  html body .wmap .leaflet-control-zoom { border: 0; box-shadow: 0 2px 10px rgba(15,23,42,.18); border-radius: 10px; overflow: hidden; }
+  html body .wmap .leaflet-control-zoom a { width: 30px; height: 30px; line-height: 30px; color: #111827 !important; font-size: 18px; }
+  html body .wmap .leaflet-control-attribution { font-size: 9px; background: rgba(255,255,255,.75); }
+  html body .wmap .leaflet-control-attribution a { color: #4B5563 !important; }
+  html body .wm-icon { background: none; border: 0; }
+  html body .wm-pin { position: relative; width: 30px; height: 40px; }
+  html body .wm-pin svg { display: block; filter: drop-shadow(0 3px 3px rgba(15,23,42,.35)); }
+  html body .wm-lab { position: absolute; top: -2px; left: 36px; white-space: nowrap; background: #fff; border-radius: 9px; padding: 4px 9px 5px; box-shadow: 0 2px 8px rgba(15,23,42,.22); line-height: 1.25; }
+  html body .wm-lab.left { left: auto; right: 36px; }
+  html body .wm-lab b { display: flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700; color: #111827 !important; }
+  html body .wm-lab b i { width: 7px; height: 7px; border-radius: 50%; background: var(--c); display: inline-block; }
+  html body .wm-lab span { display: block; font-size: 11px; font-weight: 700; color: var(--c) !important; margin-left: 13px; }
+  html body .wm-legend { background: #fff; border-radius: 999px; padding: 6px 12px; box-shadow: 0 2px 10px rgba(15,23,42,.18); display: flex; gap: 12px; font-size: 11px; font-weight: 600; color: #374151 !important; }
+  html body .wm-legend span { display: inline-flex; align-items: center; gap: 5px; color: #374151 !important; }
+  html body .wm-legend i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
 </style>
 <body>
 <script>try{ if (innerWidth > 768 && localStorage.getItem('axiot-sidebar-collapsed') === '1') document.body.classList.add('sidebar-collapsed'); }catch(e){}</script>
@@ -11677,6 +11701,36 @@ Object.defineProperty(NEW_ITEM_PREVIEWS, 'n_bar', { enumerable: true, configurab
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" font-family="Segoe UI, system-ui, sans-serif"><defs>${defs}</defs><text x="${L - 10}" y="20" font-size="13" font-weight="600" fill="#1F2937">Power Factor</text>${grid}${bars}${target}<line x1="${L}" y1="${B}" x2="${R}" y2="${B}" stroke="#9CA3AF" stroke-width="1.2"/>${yl}${xl}<text x="${(L + R) / 2}" y="${B + 40}" text-anchor="middle" font-size="12" fill="#6B7280">Time</text>${lg}</svg>`;
 } });
 
+
+/* Map widget: wrap the static preview (kept as the offline fallback) and turn it into a real map inside the dashboard */
+NEW_ITEM_PREVIEWS.n_mapm = '<div class="wmap">' + NEW_ITEM_PREVIEWS.n_mapm + '</div>';
+const WMAP_POINTS = [
+  { n: 'Gateway GW-02', v: 'Online',  c: '#16A34A', g: '#4ADE80', ll: [22.9692, 72.6438], side: 'right' },
+  { n: 'Pump A1',       v: '72.4 °C', c: '#16A34A', g: '#4ADE80', ll: [22.9672, 72.6402], side: 'left' },
+  { n: 'Valve 3',       v: '45.1 bar', c: '#D97706', g: '#FBBF24', ll: [22.9660, 72.6486], side: 'right' },
+  { n: 'Tank 02',       v: '18.9 m',  c: '#1F4E9E', g: '#5B8DE0', ll: [22.9632, 72.6442], side: 'left' },
+  { n: 'Chiller 01',    v: 'Fault',   c: '#DC2626', g: '#F87171', ll: [22.9628, 72.6500], side: 'left' }
+];
+function initWidgetMaps() {
+  if (!window.L) return;
+  document.querySelectorAll('#dashCanvasContent .wmap').forEach(el => {
+    if (el._wm) return;
+    el.innerHTML = '';
+    const map = L.map(el, { zoomControl: false, attributionControl: true, scrollWheelZoom: false, zoomSnap: .25 });
+    el._wm = map;
+    L.control.zoom({ position: 'topright' }).addTo(map);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
+    const pts = WMAP_POINTS.map(p => {
+      const html = `<div class="wm-pin" style="--c:${p.c}"><svg width="30" height="40" viewBox="0 0 30 40"><defs><linearGradient id="wmg${p.c.slice(1)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p.g}"/><stop offset="1" stop-color="${p.c}"/></linearGradient></defs><path d="M15 39C15 39 2 24.5 2 14.5a13 13 0 0 1 26 0C28 24.5 15 39 15 39z" fill="url(#wmg${p.c.slice(1)})" stroke="#fff" stroke-width="2"/><circle cx="15" cy="14.5" r="5" fill="#fff"/><circle cx="15" cy="14.5" r="2.4" fill="${p.c}"/></svg><div class="wm-lab ${p.side}"><b><i></i>${p.n}</b><span>${p.v}</span></div></div>`;
+      return L.marker(p.ll, { icon: L.divIcon({ className: 'wm-icon', html, iconSize: [30, 40], iconAnchor: [15, 40] }) }).addTo(map);
+    });
+    map.fitBounds(L.featureGroup(pts).getBounds(), { padding: [50, 50], maxZoom: 16 });
+    const Leg = L.Control.extend({ onAdd() { const d = L.DomUtil.create('div', 'wm-legend'); d.innerHTML = '<span><i style="background:#16A34A"></i>Online</span><span><i style="background:#D97706"></i>Warning</span><span><i style="background:#DC2626"></i>Fault</span><span><i style="background:#1F4E9E"></i>Tank</span>'; return d; } });
+    new Leg({ position: 'bottomleft' }).addTo(map);
+    setTimeout(() => map.invalidateSize(), 60);
+  });
+}
+
 /* Dashboards persistence: Save in the dashboard editor (and create / edit / delete) is stored in the browser, so the saved layout is there next time */
 const _DASH_KEY = 'axiot_dashboards_' + location.pathname;
 function persistDashboards() {
@@ -12574,6 +12628,7 @@ function renderDashboardCanvas() {
       ${(!widgets.length && ((d && d.blank) || ((d && d.demoRemoved) || []).length >= DEMO_IDS.length)) ? (edit ? `<div class="dashcv-canvas">${bigAdd}</div>` : `<div class="dv-empty"><svg class="dv-empty-art" viewBox="0 0 360 230" width="360" height="230" fill="none"><path d="M44 150C20 98 58 36 128 28c58-7 84 18 134 12 52-6 86 36 78 90-9 62-70 82-152 82-72 0-122-14-144-62z" fill="#EEF3FB"/><ellipse cx="180" cy="208" rx="128" ry="7" fill="#DDE5F3"/><rect x="62" y="38" width="236" height="164" rx="10" fill="#fff" stroke="#C5D3EC" stroke-width="1.5"/><path d="M62 48a10 10 0 0 1 10-10h216a10 10 0 0 1 10 10v12H62z" fill="#1F4E9E"/><circle cx="75" cy="49" r="3" fill="#fff" opacity=".9"/><circle cx="85" cy="49" r="3" fill="#fff" opacity=".6"/><circle cx="95" cy="49" r="3" fill="#fff" opacity=".35"/><rect x="74" y="72" width="66" height="34" rx="6" fill="#F4F7FD"/><rect x="82" y="80" width="26" height="5" rx="2.5" fill="#B9C8E6"/><rect x="82" y="91" width="40" height="8" rx="3" fill="#1F4E9E"/><rect x="147" y="72" width="66" height="34" rx="6" fill="#F4F7FD"/><rect x="155" y="80" width="30" height="5" rx="2.5" fill="#B9C8E6"/><rect x="155" y="91" width="32" height="8" rx="3" fill="#48ABA0"/><rect x="220" y="72" width="66" height="34" rx="6" fill="#F4F7FD"/><rect x="228" y="80" width="22" height="5" rx="2.5" fill="#B9C8E6"/><rect x="228" y="91" width="36" height="8" rx="3" fill="#E8A33D"/><rect x="74" y="114" width="139" height="76" rx="6" stroke="#E3E9F5"/><path d="M82 172l22-18 20 8 22-30 20 14 19-24 20 10v52H82z" fill="#1F4E9E" opacity=".1"/><path d="M82 172l22-18 20 8 22-30 20 14 19-24 20 10" stroke="#1F4E9E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="146" cy="132" r="4" fill="#fff" stroke="#1F4E9E" stroke-width="2"/><circle cx="185" cy="122" r="4" fill="#fff" stroke="#1F4E9E" stroke-width="2"/><rect x="220" y="114" width="66" height="76" rx="6" stroke="#E3E9F5"/><circle cx="253" cy="148" r="19" stroke="#E3E9F5" stroke-width="9"/><path d="M253 129a19 19 0 0 1 16.5 28.5" stroke="#48ABA0" stroke-width="9"/><path d="M269.5 157.5a19 19 0 0 1-30 4" stroke="#1F4E9E" stroke-width="9"/><rect x="232" y="176" width="42" height="5" rx="2.5" fill="#DDE5F3"/><g transform="rotate(7 306 74)"><rect x="272" y="46" width="70" height="54" rx="8" fill="#fff" stroke="#1F4E9E" stroke-width="1.5" stroke-dasharray="5 4"/><rect x="284" y="74" width="8" height="14" rx="2" fill="#9DB4DE"/><rect x="297" y="62" width="8" height="26" rx="2" fill="#1F4E9E"/><rect x="310" y="69" width="8" height="19" rx="2" fill="#48ABA0"/><rect x="323" y="58" width="8" height="30" rx="2" fill="#E8A33D"/></g><path d="M326 94l5 26 6-9 11-1z" fill="#111827" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle cx="50" cy="82" r="17" fill="#1F4E9E"/><path d="M50 74v16M42 82h16" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="42" cy="170" r="5" fill="#48ABA0"/><circle cx="326" cy="168" r="4" fill="#E8A33D"/><circle cx="120" cy="18" r="3.5" fill="#9DB4DE"/><path d="M250 14v10M245 19h10" stroke="#9DB4DE" stroke-width="2" stroke-linecap="round"/></svg><div class="t">No widgets yet.</div><div class="s">Click <b>Edit layout</b> to add widgets to this dashboard.</div><button class="btn btn-primary" onclick="dashCanvasEdit()">${li('pencil')} Edit layout</button></div>`) : ''}
     </div>`;
   if (window.lucide) window.lucide.createIcons();
+  try { initWidgetMaps(); } catch (e) {}
 }
 function openDashboardCanvas(id) {
   state.canvasDashId = id;
