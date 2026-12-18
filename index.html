@@ -3835,6 +3835,12 @@
   html body .dv-fault.is-fault .frisks .fr { padding: 10px 0; }
   html body .dv-fault.is-fault .frisks .fr i { height: 6px; }
   html body .dv-fault.is-fault .fbtns { margin: 2px 0 10px; }
+
+  /* sticky first column fix: only the Time header cell + body first cells */
+  html body .wtbl thead tr:not(:first-child) th:first-child, html body .dv-scroll .dv-tbl thead tr:not(:first-child) th:first-child { position: static; z-index: auto; background: inherit; box-shadow: none; }
+  html body .wtbl thead tr:first-child th:first-child, html body .dv-scroll .dv-tbl thead tr:first-child th:first-child { position: sticky; left: 0; z-index: 4; background: #E4EAF6 !important; min-width: 84px; box-sizing: border-box; vertical-align: bottom; }
+  html body .wtbl tbody td:first-child, html body .dv-scroll .dv-tbl tbody td:first-child { min-width: 84px; box-sizing: border-box; z-index: 3; }
+  html body .wtbl tbody td:first-child { background-clip: padding-box; }
 </style>
 <body>
 <script>try{ if (innerWidth > 768 && localStorage.getItem('axiot-sidebar-collapsed') === '1') document.body.classList.add('sidebar-collapsed'); }catch(e){}</script>
