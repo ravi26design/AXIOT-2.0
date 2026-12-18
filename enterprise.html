@@ -11496,6 +11496,26 @@ const SCW_DEFAULTS = { show: 'all', clients: [], sort: 'devices', limit: 5, gree
 NEW_ITEM_PREVIEWS.n_scorecard = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 170" preserveAspectRatio="xMidYMid meet" font-family="Segoe UI, system-ui, sans-serif"><rect x="14" y="20" width="192" height="130" rx="12" fill="#fff" stroke="#DCE3EE" stroke-width="2"/>${[['#16A34A', 76], ['#F97316', 56], ['#16A34A', 88]].map((r, i) => { const y = 45 + i * 40; return `<circle cx="32" cy="${y}" r="5" fill="${r[0]}"/><rect x="46" y="${y - 9}" width="52" height="7" rx="3.5" fill="#334155"/><rect x="46" y="${y + 3}" width="36" height="5" rx="2.5" fill="#CBD5E1"/><rect x="106" y="${y - 3}" width="88" height="7" rx="3.5" fill="#E6E9EE"/><rect x="106" y="${y - 3}" width="${r[1]}" height="7" rx="3.5" fill="${r[0]}"/>`; }).join('')}</svg>`;
 WIDGET_ITEMS['Tables'] = (WIDGET_ITEMS['Tables'] || []).concat([['Client scorecard', 'latest', 'n_scorecard']]);
 
+/* Dynamicloms dashboard: one tile for every widget the Add widget picker offers */
+(function seedDynamicloomsWidgets() {
+  const d = DASHBOARDS.find(x => x.id === 'db-s1');
+  if (!d || (d.widgets && d.widgets.length)) return;
+  d.widgets = [];
+  const seen = {};
+  WIDGET_BUNDLES.forEach(b => {
+    widgetItemsFor(b.name).forEach(it => {
+      const key = it[0] + '|' + it[2];
+      if (seen[key] || /to_be_deleted/i.test(it[0])) return; // skip repeats and the leftover test entry
+      seen[key] = 1;
+      state._widgetSeq = (state._widgetSeq || 0) + 1;
+      const w = { id: 'w' + state._widgetSeq, title: it[0], type: it[2], bundle: b.name };
+      if (it[2] === 'n_scorecard') { w.cfg = Object.assign({}, SCW_DEFAULTS); w.w = 780; w.h = 320; }
+      else if (b.name === 'Tables' || b.name === 'Maps') { w.w = 580; w.h = 300; }
+      d.widgets.push(w);
+    });
+  });
+})();
+
 function _scwIsActive() {
   const d = DASHBOARDS.find(x => x.id === state.canvasDashId);
   const w = state.editingWidgetId && d && d.widgets && d.widgets.find(x => x.id === state.editingWidgetId);
