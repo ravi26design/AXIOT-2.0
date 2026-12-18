@@ -11673,9 +11673,25 @@ Object.defineProperty(NEW_ITEM_PREVIEWS, 'n_bar', { enumerable: true, configurab
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" font-family="Segoe UI, system-ui, sans-serif"><defs>${defs}</defs><text x="${L - 10}" y="20" font-size="13" font-weight="600" fill="#1F2937">Power Factor</text>${grid}${bars}${target}<line x1="${L}" y1="${B}" x2="${R}" y2="${B}" stroke="#9CA3AF" stroke-width="1.2"/>${yl}${xl}<text x="${(L + R) / 2}" y="${B + 40}" text-anchor="middle" font-size="12" fill="#6B7280">Time</text>${lg}</svg>`;
 } });
 
+/* Dashboards persistence: Save in the dashboard editor (and create / edit / delete) is stored in the browser, so the saved layout is there next time */
+const _DASH_KEY = 'axiot_dashboards_' + location.pathname;
+function persistDashboards() {
+  try { localStorage.setItem(_DASH_KEY, JSON.stringify(DASHBOARDS)); } catch (e) {}
+}
+(function restoreDashboards() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(_DASH_KEY) || 'null');
+    if (!Array.isArray(saved) || !saved.length) return;
+    DASHBOARDS.splice(0, DASHBOARDS.length, ...saved);
+    let max = 0;
+    DASHBOARDS.forEach(d => (d.widgets || []).forEach(w => { const n = parseInt(String(w.id).replace(/\D/g, ''), 10); if (n > max) max = n; }));
+    state._widgetSeq = Math.max(state._widgetSeq || 0, max);
+  } catch (e) {}
+})();
+
 (function seedDynamicloomsWidgets() {
   const d = DASHBOARDS.find(x => x.id === 'db-s1');
-  if (!d || (d.widgets && d.widgets.length)) return;
+  if (!d || d.widgets) return;
   d.widgets = [];
   const seen = {};
   WIDGET_BUNDLES.forEach(b => {
@@ -12554,17 +12570,21 @@ function openDashboardCanvas(id) {
 }
 function saveDashboardCanvas() {
   state.canvasEdit = false;
+  state._dashSnap = null;
+  persistDashboards();
   renderDashboardCanvas();
   toast('Dashboard saved', 'success');
 }
 function dashCanvasEdit() {
   const d = DASHBOARDS.find(x => x.id === state.canvasDashId);
   state._demoSnap = ((d && d.demoRemoved) || []).slice();
+  state._dashSnap = d ? JSON.stringify({ widgets: d.widgets || null, demoRemoved: d.demoRemoved || [] }) : null;
   state.canvasEdit = true; renderDashboardCanvas();
 }
 function dashCanvasCancel() {
   const d = DASHBOARDS.find(x => x.id === state.canvasDashId);
   if (d && state._demoSnap) d.demoRemoved = state._demoSnap.slice();
+  if (d && state._dashSnap) { const sn = JSON.parse(state._dashSnap); if (sn.widgets) d.widgets = sn.widgets; else delete d.widgets; d.demoRemoved = sn.demoRemoved; state._dashSnap = null; }
   state.canvasEdit = false; renderDashboardCanvas();
 }
 function dashCanvasAddWidget() {
@@ -12688,23 +12708,24 @@ function submitDashboard() {
     toast('Dashboard created', 'success');
   }
   closeDashboardDrawer();
+  persistDashboards();
   renderDashboardsPage();
 }
 function deleteDashboard(id) {
   const d = DASHBOARDS.find(x => x.id === id); if (!d) return;
   confirmDialog(`Delete dashboard "${d.title}"?`, 'This permanently removes the dashboard.', () => {
     const i = DASHBOARDS.findIndex(x => x.id === id); if (i >= 0) DASHBOARDS.splice(i, 1);
-    renderDashboardsPage(); toast('Dashboard deleted', 'danger');
+    persistDashboards(); renderDashboardsPage(); toast('Dashboard deleted', 'danger');
   });
 }
 function toggleDashboardPublic(id) {
   const d = DASHBOARDS.find(x => x.id === id); if (!d) return;
-  d.public = !d.public; renderDashboardsPage();
+  d.public = !d.public; persistDashboards(); renderDashboardsPage();
   toast(d.public ? 'Dashboard is now public' : 'Dashboard is now private', 'success');
 }
 function shareDashboard(id) {
   const d = DASHBOARDS.find(x => x.id === id); if (!d) return;
-  d.public = true; renderDashboardsPage();
+  d.public = true; persistDashboards(); renderDashboardsPage();
   const link = 'https://app.axiot.io/dashboard/' + id;
   if (navigator.clipboard) navigator.clipboard.writeText(link).then(() => toast('Public link copied', 'success'));
   else toast('Public link: ' + link, 'success');
@@ -12713,7 +12734,7 @@ function unassignDashboard(id) {
   const d = DASHBOARDS.find(x => x.id === id); if (!d) return;
   if (!d.customers || !d.customers.length) { toast('No clients assigned'); return; }
   confirmDialog(`Unassign all clients from "${d.title}"?`, 'Clients will no longer see this dashboard.', () => {
-    d.customers = []; renderDashboardsPage(); toast('Clients unassigned', 'danger');
+    d.customers = []; persistDashboards(); renderDashboardsPage(); toast('Clients unassigned', 'danger');
   });
 }
 function exportDashboard(id) {
