@@ -3763,6 +3763,24 @@
   html body #dashCanvasContent .dv-fault .factive .fa small, html body #dashCanvasContent .dv-fault .factive .fa small * { color: #6B7280 !important; }
   html body .dv-fault.is-fault .frisks .fr:nth-child(3) u { background: #F59E0B; }
   html body #dashCanvasContent .dv-fault.is-fault .frisks .fr:nth-child(3) em { color: #B45309 !important; }
+
+  /* AI fault card: spacing pass */
+  html body .dv-fault.is-fault { padding: 14px 16px 6px !important; align-items: stretch !important; }
+  html body .dv-fault.is-fault .ok-wrap { width: 76px; height: 76px; margin: 0 auto 10px !important; }
+  html body .dv-fault.is-fault .ok { width: 48px; height: 48px; }
+  html body .dv-fault.is-fault .ok svg { width: 24px; height: 24px; }
+  html body .dv-fault.is-fault .ft { font-size: 16px; text-align: center; }
+  html body .dv-fault.is-fault .fs { max-width: 280px; margin: 4px auto 14px !important; text-align: center; }
+  html body .dv-fault.is-fault .fstats { display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; margin: 0 0 18px !important; }
+  html body .dv-fault.is-fault .fstats > div { min-width: 0; align-items: center; padding: 10px 6px; }
+  html body .dv-fault.is-fault .factive, html body .dv-fault.is-fault .frisks { width: 100% !important; max-width: none !important; margin: 0 0 16px !important; }
+  html body .dv-fault .factive .fh, html body .dv-fault .frisks .fh { margin-bottom: 8px; }
+  html body .dv-fault .factive .fa { margin-bottom: 8px; padding: 10px 12px; }
+  html body .dv-fault .factive .fa:last-child { margin-bottom: 0; }
+  html body .dv-fault .frisks .fr { display: grid; grid-template-columns: 1fr 96px 40px; align-items: center; gap: 12px; padding: 9px 0; }
+  html body .dv-fault .frisks .fr em { text-align: right; font-style: normal; font-weight: 600; }
+  html body .dv-fault.is-fault .fbtns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; margin: 4px 0 8px; }
+  html body .dv-fault.is-fault .fbtns > * { display: flex; align-items: center; justify-content: center; gap: 6px; height: 36px; padding: 0 12px !important; box-sizing: border-box; border-radius: 6px !important; }
 </style>
 <body>
 <script>try{ if (innerWidth > 768 && localStorage.getItem('axiot-sidebar-collapsed') === '1') document.body.classList.add('sidebar-collapsed'); }catch(e){}</script>
