@@ -3717,6 +3717,34 @@
   html body .dv-fault .frisks .fr i { display: block; height: 5px; border-radius: 3px; background: #E8EDF4; overflow: hidden; }
   html body .dv-fault .frisks .fr i u { display: block; height: 100%; background: #16A34A; border-radius: 3px; transition: width .8s; }
   html body .dv-fault .frisks .fr em { font-style: normal; font-weight: 600; text-align: right; color: #15803D !important; }
+
+  /* AI fault prediction: active fault state */
+  html body .dv-fault.is-fault .ring { background: rgba(220,38,38,.12); }
+  html body .dv-fault.is-fault .ok { background: #DC2626 !important; box-shadow: 0 6px 16px rgba(220,38,38,.35); }
+  html body .dv-fault.is-fault .ft { color: #B91C1C !important; }
+  html body .dv-fault.is-fault .fstats > div { background: #FEF2F2; }
+  html body .dv-fault.is-fault .fstats b { color: #B91C1C !important; }
+  html body .dv-normal.bad { background: #FDE9E9; color: #B91C1C !important; }
+  html body .dv-normal.bad::before { background: #DC2626; }
+  html body .dv-fault.is-fault .dv-fguide { border-color: #B91C1C; }
+  html body #dashCanvasContent .dv-fault.is-fault .dv-fguide, html body #dashCanvasContent .dv-fault.is-fault .dv-fguide * { color: #B91C1C !important; }
+  html body .dv-fault.is-fault .dv-fguide:hover { background: #FEF2F2; }
+  html body #dashCanvasContent .dv-card[data-ct="status"]:has(.is-fault) { border-top-color: #DC2626 !important; }
+  html body #dashCanvasContent .dv-card[data-ct="status"]:has(.is-fault) .dv-card-h > svg, html body #dashCanvasContent .dv-card[data-ct="status"]:has(.is-fault) .dv-card-h > svg * { color: #DC2626 !important; stroke: #DC2626 !important; }
+  html body #dashCanvasContent .dv-card[data-ct="status"]:has(.is-fault) .dv-card-h > span { color: #B91C1C !important; }
+  html body .dv-fault .factive { width: 100%; max-width: 330px; margin: 0 0 14px; text-align: left; }
+  html body .dv-fault .factive .fh { font-size: 11px; font-weight: 600; letter-spacing: .4px; text-transform: uppercase; color: #6B7280 !important; margin-bottom: 6px; }
+  html body .dv-fault .factive .fa { display: grid; grid-template-columns: 84px 1fr; gap: 4px 10px; align-items: center; padding: 8px 0; border-top: 1px solid #EEF1F6; }
+  html body .dv-fault .factive .fa b { font-size: 12.5px; font-weight: 600; color: #111827 !important; }
+  html body .dv-fault .factive .fa small { grid-column: 2; font-size: 11px; color: #6B7280 !important; }
+  html body .dv-fault .factive .sev { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 4px; border: 1px solid; font-size: 11px; font-weight: 500; grid-row: span 2; }
+  html body .dv-fault .factive .sev.crit { background: #FDE9E9; border-color: #F5C2C2; color: #B91C1C !important; }
+  html body .dv-fault .factive .sev.warn { background: #FFF1DB; border-color: #F6D9A8; color: #A15C07 !important; }
+  html body .dv-fault .factive .sev.ack { background: #EEF1F6; border-color: #DDE3EC; color: #4B5563 !important; }
+  html body .dv-fault .fbtns { display: flex; gap: 8px; justify-content: center; }
+  html body .dv-fault .fbtns .dv-fack { padding: 7px 14px; border: 1px solid #B91C1C; background: #B91C1C; border-radius: 4px; font-size: 12px; font-weight: 500; cursor: pointer; }
+  html body #dashCanvasContent .dv-fault .fbtns .dv-fack { color: #fff !important; }
+  html body #dashCanvasContent .dv-fault .fbtns .dv-fack.done { background: #EEF1F6; border-color: #DDE3EC; color: #4B5563 !important; cursor: default; }
 </style>
 <body>
 <script>try{ if (innerWidth > 768 && localStorage.getItem('axiot-sidebar-collapsed') === '1') document.body.classList.add('sidebar-collapsed'); }catch(e){}</script>
@@ -11849,6 +11877,14 @@ function liveToggle() {
   const b = document.getElementById('liveBadge');
   if (b) { b.classList.toggle('off', !LIVE.on); b.querySelector('span').textContent = LIVE.on ? 'Live' : 'Paused'; }
 }
+function liveFaultTimes(root) {
+  const T0 = window._dvFaultT0 || (window._dvFaultT0 = Date.now()), p = x => String(x).padStart(2, '0');
+  root.querySelectorAll('[data-dur]').forEach(e => {
+    const t = new Date(T0 - (+e.dataset.dur) * 60000), mins = Math.max(0, Math.round((Date.now() - t.getTime()) / 60000));
+    e.textContent = mins >= 60 ? Math.floor(mins / 60) + ' h ' + (mins % 60) + ' min' : mins + ' min';
+    const sn = e.parentNode.querySelector('[data-since]'); if (sn) sn.textContent = p(t.getHours()) + ':' + p(t.getMinutes());
+  });
+}
 function liveBind() {
   const root = document.getElementById('dashCanvasContent'); if (!root) return;
   const R = { root, nums: [], lines: [], bars: [], cells: [], times: [] };
@@ -11890,6 +11926,7 @@ function liveBind() {
   });
   root.querySelectorAll('path[fill^="url(#pfg"], path[fill^="url(#ampg"]').forEach(p => { p.style.transformBox = 'fill-box'; p.style.transformOrigin = '50% 100%'; p.style.transition = 'transform 1s ease'; R.bars.push({ el: p, s: 1 }); });
   LIVE.reg = R;
+  liveFaultTimes(root);
   if (!LIVE.timer) LIVE.timer = setInterval(liveTick, 2000);
 }
 function liveTick() {
@@ -11948,8 +11985,19 @@ function liveTick() {
       const em = r.querySelector('em'), u = r.querySelector('u'); let v = parseFloat(em.textContent);
       v = _lclamp(v + _lr() * 4, 2, 40); em.textContent = Math.round(v) + '%'; u.style.width = Math.round(v * 2.2) + '%';
     });
-    const card = f.closest('.dv-card-b'); const ft = card && card.querySelector('.dv-muted:last-child'); if (ft && /Run Status/.test(ft.textContent)) ft.innerHTML = 'HVAC Run Status = 0 &middot; ' + hm;
+    const card = f.closest('.dv-card-b'); const ft = card && card.querySelector('.dv-muted:last-child'); if (ft && /Run Status/.test(ft.textContent)) ft.innerHTML = 'HVAC Run Status = ' + (f.classList.contains('is-fault') ? 1 : 0) + ' &middot; ' + hm;
+    liveFaultTimes(f);
   });
+}
+
+
+/* AI fault prediction: acknowledge the active faults */
+function dvAckFaults(btn) {
+  if (btn.classList.contains('done')) return;
+  btn.classList.add('done'); btn.textContent = 'Acknowledged';
+  const box = btn.closest('.dv-fault');
+  box.querySelectorAll('.factive .sev').forEach(s => { s.className = 'sev ack'; s.textContent = 'Acknowledged'; });
+  if (typeof toast === 'function') toast('Faults acknowledged', 'success');
 }
 
 /* Dashboards persistence: Save in the dashboard editor (and create / edit / delete) is stored in the browser, so the saved layout is there next time */
@@ -12793,13 +12841,16 @@ function dashboardDemoHtml(d, edit) {
   const deviceTbl = `<div class="dv-card-b"><table class="dv-tbl"><thead><tr><th>Device</th></tr></thead><tbody>
     ${['DIVNAME992929', 'Dynamiclooms Load Testing', 'Temp To Be Deleted', 'Temp To Be Deleted 001'].map(n => `<tr><td>${n}</td></tr>`).join('')}</tbody></table></div>`;
   const fault = `<div class="dv-card-b" style="display:flex;flex-direction:column;min-height:420px">
-    <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px"><span class="dv-muted">HVAC Unit 1 (simulated)</span><span class="dv-normal">Normal</span></div>
-    <div class="dv-fault"><div class="ok-wrap"><span class="ring r3"></span><span class="ring r2"></span><div class="ok"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div></div>
-      <div class="ft">No active fault</div><div class="fs">HVAC Run Status is 0. All systems are running normally.</div>
-      <div class="fstats"><div><b>0</b><span>Active faults</span></div><div><b>0</b><span>Run status</span></div><div><b>15:51</b><span>Last check</span></div></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px"><span class="dv-muted">HVAC Unit 1 (simulated)</span><span class="dv-normal bad">Fault</span></div>
+    <div class="dv-fault is-fault"><div class="ok-wrap"><span class="ring r3"></span><span class="ring r2"></span><div class="ok"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v7.5"/><circle cx="12" cy="17.6" r=".6" fill="#fff"/></svg></div></div>
+      <div class="ft">2 active faults</div><div class="fs">HVAC Run Status is 1. Attention needed on Compressor 01.</div>
+      <div class="fstats"><div><b>2</b><span>Active faults</span></div><div><b>1</b><span>Run status</span></div><div><b>15:51</b><span>Last check</span></div></div>
+      <div class="factive"><div class="fh">Active faults</div>
+        <div class="fa"><span class="sev crit">Critical</span><b>High discharge pressure</b><small>Compressor 01 &middot; since <span data-since="18">15:33</span> &middot; <span data-dur="18">18 min</span></small></div>
+        <div class="fa"><span class="sev warn">Warning</span><b>Low refrigerant level</b><small>Chiller 02 &middot; since <span data-since="52">14:59</span> &middot; <span data-dur="52">52 min</span></small></div></div>
       <div class="frisks"><div class="fh">Predicted risks &middot; next 24 h</div><div class="fr"><span>Compressor bearing wear</span><i><u style="width:26%"></u></i><em>12%</em></div><div class="fr"><span>Filter clogging</span><i><u style="width:59%"></u></i><em>27%</em></div><div class="fr"><span>Refrigerant leak</span><i><u style="width:13%"></u></i><em>6%</em></div></div>
-      <a class="dv-link dv-fguide">${li('book-open')} View the fault guide</a></div>
-    <div class="dv-muted" style="margin-top:auto;border-top:1px solid var(--border);padding-top:10px;font-size:11px">HVAC Run Status = 0 &middot; 15:51</div></div>`;
+      <div class="fbtns"><a class="dv-link dv-fguide">${li('book-open')} View the fault guide</a><button class="dv-fack" onclick="dvAckFaults(this)">Acknowledge</button></div></div>
+    <div class="dv-muted" style="margin-top:auto;border-top:1px solid var(--border);padding-top:10px;font-size:11px">HVAC Run Status = 1 &middot; 15:51</div></div>`;
   const latest = `<div class="dv-card-b dv-scroll"><table class="dv-tbl"><thead><tr><th>Trend</th><th>Parameter</th><th>Value</th><th>Unit</th><th>Updated date</th><th>Updated time</th></tr></thead><tbody>
     ${[['Device id', '77.28', '-', 'up'], ['Device no', '98.66', '-', 'down'], ['Loop rpm', '38.93', 'rpm', 'flat']].map(r => `<tr><td>${dvTrend(r[3])}</td><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>10/10/2026</td><td>21:14:35</td></tr>`).join('')}</tbody></table></div>`;
   const groups = ['PH (PH)', 'TDS (PPM)', 'TEMP (&deg;C)', 'TOTAL FLOW (M&sup3;)', 'CURRENT FLOW (M&sup3;/H)'];
