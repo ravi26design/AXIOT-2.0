@@ -3781,6 +3781,33 @@
   html body .dv-fault .frisks .fr em { text-align: right; font-style: normal; font-weight: 600; }
   html body .dv-fault.is-fault .fbtns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; margin: 4px 0 8px; }
   html body .dv-fault.is-fault .fbtns > * { display: flex; align-items: center; justify-content: center; gap: 6px; height: 36px; padding: 0 12px !important; box-sizing: border-box; border-radius: 6px !important; }
+
+  /* Device table demo card */
+  html body .dv-devtbl { display: flex; flex-direction: column; min-height: 300px; }
+  html body .dv-devtbl .dv-tbl td { padding: 11px 10px; }
+  html body .dvd-n { display: inline-flex; align-items: center; gap: 10px; }
+  html body .dvd-n i { width: 28px; height: 28px; border-radius: 6px; background: #E8EEFA; display: grid; place-items: center; font-style: normal; font-size: 12px; font-weight: 700; }
+  html body #dashCanvasContent .dvd-n i { color: #1F4E9E !important; }
+  html body .dvd-n b { font-weight: 600; }
+  html body #dashCanvasContent .dvd-t, html body #dashCanvasContent .dvd-l { color: #6B7280 !important; }
+  html body .dvd-l { text-align: right; }
+  html body .dvd-s { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 4px; border: 1px solid; font-size: 11px; font-weight: 500; }
+  html body .dvd-s::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  html body #dashCanvasContent .dvd-s.ok { background: #E3F6EA; border-color: #BFE8CF; color: #0B7A3B !important; }
+  html body #dashCanvasContent .dvd-s.warn { background: #FFF1DB; border-color: #F6D9A8; color: #A15C07 !important; }
+  html body #dashCanvasContent .dvd-s.off { background: #EEF1F6; border-color: #DDE3EC; color: #4B5563 !important; }
+  html body .dvd-f { margin-top: auto; padding: 10px 10px 4px; border-top: 1px solid #EEF1F6; display: flex; justify-content: space-between; font-size: 11px; }
+  html body #dashCanvasContent .dvd-f, html body #dashCanvasContent .dvd-f * { color: #6B7280 !important; }
+  html body .dvd-sum { display: inline-flex; align-items: center; gap: 5px; }
+  html body .dvd-sum em { width: 7px; height: 7px; border-radius: 50%; margin-left: 8px; }
+  html body .dvd-sum em.ok { background: #16A34A; } html body .dvd-sum em.warn { background: #F59E0B; } html body .dvd-sum em.off { background: #9CA3AF; }
+
+  html body .dvd-w { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+  html body .dvd-w small { font-size: 11px; }
+  html body #dashCanvasContent .dvd-w small { color: #6B7280 !important; }
+  html body .dvd-w b { white-space: normal; }
+  html body .dvd-n i { flex: none; }
+  html body .dvd-w { text-align: left; }
 </style>
 <body>
 <script>try{ if (innerWidth > 768 && localStorage.getItem('axiot-sidebar-collapsed') === '1') document.body.classList.add('sidebar-collapsed'); }catch(e){}</script>
@@ -12876,8 +12903,9 @@ function dashboardDemoHtml(d, edit) {
   if (window._dvPreview) window._dvCfg.gauge = Object.assign({}, window._dvCfg.gauge || {}, window._dvPreview);
   if (window._dvPreview && window._dvPreview.title) window._dvTitles = Object.assign({}, window._dvTitles, { gauge: window._dvPreview.title });
   window._dvEdit = !!edit;
-  const deviceTbl = `<div class="dv-card-b"><table class="dv-tbl"><thead><tr><th>Device</th></tr></thead><tbody>
-    ${['DIVNAME992929', 'Dynamiclooms Load Testing', 'Temp To Be Deleted', 'Temp To Be Deleted 001'].map(n => `<tr><td>${n}</td></tr>`).join('')}</tbody></table></div>`;
+  const deviceTbl = `<div class="dv-card-b dv-devtbl"><table class="dv-tbl"><thead><tr><th>Device</th><th>Status</th><th style="text-align:right">Last seen</th></tr></thead><tbody>
+    ${[['DIVNAME992929', 'Gateway', 'ok', 'Online', '2 min ago'], ['Dynamiclooms Load Testing', 'Sensor hub', 'ok', 'Online', '5 min ago'], ['Temp To Be Deleted', 'Temperature', 'warn', 'Idle', '3 h ago'], ['Temp To Be Deleted 001', 'Temperature', 'off', 'Offline', '2 d ago']].map(r => `<tr><td><span class="dvd-n"><i>${r[0].charAt(0)}</i><span class="dvd-w"><b>${r[0]}</b><small>${r[1]}</small></span></span></td><td><span class="dvd-s ${r[2]}">${r[3]}</span></td><td class="dvd-l">${r[4]}</td></tr>`).join('')}</tbody></table>
+    <div class="dvd-f"><span>Showing 4 of 4 devices</span><span class="dvd-sum"><em class="ok"></em>2 online<em class="warn"></em>1 idle<em class="off"></em>1 offline</span></div></div>`;
   const fault = `<div class="dv-card-b" style="display:flex;flex-direction:column;min-height:420px">
     <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px"><span class="dv-muted">HVAC Unit 1 (simulated)</span><span class="dv-normal bad">Fault</span></div>
     <div class="dv-fault is-fault"><div class="ok-wrap"><span class="ring r3"></span><span class="ring r2"></span><div class="ok"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v7.5"/><circle cx="12" cy="17.6" r=".6" fill="#fff"/></svg></div></div>
