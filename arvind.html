@@ -3863,6 +3863,10 @@
   html body #dashCanvasContent .dv-fault.is-fault .frisks .fr.hi em { color: #B45309 !important; }
   html body .dv-fault.is-fault .fbtns { margin: 0 0 14px; }
   html body .dv-fault.is-fault .fbtns > * { height: 38px; }
+
+  html body .dvd-n i { border-radius: 0; width: 32px; height: 32px; border: 1px solid #C9D9F4; background: #EDF3FD; }
+  html body .dvd-n i svg { width: 16px; height: 16px; }
+  html body #dashCanvasContent .dvd-n i, html body #dashCanvasContent .dvd-n i svg, html body #dashCanvasContent .dvd-n i svg * { color: #1F4E9E !important; stroke: #1F4E9E !important; }
 </style>
 <body>
 <script>try{ if (innerWidth > 768 && localStorage.getItem('axiot-sidebar-collapsed') === '1') document.body.classList.add('sidebar-collapsed'); }catch(e){}</script>
@@ -12960,7 +12964,7 @@ function dashboardDemoHtml(d, edit) {
   if (window._dvPreview && window._dvPreview.title) window._dvTitles = Object.assign({}, window._dvTitles, { gauge: window._dvPreview.title });
   window._dvEdit = !!edit;
   const deviceTbl = `<div class="dv-card-b dv-devtbl"><table class="dv-tbl"><thead><tr><th>Device</th><th>Status</th><th style="text-align:right">Last seen</th></tr></thead><tbody>
-    ${[['DIVNAME992929', 'Gateway', 'ok', 'Online', '2 min ago'], ['Dynamiclooms Load Testing', 'Sensor hub', 'ok', 'Online', '5 min ago'], ['Temp To Be Deleted', 'Temperature', 'warn', 'Idle', '3 h ago'], ['Temp To Be Deleted 001', 'Temperature', 'off', 'Offline', '2 d ago']].map(r => `<tr><td><span class="dvd-n"><i>${r[0].charAt(0)}</i><span class="dvd-w"><b>${r[0]}</b><small>${r[1]}</small></span></span></td><td><span class="dvd-s ${r[2]}">${r[3]}</span></td><td class="dvd-l">${r[4]}</td></tr>`).join('')}</tbody></table>
+    ${[['DIVNAME992929', 'Gateway', 'ok', 'Online', '2 min ago'], ['Dynamiclooms Load Testing', 'Sensor hub', 'ok', 'Online', '5 min ago'], ['Temp To Be Deleted', 'Temperature', 'warn', 'Idle', '3 h ago'], ['Temp To Be Deleted 001', 'Temperature', 'off', 'Offline', '2 d ago']].map(r => `<tr><td><span class="dvd-n"><i>${SVG.devices}</i><span class="dvd-w"><b>${r[0]}</b><small>${r[1]}</small></span></span></td><td><span class="dvd-s ${r[2]}">${r[3]}</span></td><td class="dvd-l">${r[4]}</td></tr>`).join('')}</tbody></table>
     <div class="dvd-f"><span>Showing 4 of 4 devices</span><span class="dvd-sum"><em class="ok"></em>2 online<em class="warn"></em>1 idle<em class="off"></em>1 offline</span></div></div>`;
   const fault = `<div class="dv-card-b" style="display:flex;flex-direction:column;min-height:420px">
     <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px"><span class="dv-muted">HVAC Unit 1 (simulated)</span><span class="dv-normal bad">Fault</span></div>
