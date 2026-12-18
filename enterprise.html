@@ -3663,7 +3663,6 @@
   html body .wmap .leaflet-control-zoom a { width: 30px; height: 30px; line-height: 30px; color: #111827 !important; font-size: 18px; }
   html body .wmap .leaflet-control-attribution { font-size: 9px; background: rgba(255,255,255,.75); }
   html body .wmap .leaflet-control-attribution a { color: #4B5563 !important; }
-  html body .wmap .leaflet-tile-pane { filter: grayscale(1) contrast(.86) brightness(1.12); }
   html body .wmap .leaflet-control-zoom { box-shadow: none; background: none; display: flex; flex-direction: column; gap: 6px; }
   html body .wmap .leaflet-control-zoom a { width: 34px; height: 34px; line-height: 34px; border: 0; border-radius: 10px !important; box-shadow: 0 2px 10px rgba(15,23,42,.16); font-size: 20px; }
   html body .wm-icon { background: none; border: 0; }
@@ -11738,12 +11737,18 @@ const WMAP_EXTRA = [
 function initWidgetMaps() {
   if (!window.L) return;
   document.querySelectorAll('#dashCanvasContent .wmap').forEach(el => {
-    if (el._wm) return;
+    if (el._wm || el._wmFailed) return;
+    el._wmFallback = el.innerHTML;
     el.innerHTML = '';
     const map = L.map(el, { zoomControl: false, attributionControl: true, scrollWheelZoom: false, zoomSnap: .25 });
     el._wm = map;
     L.control.zoom({ position: 'topright' }).addTo(map);
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
+    const E = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/';
+    const base = L.tileLayer(E + 'World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', { maxZoom: 16, attribution: 'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors' }).addTo(map);
+    L.tileLayer(E + 'World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}', { maxZoom: 16 }).addTo(map);
+    let ok = 0, bad = 0;
+    base.on('tileload', () => ok++);
+    base.on('tileerror', () => { if (++bad >= 4 && !ok && el._wm) { /* tiles unreachable (offline / blocked): show the drawn map instead */ map.remove(); el._wm = null; el._wmFailed = true; el.className = 'wmap'; el.innerHTML = el._wmFallback || ''; } });
     const svg = k => `<svg viewBox="0 0 24 24">${WMAP_ICONS[k]}</svg>`;
     const mk = (p, cls, size) => L.marker(p.ll, { icon: L.divIcon({ className: 'wm-icon', html: `<div class="wm-dot ${cls}" style="--c:${p.c}">${svg(p.k)}</div>`, iconSize: [size, size], iconAnchor: [size / 2, size / 2] }) }).addTo(map);
     WMAP_EXTRA.forEach(p => {
@@ -11759,7 +11764,7 @@ function initWidgetMaps() {
       return m;
     });
     const all = L.featureGroup(main.concat(WMAP_EXTRA.map(p => L.marker(p.ll))));
-    setTimeout(() => { map.invalidateSize(); map.fitBounds(all.getBounds(), { paddingTopLeft: [30, 150], paddingBottomRight: [30, 24], maxZoom: 17 }); main[0].openPopup(); }, 150);
+    setTimeout(() => { map.invalidateSize(); map.fitBounds(all.getBounds(), { paddingTopLeft: [30, 150], paddingBottomRight: [30, 24], maxZoom: 16 }); main[0].openPopup(); }, 150);
   });
 }
 
