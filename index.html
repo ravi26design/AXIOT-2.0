@@ -3670,18 +3670,27 @@
   html body .wm-pinp svg { display: block; }
   html body .wm-pinp:hover, html body .wm-icon.sel .wm-pinp { transform: scale(1.15); }
   html body .wm-card .leaflet-popup-content-wrapper { padding: 0; border-radius: 16px; box-shadow: 0 10px 30px rgba(15,23,42,.28); overflow: hidden; }
-  html body .wm-card .leaflet-popup-content { margin: 0; width: 250px !important; }
   html body .wm-card .leaflet-popup-tip-container { display: none; }
-  html body .wmc-img { position: relative; height: 104px; background: linear-gradient(135deg, var(--c), color-mix(in srgb, var(--c) 55%, #0F172A)); display: flex; align-items: center; justify-content: center; }
-  html body .wmc-img svg { width: 56px; height: 56px; stroke: #fff; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; opacity: .95; }
-  html body .wmc-km { position: absolute; left: 10px; top: 10px; background: #fff; border-radius: 999px; padding: 3px 10px; font-size: 11px; font-weight: 600; color: #111827 !important; }
-  html body .wmc-body { padding: 11px 14px 13px; background: #fff; }
+  html body .wm-card .leaflet-popup-content { margin: 0; width: 276px !important; }
+  html body .wm-tip { width: 276px; }
+  html body .wmc-img { position: relative; height: 112px; background: radial-gradient(circle at 50% 120%, #DDE7F8 0%, #EEF3FB 55%, #F6F8FD 100%); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  html body .wmc-img::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(#C9D5EA 1px, transparent 1px); background-size: 14px 14px; opacity: .55; }
+  html body .wmc-img svg { position: relative; width: 150px; height: 98px; stroke: none; fill: none; opacity: 1; }
+  html body .wmc-km { position: absolute; left: 10px; top: 10px; background: #fff; border-radius: 999px; padding: 3px 10px; font-size: 11px; font-weight: 600; color: #111827 !important; box-shadow: 0 1px 4px rgba(15,23,42,.12); }
+  html body .wmc-st { position: absolute; right: 10px; top: 10px; display: inline-flex; align-items: center; gap: 5px; background: #fff; border-radius: 999px; padding: 3px 10px; font-size: 11px; font-weight: 700; color: var(--c) !important; box-shadow: 0 1px 4px rgba(15,23,42,.12); }
+  html body .wmc-st i { width: 7px; height: 7px; border-radius: 50%; background: var(--c); display: inline-block; }
+  html body .wmc-body { padding: 12px 14px 12px; }
   html body .wmc-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  html body .wmc-top b { font-size: 14.5px; font-weight: 700; color: #111827 !important; }
-  html body .wmc-top em { font-style: normal; font-size: 11.5px; font-weight: 700; color: var(--c) !important; display: inline-flex; align-items: center; gap: 5px; }
-  html body .wmc-top em i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); display: inline-block; }
-  html body .wmc-sub { margin-top: 3px; font-size: 12.5px; color: #6B7280 !important; }
-  html body .wm-tip { padding: 0; border: 0; border-radius: 16px; overflow: hidden; width: 250px; white-space: normal; background: #fff; box-shadow: 0 10px 30px rgba(15,23,42,.28); }
+  html body .wmc-top b { font-size: 15px; font-weight: 700; color: #111827 !important; }
+  html body .wmc-sub { margin-top: 2px; font-size: 12.5px; color: #6B7280 !important; }
+  html body .wmc-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 11px; }
+  html body .wmc-stats div { background: #F5F7FB; border-radius: 9px; padding: 6px 8px; }
+  html body .wmc-stats small { display: block; font-size: 10px; color: #6B7280 !important; font-weight: 600; }
+  html body .wmc-stats b { display: block; font-size: 13.5px; font-weight: 700; color: #111827 !important; margin-top: 1px; }
+  html body .wmc-stats b u { text-decoration: none; font-size: 10px; font-weight: 600; color: #6B7280 !important; margin-left: 2px; }
+  html body .wmc-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 11px; padding-top: 9px; border-top: 1px solid #EEF1F6; font-size: 11px; color: #9CA3AF !important; }
+  html body .wmc-foot a { color: #1F4E9E !important; font-weight: 700; text-decoration: none; cursor: pointer; }
+  html body .wm-tip { padding: 0; border: 0; border-radius: 16px; overflow: hidden; white-space: normal; background: #fff; box-shadow: 0 10px 30px rgba(15,23,42,.28); }
   html body .wm-tip:before { display: none; }
 </style>
 <body>
@@ -11720,6 +11729,20 @@ const WMAP_ICONS = {
   tank: '<ellipse cx="12" cy="8" rx="4.8" ry="2"/><path d="M7.2 8v8c0 1.1 2.1 2 4.8 2s4.8-.9 4.8-2V8"/>',
   chiller: '<path d="M12 5.5v15M5.5 9.2l13 7.6M5.5 16.8l13-7.6"/>'
 };
+const WMAP_ART = {
+  pump: c => `<svg viewBox="0 0 140 90"><rect x="22" y="76" width="96" height="6" rx="3" fill="#CBD5E1"/><rect x="82" y="22" width="14" height="22" rx="2" fill="#CBD5E1"/><rect x="78" y="18" width="22" height="6" rx="2" fill="#94A3B8"/><rect x="20" y="44" width="54" height="32" rx="7" fill="#1F4E9E"/><path d="M30 50v20M38 50v20M46 50v20M54 50v20" stroke="#5B8DE0" stroke-width="2.4" stroke-linecap="round"/><circle cx="90" cy="58" r="20" fill="#5B8DE0" stroke="#1F4E9E" stroke-width="3"/><circle cx="90" cy="58" r="8" fill="#fff"/><circle cx="90" cy="58" r="3" fill="#1F4E9E"/><rect x="108" y="53" width="24" height="10" rx="2" fill="#CBD5E1"/><rect x="128" y="50" width="6" height="16" rx="2" fill="#94A3B8"/><circle cx="66" cy="50" r="3" fill="${c}"/></svg>`,
+  gateway: c => `<svg viewBox="0 0 140 90"><rect x="40" y="54" width="60" height="26" rx="7" fill="#1F4E9E"/><circle cx="54" cy="67" r="3" fill="${c}"/><circle cx="64" cy="67" r="3" fill="#5B8DE0"/><circle cx="74" cy="67" r="3" fill="#5B8DE0"/><rect x="84" y="63" width="10" height="8" rx="2" fill="#5B8DE0"/><rect x="48" y="26" width="5" height="30" rx="2.5" fill="#94A3B8"/><rect x="88" y="26" width="5" height="30" rx="2.5" fill="#94A3B8"/><path d="M58 20a18 18 0 0 1 24 0M52 12a28 28 0 0 1 36 0" stroke="${c}" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="70" cy="26" r="3" fill="${c}"/></svg>`,
+  valve: c => `<svg viewBox="0 0 140 90"><rect x="6" y="56" width="128" height="16" rx="3" fill="#CBD5E1"/><rect x="26" y="52" width="8" height="24" rx="2" fill="#94A3B8"/><rect x="106" y="52" width="8" height="24" rx="2" fill="#94A3B8"/><rect x="52" y="42" width="36" height="40" rx="10" fill="#1F4E9E"/><circle cx="70" cy="62" r="8" fill="#5B8DE0"/><rect x="67" y="22" width="6" height="22" rx="2" fill="#94A3B8"/><ellipse cx="70" cy="20" rx="20" ry="6" fill="${c}"/></svg>`,
+  tank: c => `<svg viewBox="0 0 140 90"><path d="M32 24v50c0 6 17 10 38 10s38-4 38-10V24z" fill="#E2E8F3" stroke="#94A3B8" stroke-width="2"/><path d="M32 46v28c0 6 17 10 38 10s38-4 38-10V46c0 6-17 10-38 10s-38-4-38-10z" fill="#5B8DE0"/><ellipse cx="70" cy="46" rx="38" ry="9" fill="#8FB0E8"/><ellipse cx="70" cy="24" rx="38" ry="9" fill="#F4F6FB" stroke="#94A3B8" stroke-width="2"/><rect x="112" y="30" width="6" height="48" rx="3" fill="#CBD5E1"/><circle cx="115" cy="52" r="4" fill="${c}"/></svg>`,
+  chiller: c => `<svg viewBox="0 0 140 90"><rect x="18" y="74" width="104" height="6" rx="3" fill="#CBD5E1"/><rect x="18" y="22" width="104" height="54" rx="9" fill="#1F4E9E"/><circle cx="50" cy="49" r="17" fill="#EAF1FD"/><path d="M50 36v26M37 42l26 14M37 56l26-14" stroke="#5B8DE0" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="49" r="3.5" fill="#1F4E9E"/><rect x="78" y="32" width="34" height="5" rx="2.5" fill="#5B8DE0"/><rect x="78" y="43" width="34" height="5" rx="2.5" fill="#5B8DE0"/><rect x="78" y="54" width="20" height="5" rx="2.5" fill="#5B8DE0"/><circle cx="106" cy="57" r="4" fill="${c}"/></svg>`
+};
+const WMAP_STATS = {
+  pump: [['Temp', '72.4', '°C'], ['Flow', '18.7', 'm³/h'], ['Power', '1.4', 'kW']],
+  gateway: [['Nodes', '12', ''], ['Signal', '−92', 'dBm'], ['Uptime', '99.8', '%']],
+  valve: [['Pressure', '45.1', 'bar'], ['Open', '62', '%'], ['Cycles', '1.2k', '']],
+  tank: [['Level', '18.9', 'm'], ['Fill', '68', '%'], ['Temp', '24.1', '°C']],
+  chiller: [['Temp', '5.2', '°C'], ['Load', '0', '%'], ['Fault', 'E-12', '']]
+};
 const WMAP_POINTS = [
   { n: 'Pump A1',       k: 'pump',    s: 'Online',  c: '#16A34A', sub: 'Water pump · Vatva GIDC',        km: '12 km', ll: [22.9660, 72.6480] },
   { n: 'Gateway GW-02', k: 'gateway', s: 'Online',  c: '#16A34A', sub: 'LoRa gateway · Naroda',          km: '13 km', ll: [23.0700, 72.6700] },
@@ -11746,18 +11769,28 @@ function initWidgetMaps() {
     const main = WMAP_POINTS.map(p => {
       const pin = `<div class="wm-pinp"><svg width="36" height="48" viewBox="0 0 36 48"><path d="M18 46C18 46 3 29 3 17.5a15 15 0 0 1 30 0C33 29 18 46 18 46z" fill="#4F2BC8" stroke="#fff" stroke-width="2.2"/><circle cx="18" cy="17.5" r="10.5" fill="#fff"/><g transform="translate(6 5.5)">${svg(p.k)}</g></svg></div>`;
       const m = L.marker(p.ll, { icon: L.divIcon({ className: 'wm-icon', html: pin, iconSize: [36, 48], iconAnchor: [18, 46] }) }).addTo(map);
-      const card = `<div style="--c:${p.c}"><div class="wmc-img"><span class="wmc-km">${p.km}</span>${svg(p.k).replace('#4F2BC8', '#fff').replace('#4F2BC8', '#fff')}</div><div class="wmc-body"><div class="wmc-top"><b>${p.n}</b><em><i></i>${p.s}</em></div><div class="wmc-sub">${p.sub}</div><div class="wmc-sub" style="font-size:11.5px;margin-top:5px;color:#9CA3AF !important">Last seen 2 min ago</div></div></div>`;
-      m.bindPopup(card, { className: 'wm-card', closeButton: false, offset: [0, -40], autoPanPadding: [16, 16], minWidth: 250 });
+      const sc = { Online: '#16A34A', Warning: '#D97706', Fault: '#DC2626' }[p.s] || p.c;
+      const card = `<div style="--c:${sc}"><div class="wmc-img"><span class="wmc-km">${p.km}</span><span class="wmc-st"><i></i>${p.s}</span>${WMAP_ART[p.k](sc)}</div><div class="wmc-body"><div class="wmc-top"><b>${p.n}</b></div><div class="wmc-sub">${p.sub}</div><div class="wmc-stats">${WMAP_STATS[p.k].map(x => `<div><small>${x[0]}</small><b>${x[1]}<u>${x[2]}</u></b></div>`).join('')}</div><div class="wmc-foot"><span>Last seen 2 min ago</span><a>View details &rarr;</a></div></div></div>`;
+      m.bindPopup(card, { className: 'wm-card', closeButton: false, offset: [0, -40], autoPanPadding: [16, 16], minWidth: 276 });
       /* hovering a pin previews the device card; clicking pins it open */
       m.bindTooltip(card, { className: 'wm-tip', direction: 'top', offset: [0, -42], opacity: 1 });
       /* keep the hover card inside the map: open it below / beside the pin when the pin is near an edge */
       m.on('mouseover', () => {
         const t = m.getTooltip(); if (!t) return;
-        const pt = map.latLngToContainerPoint(m.getLatLng()), w = el.clientWidth;
+        const pt = map.latLngToContainerPoint(m.getLatLng()), w = el.clientWidth, h = el.clientHeight, H = 290;
         let dir = 'top', off = [0, -42];
-        if (pt.y < 215) { dir = 'bottom'; off = [0, 4]; }
-        if (pt.x < 135) { dir = 'right'; off = [22, -24]; } else if (pt.x > w - 135) { dir = 'left'; off = [-22, -24]; }
-        if (t.options.direction !== dir) { t.options.direction = dir; t.options.offset = L.point(off[0], off[1]); m.closeTooltip(); m.openTooltip(); }
+        if (pt.x < 150 || pt.x > w - 150) {
+          dir = pt.x < w / 2 ? 'right' : 'left';
+          let dy = 0; if (pt.y < H / 2 + 6) dy = H / 2 + 6 - pt.y; else if (pt.y > h - H / 2 - 6) dy = -(pt.y - (h - H / 2 - 6));
+          off = [dir === 'right' ? 22 : -22, -24 + dy];
+        } else if (pt.y - 48 >= H) { dir = 'top'; off = [0, -42]; }
+        else if (h - pt.y >= H + 6) { dir = 'bottom'; off = [0, 4]; }
+        else {
+          dir = pt.x < w / 2 ? 'right' : 'left';
+          let dy = 0; if (pt.y < H / 2 + 6) dy = H / 2 + 6 - pt.y; else if (pt.y > h - H / 2 - 6) dy = -(pt.y - (h - H / 2 - 6));
+          off = [dir === 'right' ? 22 : -22, -24 + dy];
+        }
+        t.options.direction = dir; t.options.offset = L.point(off[0], off[1]); m.closeTooltip(); m.openTooltip();
       });
       m.on('popupopen', () => { m.closeTooltip(); m.unbindTooltip(); m._icon && m._icon.classList.add('sel'); });
       m.on('popupclose', () => { m._icon && m._icon.classList.remove('sel'); m.bindTooltip(card, { className: 'wm-tip', direction: 'top', offset: [0, -42], opacity: 1 }); });
@@ -11800,7 +11833,7 @@ function persistDashboards() {
       else if (it[2] === 'n_tbl_agg') { w.w = 1000; w.h = 340; }
       else if (it[2] === 'n_tbl_hist') { w.w = 780; w.h = 340; }
       else if (b.name === 'Tables') { w.w = 580; w.h = 320; }
-      else if (b.name === 'Maps') { w.w = 640; w.h = 400; }
+      else if (b.name === 'Maps') { w.w = 640; w.h = 460; }
       else if (it[2] === 'n_line' || it[2] === 'n_line_temp') { w.w = 600; w.h = 360; }
       else if (it[2] === 'n_amp_bar') { w.w = 1180; w.h = 400; }
       else if (it[2] === 'n_bar') { w.w = 1180; w.h = 350; }
@@ -11916,7 +11949,7 @@ function wcfgAdd() {
       const bn = state.widgetBundle;
       if (type === 'n_tbl_agg') { nw.w = 1000; nw.h = 340; }
       else if (type === 'n_tbl_hist') { nw.w = 780; nw.h = 340; }
-      else if (bn === 'Maps') { nw.w = 640; nw.h = 400; }
+      else if (bn === 'Maps') { nw.w = 640; nw.h = 460; }
       else if (bn === 'Tables') { nw.w = 580; nw.h = 320; }
       else if (type === 'n_line' || type === 'n_line_temp') { nw.w = 600; nw.h = 360; }
       else if (type === 'n_amp_bar') { nw.w = 1180; nw.h = 400; }
