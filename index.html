@@ -15023,16 +15023,47 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
   const ZONES = [['Asia/Kolkata', 'India (IST, UTC+05:30)'], ['UTC', 'UTC'], ['Europe/London', 'London'], ['Asia/Dubai', 'Dubai (UTC+04:00)'], ['Asia/Singapore', 'Singapore (UTC+08:00)'], ['America/New_York', 'New York'], ['local', 'This computer']];
   const NEEDS_DEVICE = { gauge: 1, value: 1, multi: 1, chart: 1 };
   const NEEDS_PARAM = { gauge: 1, value: 1 };
+  const PARAM_SERIES = { n_line: 3, n_line_temp: 3, n_bar: 3, n_ts: 3 };
+  const MULTI_ROWS = [['Temperature', '72.4', '°C'], ['Humidity', '48', '%'], ['Pressure', '4.1', 'bar'], ['Flow rate', '18.7', 'm³/h'], ['Vibration', '2.3', 'mm/s']];
   const EDITED = { touched: false };
 
   const hash = s => { let h = 7; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 100003; return h; };
-  const pInfo = k => PARAMS.find(p => p.k === k) || PARAMS[0];
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-  const DEFPARAM = { n_progress: 'level', n_linear: 'level', n_digital: 'rpm', n_simplechart: 'pressure', n_valuechart: 'flow_rate' };
+  /* ---- real devices and the parameters each one reports (its Telemetry tab + calculated fields of its profile) ---- */
+  const UNITS = { KVA: 'kVA', kVAh: 'kVAh', kVARh: 'kVARh', KW: 'kW', kWh: 'kWh', Frequency: 'Hz', Power_Factor: '' };
+  const nice = v => { if (!(v > 0)) return 100; const e = Math.pow(10, Math.floor(Math.log10(v))); for (const m of [1, 2, 2.5, 5, 10]) if (m * e >= v) return m * e; return 10 * e; };
+  const deviceList = () => DEVICES.filter(d => (typeof VIEW_CLIENT === 'undefined' || !VIEW_CLIENT || d.client === VIEW_CLIENT) && d.active !== false);
+  const devByName = n => DEVICES.find(d => d.name === n);
+  function paramMeta(key, raw, calc) {
+    const dp = (typeof DATAPOINTS !== 'undefined' ? DATAPOINTS : []).find(p => p.key === key || p.label === key), kind = dp ? dp.kind : '';
+    const num = parseFloat(raw), has = !isNaN(num), str = String(raw == null ? '' : raw);
+    const dec = has ? clamp((str.split('.')[1] || '').length, 0, 3) : 1;
+    let unit = key in UNITS ? UNITS[key] : (kind === 'voltage' ? 'V' : kind === 'current' ? 'A' : ''), max;
+    if (kind === 'voltage') max = 500; else if (kind === 'current') max = nice((has ? num : 20) * 2.5); else if (key === 'Frequency') max = 60; else if (key === 'Power_Factor') max = 1;
+    else max = nice((has ? Math.abs(num) : 50) * 1.6);
+    return { k: key, l: key.replace(/_/g, ' '), u: unit, min: 0, max, dec, val: has ? num : null, calc: !!calc };
+  }
+  const _pc = {};
+  function paramsFor(devName) {
+    const d = devByName(devName); if (!d) return [];
+    const out = [], seen = {}, order = {};
+    (typeof DATAPOINTS !== 'undefined' ? DATAPOINTS : []).forEach((p, i) => { order[p.label] = i; });
+    let rows = []; try { rows = getDeviceTelemetry(d) || []; } catch (e) {}
+    rows.forEach(r => { if (!r.key || seen[r.key]) return; seen[r.key] = 1; out.push(paramMeta(r.key, r.value, false)); });
+    out.sort((a, b) => (order[a.k] != null ? order[a.k] : 999) - (order[b.k] != null ? order[b.k] : 999));
+    try {
+      const prof = (typeof DEVICE_PROFILES !== 'undefined') ? DEVICE_PROFILES.find(p => p.name === d.deviceProfile) : null;
+      ((prof && prof.calcFields) || []).forEach(f => { if (!seen[f.name]) { seen[f.name] = 1; out.push(paramMeta(f.name, f.preview, true)); } });
+    } catch (e) {}
+    return out;
+  }
+  function pInfo(k, devName) {
+    const p = paramsFor(devName).find(x => x.k === k) || PARAMS.find(x => x.k === k);
+    return p || { k: k, l: k ? String(k).replace(/_/g, ' ') : 'Parameter', u: '', min: 0, max: 100, dec: 1, val: null };
+  }
   function defaults(type, title) {
-    const p = pInfo(DEFPARAM[type] || 'temperature');
-    return { v: 1, title: title || '', showSub: true, bg: '#FFFFFF', device: '', param: p.k, unit: p.u, dec: p.dec, min: p.min, max: p.max, warn: '', crit: '',
-      accent: ACCENT[type] || '#1F4E9E', label: '', sub: '', status: '', countOf: 'devices', series: (CHART_S[type] || []).slice(), chartTitle: CHART_T[type] || '', range: '24h',
+    return { v: 1, title: title || '', showSub: true, bg: '#FFFFFF', device: '', param: '', unit: '', dec: 1, min: 0, max: 100, warn: '', crit: '', params: null,
+      accent: ACCENT[type] || '#1F4E9E', label: '', sub: '', status: '', countOf: 'devices', series: (CHART_S[type] || []).slice(), chartTitle: PARAM_SERIES[type] ? '' : (CHART_T[type] || ''), range: '24h',
       clockLabel: 'LOCAL TIME', tz: 'Asia/Kolkata', h12: false, secs: true, cols: null, rows: 5, striped: false };
   }
   function activeType() {
@@ -15052,6 +15083,8 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
   /* ---------- rendering a configured widget ---------- */
   function sampleValue(c) {
     const lo = +c.min, hi = +c.max, span = (hi - lo) || 1;
+    const real = pInfo(c.param, c.device).val;
+    if (real != null && c.device) return clamp(real, lo, hi);
     const frac = 0.35 + (hash((c.device || '') + c.param) % 40) / 100;
     return clamp(lo + span * frac, lo, hi);
   }
@@ -15082,7 +15115,7 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
     if (fam === 'map') return wItemPreview(type);
     let h = wItemPreview(type) || '';
     const S = SAMPLE[type] || {};
-    const pi = pInfo(c.param);
+    const pi = pInfo(c.param, c.device);
     const unit = c.unit != null ? c.unit : pi.u;
     const v = sampleValue(c), st = statusOf(v, c);
     if (type === 'n_radial') {
@@ -15113,8 +15146,8 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
       return h;
     }
     if (fam === 'count') {
-      const nd = DEVICES.length, nc = CUSTOMERS.length;
-      const m = { devices: [Math.round(nd * 0.8), 'of ' + nd, 'Active devices', '▲ 12 today', 'Last 12 hours', '80% online'], clients: [nc, 'registered', 'Clients', '▲ 2 this month', 'Last 30 days', ''], alarms: [18, 'of 52', 'Open alarms', '▲ 3 today', 'Last 12 hours', '35% of total'] }[c.countOf] || [0, '', '', '', '', ''];
+      const nd = deviceList().length, nc = CUSTOMERS.length;
+      const m = { devices: [nd, 'registered', 'Devices', '', 'Last 12 hours', ''], clients: [nc, 'registered', 'Clients', '▲ 2 this month', 'Last 30 days', ''], alarms: [18, 'of 52', 'Open alarms', '▲ 3 today', 'Last 12 hours', '35% of total'] }[c.countOf] || [0, '', '', '', '', ''];
       h = rep(h, 'Active devices', c.label || m[2]); h = rep(h, '247', String(m[0])); h = rep(h, 'of 320', m[1]);
       h = rep(h, '▲ 12 today', m[3]); h = rep(h, 'Last 12 hours', m[4]); h = rep(h, '77% online', m[5]);
       if (c.accent && c.accent.toUpperCase() !== '#1F4E9E') h = h.split('#1F4E9E').join(c.accent);
@@ -15128,11 +15161,21 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
     if (fam === 'multi') {
       if (S.device) h = rep(h, S.device, c.device || S.device);
       if (S.label) h = rep(h, S.label, (c.label || S.label).toUpperCase());
+      if (type === 'n_multi' && c.device) {
+        const ps = paramsFor(c.device), tok = (i, k) => '\u0001' + i + k + '\u0001', fin = [];
+        MULTI_ROWS.forEach((r, i) => { const p = ps[i]; if (!p) return; h = rep(h, r[0], tok(i, 'l')); h = rep(h, r[1], tok(i, 'v')); h = rep(h, r[2], tok(i, 'u')); fin.push([tok(i, 'l'), esc(p.l)], [tok(i, 'v'), p.val != null ? fmt(p.val, p.dec) : '—'], [tok(i, 'u'), esc(p.u)]); });
+        fin.forEach(f => { h = h.split(f[0]).join(f[1]); });
+      }
       return h;
     }
     if (fam === 'chart') {
-      if (CHART_T[type]) h = rep(h, CHART_T[type], c.chartTitle || CHART_T[type]);
-      (CHART_S[type] || []).forEach((name, i) => { if (c.series && c.series[i]) h = rep(h, name, c.series[i]); });
+      if (CHART_T[type]) {
+        let ct = c.chartTitle || CHART_T[type];
+        if (PARAM_SERIES[type] && !c.chartTitle && (c.params || []).length) { const us = []; (c.params || []).slice(0, PARAM_SERIES[type]).forEach(k => { const u = pInfo(k, c.device).u; if (u && us.indexOf(u) < 0) us.push(u); }); ct = us.length ? us.join(' / ') : 'Value'; }
+        h = rep(h, CHART_T[type], ct);
+      }
+      if (PARAM_SERIES[type]) { const sel = (c.params || []).slice(0, PARAM_SERIES[type]); (CHART_S[type] || []).forEach((name, i) => { if (sel[i]) h = rep(h, name, sel[i].replace(/_/g, ' ')); }); }
+      else (CHART_S[type] || []).forEach((name, i) => { if (c.series && c.series[i]) h = rep(h, name, c.series[i]); });
       if (type === 'n_barlabel' && c.accent && c.accent.toUpperCase() !== '#1F4E9E') h = h.split('#1F4E9E').join(c.accent);
       return h;
     }
@@ -15146,7 +15189,7 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
     if (c.showSub === false) return '';
     const fam = FAMILY[type], parts = [];
     if (c.device && (NEEDS_DEVICE[fam])) parts.push(c.device);
-    if (NEEDS_PARAM[fam]) parts.push(c.label || pInfo(c.param).l);
+    if (NEEDS_PARAM[fam]) parts.push(c.label || pInfo(c.param, c.device).l);
     if (fam === 'chart') parts.push((RANGES.find(r => r[0] === c.range) || RANGES[1])[1]);
     if (fam === 'clock') parts.push((ZONES.find(z => z[0] === c.tz) || ZONES[0])[1].replace(/ \(.*\)/, ''));
     return parts.join(' · ');
@@ -15168,15 +15211,26 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
     const rows = box.querySelectorAll('thead tr'); if (rows.length !== 1) return [];
     return Array.from(rows[0].children).map(th => th.textContent.trim()).filter(Boolean);
   }
+  function chipsHTML(pl, sel) {
+    if (!pl.length) return '<span class="gc-hint">Select a device to see its parameters</span>';
+    return pl.map(p => `<span class="wc-chip${(sel || []).indexOf(p.k) >= 0 ? ' on' : ''}" data-v="${esc(p.k)}" onclick="wcPick(this)">${esc(p.l)}</span>`).join('');
+  }
+  window.wcPick = function (el) {
+    const box = el.parentNode, max = parseInt(box.dataset.max, 10) || 99;
+    if (!el.classList.contains('on') && box.querySelectorAll('.wc-chip.on').length >= max) return;
+    el.classList.toggle('on'); wcChanged();
+  };
   function formHTML(type, c) {
     const fam = FAMILY[type];
-    const devs = DEVICES.map(d => [d.name, d.name]);
+    const devs = deviceList().map(d => [d.name, d.name + ' · ' + (d.type || 'Device')]);
+    const pl = paramsFor(c.device), plOpts = pl.map(p => [p.k, p.l + (p.u ? ' (' + p.u + ')' : '') + (p.calc ? ' · calculated' : '')]);
     let h = `<div class="wc-need" id="wcNeed"></div>`;
     h += `<div class="wc-pvwrap"><div class="wc-pvlbl">${li('eye')} Live preview</div><div id="wcLive"></div></div>`;
     h += card('heading', 'Header', fld('Title', true, inp('title', c.title, 'maxlength="80"'), 'Shown at the top of the widget') + (['gauge', 'value', 'multi', 'chart', 'clock'].indexOf(fam) >= 0 ? swt('showSub', c.showSub !== false, 'Show device and details under the title') : '') + fld('Background colour', false, clr('bg', c.bg)));
     if (NEEDS_DEVICE[fam]) {
       let d = fld('Device', true, sel('device', devs, c.device, 'Select a device'), 'Only devices you can access are listed');
-      if (NEEDS_PARAM[fam]) d += fld('Parameter', true, sel('param', PARAMS.map(p => [p.k, p.l + ' (' + p.u + ')']), c.param), 'Telemetry key this widget reads') + fld('Label', false, inp('label', c.label, 'placeholder="' + esc(pInfo(c.param).l) + '"'), 'Leave empty to use the parameter name');
+      if (NEEDS_PARAM[fam]) d += fld('Parameter', true, sel('param', plOpts, c.param, c.device ? 'Select a parameter' : 'Select a device first'), '<span id="wcParamHint">' + (c.device ? pl.length + ' parameters reported by this device' : 'Parameters appear once a device is chosen') + '</span>') + fld('Label', false, inp('label', c.label, 'placeholder="' + esc(pInfo(c.param, c.device).l) + '"'), 'Leave empty to use the parameter name');
+      if (PARAM_SERIES[type]) d += fld('Parameters to plot', true, `<div class="wc-chips" data-k="params" data-max="${PARAM_SERIES[type]}">${chipsHTML(pl, c.params)}</div>`, 'Pick up to ' + PARAM_SERIES[type] + ' parameters from this device');
       h += card('cpu', 'Data source', d);
     }
     if (fam === 'gauge' || fam === 'value') {
@@ -15201,10 +15255,10 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
       if (type === 'n_totals') h += card('type', 'Content', fld('Label', false, inp('label', c.label || S.label, 'maxlength="40"')));
     }
     if (fam === 'chart') {
-      let d = fld('Chart title', false, inp('chartTitle', c.chartTitle, 'maxlength="40"'));
+      let d = fld('Chart title', false, inp('chartTitle', c.chartTitle, 'maxlength="40" placeholder="' + (PARAM_SERIES[type] ? 'Unit of the chosen parameters' : '') + '"'));
       d += fld('Time range', false, sel('range', RANGES, c.range), 'Shown under the widget title');
       const names = CHART_S[type] || [];
-      if (names.length) d += fld('Series names', false, names.map((n, i) => `<input class="gc-in" style="margin-bottom:6px" data-k="series${i}" value="${esc((c.series && c.series[i]) || n)}" oninput="wcChanged()" maxlength="30">`).join(''));
+      if (names.length && !PARAM_SERIES[type]) d += fld('Series names', false, names.map((n, i) => `<input class="gc-in" style="margin-bottom:6px" data-k="series${i}" value="${esc((c.series && c.series[i]) || n)}" oninput="wcChanged()" maxlength="30">`).join(''));
       if (type === 'n_barlabel') d += fld('Bar colour', false, clr('accent', c.accent));
       h += card('chart-line', 'Chart', d);
     }
@@ -15235,6 +15289,8 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
     const fam = FAMILY[type], errs = {}, need = [];
     if (!c.title) { errs.title = 'Title is required'; need.push('a title'); }
     if (NEEDS_DEVICE[fam] && !c.device) { errs.device = 'Select a device'; need.push('a device'); }
+    if (NEEDS_PARAM[fam] && c.device && !c.param) { errs.param = paramsFor(c.device).length ? 'Select a parameter' : 'This device has no parameters yet'; need.push('a parameter'); }
+    if (PARAM_SERIES[type] && c.device && !(c.params || []).length) { errs.params = 'Pick at least one parameter'; need.push('a parameter to plot'); }
     if (fam === 'gauge' || fam === 'value') {
       if (c.min === '' || c.max === '' || isNaN(c.min) || isNaN(c.max)) errs.min = 'Enter both values';
       else if (!(c.min < c.max)) { errs.min = 'Must be less than max'; errs.max = 'Must be greater than min'; }
@@ -15263,11 +15319,23 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
   function sync(el) {
     if (!CUR) return;
     /* choosing a parameter loads its default unit, range and decimals */
-    if (el && el.dataset && el.dataset.k === 'param') {
-      const p = pInfo(el.value), set = (k, v) => { const n = document.querySelector('#widgetConfigBody [data-k="' + k + '"]'); if (n) n.value = v; };
+    const q = k => document.querySelector('#widgetConfigBody [data-k="' + k + '"]');
+    const applyMeta = (p) => {
+      const set = (k, v) => { const n = q(k); if (n) n.value = v; };
       set('unit', p.u); set('min', p.min); set('max', p.max); set('dec', p.dec);
-      const lab = document.querySelector('#widgetConfigBody [data-k="label"]'); if (lab && NEEDS_PARAM[FAMILY[CUR]]) lab.placeholder = p.l;
+      const lab = q('label'); if (lab && NEEDS_PARAM[FAMILY[CUR]]) lab.placeholder = p.l;
+    };
+    /* choosing a device lists the parameters it really reports */
+    if (el && el.dataset && el.dataset.k === 'device') {
+      const pl = paramsFor(el.value), ps = q('param'), pc = q('params');
+      if (ps) {
+        ps.innerHTML = `<option value="">${el.value ? 'Select a parameter' : 'Select a device first'}</option>` + pl.map(p => `<option value="${esc(p.k)}">${esc(p.l + (p.u ? ' (' + p.u + ')' : '') + (p.calc ? ' · calculated' : ''))}</option>`).join('');
+        if (pl.length) { ps.value = pl[0].k; applyMeta(pl[0]); }
+        const hint = document.getElementById('wcParamHint'); if (hint) hint.textContent = el.value ? (pl.length ? pl.length + ' parameters reported by this device' : 'This device has not reported any parameters yet') : 'Parameters appear once a device is chosen';
+      }
+      if (pc) { pc.innerHTML = chipsHTML(pl, pl.slice(0, parseInt(pc.dataset.max, 10) || 3).map(p => p.k)); }
     }
+    if (el && el.dataset && el.dataset.k === 'param' && el.value) applyMeta(pInfo(el.value, (q('device') || {}).value));
     const c = collect(); c.v = 1;
     const ok = validate(CUR, c, false);
     liveRefresh(CUR, c);
@@ -15351,6 +15419,8 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
   document.addEventListener('keydown', function () {}, true);
 })();
 </script>
+
+
 
 
 
