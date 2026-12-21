@@ -3916,6 +3916,36 @@
   html body .dv-fault.is-fault .fbtns .dv-fguide { border-color: #D8DEE5 !important; }
   html body #dashCanvasContent .dv-fault.is-fault .fbtns .dv-fguide, html body #dashCanvasContent .dv-fault.is-fault .fbtns .dv-fguide * { color: #374151 !important; }
   html body .dv-fault.is-fault .fbtns .dv-fguide:hover { background: #F7F9FC; }
+
+  /* widget configuration flow */
+  html body #widgetConfigBody .wc-need { display: flex; align-items: center; gap: 8px; padding: 10px 14px; margin-bottom: 14px; background: #FEF3D6; border: 1px solid #F6D58F; font-size: 12.5px; font-weight: 600; }
+  html body #widgetConfigBody .wc-need, html body #widgetConfigBody .wc-need * { color: #92400E !important; }
+  html body #widgetConfigBody .wc-need svg { width: 15px; height: 15px; flex: none; }
+  html body #widgetConfigBody .wc-pvwrap { margin-bottom: 14px; }
+  html body #widgetConfigBody .wc-pvlbl { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; margin-bottom: 8px; }
+  html body #widgetConfigBody .wc-pvlbl, html body #widgetConfigBody .wc-pvlbl * { color: #6B7280 !important; }
+  html body #widgetConfigBody .wc-pvlbl svg { width: 14px; height: 14px; }
+  .wc-pv { border: 1px solid var(--border, #E3E8F0); background: #fff; overflow: hidden; }
+  .wc-pv-h { display: flex; align-items: center; gap: 8px; padding: 10px 14px; min-width: 0; }
+  .wc-pv-i { display: inline-flex; width: 18px; height: 18px; flex: none; }
+  .wc-pv-i svg { width: 18px; height: 18px; }
+  html body .wc-pv-t { font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #000 !important; }
+  html body .wc-pv-s, html body .dashcv-widget-sub { font-size: 11.5px; font-weight: 500; color: #6B7280 !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  html body .dashcv-widget-sub { margin-left: 8px; flex: 0 1 auto; }
+  .wc-pv-b { height: 250px; overflow: auto; display: flex; align-items: center; justify-content: center; }
+  .wc-pv-b > svg { width: 100%; height: 100%; max-height: 250px; }
+  .wc-pv-b > .tbl-wrap, .wc-pv-b > .wmap { width: 100%; align-self: flex-start; }
+  .wc-pv-big .wc-pv-b { height: 340px; }
+  .wc-pv-big .wc-pv-b > svg { max-height: 340px; }
+  html body #widgetConfigBody .wc-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 0 12px; font-size: 13px; }
+  html body #widgetConfigBody .wc-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  html body #widgetConfigBody .wc-chip { padding: 5px 11px; border: 1px solid var(--border-strong, #CBD3E0); font-size: 12.5px; cursor: pointer; background: #fff; user-select: none; }
+  html body #widgetConfigBody .wc-chip.on { background: #EAF1FD; border-color: #1F4E9E; }
+  html body #widgetConfigBody .wc-chip.on, html body #widgetConfigBody .wc-chip.on * { color: #1F4E9E !important; font-weight: 600; }
+  html body #widgetConfigBody .gc-in.bad { border-color: #DC2626; }
+  html body .wtbl table.wc-striped tbody tr:nth-child(even) td { background: #F8FAFC; }
+  html body .dashcv-widget-head .dashcv-widget-title { flex: 0 1 auto; max-width: 62%; }
+  html body .dashcv-widget-head .dashcv-widget-sub { flex: 1 1 0; }
 </style>
 <body>
 <script>try{ if (innerWidth > 768 && localStorage.getItem('axiot-sidebar-collapsed') === '1') document.body.classList.add('sidebar-collapsed'); }catch(e){}</script>
@@ -11672,20 +11702,32 @@ NEW_ITEM_PREVIEWS.n_pie = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 
 NEW_ITEM_PREVIEWS.n_count = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 232" preserveAspectRatio="xMidYMid meet" font-family="Segoe UI, system-ui, sans-serif"><defs><linearGradient id="cta" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16A34A" stop-opacity=".25"/><stop offset="1" stop-color="#16A34A" stop-opacity="0"/></linearGradient></defs><circle cx="34" cy="30" r="14" fill="#E8F0FD"/><path d="M28 36 v-8 M34 36 v-4 M40 36 v-10" stroke="#1F4E9E" stroke-width="2.4" stroke-linecap="round"/><text x="56" y="34" font-size="13" font-weight="700" fill="#111827">Active devices</text><text x="24" y="104" font-size="54" font-weight="700" fill="#111827">247</text><text x="136" y="104" font-size="13" font-weight="600" fill="#6B7280">of 320</text><rect x="250" y="76" width="106" height="26" rx="13" fill="#E3F7EA" stroke="#BFE8CF"/><text x="303" y="93" text-anchor="middle" font-size="12" font-weight="700" fill="#15803D">▲ 12 today</text><rect x="24" y="120" width="332" height="7" rx="3.5" fill="#E5EAF2"/><rect x="24" y="120" width="256" height="7" rx="3.5" fill="#16A34A"/><path d="M24.0 172.0 L54.2 166.0 L84.4 168.0 L114.5 160.0 L144.7 162.0 L174.9 154.0 L205.1 156.0 L235.3 148.0 L265.5 150.0 L295.6 142.0 L325.8 144.0 L356.0 134.0 L356 212 L24 212 Z" fill="url(#cta)" /><polyline points="24.0,172.0 54.2,166.0 84.4,168.0 114.5,160.0 144.7,162.0 174.9,154.0 205.1,156.0 235.3,148.0 265.5,150.0 295.6,142.0 325.8,144.0 356.0,134.0" fill="none" stroke="#16A34A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><text x="24" y="224" font-size="9.5" fill="#6B7280">Last 12 hours</text><text x="356" y="224" text-anchor="end" font-size="9.5" fill="#6B7280">77% online</text></svg>`;
 NEW_ITEM_PREVIEWS.n_clock = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 232" preserveAspectRatio="xMidYMid meet" font-family="Segoe UI, system-ui, sans-serif"><defs><radialGradient id="wcf" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F1F5FA"/></radialGradient></defs><circle cx="110" cy="116" r="86" fill="url(#wcf)" stroke="#DCE3EC" stroke-width="2.5"/><circle cx="110" cy="116" r="77" fill="none" stroke="#E8EDF4" stroke-width="1"/><line x1="110.0" y1="39.0" x2="110.0" y2="47.0" stroke="#1F2937" stroke-width="2.6" stroke-linecap="round"/><line x1="118.0" y1="39.4" x2="117.6" y2="43.4" stroke="#CBD5E1" stroke-width="1"/><line x1="126.0" y1="40.7" x2="125.2" y2="44.6" stroke="#CBD5E1" stroke-width="1"/><line x1="133.8" y1="42.8" x2="132.6" y2="46.6" stroke="#CBD5E1" stroke-width="1"/><line x1="141.3" y1="45.7" x2="139.7" y2="49.3" stroke="#CBD5E1" stroke-width="1"/><line x1="148.5" y1="49.3" x2="144.5" y2="56.2" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/><line x1="155.3" y1="53.7" x2="152.9" y2="56.9" stroke="#CBD5E1" stroke-width="1"/><line x1="161.5" y1="58.8" x2="158.8" y2="61.8" stroke="#CBD5E1" stroke-width="1"/><line x1="167.2" y1="64.5" x2="164.2" y2="67.2" stroke="#CBD5E1" stroke-width="1"/><line x1="172.3" y1="70.7" x2="169.1" y2="73.1" stroke="#CBD5E1" stroke-width="1"/><line x1="176.7" y1="77.5" x2="169.8" y2="81.5" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/><line x1="180.3" y1="84.7" x2="176.7" y2="86.3" stroke="#CBD5E1" stroke-width="1"/><line x1="183.2" y1="92.2" x2="179.4" y2="93.4" stroke="#CBD5E1" stroke-width="1"/><line x1="185.3" y1="100.0" x2="181.4" y2="100.8" stroke="#CBD5E1" stroke-width="1"/><line x1="186.6" y1="108.0" x2="182.6" y2="108.4" stroke="#CBD5E1" stroke-width="1"/><line x1="187.0" y1="116.0" x2="179.0" y2="116.0" stroke="#1F2937" stroke-width="2.6" stroke-linecap="round"/><line x1="186.6" y1="124.0" x2="182.6" y2="123.6" stroke="#CBD5E1" stroke-width="1"/><line x1="185.3" y1="132.0" x2="181.4" y2="131.2" stroke="#CBD5E1" stroke-width="1"/><line x1="183.2" y1="139.8" x2="179.4" y2="138.6" stroke="#CBD5E1" stroke-width="1"/><line x1="180.3" y1="147.3" x2="176.7" y2="145.7" stroke="#CBD5E1" stroke-width="1"/><line x1="176.7" y1="154.5" x2="169.8" y2="150.5" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/><line x1="172.3" y1="161.3" x2="169.1" y2="158.9" stroke="#CBD5E1" stroke-width="1"/><line x1="167.2" y1="167.5" x2="164.2" y2="164.8" stroke="#CBD5E1" stroke-width="1"/><line x1="161.5" y1="173.2" x2="158.8" y2="170.2" stroke="#CBD5E1" stroke-width="1"/><line x1="155.3" y1="178.3" x2="152.9" y2="175.1" stroke="#CBD5E1" stroke-width="1"/><line x1="148.5" y1="182.7" x2="144.5" y2="175.8" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/><line x1="141.3" y1="186.3" x2="139.7" y2="182.7" stroke="#CBD5E1" stroke-width="1"/><line x1="133.8" y1="189.2" x2="132.6" y2="185.4" stroke="#CBD5E1" stroke-width="1"/><line x1="126.0" y1="191.3" x2="125.2" y2="187.4" stroke="#CBD5E1" stroke-width="1"/><line x1="118.0" y1="192.6" x2="117.6" y2="188.6" stroke="#CBD5E1" stroke-width="1"/><line x1="110.0" y1="193.0" x2="110.0" y2="185.0" stroke="#1F2937" stroke-width="2.6" stroke-linecap="round"/><line x1="102.0" y1="192.6" x2="102.4" y2="188.6" stroke="#CBD5E1" stroke-width="1"/><line x1="94.0" y1="191.3" x2="94.8" y2="187.4" stroke="#CBD5E1" stroke-width="1"/><line x1="86.2" y1="189.2" x2="87.4" y2="185.4" stroke="#CBD5E1" stroke-width="1"/><line x1="78.7" y1="186.3" x2="80.3" y2="182.7" stroke="#CBD5E1" stroke-width="1"/><line x1="71.5" y1="182.7" x2="75.5" y2="175.8" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/><line x1="64.7" y1="178.3" x2="67.1" y2="175.1" stroke="#CBD5E1" stroke-width="1"/><line x1="58.5" y1="173.2" x2="61.2" y2="170.2" stroke="#CBD5E1" stroke-width="1"/><line x1="52.8" y1="167.5" x2="55.8" y2="164.8" stroke="#CBD5E1" stroke-width="1"/><line x1="47.7" y1="161.3" x2="50.9" y2="158.9" stroke="#CBD5E1" stroke-width="1"/><line x1="43.3" y1="154.5" x2="50.2" y2="150.5" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/><line x1="39.7" y1="147.3" x2="43.3" y2="145.7" stroke="#CBD5E1" stroke-width="1"/><line x1="36.8" y1="139.8" x2="40.6" y2="138.6" stroke="#CBD5E1" stroke-width="1"/><line x1="34.7" y1="132.0" x2="38.6" y2="131.2" stroke="#CBD5E1" stroke-width="1"/><line x1="33.4" y1="124.0" x2="37.4" y2="123.6" stroke="#CBD5E1" stroke-width="1"/><line x1="33.0" y1="116.0" x2="41.0" y2="116.0" stroke="#1F2937" stroke-width="2.6" stroke-linecap="round"/><line x1="33.4" y1="108.0" x2="37.4" y2="108.4" stroke="#CBD5E1" stroke-width="1"/><line x1="34.7" y1="100.0" x2="38.6" y2="100.8" stroke="#CBD5E1" stroke-width="1"/><line x1="36.8" y1="92.2" x2="40.6" y2="93.4" stroke="#CBD5E1" stroke-width="1"/><line x1="39.7" y1="84.7" x2="43.3" y2="86.3" stroke="#CBD5E1" stroke-width="1"/><line x1="43.3" y1="77.5" x2="50.2" y2="81.5" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/><line x1="47.7" y1="70.7" x2="50.9" y2="73.1" stroke="#CBD5E1" stroke-width="1"/><line x1="52.8" y1="64.5" x2="55.8" y2="67.2" stroke="#CBD5E1" stroke-width="1"/><line x1="58.5" y1="58.8" x2="61.2" y2="61.8" stroke="#CBD5E1" stroke-width="1"/><line x1="64.7" y1="53.7" x2="67.1" y2="56.9" stroke="#CBD5E1" stroke-width="1"/><line x1="71.5" y1="49.3" x2="75.5" y2="56.2" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/><line x1="78.7" y1="45.7" x2="80.3" y2="49.3" stroke="#CBD5E1" stroke-width="1"/><line x1="86.2" y1="42.8" x2="87.4" y2="46.6" stroke="#CBD5E1" stroke-width="1"/><line x1="94.0" y1="40.7" x2="94.8" y2="44.6" stroke="#CBD5E1" stroke-width="1"/><line x1="102.0" y1="39.4" x2="102.4" y2="43.4" stroke="#CBD5E1" stroke-width="1"/><g font-size="13" font-weight="600" fill="#475569" text-anchor="middle"><text x="110" y="69">12</text><text x="161" y="121">3</text><text x="110" y="173">6</text><text x="59" y="121">9</text></g><g class="wc-h" transform="rotate(0 110 116)"><path d="M108.4 124 L109 84 Q110 80 111 84 L111.6 124 Z" fill="#1F2937"/></g><g class="wc-m" transform="rotate(0 110 116)"><path d="M108.8 124 L109.3 62 Q110 58 110.7 62 L111.2 124 Z" fill="#1F4E9E"/></g><g class="wc-s" transform="rotate(0 110 116)"><line x1="110" y1="130" x2="110" y2="48" stroke="#D97706" stroke-width="1.1" stroke-linecap="round"/><circle cx="110" cy="130" r="2" fill="#D97706"/></g><circle cx="110" cy="116" r="5.5" fill="#fff" stroke="#1F4E9E" stroke-width="2.6"/><circle cx="110" cy="116" r="1.8" fill="#D97706"/><rect x="206" y="44" width="162" height="144" rx="12" fill="#F7F9FC" stroke="#E6EBF2"/><g transform="translate(0 -12)"><circle cx="226" cy="73" r="3.5" fill="#16A34A"/><text x="235" y="77" font-size="10" font-weight="700" letter-spacing="1.2" fill="#6B7280">LOCAL TIME</text><text x="222" y="122" font-size="38" font-weight="700" fill="#111827"><tspan class="wc-t">00:00</tspan><tspan class="wc-ss" font-size="17" font-weight="600" fill="#94A3B8" dx="2">:00</tspan></text><text class="wc-wd" x="222" y="146" font-size="15" font-weight="600" fill="#1F2937">Friday</text><text class="wc-d" x="222" y="164" font-size="12" fill="#6B7280">18 December 2026</text><rect x="222" y="178" width="84" height="21" rx="10.5" fill="#fff" stroke="#DDE3EC"/><text class="wc-z" x="264" y="192.5" text-anchor="middle" font-size="10.5" font-weight="500" fill="#4B5563">UTC+05:30</text><rect x="312" y="178" width="38" height="21" rx="10.5" fill="#E8EEFA"/><text class="wc-ap" x="331" y="192.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1F4E9E">PM</text></g></svg>`;
 (function wclockTick() {
-  const tick = () => {
-    const n = new Date(), s = n.getSeconds(), m = n.getMinutes() + s / 60, h = (n.getHours() % 12) + m / 60;
-    document.querySelectorAll('.wc-h').forEach(e => e.setAttribute('transform', `rotate(${(h * 30).toFixed(1)} 110 116)`));
-    document.querySelectorAll('.wc-m').forEach(e => e.setAttribute('transform', `rotate(${(m * 6).toFixed(1)} 110 116)`));
-    document.querySelectorAll('.wc-s').forEach(e => e.setAttribute('transform', `rotate(${s * 6} 110 116)`));
-    const p = x => String(x).padStart(2, '0');
-    document.querySelectorAll('.wc-t').forEach(e => { e.textContent = p(n.getHours()) + ':' + p(n.getMinutes()); });
-    document.querySelectorAll('.wc-ss').forEach(e => { e.textContent = ':' + p(s); });
-    document.querySelectorAll('.wc-ap').forEach(e => { e.textContent = n.getHours() >= 12 ? 'PM' : 'AM'; });
-    document.querySelectorAll('.wc-wd').forEach(e => { e.textContent = n.toLocaleDateString('en-GB', { weekday: 'long' }); });
-    document.querySelectorAll('.wc-d').forEach(e => { e.textContent = n.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); });
-    const off = -n.getTimezoneOffset(), sg = off >= 0 ? '+' : '-', oa = Math.abs(off);
-    document.querySelectorAll('.wc-z').forEach(e => { e.textContent = 'UTC' + sg + p(Math.floor(oa / 60)) + ':' + p(oa % 60); });
+  const p = x => String(x).padStart(2, '0');
+  const zoned = (n, tz) => {
+    if (!tz || tz === 'local') { const off = -n.getTimezoneOffset(), sg = off >= 0 ? '+' : '-', oa = Math.abs(off); return { h: n.getHours(), m: n.getMinutes(), s: n.getSeconds(), wd: n.toLocaleDateString('en-GB', { weekday: 'long' }), d: n.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }), z: 'UTC' + sg + p(Math.floor(oa / 60)) + ':' + p(oa % 60) }; }
+    try {
+      const o = {}; new Intl.DateTimeFormat('en-GB', { timeZone: tz, hourCycle: 'h23', hour: '2-digit', minute: '2-digit', second: '2-digit', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZoneName: 'longOffset' }).formatToParts(n).forEach(x => { o[x.type] = x.value; });
+      return { h: (+o.hour) % 24, m: +o.minute, s: +o.second, wd: o.weekday, d: o.day + ' ' + o.month + ' ' + o.year, z: o.timeZoneName === 'GMT' ? 'UTC+00:00' : o.timeZoneName.replace('GMT', 'UTC') };
+    } catch (e) { return zoned(n, 'local'); }
   };
+  const tick = () => {
+    const now = new Date();
+    document.querySelectorAll('.wc-h').forEach(hand => {
+      const svg = hand.ownerSVGElement; if (!svg) return;
+      const z = zoned(now, svg.dataset.tz), cfg = svg.dataset.h12 != null, h12 = svg.dataset.h12 === '1', secs = svg.dataset.secs !== '0';
+      const m = z.m + z.s / 60, h = (z.h % 12) + m / 60, q = sel => svg.querySelectorAll(sel);
+      hand.setAttribute('transform', `rotate(${(h * 30).toFixed(1)} 110 116)`);
+      q('.wc-m').forEach(e => e.setAttribute('transform', `rotate(${(m * 6).toFixed(1)} 110 116)`));
+      q('.wc-s').forEach(e => { e.setAttribute('transform', `rotate(${z.s * 6} 110 116)`); e.style.display = secs ? '' : 'none'; });
+      q('.wc-t').forEach(e => { e.textContent = p(h12 ? (z.h % 12 || 12) : z.h) + ':' + p(z.m); });
+      q('.wc-ss').forEach(e => { e.textContent = ':' + p(z.s); e.style.display = secs ? '' : 'none'; });
+      q('.wc-ap').forEach(e => { e.textContent = z.h >= 12 ? 'PM' : 'AM'; e.style.display = (cfg && !h12) ? 'none' : ''; });
+      q('.wc-wd').forEach(e => { e.textContent = z.wd; });
+      q('.wc-d').forEach(e => { e.textContent = z.d; });
+      q('.wc-z').forEach(e => { e.textContent = z.z; });
+    });
+  };
+  window.wclockTickNow = tick;
   tick(); setInterval(tick, 1000);
 })();
 NEW_ITEM_PREVIEWS.n_multi = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 232" preserveAspectRatio="xMidYMid meet" font-family="Segoe UI, system-ui, sans-serif"><rect x="14" y="10" width="6" height="6" rx="3" fill="#16A34A"/><text x="26" y="17" font-size="10.5" font-weight="700" fill="#111827">Compressor 01</text><text x="366" y="17" text-anchor="end" font-size="9" fill="#6B7280">Live · updated just now</text><rect x="14" y="35" width="24" height="24" rx="8" fill="#D97706" fill-opacity=".13"/><circle cx="26" cy="47" r="4.2" fill="#D97706"/><text x="46" y="51" font-size="12" font-weight="600" fill="#1F2937">Temperature</text><defs><linearGradient id="sgD97706" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D97706" stop-opacity=".28"/><stop offset="1" stop-color="#D97706" stop-opacity="0"/></linearGradient></defs><polygon points="142.0,58.0 142.0,58.0 155.3,52.5 168.7,58.0 182.0,47.0 195.3,41.5 208.7,47.0 222.0,36.0 222.0,58.0" fill="url(#sgD97706)"/><polyline points="142.0,58.0 155.3,52.5 168.7,58.0 182.0,47.0 195.3,41.5 208.7,47.0 222.0,36.0" fill="none" stroke="#D97706" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="222.0" cy="36.0" r="2.4" fill="#fff" stroke="#D97706" stroke-width="1.6"/><text x="238" y="52" font-size="16" font-weight="700" fill="#111827">72.4<tspan font-size="9.5" font-weight="600" fill="#6B7280" dx="3">°C</tspan></text><rect x="322" y="38" width="44" height="18" rx="9" fill="#E3F7EA"/><text x="344" y="50.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803D">▲ 0.8</text><line x1="14" y1="66" x2="366" y2="66" stroke="#EEF1F6"/><rect x="14" y="76" width="24" height="24" rx="8" fill="#1F4E9E" fill-opacity=".13"/><circle cx="26" cy="88" r="4.2" fill="#1F4E9E"/><text x="46" y="92" font-size="12" font-weight="600" fill="#1F2937">Humidity</text><defs><linearGradient id="sg1F4E9E" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F4E9E" stop-opacity=".28"/><stop offset="1" stop-color="#1F4E9E" stop-opacity="0"/></linearGradient></defs><polygon points="142.0,99.0 142.0,77.0 155.3,84.3 168.7,84.3 182.0,91.7 195.3,91.7 208.7,99.0 222.0,99.0 222.0,99.0" fill="url(#sg1F4E9E)"/><polyline points="142.0,77.0 155.3,84.3 168.7,84.3 182.0,91.7 195.3,91.7 208.7,99.0 222.0,99.0" fill="none" stroke="#1F4E9E" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="222.0" cy="99.0" r="2.4" fill="#fff" stroke="#1F4E9E" stroke-width="1.6"/><text x="238" y="93" font-size="16" font-weight="700" fill="#111827">48<tspan font-size="9.5" font-weight="600" fill="#6B7280" dx="3">%</tspan></text><rect x="322" y="79" width="44" height="18" rx="9" fill="#FEF3D6"/><text x="344" y="91.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B45309">▼ 1.2</text><line x1="14" y1="107" x2="366" y2="107" stroke="#EEF1F6"/><rect x="14" y="117" width="24" height="24" rx="8" fill="#7C3AED" fill-opacity=".13"/><circle cx="26" cy="129" r="4.2" fill="#7C3AED"/><text x="46" y="133" font-size="12" font-weight="600" fill="#1F2937">Pressure</text><defs><linearGradient id="sg7C3AED" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7C3AED" stop-opacity=".28"/><stop offset="1" stop-color="#7C3AED" stop-opacity="0"/></linearGradient></defs><polygon points="142.0,140.0 142.0,140.0 155.3,140.0 168.7,132.7 182.0,132.7 195.3,125.3 208.7,125.3 222.0,118.0 222.0,140.0" fill="url(#sg7C3AED)"/><polyline points="142.0,140.0 155.3,140.0 168.7,132.7 182.0,132.7 195.3,125.3 208.7,125.3 222.0,118.0" fill="none" stroke="#7C3AED" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="222.0" cy="118.0" r="2.4" fill="#fff" stroke="#7C3AED" stroke-width="1.6"/><text x="238" y="134" font-size="16" font-weight="700" fill="#111827">4.1<tspan font-size="9.5" font-weight="600" fill="#6B7280" dx="3">bar</tspan></text><rect x="322" y="120" width="44" height="18" rx="9" fill="#E3F7EA"/><text x="344" y="132.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803D">▲ 0.1</text><line x1="14" y1="148" x2="366" y2="148" stroke="#EEF1F6"/><rect x="14" y="158" width="24" height="24" rx="8" fill="#0D9488" fill-opacity=".13"/><circle cx="26" cy="170" r="4.2" fill="#0D9488"/><text x="46" y="174" font-size="12" font-weight="600" fill="#1F2937">Flow rate</text><defs><linearGradient id="sg0D9488" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0D9488" stop-opacity=".28"/><stop offset="1" stop-color="#0D9488" stop-opacity="0"/></linearGradient></defs><polygon points="142.0,181.0 142.0,181.0 155.3,170.0 168.7,175.5 182.0,164.5 195.3,170.0 208.7,159.0 222.0,159.0 222.0,181.0" fill="url(#sg0D9488)"/><polyline points="142.0,181.0 155.3,170.0 168.7,175.5 182.0,164.5 195.3,170.0 208.7,159.0 222.0,159.0" fill="none" stroke="#0D9488" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="222.0" cy="159.0" r="2.4" fill="#fff" stroke="#0D9488" stroke-width="1.6"/><text x="238" y="175" font-size="16" font-weight="700" fill="#111827">18.7<tspan font-size="9.5" font-weight="600" fill="#6B7280" dx="3">m³/h</tspan></text><rect x="322" y="161" width="44" height="18" rx="9" fill="#E3F7EA"/><text x="344" y="173.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803D">▲ 0.6</text><line x1="14" y1="189" x2="366" y2="189" stroke="#EEF1F6"/><rect x="14" y="199" width="24" height="24" rx="8" fill="#DC2626" fill-opacity=".13"/><circle cx="26" cy="211" r="4.2" fill="#DC2626"/><text x="46" y="215" font-size="12" font-weight="600" fill="#1F2937">Vibration</text><defs><linearGradient id="sgDC2626" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DC2626" stop-opacity=".28"/><stop offset="1" stop-color="#DC2626" stop-opacity="0"/></linearGradient></defs><polygon points="142.0,222.0 142.0,222.0 155.3,222.0 168.7,217.6 182.0,217.6 195.3,208.8 208.7,204.4 222.0,200.0 222.0,222.0" fill="url(#sgDC2626)"/><polyline points="142.0,222.0 155.3,222.0 168.7,217.6 182.0,217.6 195.3,208.8 208.7,204.4 222.0,200.0" fill="none" stroke="#DC2626" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="222.0" cy="200.0" r="2.4" fill="#fff" stroke="#DC2626" stroke-width="1.6"/><text x="238" y="216" font-size="16" font-weight="700" fill="#111827">2.3<tspan font-size="9.5" font-weight="600" fill="#6B7280" dx="3">mm/s</tspan></text><rect x="322" y="202" width="44" height="18" rx="9" fill="#FDE9E9"/><text x="344" y="214.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B91C1C">▲ 0.4</text></svg>`;
@@ -14941,5 +14983,378 @@ document.addEventListener('keydown', e => {
 <script>
 requestAnimationFrame(function () { requestAnimationFrame(function () { document.documentElement.classList.add('ready'); }); });
 </script>
+<script id="wc-flow">
+/* ===== Widget configuration flow: choose type > choose widget > configure (live preview) > Add / Apply > reopen to edit ===== */
+(function () {
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const reEsc = s => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const PARAMS = [
+    { k: 'temperature', l: 'Temperature', u: '°C', min: 0, max: 120, dec: 1 },
+    { k: 'pressure', l: 'Pressure', u: 'bar', min: 0, max: 10, dec: 2 },
+    { k: 'flow_rate', l: 'Flow rate', u: 'm³/h', min: 0, max: 50, dec: 1 },
+    { k: 'humidity', l: 'Humidity', u: '%', min: 0, max: 100, dec: 0 },
+    { k: 'vibration', l: 'Vibration', u: 'mm/s', min: 0, max: 20, dec: 1 },
+    { k: 'rpm', l: 'Speed', u: 'RPM', min: 0, max: 3000, dec: 0 },
+    { k: 'voltage', l: 'Voltage', u: 'V', min: 0, max: 500, dec: 0 },
+    { k: 'current', l: 'Current', u: 'A', min: 0, max: 10, dec: 1 },
+    { k: 'power', l: 'Power', u: 'kW', min: 0, max: 100, dec: 1 },
+    { k: 'level', l: 'Tank level', u: '%', min: 0, max: 100, dec: 0 }
+  ];
+  const FAMILY = {};
+  [['gauge', 'n_radial n_linear n_digital n_progress'], ['value', 'n_valuecard n_hvalue n_valuechart n_simplechart n_labelvalue'], ['count', 'n_count'],
+   ['label', 'n_labelcard n_labelwidget n_state'], ['multi', 'n_multi n_matrix n_totals n_aifault n_aipred'],
+   ['chart', 'n_line n_line_temp n_amp_bar n_bar n_barlabel n_ts n_pie'], ['clock', 'n_clock'], ['map', 'n_mapm'],
+   ['table', 'n_tbl_ent n_tbl_alarm n_tbl_ts n_tbl_rpc n_tbl_dev n_tbl_devdata n_tbl_latest n_tbl_hist n_tbl_agg']
+  ].forEach(([f, l]) => l.split(' ').forEach(t => FAMILY[t] = f));
+  /* sample text each static picture shows, replaced by the configured values */
+  const SAMPLE = {
+    n_valuecard: { label: 'Temperature', unit: '°C', val: '72.4' }, n_hvalue: { label: 'Temperature', unit: '°C', val: '72.4', device: 'Compressor 01 · Plant A' },
+    n_valuechart: { label: 'Flow rate', unit: 'm³/h', val: '18.7' }, n_simplechart: { label: 'Pressure', unit: 'bar', val: '4.12' },
+    n_labelvalue: { label: 'Temperature', unit: '°C', val: '72.4', device: 'Compressor 01' },
+    n_progress: { label: 'Tank level', device: 'Tank T-01' }, n_linear: { label: 'Fill level', device: 'Tank T-01' }, n_digital: { label: 'Speed', device: 'Conveyor 02', unit: 'MPH' },
+    n_count: { label: 'Active devices' }, n_labelcard: { label: 'Line Status', sub: 'Production line · Plant A', status: 'Active' },
+    n_labelwidget: { label: 'Shift A', sub: 'Line 4', status: 'Active' }, n_state: { device: 'Compressor 01', sub: 'Plant A · Line 2' },
+    n_multi: { device: 'Compressor 01' }, n_aifault: { device: 'Compressor 01' }, n_totals: { label: 'TOTAL PRODUCTION' }
+  };
+  const CHART_T = { n_line: 'Voltage', n_line_temp: 'Line', n_amp_bar: 'Ampere', n_bar: 'Power Factor', n_barlabel: 'Energy (kWh)', n_ts: 'Value', n_pie: 'Device status' };
+  const CHART_S = { n_line: ['BR voltage', 'YB voltage', 'RY voltage'], n_line_temp: ['liquid line', 'dischange line', 'suction line'], n_bar: ['PF B-phase', 'PF Y-phase', 'PF R-phase'], n_ts: ['Temp (°C)', 'Flow (m³/h)', 'Pressure (bar)'], n_pie: ['Running', 'Idle', 'Offline', 'Fault'] };
+  const ACCENT = { n_radial: '#1F4E9E', n_linear: '#1F4E9E', n_digital: '#1F4E9E', n_hvalue: '#1F4E9E', n_valuechart: '#1F4E9E', n_simplechart: '#0D9488', n_labelvalue: '#6D28D9', n_barlabel: '#1F4E9E', n_count: '#1F4E9E' };
+  const RANGES = [['1h', 'Last hour'], ['24h', 'Last 24 hours'], ['7d', 'Last 7 days'], ['30d', 'Last 30 days']];
+  const ZONES = [['Asia/Kolkata', 'India (IST, UTC+05:30)'], ['UTC', 'UTC'], ['Europe/London', 'London'], ['Asia/Dubai', 'Dubai (UTC+04:00)'], ['Asia/Singapore', 'Singapore (UTC+08:00)'], ['America/New_York', 'New York'], ['local', 'This computer']];
+  const NEEDS_DEVICE = { gauge: 1, value: 1, multi: 1, chart: 1 };
+  const NEEDS_PARAM = { gauge: 1, value: 1 };
+  const EDITED = { touched: false };
+
+  const hash = s => { let h = 7; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 100003; return h; };
+  const pInfo = k => PARAMS.find(p => p.k === k) || PARAMS[0];
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const DEFPARAM = { n_progress: 'level', n_linear: 'level', n_digital: 'rpm', n_simplechart: 'pressure', n_valuechart: 'flow_rate' };
+  function defaults(type, title) {
+    const p = pInfo(DEFPARAM[type] || 'temperature');
+    return { v: 1, title: title || '', showSub: true, bg: '#FFFFFF', device: '', param: p.k, unit: p.u, dec: p.dec, min: p.min, max: p.max, warn: '', crit: '',
+      accent: ACCENT[type] || '#1F4E9E', label: '', sub: '', status: '', countOf: 'devices', series: (CHART_S[type] || []).slice(), chartTitle: CHART_T[type] || '', range: '24h',
+      clockLabel: 'LOCAL TIME', tz: 'Asia/Kolkata', h12: false, secs: true, cols: null, rows: 5, striped: false };
+  }
+  function activeType() {
+    const ed = String(state.editingWidgetId || '');
+    if (ed.indexOf('demo:') === 0) return null;
+    const d = DASHBOARDS.find(x => x.id === state.canvasDashId);
+    let t = null;
+    if (ed) { const w = d && d.widgets && d.widgets.find(x => x.id === ed); t = w && w.type; }
+    else { const it = widgetItemsFor(state.widgetBundle).find(x => x[0] === state.widgetItem); t = it && it[2]; }
+    return (t && FAMILY[t]) ? t : null;
+  }
+  function editingWidget() {
+    const d = DASHBOARDS.find(x => x.id === state.canvasDashId);
+    return state.editingWidgetId && d && d.widgets && d.widgets.find(x => x.id === state.editingWidgetId);
+  }
+
+  /* ---------- rendering a configured widget ---------- */
+  function sampleValue(c) {
+    const lo = +c.min, hi = +c.max, span = (hi - lo) || 1;
+    const frac = 0.35 + (hash((c.device || '') + c.param) % 40) / 100;
+    return clamp(lo + span * frac, lo, hi);
+  }
+  const fmt = (v, d) => Number(v).toFixed(clamp(parseInt(d, 10) || 0, 0, 4));
+  function rep(html, from, to) { return from == null || to == null ? html : html.replace(new RegExp('>' + reEsc(from) + '(?=<)', 'g'), '>' + esc(to)); }
+  function statusOf(v, c) {
+    const w = parseFloat(c.warn), k = parseFloat(c.crit);
+    if (!isNaN(k) && v >= k) return ['Critical', '#DC2626', '#B91C1C'];
+    if (!isNaN(w) && v >= w) return ['Warning', '#D97706', '#B45309'];
+    return ['Normal', '#16A34A', '#15803D'];
+  }
+  function tableHTML(type, c) {
+    const box = document.createElement('div'); box.innerHTML = wItemPreview(type);
+    const tbl = box.querySelector('table'); if (!tbl) return box.innerHTML;
+    const heads = tbl.querySelectorAll('thead tr');
+    if (heads.length === 1 && c.cols) {
+      const drop = []; Array.from(heads[0].children).forEach((th, i) => { if (c.cols.indexOf(th.textContent.trim()) < 0) drop.push(i); });
+      drop.reverse(); tbl.querySelectorAll('tr').forEach(tr => drop.forEach(i => { if (tr.children[i]) tr.removeChild(tr.children[i]); }));
+    }
+    const rows = parseInt(c.rows, 10) || 0;
+    if (rows > 0) Array.from(tbl.querySelectorAll('tbody tr')).forEach((tr, i) => { if (i >= rows) tr.remove(); });
+    if (c.striped) tbl.classList.add('wc-striped');
+    return box.innerHTML;
+  }
+  function bodyHTML(type, c) {
+    const fam = FAMILY[type];
+    if (fam === 'table') return tableHTML(type, c);
+    if (fam === 'map') return wItemPreview(type);
+    let h = wItemPreview(type) || '';
+    const S = SAMPLE[type] || {};
+    const pi = pInfo(c.param);
+    const unit = c.unit != null ? c.unit : pi.u;
+    const v = sampleValue(c), st = statusOf(v, c);
+    if (type === 'n_radial') {
+      h = dvGaugeBig({ min: +c.min, max: +c.max, fg: '#111827', bg: '#fff', value: +fmt(v, c.dec) });
+      const col = st[0] === 'Normal' ? c.accent : st[1];
+      h = h.split('#1F4E9E').join(col).replace('style="width:100%;height:auto;display:block"', 'style="width:100%;height:100%;display:block"').replace(/ data-gc='[^']*'/, '').replace(/ data-v="[^"]*"/, '');
+      return h;
+    }
+    if (fam === 'value' || fam === 'gauge') {
+      if (S.label && NEEDS_PARAM[fam]) h = rep(h, S.label, c.label || pi.l);
+      if (S.device) h = rep(h, S.device, c.device || S.device);
+      if (fam === 'value') {
+        const val = fmt(v, c.dec), lo = fmt(v * 0.86, c.dec), hi = fmt(v * 1.09, c.dec), avg = fmt(v * 0.97, c.dec), dlt = fmt(v * 0.016, c.dec);
+        h = rep(h, S.val, val); h = rep(h, S.unit, unit);
+        h = h.replace(/>Range 61\.2 – 78\.9 °C</, '>Range ' + lo + ' – ' + hi + ' ' + esc(unit) + '<').replace(/>▲ 1\.2 °C vs last hour</, '>▲ ' + dlt + ' ' + esc(unit) + ' vs last hour<');
+        h = rep(h, '61.2', lo); h = rep(h, '70.1', avg); h = rep(h, '78.9', hi);
+        h = h.replace(/>Min 61\.2</, '>Min ' + lo + '<').replace(/>Max 78\.9</, '>Max ' + hi + '<').replace(/>Setpoint 70</, '>Setpoint ' + avg + '<').replace(/>▲ 1\.2</, '>▲ ' + dlt + '<');
+        h = h.replace(/>24 h range 3\.8 – 4\.4 bar</, '>24 h range ' + lo + ' – ' + hi + ' ' + esc(unit) + '<').replace(/>▲ 0\.1 bar</, '>▲ ' + dlt + ' ' + esc(unit) + '<');
+        h = h.replace(/(fill=")#16A34A("\/><text[^>]*fill=")#15803D("[^>]*>)Normal/, '$1' + st[1] + '$2' + st[2] + '$3' + st[0]);
+      } else if (type === 'n_digital') {
+        h = rep(h, 'MPH', unit); h = rep(h, '100 MPH', fmt(c.max, 0) + ' ' + unit);
+        h = rep(h, 'Limit 100 MPH', 'Limit ' + (c.crit !== '' && !isNaN(parseFloat(c.crit)) ? c.crit : fmt(c.max, 0)) + ' ' + unit);
+      } else if (type === 'n_progress' || type === 'n_linear') {
+        h = rep(h, '%', unit);
+      }
+      const base = ACCENT[type];
+      if (base && c.accent && c.accent.toUpperCase() !== base.toUpperCase()) h = h.split(base).join(c.accent).split(base.toLowerCase()).join(c.accent);
+      return h;
+    }
+    if (fam === 'count') {
+      const nd = DEVICES.length, nc = CUSTOMERS.length;
+      const m = { devices: [Math.round(nd * 0.8), 'of ' + nd, 'Active devices', '▲ 12 today', 'Last 12 hours', '80% online'], clients: [nc, 'registered', 'Clients', '▲ 2 this month', 'Last 30 days', ''], alarms: [18, 'of 52', 'Open alarms', '▲ 3 today', 'Last 12 hours', '35% of total'] }[c.countOf] || [0, '', '', '', '', ''];
+      h = rep(h, 'Active devices', c.label || m[2]); h = rep(h, '247', String(m[0])); h = rep(h, 'of 320', m[1]);
+      h = rep(h, '▲ 12 today', m[3]); h = rep(h, 'Last 12 hours', m[4]); h = rep(h, '77% online', m[5]);
+      if (c.accent && c.accent.toUpperCase() !== '#1F4E9E') h = h.split('#1F4E9E').join(c.accent);
+      return h;
+    }
+    if (fam === 'label') {
+      h = rep(h, S.label, c.label); h = rep(h, S.sub, c.sub); h = rep(h, S.status, c.status);
+      if (S.device) h = rep(h, S.device, c.device || S.device);
+      return h;
+    }
+    if (fam === 'multi') {
+      if (S.device) h = rep(h, S.device, c.device || S.device);
+      if (S.label) h = rep(h, S.label, (c.label || S.label).toUpperCase());
+      return h;
+    }
+    if (fam === 'chart') {
+      if (CHART_T[type]) h = rep(h, CHART_T[type], c.chartTitle || CHART_T[type]);
+      (CHART_S[type] || []).forEach((name, i) => { if (c.series && c.series[i]) h = rep(h, name, c.series[i]); });
+      if (type === 'n_barlabel' && c.accent && c.accent.toUpperCase() !== '#1F4E9E') h = h.split('#1F4E9E').join(c.accent);
+      return h;
+    }
+    if (fam === 'clock') {
+      h = rep(h, 'LOCAL TIME', (c.clockLabel || '').toUpperCase());
+      return h.replace('<svg ', '<svg data-tz="' + esc(c.tz) + '" data-h12="' + (c.h12 ? 1 : 0) + '" data-secs="' + (c.secs ? 1 : 0) + '" ');
+    }
+    return h;
+  }
+  function subtitle(type, c) {
+    if (c.showSub === false) return '';
+    const fam = FAMILY[type], parts = [];
+    if (c.device && (NEEDS_DEVICE[fam])) parts.push(c.device);
+    if (NEEDS_PARAM[fam]) parts.push(c.label || pInfo(c.param).l);
+    if (fam === 'chart') parts.push((RANGES.find(r => r[0] === c.range) || RANGES[1])[1]);
+    if (fam === 'clock') parts.push((ZONES.find(z => z[0] === c.tz) || ZONES[0])[1].replace(/ \(.*\)/, ''));
+    return parts.join(' · ');
+  }
+  window.wcBodyHTML = bodyHTML; window.wcSubtitle = subtitle;
+
+  /* ---------- the form ---------- */
+  const fld = (label, req, ctl, hint) => `<div class="gc-field"><div class="gc-lbl"><span>${label}${req ? ' <b class="gc-req">*</b>' : ''}</span></div>${ctl}${hint ? `<div class="gc-hint">${hint}</div>` : ''}<div class="gc-err" data-err></div></div>`;
+  const inp = (k, val, extra) => `<input class="gc-in" data-k="${k}" value="${esc(val)}" oninput="wcChanged()" ${extra || ''}>`;
+  const num = (k, val, extra) => `<input class="gc-in" data-k="${k}" type="number" step="any" value="${esc(val)}" oninput="wcChanged()" ${extra || ''}>`;
+  const sel = (k, opts, cur, ph) => `<select class="gc-in" data-k="${k}" onchange="wcChanged(this)">${ph ? `<option value="">${ph}</option>` : ''}${opts.map(o => `<option value="${esc(o[0])}"${String(o[0]) === String(cur) ? ' selected' : ''}>${esc(o[1])}</option>`).join('')}</select>`;
+  const clr = (k, val) => `<div class="gc-color"><input type="color" value="${esc(val)}" oninput="this.nextElementSibling.value=this.value.toUpperCase();wcChanged()"><input class="gc-in" data-k="${k}" value="${esc(val)}" oninput="wcHex(this)"></div>`;
+  const swt = (k, on, label) => `<div class="wc-row"><span>${label}</span><div class="switch ${on ? 'on' : ''}" data-k="${k}" onclick="this.classList.toggle('on');wcChanged()"></div></div>`;
+  const card = (ico, title, body) => `<div class="gc-card"><div class="gc-head"><span class="gc-ico c2">${li(ico)}</span>${title}</div><div class="gc-body">${body}</div></div>`;
+  const two = (a, b) => `<div class="gc-two">${a}${b}</div>`;
+
+  function tableHeads(type) {
+    const box = document.createElement('div'); box.innerHTML = wItemPreview(type);
+    const rows = box.querySelectorAll('thead tr'); if (rows.length !== 1) return [];
+    return Array.from(rows[0].children).map(th => th.textContent.trim()).filter(Boolean);
+  }
+  function formHTML(type, c) {
+    const fam = FAMILY[type];
+    const devs = DEVICES.map(d => [d.name, d.name]);
+    let h = `<div class="wc-need" id="wcNeed"></div>`;
+    h += `<div class="wc-pvwrap"><div class="wc-pvlbl">${li('eye')} Live preview</div><div id="wcLive"></div></div>`;
+    h += card('heading', 'Header', fld('Title', true, inp('title', c.title, 'maxlength="80"'), 'Shown at the top of the widget') + (['gauge', 'value', 'multi', 'chart', 'clock'].indexOf(fam) >= 0 ? swt('showSub', c.showSub !== false, 'Show device and details under the title') : '') + fld('Background colour', false, clr('bg', c.bg)));
+    if (NEEDS_DEVICE[fam]) {
+      let d = fld('Device', true, sel('device', devs, c.device, 'Select a device'), 'Only devices you can access are listed');
+      if (NEEDS_PARAM[fam]) d += fld('Parameter', true, sel('param', PARAMS.map(p => [p.k, p.l + ' (' + p.u + ')']), c.param), 'Telemetry key this widget reads') + fld('Label', false, inp('label', c.label, 'placeholder="' + esc(pInfo(c.param).l) + '"'), 'Leave empty to use the parameter name');
+      h += card('cpu', 'Data source', d);
+    }
+    if (fam === 'gauge' || fam === 'value') {
+      let d = two(fld('Unit', false, inp('unit', c.unit, 'maxlength="12"')), fld('Decimals', false, sel('dec', [[0, '0'], [1, '1'], [2, '2'], [3, '3']], c.dec)));
+      d += two(fld('Min value', true, num('min', c.min)), fld('Max value', true, num('max', c.max)));
+      d += two(fld('Warning from', false, num('warn', c.warn, 'placeholder="Off"'), 'Turns amber at or above this value'), fld('Critical from', false, num('crit', c.crit, 'placeholder="Off"'), 'Turns red at or above this value'));
+      if (ACCENT[type]) d += fld('Accent colour', false, clr('accent', c.accent));
+      h += card('sliders-horizontal', 'Display', d);
+    }
+    if (fam === 'count') h += card('hash', 'Count', fld('Count of', true, sel('countOf', [['devices', 'Active devices'], ['clients', 'Clients'], ['alarms', 'Open alarms']], c.countOf)) + fld('Label', false, inp('label', c.label, 'placeholder="Active devices"')) + fld('Accent colour', false, clr('accent', c.accent)));
+    if (fam === 'label') {
+      const S = SAMPLE[type];
+      let d = '';
+      if (S.label) d += fld(type === 'n_labelcard' ? 'Heading' : 'Text', true, inp('label', c.label || S.label, 'maxlength="60"'));
+      if (S.sub) d += fld('Subtitle', false, inp('sub', c.sub || S.sub, 'maxlength="80"'));
+      if (S.status) d += fld('Status text', false, inp('status', c.status || S.status, 'maxlength="20"'));
+      if (S.device) d += fld('Device', false, sel('device', devs, c.device, 'Select a device'));
+      h += card('type', 'Content', d);
+    }
+    if (fam === 'multi') {
+      const S = SAMPLE[type] || {};
+      if (type === 'n_totals') h += card('type', 'Content', fld('Label', false, inp('label', c.label || S.label, 'maxlength="40"')));
+    }
+    if (fam === 'chart') {
+      let d = fld('Chart title', false, inp('chartTitle', c.chartTitle, 'maxlength="40"'));
+      d += fld('Time range', false, sel('range', RANGES, c.range), 'Shown under the widget title');
+      const names = CHART_S[type] || [];
+      if (names.length) d += fld('Series names', false, names.map((n, i) => `<input class="gc-in" style="margin-bottom:6px" data-k="series${i}" value="${esc((c.series && c.series[i]) || n)}" oninput="wcChanged()" maxlength="30">`).join(''));
+      if (type === 'n_barlabel') d += fld('Bar colour', false, clr('accent', c.accent));
+      h += card('chart-line', 'Chart', d);
+    }
+    if (fam === 'clock') h += card('clock', 'Clock', fld('Time zone', true, sel('tz', ZONES, c.tz)) + fld('Label', false, inp('clockLabel', c.clockLabel, 'maxlength="24"')) + swt('h12', c.h12, '12-hour time with AM / PM') + swt('secs', c.secs, 'Show seconds hand'));
+    if (fam === 'table') {
+      const heads = tableHeads(type), cols = c.cols || heads;
+      let d = '';
+      if (heads.length) d += fld('Columns', true, `<div class="wc-chips" data-k="cols">${heads.map(x => `<span class="wc-chip${cols.indexOf(x) >= 0 ? ' on' : ''}" data-v="${esc(x)}" onclick="this.classList.toggle('on');wcChanged()">${esc(x)}</span>`).join('')}</div>`, 'Choose the columns to show');
+      d += fld('Rows to show', false, sel('rows', [[3, '3'], [5, '5'], [10, '10'], [0, 'All']], c.rows)) + swt('striped', c.striped, 'Striped rows');
+      h += card('table-2', 'Table', d);
+    }
+    if (fam === 'map') h += `<div class="gc-note">${li('info')} Pins and device cards come from the device locations in your account.</div>`;
+    return `<div class="gc wc">${h}</div>`;
+  }
+
+  function collect() {
+    const root = document.getElementById('widgetConfigBody'), o = {};
+    root.querySelectorAll('[data-k]').forEach(el => {
+      const k = el.dataset.k;
+      if (el.classList.contains('switch')) o[k] = el.classList.contains('on');
+      else if (el.classList.contains('wc-chips')) o[k] = Array.from(el.querySelectorAll('.wc-chip.on')).map(x => x.dataset.v);
+      else if (/^series\d+$/.test(k)) { o.series = o.series || []; o.series[+k.slice(6)] = el.value.trim(); }
+      else o[k] = (el.type === 'number' || ['dec', 'rows'].indexOf(k) >= 0) ? (el.value === '' ? '' : parseFloat(el.value)) : el.value.trim();
+    });
+    return o;
+  }
+  function validate(type, c, show) {
+    const fam = FAMILY[type], errs = {}, need = [];
+    if (!c.title) { errs.title = 'Title is required'; need.push('a title'); }
+    if (NEEDS_DEVICE[fam] && !c.device) { errs.device = 'Select a device'; need.push('a device'); }
+    if (fam === 'gauge' || fam === 'value') {
+      if (c.min === '' || c.max === '' || isNaN(c.min) || isNaN(c.max)) errs.min = 'Enter both values';
+      else if (!(c.min < c.max)) { errs.min = 'Must be less than max'; errs.max = 'Must be greater than min'; }
+      if (c.warn !== '' && c.crit !== '' && !isNaN(c.warn) && !isNaN(c.crit) && c.warn >= c.crit) { errs.warn = 'Must be below the critical value'; }
+    }
+    if (fam === 'table' && c.cols && !c.cols.length) errs.cols = 'Choose at least one column';
+    if (fam === 'label' && SAMPLE[type].label && !(c.label || '').trim()) errs.label = 'Required';
+    const ok = !Object.keys(errs).length;
+    document.querySelectorAll('#widgetConfigBody .gc-field').forEach(f => {
+      const el = f.querySelector('[data-k]'), k = el && el.dataset.k, e = f.querySelector('[data-err]');
+      const m = errs[k]; if (e) e.textContent = (m && (show || EDITED.touched)) ? m : '';
+      if (el && el.classList) el.classList.toggle('bad', !!(m && (show || EDITED.touched)));
+    });
+    const nb = document.getElementById('wcNeed');
+    if (nb) { nb.style.display = ok ? 'none' : 'flex'; nb.innerHTML = ok ? '' : li('info') + ' Add ' + (need.join(' and ') || 'valid values') + ' to continue'; }
+    return ok;
+  }
+  function liveRefresh(type, c) {
+    const box = document.getElementById('wcLive'); if (!box) return;
+    const sub = subtitle(type, c);
+    box.innerHTML = `<div class="wc-pv"><div class="wc-pv-h"><span class="wc-pv-i">${wgtIcon(state.widgetBundle || '')}</span><span class="wc-pv-t">${esc(c.title || 'Untitled')}</span>${sub ? `<span class="wc-pv-s">${esc(sub)}</span>` : ''}</div><div class="wc-pv-b" style="background:${esc(c.bg)}">${bodyHTML(type, c)}</div></div>`;
+    if (window.lucide) window.lucide.createIcons();
+    try { wclockTickNow(); } catch (e) {}
+  }
+  let CUR = null;
+  function sync(el) {
+    if (!CUR) return;
+    /* choosing a parameter loads its default unit, range and decimals */
+    if (el && el.dataset && el.dataset.k === 'param') {
+      const p = pInfo(el.value), set = (k, v) => { const n = document.querySelector('#widgetConfigBody [data-k="' + k + '"]'); if (n) n.value = v; };
+      set('unit', p.u); set('min', p.min); set('max', p.max); set('dec', p.dec);
+      const lab = document.querySelector('#widgetConfigBody [data-k="label"]'); if (lab && NEEDS_PARAM[FAMILY[CUR]]) lab.placeholder = p.l;
+    }
+    const c = collect(); c.v = 1;
+    const ok = validate(CUR, c, false);
+    liveRefresh(CUR, c);
+    const ab = document.getElementById('wcfgAddBtn'), pv = document.getElementById('wcfgPreviewBtn');
+    const dirty = JSON.stringify(c) !== state._wcSaved;
+    if (ab) ab.disabled = !(ok && (dirty || !state.editingWidgetId));
+    if (pv) pv.disabled = !ok;
+  }
+  window.wcChanged = function (el) { EDITED.touched = true; sync(el); };
+  window.wcHex = function (el) { const v = el.value.trim(), p = el.previousElementSibling; if (/^#[0-9a-fA-F]{6}$/.test(v) && p) p.value = v; wcChanged(); };
+
+  function render(type) {
+    const body = document.getElementById('widgetConfigBody'); if (!body) return;
+    const w = editingWidget();
+    const c = Object.assign(defaults(type, w ? w.title : (state.widgetItem || '')), (w && w.cfg) || {});
+    if (!w) c.title = state.widgetItem || '';
+    c.series = (c.series && c.series.length ? c.series : (CHART_S[type] || []).slice());
+    CUR = type; EDITED.touched = !!w;
+    body.innerHTML = formHTML(type, c);
+    const cc = collect(); cc.v = 1; state._wcSaved = JSON.stringify(cc);
+    sync();
+    const ab = document.getElementById('wcfgAddBtn'); if (ab) { ab.textContent = w ? 'Apply' : 'Add'; }
+    if (window.lucide) window.lucide.createIcons();
+  }
+
+  /* ---------- hook into the existing flow ---------- */
+  const _render = window.renderWidgetConfig;
+  window.renderWidgetConfig = function () {
+    const t = activeType();
+    if (!t) { CUR = null; return _render.apply(this, arguments); }
+    render(t);
+  };
+  const _add = window.wcfgAdd;
+  window.wcfgAdd = function () {
+    const t = activeType();
+    if (!t || !CUR) return _add.apply(this, arguments);
+    const c = collect(); c.v = 1; EDITED.touched = true;
+    if (!validate(t, c, true)) return;
+    const hid = document.createElement('input'); hid.type = 'hidden'; hid.id = 'wcfgTitleInput'; hid.value = c.title; document.getElementById('widgetConfigBody').appendChild(hid);
+    const editing = state.editingWidgetId, d = DASHBOARDS.find(x => x.id === state.canvasDashId);
+    _add.apply(this, arguments);
+    const w = editing ? (d && d.widgets && d.widgets.find(x => x.id === editing)) : (d && d.widgets && d.widgets[d.widgets.length - 1]);
+    if (w) { w.cfg = c; w.title = c.title; if (!editing && t === 'n_radial') { w.w = w.w || 380; w.h = 330; } }
+    CUR = null;
+    renderDashboardCanvas();
+  };
+  const _prev = window.wcfgPreview;
+  window.wcfgPreview = function () {
+    const t = activeType();
+    if (!t || !CUR) return _prev.apply(this, arguments);
+    const c = collect(); c.v = 1; if (!validate(t, c, true)) return;
+    const host = document.getElementById('widgetDrawer'); let m = document.getElementById('dvPreviewModal');
+    if (!m) { m = document.createElement('div'); m.id = 'dvPreviewModal'; m.className = 'dv-pm'; m.addEventListener('click', e => { if (e.target === m) gcClosePreview(); }); host.appendChild(m); }
+    const sub = subtitle(t, c);
+    m.innerHTML = `<div class="dv-pm-box" style="width:min(640px,94%)"><div class="dv-pm-h"><span>Preview</span><button type="button" class="icon-btn" title="Close" onclick="gcClosePreview()">${li('x')}</button></div>
+      <div class="dv-pm-b"><div class="wc-pv wc-pv-big"><div class="wc-pv-h"><span class="wc-pv-i">${wgtIcon(state.widgetBundle || '')}</span><span class="wc-pv-t">${esc(c.title)}</span>${sub ? `<span class="wc-pv-s">${esc(sub)}</span>` : ''}</div><div class="wc-pv-b" style="background:${esc(c.bg)}">${bodyHTML(t, c)}</div></div></div></div>`;
+    if (window.lucide) window.lucide.createIcons();
+    try { wclockTickNow(); } catch (e) {}
+  };
+  /* dashboard tiles: apply saved configuration after every render */
+  const _rdc = window.renderDashboardCanvas;
+  window.renderDashboardCanvas = function () {
+    const r = _rdc.apply(this, arguments);
+    try {
+      const d = DASHBOARDS.find(x => x.id === state.canvasDashId);
+      const tiles = document.querySelectorAll('#dashCanvasContent .dashcv-canvas.has-widgets > .dashcv-widget');
+      ((d && d.widgets) || []).forEach((w, i) => {
+        if (!w.cfg || w.cfg.v !== 1 || !FAMILY[w.type]) return;
+        const tile = tiles[i]; if (!tile) return;
+        const b = tile.querySelector('.dashcv-widget-body'), t = tile.querySelector('.dashcv-widget-title');
+        if (w.type !== 'n_mapm' && b) b.innerHTML = bodyHTML(w.type, w.cfg);
+        if (b && w.cfg.bg && w.cfg.bg.toUpperCase() !== '#FFFFFF') b.style.background = w.cfg.bg;
+        const sub = subtitle(w.type, w.cfg);
+        if (t && sub) { const s = document.createElement('span'); s.className = 'dashcv-widget-sub'; s.textContent = sub; t.insertAdjacentElement('afterend', s); }
+      });
+      if (window.lucide) window.lucide.createIcons();
+      wclockTickNow();
+    } catch (e) { console.error(e); }
+    return r;
+  };
+  document.addEventListener('keydown', function () {}, true);
+})();
+</script>
+
+
+
+
+
 </body>
 </html>
