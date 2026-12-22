@@ -4253,6 +4253,24 @@
     html body #pwDrawer #pwSteps .pw-step:not(.active) .pw-step-label { display: none; }
     html body #pwDrawer #pwFoot .pw-at { display: none; }
   }
+  /* dropdown list */
+  html body .ns-pop { position: fixed; z-index: 100000; background: #fff; border: 1px solid #D5DCE8; border-radius: 8px; box-shadow: 0 10px 28px rgba(15,23,42,.14), 0 2px 6px rgba(15,23,42,.08); box-sizing: border-box; overflow: hidden; font-size: 13.5px; text-align: left; }
+  html body .ns-s { padding: 8px; border-bottom: 1px solid #EEF1F6; }
+  html body .ns-s input { width: 100%; box-sizing: border-box; height: 34px; padding: 0 10px; border: 1px solid #D5DCE8; border-radius: 6px; font: inherit; outline: none; }
+  html body .ns-s input:focus { border-color: #2B4C9B; box-shadow: 0 0 0 3px #DCE8FB; }
+  html body .ns-list { overflow-y: auto; padding: 4px; overscroll-behavior: contain; }
+  html body .ns-o { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 10px; border-radius: 6px; line-height: 1.35; cursor: pointer; }
+  html body .ns-o[hidden] { display: none; }
+  html body .ns-o.on { background: #F1F5FD; }
+  html body .ns-o[aria-selected="true"] { background: #E6EEFC; font-weight: 600; }
+  html body .ns-o[aria-selected="true"], html body .ns-o[aria-selected="true"] span { color: #1F4E9E !important; }
+  html body .ns-o[aria-selected="true"]::after { content: ''; flex: none; width: 5px; height: 10px; border: solid #1F4E9E; border-width: 0 2px 2px 0; transform: rotate(45deg); margin-right: 4px; }
+  html body .ns-o.ns-ph span { color: #6B7280 !important; }
+  html body .ns-o[aria-disabled="true"] { opacity: .45; cursor: default; }
+  html body .ns-none { padding: 12px; text-align: center; color: #6B7280 !important; }
+  html body select.ns-open { border-color: #2B4C9B !important; box-shadow: 0 0 0 3px #DCE8FB; }
+  html body #pwDrawer #pwBody .field-row { column-gap: 12px; row-gap: 14px; margin-bottom: 14px; }
+  html body #pwDrawer #pwBody .field-row .field { margin-bottom: 0; }
 </style>
 <body>
 <script>try{ if (innerWidth > 768 && localStorage.getItem('axiot-sidebar-collapsed') === '1') document.body.classList.add('sidebar-collapsed'); }catch(e){}</script>
@@ -10507,6 +10525,7 @@ function pwStep1() {
         <input class="input" id="pwName" value="${_kvEscape(w.name)}" placeholder="e.g. Temperature Sensor v2" oninput="state._pw.name=this.value" />
       </div>
       ${IS_AXIOT_ADMIN ? `<div class="field"><label class="label">Enterprise <span class="req">*</span></label><select class="select ent-scope-select" onchange="state._pw.enterprise=this.value"></select></div>` : ''}
+      <div class="${VIEW_CLIENT ? 'pw-solo' : 'field-row'}">
       ${VIEW_CLIENT ? '' : `<div class="field">
         <label class="label">Client <span class="req">*</span></label>
         <select class="select" id="pwClient" onchange="state._pw.client=this.value;state._pw.industry='';renderProfileWizard()">
@@ -10520,6 +10539,7 @@ function pwStep1() {
           <option value="">Select industry (optional)...</option>
           ${inds.map(i => `<option ${w.industry === i.name ? 'selected' : ''}>${_kvEscape(i.name)}</option>`).join('')}
         </select>
+      </div>
       </div>
       <div class="field">
         <label class="label">Description</label>
@@ -16373,5 +16393,92 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
 
 
 
+<script id="nice-select">
+/* Dropdown list: the select stays as it is; only the browser's popup is replaced (touch screens keep their own picker) */
+(function () {
+  if (window.matchMedia('(pointer: coarse)').matches) return;
+  let sel = null, pop = null, active = -1, typed = '', timer;
+  const eligible = el => el && el.tagName === 'SELECT' && !el.multiple && el.size <= 1 && !el.disabled;
+  const rows = () => [...pop.querySelectorAll('.ns-o:not([hidden]):not([aria-disabled="true"])')];
+  function close(refocus) {
+    if (!pop) return;
+    const s = sel; pop.remove(); pop = sel = null;
+    s.classList.remove('ns-open'); s.setAttribute('aria-expanded', 'false');
+    if (refocus && s.isConnected) s.focus();
+  }
+  function mark(i, scroll) {
+    const list = rows(); if (!list.length) return;
+    active = (i + list.length) % list.length;
+    pop.querySelectorAll('.ns-o').forEach(o => o.classList.toggle('on', o === list[active]));
+    if (scroll) list[active].scrollIntoView({ block: 'nearest' });
+  }
+  function choose(row) {
+    const s = sel, i = +row.dataset.i, changed = s.selectedIndex !== i;
+    s.selectedIndex = i; close(true);
+    if (changed) { s.dispatchEvent(new Event('input', { bubbles: true })); s.dispatchEvent(new Event('change', { bubbles: true })); }
+  }
+  function place() {
+    const r = sel.getBoundingClientRect();
+    if (!sel.isConnected || !r.width) return close();
+    const below = innerHeight - r.bottom - 12, above = r.top - 12, up = below < 220 && above > below;
+    pop.style.width = Math.max(r.width, 180) + 'px';
+    pop.querySelector('.ns-list').style.maxHeight = Math.max(120, Math.min(280, (up ? above : below) - (pop.querySelector('.ns-s') ? 52 : 12))) + 'px';
+    pop.style.left = Math.max(8, Math.min(r.left, innerWidth - pop.offsetWidth - 8)) + 'px';
+    pop.style.top = (up ? r.top - pop.offsetHeight - 4 : r.bottom + 4) + 'px';
+  }
+  function open(s) {
+    close(); sel = s;
+    pop = document.createElement('div'); pop.className = 'ns-pop';
+    const search = s.options.length > 7;
+    pop.innerHTML = (search ? '<div class="ns-s"><input type="text" placeholder="Search..." aria-label="Search options"></div>' : '') + '<div class="ns-list" role="listbox"></div><div class="ns-none" hidden>No matches</div>';
+    const list = pop.querySelector('.ns-list');
+    [...s.options].forEach((o, i) => {
+      if (o.hidden) return;
+      const row = document.createElement('div'); row.className = 'ns-o'; row.dataset.i = i; row.setAttribute('role', 'option');
+      row.setAttribute('aria-selected', i === s.selectedIndex); if (o.disabled) row.setAttribute('aria-disabled', 'true'); if (o.value === '') row.classList.add('ns-ph');
+      const t = document.createElement('span'); t.textContent = o.textContent; row.appendChild(t); list.appendChild(row);
+    });
+    pop.addEventListener('mousedown', e => { if (!e.target.closest('input')) e.preventDefault(); e.stopPropagation(); });
+    pop.addEventListener('click', e => { e.stopPropagation(); const row = e.target.closest('.ns-o'); if (row && row.getAttribute('aria-disabled') !== 'true') choose(row); });
+    pop.addEventListener('mousemove', e => { const row = e.target.closest('.ns-o'); if (row) { const i = rows().indexOf(row); if (i >= 0) mark(i); } });
+    document.body.appendChild(pop);
+    s.classList.add('ns-open'); s.setAttribute('aria-expanded', 'true'); s.focus();
+    place(); if (!pop) return;
+    const at = rows().findIndex(r => +r.dataset.i === s.selectedIndex); mark(Math.max(0, at), true);
+    const q = pop.querySelector('input');
+    if (q) {
+      q.addEventListener('input', () => {
+        const v = q.value.trim().toLowerCase();
+        pop.querySelectorAll('.ns-o').forEach(r => { r.hidden = !r.textContent.toLowerCase().includes(v); });
+        pop.querySelector('.ns-none').hidden = rows().length > 0; mark(0, true); place();
+      });
+      q.focus();
+    }
+  }
+  document.addEventListener('mousedown', e => {
+    const s = e.target.closest && e.target.closest('select');
+    if (pop && pop.contains(e.target)) return;
+    const same = s && s === sel; close();
+    if (e.button === 0 && eligible(s)) { e.preventDefault(); if (!same) open(s); }
+  }, true);
+  document.addEventListener('keydown', e => {
+    if (!pop) {
+      if (eligible(e.target) && ['Enter', ' ', 'ArrowDown', 'ArrowUp'].includes(e.key)) { e.preventDefault(); open(e.target); }
+      return;
+    }
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(true); }
+    else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); mark(active + (e.key === 'ArrowDown' ? 1 : -1), true); }
+    else if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); const r = rows()[active]; if (r) choose(r); }
+    else if (e.key === 'Tab') close(true);
+    else if (e.key.length === 1 && !pop.querySelector('input')) {
+      e.preventDefault(); clearTimeout(timer); typed += e.key.toLowerCase(); timer = setTimeout(() => { typed = ''; }, 600);
+      const i = rows().findIndex(r => r.textContent.toLowerCase().startsWith(typed)); if (i >= 0) mark(i, true);
+    }
+  }, true);
+  window.addEventListener('resize', () => close());
+  document.addEventListener('scroll', e => { if (pop && !pop.contains(e.target)) place(); }, true);
+  new MutationObserver(() => { if (pop && !sel.isConnected) close(); }).observe(document.body, { childList: true, subtree: true });
+})();
+</script>
 </body>
 </html>
