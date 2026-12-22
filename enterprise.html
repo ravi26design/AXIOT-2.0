@@ -13157,7 +13157,10 @@ function dashboardDemoHtml(d, edit) {
   const fault = `<div class="dv-card-b dv-faultonly"><div class="dv-fault is-fault">
       <div class="factive">
         <div class="fa"><span class="sev crit">Critical</span><b>High discharge pressure</b><small>Compressor 01 &middot; since <span data-since="18">15:33</span> &middot; <span data-dur="18">18 min</span></small></div>
-        <div class="fa w"><span class="sev warn">Warning</span><b>Low refrigerant level</b><small>Chiller 02 &middot; since <span data-since="52">14:59</span> &middot; <span data-dur="52">52 min</span></small></div></div>
+        <div class="fa w"><span class="sev warn">Warning</span><b>Low refrigerant level</b><small>Chiller 02 &middot; since <span data-since="52">14:59</span> &middot; <span data-dur="52">52 min</span></small></div>
+        <div class="fa"><span class="sev crit">Critical</span><b>Compressor motor overheating</b><small>Compressor 02 &middot; since <span data-since="64">14:47</span> &middot; <span data-dur="64">64 min</span></small></div>
+        <div class="fa w"><span class="sev warn">Warning</span><b>Air filter clogged</b><small>AHU 01 &middot; since <span data-since="95">14:16</span> &middot; <span data-dur="95">95 min</span></small></div>
+        <div class="fa w"><span class="sev warn">Warning</span><b>Condenser fan vibration high</b><small>Chiller 01 &middot; since <span data-since="140">13:31</span> &middot; <span data-dur="140">140 min</span></small></div></div>
     </div></div>`;
   const latest = `<div class="dv-card-b dv-scroll"><table class="dv-tbl"><thead><tr><th>Trend</th><th>Parameter</th><th>Value</th><th>Unit</th><th>Updated date</th><th>Updated time</th></tr></thead><tbody>
     ${[['Device id', '77.28', '-', 'up'], ['Device no', '98.66', '-', 'down'], ['Loop rpm', '38.93', 'rpm', 'flat']].map(r => `<tr><td>${dvTrend(r[3])}</td><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>10/10/2026</td><td>21:14:35</td></tr>`).join('')}</tbody></table></div>`;
