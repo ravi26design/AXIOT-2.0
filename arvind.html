@@ -3967,13 +3967,26 @@
   html body .aih-pill { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px; background: #E9F7EF; color: #0B7A3B !important; font-size: 12px; font-weight: 500; }
   html body .aih-pill::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #16A34A; }
   html body .aih-foot { position: sticky; left: 0; font-size: 11px; color: #6B7280 !important; padding: 7px 0 4px; }
-  @container (min-width: 820px) {
-    html body .aih th.ai, html body .aih td.ai { position: sticky; z-index: 1; }
-    html body .aih thead th.ai { z-index: 3; }
-    html body .aih .ai:nth-last-child(1) { right: 0; }
-    html body .aih .ai:nth-last-child(2) { right: 156px; }
-    html body .aih .ai:nth-last-child(3) { right: 312px; box-shadow: -6px 0 8px -6px rgba(16,24,40,.18); }
-  }
+  /* AI section: its own pane, resizable by dragging the divider */
+  html body .aih { display: flex; flex-direction: column; overflow: hidden; }
+  html body .aih > * { flex: none; }
+  html body .aih > .aih-split { flex: 1 1 auto; min-height: 0; display: flex; }
+  html body .aih-pane { overflow-y: auto; overflow-x: scroll; scrollbar-width: thin; }
+  html body .aih-left { flex: 1 1 0; min-width: 0; }
+  html body .aih-right { flex: 0 0 auto; width: var(--aih-w, min(504px, 45%)); min-width: 168px; max-width: calc(100% - 200px); }
+  html body .aih-right table { width: 100%; }
+  html body .aih thead th { height: 68px; box-sizing: border-box; }
+  html body .aih td { height: 37px; box-sizing: border-box; }
+  html body .aih th.ai, html body .aih td.ai { width: 168px; min-width: 168px; max-width: 168px; }
+  html body .aih .aih-right th:first-child, html body .aih .aih-right td:first-child { position: static; min-width: 168px; }
+  html body .aih .aih-right thead th:first-child { position: sticky; }
+  html body .aih .aih-right td:first-child, html body .aih .aih-right td:nth-child(-n+2) { background: #fff; color: #111827 !important; font-weight: 400 !important; border-right: 0 !important; }
+  html body .aih .aih-right thead th:first-child { background: #F5F1FE; border-right: 0 !important; }
+  html body .aih .aih-right tbody tr:hover td { background: #F5F8FE; }
+  html body .aih-grip { flex: 0 0 11px; position: relative; cursor: col-resize; touch-action: none; }
+  html body .aih-grip::before { content: ''; position: absolute; top: 0; bottom: 0; left: 5px; width: 1px; background: #D8DEE5; }
+  html body .aih-grip::after { content: ''; position: absolute; top: 50%; left: 2px; width: 7px; height: 36px; margin-top: -18px; background: #9AA8BF; }
+  html body .aih-grip:hover::after, html body .aih-grip:focus-visible::after, html body .aih-grip.on::after { background: #1F4E9E; }
 </style>
 <body>
 <script>try{ if (innerWidth > 768 && localStorage.getItem('axiot-sidebar-collapsed') === '1') document.body.classList.add('sidebar-collapsed'); }catch(e){}</script>
@@ -15017,7 +15030,7 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
 /* History Data Table with AI prediction columns pinned on the right */
 (function () {
   const cols = ['Suction line', 'Discharge line', 'Liquid line', 'Condenser inlet', 'Condenser outlet', 'Supply wet', 'Supply dry', 'Return wet', 'Return dry'];
-  const ai = ['Final result', 'rf_model_b_14feat_old_nov_1', 'stage2_rf_fault_type_w05'];
+  const ai = ['Final result', 'rf_model_b_14feat_old_nov_1', 'stage2_rf_fault_type_w05', 'compressor_health_v2', 'leak_detection_v1'];
   const rows = [
     ['17:30:00', 23.3, 34.0, 30.3, 28.0, 33.1, 20.9, 29.4, 21.2, 29.0],
     ['17:00:00', 21.5, 38.6, 32.9, 28.0, 34.0, 20.7, 29.1, 21.0, 29.3],
@@ -15029,19 +15042,60 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
   const head = '<tr><th>Date</th><th>Time</th>' + cols.map(c => '<th class="num">' + c + ' <small>&deg;C</small></th>').join('') + ai.map(a => '<th class="ai">' + a.replace(/_/g, '_<wbr>') + '</th>').join('') + '</tr>';
   const body = rows.map(r => '<tr><td>12/22/2026</td><td>' + r[0] + '</td>' + r.slice(1).map(v => '<td>' + v.toFixed(2) + '</td>').join('') + ai.map((a, i) => '<td class="ai"><span class="aih-pill">' + (i ? 'Healthy' : 'Normal') + '</span></td>').join('') + '</tr>').join('');
   NEW_ITEM_PREVIEWS.n_tbl_ai = '<div class="tbl-wrap wtbl aih"><div class="aih-sub">suction line History</div><table><thead>' + head + '</thead><tbody>' + body + '</tbody></table><div class="aih-foot">Readings every 30 minutes &middot; latest ' + rows[0][0] + '</div></div>';
+  /* split the table into a data pane and an AI pane with a draggable divider */
+  const W_KEY = 'axiot_aih_w';
+  function setW(box, w) {
+    const right = box.querySelector('.aih-right'), table = right.querySelector('table');
+    const max = Math.min(table.offsetWidth, right.parentNode.clientWidth - 200);
+    w = Math.round(Math.max(168, Math.min(w, max)));
+    box.style.setProperty('--aih-w', w + 'px');
+    try { localStorage.setItem(W_KEY, w); } catch (e) {}
+  }
+  function split(box) {
+    const table = box.querySelector('table');
+    if (box.querySelector('.aih-split') || !table || !table.querySelector('.ai')) return;
+    const left = document.createElement('div'), right = document.createElement('div'), grip = document.createElement('div'), wrap = document.createElement('div');
+    const aiTable = table.cloneNode(true);
+    aiTable.querySelectorAll('th:not(.ai), td:not(.ai)').forEach(c => c.remove());
+    table.querySelectorAll('.ai').forEach(c => c.remove());
+    wrap.className = 'aih-split'; left.className = 'aih-pane aih-left'; right.className = 'aih-pane aih-right';
+    grip.className = 'aih-grip'; grip.tabIndex = 0; grip.title = 'Drag to resize the AI columns';
+    grip.setAttribute('role', 'separator'); grip.setAttribute('aria-orientation', 'vertical');
+    table.parentNode.insertBefore(wrap, table);
+    left.appendChild(table); right.appendChild(aiTable); wrap.append(left, grip, right);
+    const saved = parseInt(localStorage.getItem(W_KEY), 10);
+    if (saved) box.style.setProperty('--aih-w', saved + 'px');
+    left.addEventListener('scroll', () => { if (right.scrollTop !== left.scrollTop) right.scrollTop = left.scrollTop; });
+    right.addEventListener('scroll', () => { if (left.scrollTop !== right.scrollTop) left.scrollTop = right.scrollTop; });
+    /* stop the dashboard from dragging the whole widget while the divider is moved */
+    grip.addEventListener('mousedown', e => { e.preventDefault(); e.stopPropagation(); });
+    grip.addEventListener('pointerdown', e => {
+      const x = e.clientX, w = right.offsetWidth;
+      grip.setPointerCapture(e.pointerId); grip.classList.add('on');
+      grip.onpointermove = ev => setW(box, w + x - ev.clientX);
+      grip.onpointerup = grip.onpointercancel = () => { grip.onpointermove = null; grip.classList.remove('on'); };
+    });
+    grip.addEventListener('keydown', e => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault(); setW(box, right.offsetWidth + (e.key === 'ArrowLeft' ? 40 : -40));
+    });
+  }
+  const splitAll = () => document.querySelectorAll('.aih').forEach(split);
+  new MutationObserver(splitAll).observe(document.body, { childList: true, subtree: true });
+  splitAll();
   const list = WIDGET_ITEMS['Tables'];
   if (list && !list.some(x => x[2] === 'n_tbl_ai')) list.push(['History Data Table (AI)', 'series', 'n_tbl_ai']);
   /* place it once on the Dynamicloms dashboard, next to the other history table */
   try {
     const d = DASHBOARDS.find(x => x.id === 'db-s1');
-    if (d && d.widgets && !localStorage.getItem('axiot_mig_add_ai_history')) {
+    if (d && d.widgets && !localStorage.getItem('axiot_mig_add_ai_history_' + location.pathname)) {
       if (!d.widgets.some(w => w.type === 'n_tbl_ai')) {
         state._widgetSeq = (state._widgetSeq || 0) + 1;
         const at = d.widgets.findIndex(w => w.type === 'n_tbl_hist');
         d.widgets.splice(at < 0 ? d.widgets.length : at + 1, 0, { id: 'w' + state._widgetSeq, title: 'History Data Table', type: 'n_tbl_ai', bundle: 'Tables', w: 1180, h: 400 });
         persistDashboards();
       }
-      localStorage.setItem('axiot_mig_add_ai_history', '1');
+      localStorage.setItem('axiot_mig_add_ai_history_' + location.pathname, '1');
     }
   } catch (e) { console.error(e); }
 })();
