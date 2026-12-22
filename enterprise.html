@@ -3992,6 +3992,19 @@
   html body .aih .aih-right thead th, html body .aih .aih-right thead th:first-child { background: #EFE9FD !important; color: #4C2A9E !important; }
   html body #dashCanvasContent .aih .aih-split .aih-right thead tr th.ai { background: #EFE9FD !important; }
   html body #dashCanvasContent .aih .aih-split .aih-right tbody tr:hover td.ai { background: #EEF3FC !important; }
+  /* resizable dashboard cards */
+  html body .dv-card.dv-editing { position: relative; }
+  html body .dv-card.dv-sized { height: var(--dvh); align-self: start; display: flex; flex-direction: column; }
+  html body .dv-card.dv-sized > .dv-card-h { flex: none; }
+  html body .dv-card.dv-sized > .dv-card-b { flex: 1 1 auto; min-height: 0 !important; overflow: auto; }
+  html body .dv-card.dv-sized .dv-scroll { max-height: none; }
+  html body .dv-card.dv-sized[data-cid="gauge"] > .dv-card-b > svg, html body .dv-card.dv-sized[data-cid="avg"] > .dv-card-b > svg { height: calc(100% - 44px) !important; min-height: 100px; }
+  @media (min-width: 1101px) { html body .dv-grid .dv-card.dv-sized { grid-column: span var(--dvw); grid-row: auto; } }
+  /* chart and latest values share one row */
+  html body .dv-grid .dv-c6 { grid-column: span 6; }
+  html body .dv-grid .dv-c6 .dv-tbl th, html body .dv-grid .dv-c6 .dv-tbl td { padding-left: 8px; padding-right: 8px; }
+  @media (max-width: 1100px) { html body .dv-grid .dv-c6 { grid-column: span 12; } }
+  @media (min-width: 1101px) { html body .dv-grid .dv-card.dv-c6.dv-sized { grid-column: span var(--dvw); } }
 </style>
 <body>
 <script>try{ if (innerWidth > 768 && localStorage.getItem('axiot-sidebar-collapsed') === '1') document.body.classList.add('sidebar-collapsed'); }catch(e){}</script>
@@ -13008,11 +13021,31 @@ function dvArc(cx, cy, r, a0, a1) {
   return `M${x0.toFixed(2)} ${y0.toFixed(2)} A${r} ${r} 0 ${(a1 - a0) > 180 ? 1 : 0} 1 ${x1.toFixed(2)} ${y1.toFixed(2)}`;
 }
 const _CT = { device: 'tbl', latest: 'tbl', devices: 'tbl', recent: 'tbl', history: 'tbl', gauge: 'gauge', fault: 'status', avg: 'chart', agg1: 'agg', agg2: 'agg' };
+/* every dashboard card can be made wider / narrower (grid columns) and taller / shorter in edit mode */
+function dvResizeStart(ev, id) {
+  ev.preventDefault(); ev.stopPropagation();
+  const d = DASHBOARDS.find(x => x.id === state.canvasDashId); if (!d) return;
+  const card = ev.target.closest('.dv-card'), grid = card.parentNode, gs = getComputedStyle(grid);
+  const gap = parseFloat(gs.columnGap) || 0, inner = grid.clientWidth - parseFloat(gs.paddingLeft) - parseFloat(gs.paddingRight);
+  const col = (inner - gap * 11) / 12, sx = ev.clientX, sy = ev.clientY, sw = card.offsetWidth, sh = card.offsetHeight;
+  function move(e) {
+    const c = Math.max(3, Math.min(12, Math.round((sw + e.clientX - sx + gap) / (col + gap))));
+    const h = Math.max(170, Math.round(sh + e.clientY - sy));
+    d.demoSizes = d.demoSizes || {};
+    d.demoSizes[id] = { c, h };
+    card.classList.add('dv-sized');
+    card.style.setProperty('--dvw', c); card.style.setProperty('--dvh', h + 'px');
+  }
+  function up() { document.removeEventListener('mousemove', move); document.removeEventListener('mouseup', up); }
+  document.addEventListener('mousemove', move); document.addEventListener('mouseup', up);
+}
 function dvCard(title, body, cls, icon, id) {
   if (id && (window._dvRemoved || []).includes(id)) return '';
   const ed = !!window._dvEdit;
   const del = (ed && id) ? `<span class="dv-actions"><span class="dv-cfg" title="Configure" onclick="dashDemoConfig('${id}')">${li('settings')}</span><span class="dv-del" title="Remove widget" onclick="dashDemoRemove('${id}')">${li('trash-2')}</span></span>` : '';
-  return `<div class="dv-card ${cls || ''}${ed ? ' dv-editing' : ''}" data-ct="${_CT[id] || 'tbl'}" data-cid="${id || ''}"><div class="dv-card-h">${li(icon || 'layout-grid')}<span>${((window._dvTitles || {})[id]) || title}</span>${del}</div>${body}</div>`;
+  const sz = id && (window._dvSizes || {})[id];
+  const grip = (ed && id) ? `<span class="dashcv-resize" title="Drag to resize" onmousedown="dvResizeStart(event,'${id}')"></span>` : '';
+  return `<div class="dv-card ${cls || ''}${ed ? ' dv-editing' : ''}${sz ? ' dv-sized' : ''}"${sz ? ` style="--dvw:${sz.c};--dvh:${sz.h}px"` : ''} data-ct="${_CT[id] || 'tbl'}" data-cid="${id || ''}"><div class="dv-card-h">${li(icon || 'layout-grid')}<span>${((window._dvTitles || {})[id]) || title}</span>${del}</div>${body}${grip}</div>`;
 }
 const DEMO_IDS = ['device', 'gauge', 'fault', 'avg', 'latest', 'agg1', 'agg2', 'devices', 'recent', 'history'];
 function dashDemoRemove(id) {
@@ -13112,6 +13145,7 @@ function dvTrend(kind) {
 }
 function dashboardDemoHtml(d, edit) {
   window._dvRemoved = (d && d.demoRemoved) || [];
+  window._dvSizes = (d && d.demoSizes) || {};
   window._dvTitles = (d && d.demoTitles) || {};
   window._dvCfg = Object.assign({}, (d && d.demoCfg) || {});
   if (window._dvPreview) window._dvCfg.gauge = Object.assign({}, window._dvCfg.gauge || {}, window._dvPreview);
@@ -13121,7 +13155,7 @@ function dashboardDemoHtml(d, edit) {
     ${[['DIVNAME992929', 'Gateway', 'ok', 'Online', '2 min ago'], ['Dynamiclooms Load Testing', 'Sensor hub', 'ok', 'Online', '5 min ago'], ['Temp To Be Deleted', 'Temperature', 'warn', 'Idle', '3 h ago'], ['Temp To Be Deleted 001', 'Temperature', 'off', 'Offline', '2 d ago']].map(r => `<tr><td><span class="dvd-n"><i>${SVG.devices}</i><span class="dvd-w"><b>${r[0]}</b><small>${r[1]}</small></span></span></td><td><span class="dvd-s ${r[2]}">${r[3]}</span></td><td class="dvd-l">${r[4]}</td></tr>`).join('')}</tbody></table>
     <div class="dvd-f"><span>Showing 4 of 4 devices</span><span class="dvd-sum"><em class="ok"></em>2 online<em class="warn"></em>1 idle<em class="off"></em>1 offline</span></div></div>`;
   const fault = `<div class="dv-card-b dv-faultonly"><div class="dv-fault is-fault">
-      <div class="factive"><div class="fh">Active faults</div>
+      <div class="factive">
         <div class="fa"><span class="sev crit">Critical</span><b>High discharge pressure</b><small>Compressor 01 &middot; since <span data-since="18">15:33</span> &middot; <span data-dur="18">18 min</span></small></div>
         <div class="fa w"><span class="sev warn">Warning</span><b>Low refrigerant level</b><small>Chiller 02 &middot; since <span data-since="52">14:59</span> &middot; <span data-dur="52">52 min</span></small></div></div>
     </div></div>`;
@@ -13138,8 +13172,8 @@ function dashboardDemoHtml(d, edit) {
     ${dvCard('Device Table', deviceTbl, 'dv-c4', 'table-2', 'device')}
     ${dvCard('Radial Gauge', dvGauge(), 'dv-c4', 'gauge', 'gauge')}
     ${dvCard('AI Fault Predection', fault, 'dv-c4', 'brain-circuit', 'fault')}
-    ${dvCard('Avarage Parameters', dvDonut(), 'dv-c12', 'chart-pie', 'avg')}
-    ${dvCard('Latest Values Table', latest, 'dv-c12', 'table-properties', 'latest')}
+    ${dvCard('Avarage Parameters', dvDonut(), 'dv-c6', 'chart-pie', 'avg')}
+    ${dvCard('Latest Values Table', latest, 'dv-c6', 'table-properties', 'latest')}
     ${dvMoreCards()}
   </div>`;
 }
@@ -13205,13 +13239,13 @@ function saveDashboardCanvas() {
 function dashCanvasEdit() {
   const d = DASHBOARDS.find(x => x.id === state.canvasDashId);
   state._demoSnap = ((d && d.demoRemoved) || []).slice();
-  state._dashSnap = d ? JSON.stringify({ widgets: d.widgets || null, demoRemoved: d.demoRemoved || [] }) : null;
+  state._dashSnap = d ? JSON.stringify({ widgets: d.widgets || null, demoRemoved: d.demoRemoved || [], demoSizes: d.demoSizes || {} }) : null;
   state.canvasEdit = true; renderDashboardCanvas();
 }
 function dashCanvasCancel() {
   const d = DASHBOARDS.find(x => x.id === state.canvasDashId);
   if (d && state._demoSnap) d.demoRemoved = state._demoSnap.slice();
-  if (d && state._dashSnap) { const sn = JSON.parse(state._dashSnap); if (sn.widgets) d.widgets = sn.widgets; else delete d.widgets; d.demoRemoved = sn.demoRemoved; state._dashSnap = null; }
+  if (d && state._dashSnap) { const sn = JSON.parse(state._dashSnap); if (sn.widgets) d.widgets = sn.widgets; else delete d.widgets; d.demoRemoved = sn.demoRemoved; d.demoSizes = sn.demoSizes || {}; state._dashSnap = null; }
   state.canvasEdit = false; renderDashboardCanvas();
 }
 function dashCanvasAddWidget() {
