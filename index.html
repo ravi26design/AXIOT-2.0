@@ -3981,10 +3981,13 @@
   html body .aih .aih-right th:first-child, html body .aih .aih-right td:first-child { position: static !important; left: auto !important; min-width: 200px; box-shadow: none !important; }
   html body .aih .aih-right thead th:first-child { position: sticky !important; left: auto !important; z-index: 2; background: #E1EAF8; }
   html body .aih .aih-right td:first-child { font-weight: 400 !important; }
-  html body .aih-grip { flex: 0 0 11px; position: relative; cursor: col-resize; touch-action: none; }
-  html body .aih-grip::before { content: ''; position: absolute; top: 0; bottom: 0; left: 5px; width: 1px; background: #D8DEE5; }
-  html body .aih-grip::after { content: ''; position: absolute; top: 50%; left: 3px; width: 5px; height: 32px; margin-top: -16px; background: #B8C4D9; }
-  html body .aih-grip:hover::after, html body .aih-grip:focus-visible::after, html body .aih-grip.on::after { background: #1F4E9E; }
+  /* partition: no gap, one line, a small grip, and a tinted header marking the AI section */
+  html body .aih-grip { flex: 0 0 2px; position: relative; z-index: 6; background: #B9A6F0; cursor: col-resize; touch-action: none; box-shadow: -6px 0 10px -4px rgba(16, 24, 40, .14); }
+  html body .aih-grip::before { content: ''; position: absolute; top: 0; bottom: 0; left: -5px; right: -5px; }
+  html body .aih-grip::after { content: ''; position: absolute; top: 50%; left: -6px; width: 14px; height: 30px; margin-top: -15px; box-sizing: border-box; border: 1px solid #B9A6F0; background-color: #fff; background-image: linear-gradient(#7C3AED, #7C3AED), linear-gradient(#7C3AED, #7C3AED); background-size: 1px 12px, 1px 12px; background-position: 4px center, 7px center; background-repeat: no-repeat; }
+  html body .aih-grip:hover, html body .aih-grip:focus-visible, html body .aih-grip.on { background: #7C3AED; outline: none; }
+  html body .aih-grip:hover::after, html body .aih-grip:focus-visible::after, html body .aih-grip.on::after { border-color: #7C3AED; background-color: #F5F1FE; }
+  html body .aih .aih-right thead th, html body .aih .aih-right thead th:first-child { background: #EFE9FD !important; color: #4C2A9E !important; }
 </style>
 <body>
 <script>try{ if (innerWidth > 768 && localStorage.getItem('axiot-sidebar-collapsed') === '1') document.body.classList.add('sidebar-collapsed'); }catch(e){}</script>
@@ -13148,7 +13151,7 @@ function renderDashboardCanvas() {
   if (!c) return;
   const widgets = (d && d.widgets) || [];
   const edit = state.canvasEdit !== false;
-  const rightBar = liveBadgeHTML() + (edit ? `
+  const rightBar = (edit ? `
         <button class="btn btn-primary btn-sm" onclick="dashCanvasAddWidget()">${li('plus')} Add widget</button>
         ${(d && d.demoRemoved && d.demoRemoved.length) ? `<button class="btn btn-ghost btn-sm" onclick="dashDemoRestore()">${li('rotate-ccw')} Restore removed</button>` : ''}
         <div class="dashcv-sep"></div>
