@@ -4175,6 +4175,89 @@
   /* small line charts: tighter legend */
   html body .lc { container-type: inline-size; }
   @container (max-width: 340px) { html body .lc-head { padding-bottom: 4px; } html body .lc-u { display: none; } html body .lc-leg { gap: 2px 10px; font-size: 11px; } html body .lc-leg i { width: 7px; } }
+  /* pie widgets */
+  html body .dnt { flex: 1 1 auto; width: 100%; min-height: 0; container-type: inline-size; overflow: auto; text-align: left; }
+  html body .dnt-in { display: flex; align-items: center; justify-content: center; gap: 36px; padding: 10px 20px 18px; min-height: 100%; box-sizing: border-box; }
+  html body .dnt-c { position: relative; flex: 0 0 210px; aspect-ratio: 1; }
+  html body .dnt-c svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  html body .dnt-a { fill: none; stroke-width: 24; transition: stroke-width .15s, opacity .15s; cursor: pointer; }
+  html body .dnt-hot .dnt-a { opacity: .3; }
+  html body .dnt-hot .dnt-a.on { opacity: 1; stroke-width: 30; }
+  html body .dnt-mid { position: absolute; inset: 24%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; pointer-events: none; }
+  html body .dnt-mid b { font-size: 30px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  html body .dnt-mid span { font-size: 11.5px; color: #6B7280 !important; max-width: 100%; }
+  html body .dnt-l { flex: 1 1 0; min-width: 0; max-width: 420px; }
+  html body .dnt-r { display: grid; grid-template-columns: 10px minmax(0,1fr) auto 46px; align-items: center; column-gap: 10px; row-gap: 6px; padding: 9px 10px; border-bottom: 1px solid #EEF0F4; font-size: 13px; }
+  html body .dnt-r.on { background: #F4F6FB; }
+  html body .dnt-r i { width: 10px; height: 10px; border-radius: 50%; }
+  html body .dnt-n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  html body .dnt-r b { font-weight: 700; font-variant-numeric: tabular-nums; }
+  html body .dnt-r em { font-style: normal; text-align: right; font-size: 12px; color: #6B7280 !important; font-variant-numeric: tabular-nums; }
+  html body .dnt-r u { grid-column: 2 / -1; height: 4px; background: #EEF0F4; text-decoration: none; border-radius: 99px; overflow: hidden; }
+  html body .dnt-r u s { display: block; height: 100%; text-decoration: none; }
+  html body .dnt-z { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 10px 10px 0; font-size: 11.5px; }
+  html body .dnt-z span { font-weight: 600; margin-right: 2px; }
+  html body .dnt-z span, html body .dnt-z em { color: #6B7280 !important; font-style: normal; }
+  html body .dnt-z em { border: 1px solid #E3E7EE; padding: 2px 8px; border-radius: 999px; }
+  @container (max-width: 460px) {
+    html body .dnt-in { flex-direction: column; gap: 14px; padding: 8px 12px 14px; }
+    html body .dnt-c { flex: none; width: min(190px, 70cqw); }
+    html body .dnt-l { flex: none; width: 100%; max-width: none; }
+  }
+  html body .wc-pv .dnt-in { padding: 8px 14px; }
+  /* Aggregation table widget: the whole Time column stays put and the others scroll under it */
+  html body .wtbl table.wagg thead tr th:first-child, html body .wtbl table.wagg tbody tr td:first-child { position: sticky !important; left: 0 !important; min-width: 84px; box-sizing: border-box; box-shadow: 1px 0 0 #D5DDEB !important; }
+  html body .wtbl table.wagg thead tr th:first-child { z-index: 6 !important; }
+  html body .wtbl table.wagg tbody tr td:first-child { z-index: 5 !important; }
+  /* device profile wizard: banded section headers, clearer payload, mapper and empty states */
+  html body #pwDrawer #pwBody .cc-card { padding: 0 18px 18px; }
+  html body #pwDrawer #pwBody .cc-card > .cc-title { display: flex; align-items: center; gap: 12px; margin: 0 -18px 16px; padding: 12px 18px; background: #F7F9FC; border-bottom: 1px solid #E6EBF2; }
+  html body #pwDrawer #pwBody .cc-title > svg { width: 18px; height: 18px; padding: 8px; box-sizing: content-box; background: #fff; border: 1px solid #E0E6F0; flex: none; }
+  html body #pwDrawer #pwBody .pw-th { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  html body #pwDrawer #pwBody .pw-th small { font-size: 12.5px; font-weight: 400; letter-spacing: 0; text-transform: none; line-height: 1.4; }
+  html body #pwDrawer #pwBody .pw-th small { color: #6B7280 !important; }
+  html body #pwDrawer #pwPayload { background: #FAFBFD; line-height: 1.6; }
+  html body #pwDrawer #pwPayload:focus { background: #fff; }
+  html body #pwDrawer #pwBody .pw-run { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; }
+  html body #pwDrawer #pwBody .pw-run .hint { margin: 0; }
+  html body #pwDrawer #pwBody .pw-note { background: #EEF4FF; border: 0; border-left: 3px solid #2B4C9B; border-radius: 0; }
+  html body #pwDrawer #pwBody .pw-note svg { color: #2B4C9B !important; }
+  html body #pwDrawer #pwBody .pw-nomap { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 26px 12px; }
+  html body #pwDrawer #pwBody .pw-nomap svg { width: 22px; height: 22px; color: #94A3B8 !important; }
+  html body #pwDrawer #pwBody .pw-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  html body #pwDrawer #pwBody .pw-empty { border: 1px dashed #C9D3E3; background: #FAFBFD; padding: 30px 20px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  html body #pwDrawer #pwBody .pw-empty-ico { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: #EAF0FB; margin-bottom: 6px; }
+  html body #pwDrawer #pwBody .pw-empty-ico svg { width: 24px; height: 24px; color: #2B4C9B !important; }
+  html body #pwDrawer #pwBody .pw-empty-title { font-size: 15px; font-weight: 700; margin: 0; }
+  html body #pwDrawer #pwBody .pw-empty > div:not(.pw-empty-ico):not(.pw-empty-title) { max-width: 460px; }
+  html body #pwDrawer #pwBody .pw-flow { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
+  html body #pwDrawer #pwBody .pw-flow span { background: #fff; border: 1px solid #DDE3EC; padding: 6px 12px; font-size: 12px; font-weight: 600; }
+  html body #pwDrawer #pwBody .pw-flow span.out { background: #EEF4FF; border-color: #C7D7F5; color: #1F4E9E !important; }
+  html body #pwDrawer #pwBody .pw-flow i { font-style: normal; color: #94A3B8 !important; }
+  html body #pwDrawer #pwBody .pw-need { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px; margin-top: 4px; font-size: 12.5px; }
+  html body #pwDrawer #pwBody .pw-need svg { width: 14px; height: 14px; color: #B45309 !important; }
+  html body #pwDrawer #pwBody .pw-need button { background: none; border: 0; padding: 0; font: inherit; font-weight: 700; color: #1F4E9E !important; text-decoration: underline; cursor: pointer; }
+  html body #pwDrawer #pwBody .pw-toggle { border: 1px solid #E6EBF2; padding: 14px 16px; }
+  html body #pwDrawer #pwBody .pw-toggle:has(.switch.on) { border-color: #B9CCF0; background: #F5F8FF; }
+  /* wizard frame: connected steps and a footer that says where you are */
+  html body #pwDrawer #pwSteps { justify-content: stretch; gap: 0; padding: 12px 8px 0; overflow: visible; }
+  html body #pwDrawer #pwSteps .pw-step { flex: 1 1 0; min-width: 0; position: relative; flex-direction: column; align-items: center; gap: 6px; padding: 0 2px 10px; text-align: center; }
+  html body #pwDrawer #pwSteps .pw-step::before { content: ''; position: absolute; top: 13px; right: 50%; width: 100%; height: 2px; background: #E3E8F0; }
+  html body #pwDrawer #pwSteps .pw-step:first-child::before { display: none; }
+  html body #pwDrawer #pwSteps .pw-step.done::before, html body #pwDrawer #pwSteps .pw-step.active::before { background: #16A34A; }
+  html body #pwDrawer #pwSteps .pw-step-num { position: relative; z-index: 1; width: 28px; height: 28px; font-size: 12px; }
+  html body #pwDrawer #pwSteps .pw-step.idle .pw-step-num { background: #fff; border: 2px solid #D5DCE8; box-sizing: border-box; }
+  html body #pwDrawer #pwSteps .pw-step-label { display: block; max-width: 100%; white-space: normal; line-height: 1.3; font-size: 12px !important; }
+  html body #pwDrawer #pwSteps .pw-step.done:hover .pw-step-label { text-decoration: underline; }
+  html body #pwDrawer #pwFoot { position: relative; }
+  html body #pwDrawer #pwFoot .pw-at { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+  html body #pwDrawer #pwFoot .pw-at span { color: #6B7280 !important; }
+  html body #pwDrawer #pwFoot .pw-at i { display: block; width: 120px; height: 4px; background: #E8ECF3; overflow: hidden; }
+  html body #pwDrawer #pwFoot .pw-at u { display: block; height: 100%; background: #2B4C9B; text-decoration: none; }
+  @media (max-width: 640px) {
+    html body #pwDrawer #pwSteps .pw-step:not(.active) .pw-step-label { display: none; }
+    html body #pwDrawer #pwFoot .pw-at { display: none; }
+  }
 </style>
 <body>
 <script>try{ if (innerWidth > 768 && localStorage.getItem('axiot-sidebar-collapsed') === '1') document.body.classList.add('sidebar-collapsed'); }catch(e){}</script>
@@ -10394,10 +10477,11 @@ function renderProfileWizard() {
 
   const last = w.step === PW_STEPS.length;
   document.getElementById('pwFoot').innerHTML = `
+    <div class="pw-at" aria-live="polite"><span>Step ${w.step} of ${PW_STEPS.length}</span><i><u style="width:${w.step / PW_STEPS.length * 100}%"></u></i></div>
     <div>${w.step > 1 ? '<button class="btn btn-secondary" onclick="pwBack()">Back</button>' : ''}</div>
     <div style="display:flex;gap:10px">
       <button class="btn btn-ghost" onclick="closeProfileWizard()">Cancel</button>
-      <button class="btn btn-primary" onclick="${last ? 'pwSave()' : 'pwNext()'}">${last ? (w.editing ? 'Save changes' : 'Create profile') : 'Next'}</button>
+      <button class="btn btn-primary" onclick="${last ? 'pwSave()' : 'pwNext()'}">${last ? (w.editing ? 'Save changes' : 'Create profile') : 'Next: ' + PW_STEPS[w.step]}</button>
     </div>`;
 
   if (w.step === 1 && IS_AXIOT_ADMIN) {
@@ -10408,15 +10492,15 @@ function renderProfileWizard() {
   if (window.lucide) window.lucide.createIcons();
 }
 
-function pwCard(tone, icon, title, inner) {
-  return `<div class="cc-card"><div class="cc-title ${tone}">${li(icon)}${title}</div>${inner}</div>`;
+function pwCard(tone, icon, title, inner, sub) {
+  return `<div class="cc-card"><div class="cc-title ${tone}">${li(icon)}<span class="pw-th">${title}${sub ? `<small>${sub}</small>` : ''}</span></div>${inner}</div>`;
 }
 function pwToggleRow(title, hint, on, fn) {
   return `<div class="pw-toggle"><div><div class="pw-toggle-title">${title}</div><div class="hint">${hint}</div></div>
     <div class="switch ${on ? 'on' : ''}" role="switch" aria-checked="${on}" tabindex="0" onclick="${fn}"></div></div>`;
 }
-function pwEmpty(title, text, extra) {
-  return `<div class="pw-empty"><div class="pw-empty-title">${title}</div><div>${text}</div>${extra || ''}</div>`;
+function pwEmpty(title, text, extra, icon) {
+  return `<div class="pw-empty">${icon ? `<div class="pw-empty-ico">${li(icon)}</div>` : ''}<div class="pw-empty-title">${title}</div><div>${text}</div>${extra || ''}</div>`;
 }
 
 /* ---- Step 1: Basics ---- */
@@ -10614,7 +10698,7 @@ function pwMapper() {
     <div class="pw-note">${li('lightbulb')}<span><b>No calculation?</b> Set Op to × and Scalar to 1. For complex multi-field expressions switch to <b>Code editor</b>.</span></div>
     <div class="pw-maptable">
       <div class="pw-maphead"><span>Input field</span><span>Output name</span><span>Op</span><span>Scalar</span><span>Unit</span><span>Preview</span><span></span></div>
-      ${rows || '<div class="pw-nomap">No mappings yet. Add a row and type the JSON key from your payload (e.g. <code>temp</code>).</div>'}
+      ${rows || `<div class="pw-nomap">${li('table-2')}<span>No mappings yet. Add a row and type the JSON key from your payload (e.g. <code>temp</code>).</span></div>`}
     </div>`;
 }
 function pwStep3() {
@@ -10631,13 +10715,13 @@ function pwStep3() {
   return pwCard('t1', 'braces', 'Sample payload', `
       <div class="field">
         <label class="label">Sample payload <span class="req">*</span></label>
-        <textarea class="textarea pw-mono" id="pwPayload" rows="6" spellcheck="false" placeholder='e.g. ${PW_PAYLOAD_HINT}' oninput="pwPayloadInput(this)">${_kvEscape(w.payload)}</textarea>
+        <textarea class="textarea pw-mono" id="pwPayload" rows="5" spellcheck="false" placeholder='e.g. ${PW_PAYLOAD_HINT}' oninput="pwPayloadInput(this)">${_kvEscape(w.payload)}</textarea>
         <div class="hint">Paste a real payload from your device — nested objects and arrays are flattened automatically (e.g. <code>data.0.PH</code>).</div>
       </div>
-      <div class="field">
+      <div class="field pw-run">
         <button class="btn btn-primary" onclick="pwCalculate()">${li('calculator')} Calculate</button>
         <div class="hint">Parses the payload and fills the mapper below with its fields.</div>
-      </div>`)
+      </div>`, 'One message from your device, used to build and test the decoder')
     + pwCard('t2', 'shuffle', 'Decode mode', `
       <div class="pw-seg" style="margin-bottom:14px">
         <button class="${code ? '' : 'active'}" onclick="state._pw.decodeMode='visual';renderProfileWizard()">Visual mapper</button>
@@ -10646,7 +10730,7 @@ function pwStep3() {
       ${code ? `<div class="field"><label class="label">Decode function (JavaScript)</label>
           <textarea class="pw-codearea" id="pwScript" spellcheck="false" oninput="state._pw.script=this.value">${_kvEscape(w.script)}</textarea></div>` : pwMapper()}
       ${actions}
-      ${res ? `<div class="pw-result">${res.ok ? res.out.map(o => `<div><span>${_kvEscape(o.name)}</span><b>${_kvEscape(pwFmt(o.value))}</b></div>`).join('') : `<div><span>Decode failed: ${_kvEscape(res.error)}</span></div>`}</div>` : ''}`);
+      ${res ? `<div class="pw-result">${res.ok ? res.out.map(o => `<div><span>${_kvEscape(o.name)}</span><b>${_kvEscape(pwFmt(o.value))}</b></div>`).join('') : `<div><span>Decode failed: ${_kvEscape(res.error)}</span></div>`}</div>` : ''}`, 'Choose how payload fields become named readings');
 }
 
 /* ---- Step 4: Calculations ---- */
@@ -10666,7 +10750,9 @@ function pwStep4() {
   return pwCard('t3', 'calculator', 'Calculations', w.calcs.length
     ? `${rows}<div class="field">${add}</div>`
     : pwEmpty('No calculations yet', 'Turn a reading into a daily or monthly value, such as Yesterday Flow.',
-        `<div style="margin:12px 0 8px">${add}</div>${outs.length ? '' : '<div class="hint">Add a number output in Decode &amp; calculate first.</div>'}`));
+        `<div class="pw-flow"><span>Flow reading</span><i>→</i><span>Yesterday</span><i>→</i><span class="out">Yesterday Flow</span></div>
+         <div style="margin:10px 0 4px">${add}</div>${outs.length ? '' : `<div class="pw-need">${li('alert-triangle')}<span>Add a number output in Decode &amp; calculate first.</span><button type="button" onclick="pwGoto(3)">Go to that step</button></div>`}`, 'calculator'),
+    'Optional: values worked out from the decoded readings');
 }
 
 /* ---- Step 5: Commands ---- */
@@ -10682,13 +10768,14 @@ function pwStep5() {
     </div>`).join('');
   const add = '<button class="btn btn-secondary btn-sm" onclick="pwAddCommand()">+ Add command</button>';
   const defs = !w.editing
-    ? pwEmpty('Add commands after the profile is created', 'Create the profile, then edit it to add commands such as Register Write.')
+    ? pwEmpty('Add commands after the profile is created', 'Create the profile, then edit it to add commands such as Register Write.',
+        '<div class="pw-flow"><span>Create profile</span><i>→</i><span>Edit profile</span><i>→</i><span class="out">Add command</span></div>', 'terminal')
     : (w.commands.length ? `${rows}<div class="field">${add}</div>`
-      : pwEmpty('No commands yet', 'Add commands such as Register Write.', `<div style="margin-top:12px">${add}</div>`));
+      : pwEmpty('No commands yet', 'Add commands such as Register Write.', `<div style="margin-top:12px">${add}</div>`, 'terminal'));
   return pwCard('t2', 'arrow-left-right', 'Command communication',
-      pwToggleRow('Enable two-way communication', "Let this profile's devices receive commands and send back an acknowledgement.", w.twoWay, 'state._pw.twoWay=!state._pw.twoWay;renderProfileWizard()'))
+      pwToggleRow('Enable two-way communication', "Let this profile's devices receive commands and send back an acknowledgement.", w.twoWay, 'state._pw.twoWay=!state._pw.twoWay;renderProfileWizard()'), 'Whether devices can be sent instructions')
     + pwCard('t1', 'terminal', 'Command definitions',
-      `<div class="hint" style="margin:-6px 0 12px">Reusable commands. Operators send them from a device's Commands tab; nothing is sent from here.</div>${defs}`);
+      defs, "Reusable commands. Operators send them from a device's Commands tab; nothing is sent from here.");
 }
 
 /* ---- Step 6: Review ---- */
@@ -12423,8 +12510,9 @@ function liveTick() {
     const lg = svg.querySelector('rect[fill="url(#lgg)"]'), pg = svg.querySelector('rect[fill="url(#pgg)"]');
     const o = R.nums.find(n => n.svg === svg); if (!o || !(lg || pg)) return;
     const w = _lclamp(o.cur, 0, 100) * 3.44;
-    if (lg) { lg.setAttribute('width', w.toFixed(1)); const c = svg.querySelector('circle[r="11"]'); if (c) c.setAttribute('cx', (18 + w).toFixed(1)); }
-    if (pg) pg.setAttribute('width', w.toFixed(1));
+    const span = x0 => svg._f ? svg._f(x0 + w) - svg._f(x0) : w;
+    if (lg) { lg.setAttribute('width', span(+lg.getAttribute('x')).toFixed(1)); const c = svg.querySelector('circle[r="11"]'); if (c) c.setAttribute('cx', (svg._f ? svg._f(18 + w) : 18 + w).toFixed(1)); }
+    if (pg) pg.setAttribute('width', span(+pg.getAttribute('x')).toFixed(1));
   });
   /* table values + update times */
   R.cells.forEach(o => { o.td.textContent = fmt(step(o), o.dec); });
@@ -13282,7 +13370,8 @@ function dvDonut() {
     ang = a1;
   });
   const legend = segs.map(s => `<span><i style="background:${s[2]}"></i>${s[0]}</span>`).join('');
-  return `<svg viewBox="0 0 640 250" style="width:100%;height:250px">${shapes}${labels}<text x="${cx}" y="${cy + 2}" text-anchor="middle" font-size="22" font-weight="700" fill="#000">${total}</text><text x="${cx}" y="${cy + 18}" text-anchor="middle" font-size="10" fill="#6B7280">Total</text></svg><div class="dv-legend">${legend}</div>`;
+  const data = JSON.stringify(segs.map(x => [x[0], x[1], 2, x[2]])).replace(/"/g, '&quot;');
+  return `<svg data-slices="${data}" viewBox="0 0 640 250" style="width:100%;height:250px">${shapes}${labels}<text x="${cx}" y="${cy + 2}" text-anchor="middle" font-size="22" font-weight="700" fill="#000">${total}</text><text x="${cx}" y="${cy + 18}" text-anchor="middle" font-size="10" fill="#6B7280">Total</text></svg><div class="dv-legend">${legend}</div>`;
 }
 
 function dvGroupTable(first, groups, sub, rows) {
@@ -15435,31 +15524,36 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
   run();
 })();
 </script>
-<script id="wc-responsive">
-/* narrow screens: the donut drops its side labels and lists values in the legend; the History table stops splitting */
+<script id="donut-fill">
+/* Pie widgets: donut beside a value list; slices and rows highlight each other; stacks when narrow */
 (function () {
-  function fitDonut(svg) {
-    const width = svg.getBoundingClientRect().width; if (!width) return;
-    const narrow = width < 460, total = svg.querySelector('text[text-anchor="middle"]'), legend = svg.nextElementSibling;
-    if (!total) return;
-    if (!svg.dataset.vb) svg.dataset.vb = svg.getAttribute('viewBox');
-    const view = narrow ? '220 ' + (+total.getAttribute('y') - 2 - 92) + ' 200 184' : svg.dataset.vb;
-    if (svg.getAttribute('viewBox') === view) return;
-    svg.setAttribute('viewBox', view);
-    const labels = svg.querySelectorAll('polyline, text[text-anchor="start"], text[text-anchor="end"]');
-    labels.forEach(e => { e.style.display = narrow ? 'none' : ''; });
-    if (!legend) return;
-    const values = {};
-    svg.querySelectorAll('text[text-anchor="start"], text[text-anchor="end"]').forEach(t => { const k = t.textContent.lastIndexOf(': '); values[t.textContent.slice(0, k)] = t.textContent.slice(k + 2); });
-    legend.querySelectorAll('span').forEach(s => {
-      let b = s.querySelector('b'); if (b) b.remove();
-      const v = values[s.textContent];
-      if (narrow && v != null) { b = document.createElement('b'); b.textContent = ' ' + v; s.appendChild(b); }
-    });
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  function upgrade(svg) {
+    let slices; try { slices = JSON.parse(svg.dataset.slices); } catch (e) { return; }
+    const listed = svg.dataset.legend !== '0';
+    const shown = slices.filter(s => s[1] > 0), total = shown.reduce((a, s) => a + s[1], 0); if (!total) return;
+    const fmt = (v, d) => v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const totalText = fmt(total, Math.max(...shown.map(s => Number.isInteger(s[1]) ? 0 : s[2])));
+    const R = 80, C = 2 * Math.PI * R, gap = shown.length > 1 ? 3 : 0;
+    let at = 0;
+    const arcs = shown.map((s, i) => { const len = s[1] / total * C, a = `<circle class="dnt-a" data-i="${i}" r="${R}" cx="100" cy="100" stroke="${esc(s[3])}" stroke-dasharray="${Math.max(1, len - gap).toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-at).toFixed(2)}"><title>${esc(s[0])}: ${fmt(s[1], s[2])}</title></circle>`; at += len; return a; }).join('');
+    const rows = shown.map((s, i) => { const pc = s[1] / total * 100; return `<div class="dnt-r" data-i="${i}"><i style="background:${esc(s[3])}"></i><span class="dnt-n" title="${esc(s[0])}">${esc(s[0])}</span><b>${fmt(s[1], s[2])}</b><em>${pc.toFixed(pc < 10 ? 1 : 0)}%</em><u><s style="width:${pc.toFixed(1)}%;background:${esc(s[3])}"></s></u></div>`; }).join('');
+    const zero = slices.filter(s => !(s[1] > 0));
+    const box = document.createElement('div'); box.className = 'dnt' + (listed ? '' : ' dnt-solo');
+    box.innerHTML = `<div class="dnt-in"><div class="dnt-c"><svg viewBox="0 0 200 200"><g transform="rotate(-90 100 100)">${arcs}</g></svg><div class="dnt-mid"><b>${totalText}</b><span>Total</span></div></div>`
+      + (listed ? `<div class="dnt-l">${rows}${zero.length ? `<div class="dnt-z"><span>No data</span>${zero.map(s => `<em>${esc(s[0])}</em>`).join('')}</div>` : ''}</div>` : '') + '</div>';
+    const mid = box.querySelector('.dnt-mid b'), cap = box.querySelector('.dnt-mid span');
+    const pick = i => {
+      box.classList.toggle('dnt-hot', i != null);
+      box.querySelectorAll('[data-i]').forEach(e => e.classList.toggle('on', +e.dataset.i === i));
+      mid.textContent = i == null ? totalText : fmt(shown[i][1], shown[i][2]); cap.textContent = i == null ? 'Total' : shown[i][0];
+    };
+    box.addEventListener('mouseover', e => { const t = e.target.closest('[data-i]'); pick(t ? +t.dataset.i : null); });
+    box.addEventListener('mouseleave', () => pick(null));
+    const legend = svg.nextElementSibling; if (legend && legend.classList.contains('dv-legend')) legend.remove();
+    svg.replaceWith(box);
   }
-  const seen = new WeakSet();
-  const ro = new ResizeObserver(list => list.forEach(e => fitDonut(e.target)));
-  const run = () => document.querySelectorAll('.dv-card[data-cid="avg"] svg, svg[data-pie]').forEach(s => { if (!seen.has(s) && !s.closest('.dv-card-h')) { seen.add(s); ro.observe(s); } });
+  const run = () => document.querySelectorAll('svg[data-slices]').forEach(upgrade);
   new MutationObserver(run).observe(document.body, { childList: true, subtree: true });
   run();
 })();
@@ -15503,6 +15597,84 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
   run();
 })();
 </script>
+<script id="card-reflow">
+/* Drawn cards spread across wide tiles: the canvas is widened, bars and lines stretch, text keeps its shape and moves with its place */
+(function () {
+  const BASE = 380, H = 232, L = 24, R = 356, SPAN = R - L;
+  const ATTRS = ['x', 'width', 'x1', 'x2', 'points', 'cx', 'transform', 'vector-effect'];
+  function prepare(svg) {
+    const items = [...svg.children].filter(e => !/^(defs|title|style)$/i.test(e.tagName)).map(el => {
+      let b; try { b = el.getBBox(); } catch (e) { return null; }
+      if (!b || (!b.width && !b.height)) return null;
+      let x0 = b.x, x1 = b.x + b.width, y0 = b.y, y1 = b.y + b.height;
+      const m = el.transform && el.transform.baseVal.consolidate();
+      if (m) { const t = m.matrix; x0 = x0 * t.a + t.e; x1 = x1 * t.a + t.e; y0 = y0 * t.d + t.f; y1 = y1 * t.d + t.f; }
+      const o = {}; ATTRS.forEach(a => { o[a] = el.getAttribute(a); });
+      return { el, x0, x1, y0, y1, o, tag: el.tagName.toLowerCase() };
+    }).filter(Boolean);
+    /* pills travel with their text; long shapes and thin bars stretch */
+    const texts = items.filter(i => i.tag === 'text');
+    items.forEach(i => {
+      const w = i.x1 - i.x0, h = i.y1 - i.y0, holds = texts.some(t => { const cx = (t.x0 + t.x1) / 2, cy = (t.y0 + t.y1) / 2; return cx > i.x0 && cx < i.x1 && cy > i.y0 && cy < i.y1; });
+      i.wide = /^(rect|line|polyline|polygon|path)$/.test(i.tag) && ((w >= 96 && !(i.tag === 'rect' && holds && h <= 44 && w < 200)) || (i.tag === 'rect' && !holds && h <= 18 && w >= 3 && Math.abs(w - h) > 2));
+    });
+    /* things that sit together (icon and label, value and unit, pill and its text) move as one */
+    const small = items.filter(i => !i.wide).sort((a, b) => a.x0 - b.x0), groups = [];
+    small.forEach(i => {
+      const hit = groups.filter(g => g.items.some(j => i.y0 < j.y1 - 1 && i.y1 > j.y0 + 1 && i.x0 <= j.x1 + 12 && i.x1 >= j.x0 - 12));
+      const g = { items: [i] }; hit.forEach(h => { g.items.push(...h.items); groups.splice(groups.indexOf(h), 1); }); groups.push(g);
+    });
+    groups.forEach(g => { g.x0 = Math.min(...g.items.map(i => i.x0)); g.x1 = Math.max(...g.items.map(i => i.x1)); });
+    return { items, groups };
+  }
+  function layout(svg) {
+    const r = svg.getBoundingClientRect(); if (r.width < 20 || r.height < 20) return false;
+    const W = Math.round(Math.max(BASE, Math.min(H * r.width / r.height, BASE * 3)));
+    if (svg._w === W || (!svg._w && W === BASE)) return false;
+    if (!svg._parts) svg._parts = prepare(svg);
+    const d = W - BASE, k = (SPAN + d) / SPAN;
+    const f = x => x <= L ? x : x >= R ? x + d : L + (x - L) * k;
+    svg._w = W; svg._f = f; svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    const { items, groups } = svg._parts;
+    const set = (el, a, v) => { if (v == null) el.removeAttribute(a); else el.setAttribute(a, v); };
+    items.forEach(i => ATTRS.forEach(a => set(i.el, a, i.o[a])));
+    if (!d) return true;
+    items.filter(i => i.wide).forEach(i => {
+      const el = i.el, tag = el.tagName.toLowerCase(), o = i.o;
+      if (tag === 'rect' && !o.transform) { const x = +o.x || 0, w = +o.width; el.setAttribute('x', f(x)); el.setAttribute('width', f(x + w) - f(x)); }
+      else if (tag === 'line' && !o.transform) { el.setAttribute('x1', f(+o.x1)); el.setAttribute('x2', f(+o.x2)); }
+      else if ((tag === 'polyline' || tag === 'polygon') && !o.transform) el.setAttribute('points', o.points.trim().split(/\s+/).map(p => { const [x, y] = p.split(',').map(Number); return f(x).toFixed(1) + ',' + y; }).join(' '));
+      else { const a = f(i.x0), s = (f(i.x1) - a) / (i.x1 - i.x0); el.setAttribute('transform', `translate(${a - i.x0 * s} 0) scale(${s} 1) ${o.transform || ''}`); el.setAttribute('vector-effect', 'non-scaling-stroke'); }
+    });
+    groups.forEach(g => {
+      /* each group keeps to the edge its text is aligned to, so columns stay in line */
+      const text = g.items.filter(i => i.tag === 'text').sort((a, b) => a.x0 - b.x0)[0];
+      if (!text && g.items.every(i => i.tag === 'circle' && i.o.cx != null && !i.o.transform)) { g.items.forEach(i => i.el.setAttribute('cx', f(+i.o.cx).toFixed(1))); return; }
+      const anchor = text ? (text.el.getAttribute('text-anchor') || (text.el.closest('[text-anchor]') || text.el).getAttribute('text-anchor') || 'start') : 'middle';
+      const cx = (g.x0 + g.x1) / 2, at = anchor === 'middle' || Math.abs(cx - BASE / 2) < 6 ? cx : anchor === 'end' ? g.x1 : g.x0;
+      const dx = g.x1 >= R - 8 && g.x0 > L + 8 ? d : f(at) - at;
+      if (dx) g.items.forEach(i => i.el.setAttribute('transform', `translate(${dx.toFixed(1)} 0) ${i.o.transform || ''}`));
+    });
+    return true;
+  }
+  let timer;
+  const rebind = () => { clearTimeout(timer); timer = setTimeout(() => { try { liveBind(); } catch (e) {} window.dispatchEvent(new Event('resize')); }, 150); };
+  const seen = new WeakSet();
+  const ro = new ResizeObserver(list => { let changed = false; list.forEach(e => { if (layout(e.target)) changed = true; }); if (changed) rebind(); });
+  /* maps redraw when their own tile is resized */
+  let mapTimer;
+  const maps = new ResizeObserver(() => { clearTimeout(mapTimer); mapTimer = setTimeout(() => window.dispatchEvent(new Event('resize')), 150); });
+  const run = () => {
+    document.querySelectorAll('.dashcv-widget-body > svg[viewBox], .wc-pv-b > svg[viewBox]').forEach(s => {
+      if (seen.has(s) || s.dataset.wx || s.dataset.pie || s.dataset.lc || s.dataset.slices || !/^0 0 380 232$/.test(s.getAttribute('viewBox'))) return;
+      seen.add(s); ro.observe(s);
+    });
+    document.querySelectorAll('#dashCanvasContent .wmap').forEach(m => { if (!seen.has(m)) { seen.add(m); maps.observe(m); } });
+  };
+  new MutationObserver(run).observe(document.body, { childList: true, subtree: true });
+  run();
+})();
+</script>
 <script id="wc-flow">
 /* ===== Widget configuration flow: choose type > choose widget > configure (live preview) > Add / Apply > reopen to edit ===== */
 (function () {
@@ -15541,6 +15713,10 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
   const ACCENT = { n_radial: '#1F4E9E', n_linear: '#1F4E9E', n_digital: '#1F4E9E', n_hvalue: '#1F4E9E', n_valuechart: '#1F4E9E', n_simplechart: '#0D9488', n_labelvalue: '#6D28D9', n_barlabel: '#1F4E9E', n_count: '#1F4E9E' };
   const RANGES = [['1h', 'Last hour'], ['24h', 'Last 24 hours'], ['7d', 'Last 7 days'], ['30d', 'Last 30 days']];
   const ZONES = [['Asia/Kolkata', 'India (IST, UTC+05:30)'], ['UTC', 'UTC'], ['Europe/London', 'London'], ['Asia/Dubai', 'Dubai (UTC+04:00)'], ['Asia/Singapore', 'Singapore (UTC+08:00)'], ['America/New_York', 'New York'], ['local', 'This computer']];
+  const LIST_MAX = { n_multi: 5, n_matrix: 9 };
+  const DEMO_TABLES = ['device', 'latest', 'agg1', 'agg2', 'devices', 'recent', 'history'];
+  FAMILY.demo_table = 'table'; FAMILY.demo_fault = 'fault';
+  const demoId = () => String(state.editingWidgetId || '').indexOf('demo:') === 0 ? state.editingWidgetId.slice(5) : '';
   const NEEDS_DEVICE = { gauge: 1, value: 1, multi: 1, chart: 1 };
   const NEEDS_PARAM = { gauge: 1, value: 1 };
   const PARAM_SERIES = { n_line: 3, n_line_temp: 3, n_bar: 3, n_ts: 3 };
@@ -15588,7 +15764,7 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
   }
   function activeType() {
     const ed = String(state.editingWidgetId || '');
-    if (ed.indexOf('demo:') === 0) return ed === 'demo:avg' ? 'n_pie' : null;
+    if (ed.indexOf('demo:') === 0) { const id = ed.slice(5); return id === 'avg' ? 'n_pie' : id === 'fault' ? 'demo_fault' : DEMO_TABLES.indexOf(id) >= 0 ? 'demo_table' : null; }
     const d = DASHBOARDS.find(x => x.id === state.canvasDashId);
     let t = null;
     if (ed) { const w = d && d.widgets && d.widgets.find(x => x.id === ed); t = w && w.type; }
@@ -15598,7 +15774,82 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
   function editingWidget() {
     const d = DASHBOARDS.find(x => x.id === state.canvasDashId);
     if (state.editingWidgetId === 'demo:avg' && d) return { id: 'demo:avg', type: 'n_pie', title: (d.demoTitles && d.demoTitles.avg) || 'Avarage Parameters', cfg: d.demoCfg && d.demoCfg.avg };
+    const id = demoId();
+    if (id && d && (id === 'fault' || DEMO_TABLES.indexOf(id) >= 0)) return { id: 'demo:' + id, type: id === 'fault' ? 'demo_fault' : 'demo_table', title: (d.demoTitles && d.demoTitles[id]) || DEMO_CFG[id][0], cfg: d.demoCfg && d.demoCfg[id] };
     return state.editingWidgetId && d && d.widgets && d.widgets.find(x => x.id === state.editingWidgetId);
+  }
+
+  /* ---------- tables, lists and series ---------- */
+  function demoBody(id) {
+    const d = DASHBOARDS.find(x => x.id === state.canvasDashId), box = document.createElement('div');
+    box.innerHTML = dashboardDemoHtml(Object.assign({}, d, { demoRemoved: [] }), false);
+    const b = box.querySelector('.dv-card[data-cid="' + id + '"] .dv-card-b'); return b ? b.outerHTML : '';
+  }
+  /* column names: group names when the header is grouped */
+  function headNames(tbl) {
+    const rows = tbl.querySelectorAll('thead tr'); if (!rows.length) return [];
+    const cells = Array.from(rows[0].children);
+    return (rows.length > 1 ? cells.slice(1) : cells).map(th => th.textContent.trim()).filter(Boolean);
+  }
+  function shapeTable(root, c) {
+    const tbl = root.querySelector('table'); if (!tbl) return;
+    const rows = tbl.querySelectorAll('thead tr');
+    if (c.cols && headNames(tbl).some(n => c.cols.indexOf(n) >= 0)) {
+      if (rows.length === 1) {
+        const drop = []; Array.from(rows[0].children).forEach((th, i) => { if (th.textContent.trim() && c.cols.indexOf(th.textContent.trim()) < 0) drop.push(i); });
+        drop.reverse(); tbl.querySelectorAll('tr').forEach(tr => drop.forEach(i => { if (tr.children[i]) tr.removeChild(tr.children[i]); }));
+      } else {
+        const groups = Array.from(rows[0].children).slice(1), span = groups[0].colSpan;
+        for (let g = groups.length - 1; g >= 0; g--) {
+          if (c.cols.indexOf(groups[g].textContent.trim()) >= 0) continue;
+          [rows[1], ...tbl.querySelectorAll('tbody tr')].forEach(tr => { for (let j = span - 1; j >= 0; j--) { const cell = tr.children[1 + g * span + j]; if (cell) cell.remove(); } });
+          groups[g].remove();
+        }
+      }
+    }
+    const max = parseInt(c.rows, 10) || 0;
+    if (max > 0) tbl.querySelectorAll('tbody tr').forEach((tr, i) => { if (i >= max) tr.remove(); });
+    if (c.striped) tbl.classList.add('wc-striped');
+    const foot = root.querySelector('.dvd-f > span'); if (foot) foot.textContent = foot.textContent.replace(/^Showing \d+/, 'Showing ' + tbl.querySelectorAll('tbody tr').length);
+  }
+  function shapeFaults(root, c) {
+    let n = 0; const max = parseInt(c.count, 10) || 99;
+    root.querySelectorAll('.factive .fa').forEach(f => {
+      const warn = f.classList.contains('w'), keep = (c.severity === 'all' || !c.severity || (c.severity === 'warn') === warn) && n < max;
+      if (keep) n++; else f.remove();
+    });
+  }
+  /* drop the sample series that have no chosen parameter */
+  function pruneSeries(type, html, keep) {
+    const box = document.createElement('div'); box.innerHTML = html; const svg = box.querySelector('svg'); if (!svg) return html;
+    for (let k = 2; k >= keep; k--) {
+      if (type === 'n_line' || type === 'n_line_temp') { const p = svg.querySelectorAll('polyline')[k], t = svg.querySelectorAll('.lc-name')[k]; if (p) p.remove(); if (t) { if (t.previousElementSibling) t.previousElementSibling.remove(); t.remove(); } }
+      if (type === 'n_ts') { const p = svg.querySelectorAll('polyline')[k], c = svg.querySelectorAll('circle')[k]; if (p) p.remove(); if (c) { if (c.nextElementSibling) c.nextElementSibling.remove(); c.remove(); } }
+      if (type === 'n_bar') svg.querySelectorAll('[fill="url(#pfg' + k + ')"]').forEach(e => { if (e.getAttribute('width') === '12' && e.nextElementSibling) e.nextElementSibling.remove(); e.remove(); });
+    }
+    return box.innerHTML;
+  }
+  /* multi value rows and matrix cells follow the chosen parameters */
+  function fillList(type, html, c) {
+    const box = document.createElement('div'); box.innerHTML = html; const svg = box.querySelector('svg'); if (!svg) return html;
+    const all = paramsFor(c.device), max = LIST_MAX[type];
+    const chosen = (c.params && c.params.length ? c.params.map(k => all.find(p => p.k === k)).filter(Boolean) : all).slice(0, max);
+    const items = []; let cur = null;
+    Array.from(svg.children).forEach(el => {
+      const starts = type === 'n_matrix' ? el.tagName.toLowerCase() === 'rect' && el.getAttribute('width') === '116' : el.tagName.toLowerCase() === 'rect' && el.getAttribute('width') === '24';
+      if (starts) { cur = []; items.push(cur); }
+      if (cur) cur.push(el);
+    });
+    const short = s => s.length > 16 ? s.slice(0, 15) + '…' : s;
+    items.forEach((els, i) => {
+      const p = chosen[i];
+      if (!p) { els.forEach(e => e.remove()); if (type === 'n_multi' && i && items[i - 1]) items[i - 1].filter(e => e.tagName.toLowerCase() === 'line').forEach(e => e.remove()); return; }
+      const texts = els.filter(e => e.tagName.toLowerCase() === 'text'), label = texts[0], value = texts[1];
+      if (label) label.textContent = short(p.l);
+      if (value) { const t = value.querySelector('tspan'); value.firstChild.nodeValue = p.val != null ? fmt(p.val, p.dec) : '—'; if (t) t.textContent = p.u; }
+      if (type === 'n_multi' && texts[2]) { texts[2].previousElementSibling.remove(); texts[2].remove(); }
+    });
+    return box.innerHTML;
   }
 
   /* ---------- rendering a configured widget ---------- */
@@ -15619,22 +15870,15 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
   }
   function tableHTML(type, c) {
     if (type === 'n_tbl_ai') return AIH.build(c, c.device ? paramsFor(c.device) : null);
-    const box = document.createElement('div'); box.innerHTML = wItemPreview(type);
-    const tbl = box.querySelector('table'); if (!tbl) return box.innerHTML;
-    const heads = tbl.querySelectorAll('thead tr');
-    if (heads.length === 1 && c.cols) {
-      const drop = []; Array.from(heads[0].children).forEach((th, i) => { if (c.cols.indexOf(th.textContent.trim()) < 0) drop.push(i); });
-      drop.reverse(); tbl.querySelectorAll('tr').forEach(tr => drop.forEach(i => { if (tr.children[i]) tr.removeChild(tr.children[i]); }));
-    }
-    const rows = parseInt(c.rows, 10) || 0;
-    if (rows > 0) Array.from(tbl.querySelectorAll('tbody tr')).forEach((tr, i) => { if (i >= rows) tr.remove(); });
-    if (c.striped) tbl.classList.add('wc-striped');
+    const box = document.createElement('div'); box.innerHTML = type === 'demo_table' ? demoBody(demoId()) : wItemPreview(type);
+    shapeTable(box, c);
     return box.innerHTML;
   }
   function bodyHTML(type, c) {
     if (type === 'n_pie' && c.device) return pieHTML(c);
     if (type === 'n_pie' && state.editingWidgetId === 'demo:avg') return dvDonut();
     const fam = FAMILY[type];
+    if (fam === 'fault') { const box = document.createElement('div'); box.innerHTML = demoBody('fault'); shapeFaults(box, c); return box.innerHTML; }
     if (fam === 'table') return tableHTML(type, c);
     if (fam === 'map') return wItemPreview(type);
     let h = wItemPreview(type) || '';
@@ -15685,11 +15929,7 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
     if (fam === 'multi') {
       if (S.device) h = rep(h, S.device, c.device || S.device);
       if (S.label) h = rep(h, S.label, (c.label || S.label).toUpperCase());
-      if (type === 'n_multi' && c.device) {
-        const ps = paramsFor(c.device), tok = (i, k) => '\u0001' + i + k + '\u0001', fin = [];
-        MULTI_ROWS.forEach((r, i) => { const p = ps[i]; if (!p) return; h = rep(h, r[0], tok(i, 'l')); h = rep(h, r[1], tok(i, 'v')); h = rep(h, r[2], tok(i, 'u')); fin.push([tok(i, 'l'), esc(p.l)], [tok(i, 'v'), p.val != null ? fmt(p.val, p.dec) : '—'], [tok(i, 'u'), esc(p.u)]); });
-        fin.forEach(f => { h = h.split(f[0]).join(f[1]); });
-      }
+      if (LIST_MAX[type] && c.device) h = fillList(type, h, c);
       return h;
     }
     if (fam === 'chart') {
@@ -15701,6 +15941,8 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
       if (PARAM_SERIES[type]) { const sel = (c.params || []).slice(0, PARAM_SERIES[type]); (CHART_S[type] || []).forEach((name, i) => { if (sel[i]) h = rep(h, name, sel[i].replace(/_/g, ' ')); }); }
       else (CHART_S[type] || []).forEach((name, i) => { if (c.series && c.series[i]) h = rep(h, name, c.series[i]); });
       if (type === 'n_barlabel' && c.accent && c.accent.toUpperCase() !== '#1F4E9E') h = h.split('#1F4E9E').join(c.accent);
+      const picked = (c.params || []).length;
+      if (PARAM_SERIES[type] && c.device && picked && picked < PARAM_SERIES[type]) h = pruneSeries(type, h, picked);
       return h;
     }
     if (fam === 'clock') {
@@ -15737,9 +15979,8 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
   const two = (a, b) => `<div class="gc-two">${a}${b}</div>`;
 
   function tableHeads(type) {
-    const box = document.createElement('div'); box.innerHTML = wItemPreview(type);
-    const rows = box.querySelectorAll('thead tr'); if (rows.length !== 1) return [];
-    return Array.from(rows[0].children).map(th => th.textContent.trim()).filter(Boolean);
+    const box = document.createElement('div'); box.innerHTML = type === 'demo_table' ? demoBody(demoId()) : wItemPreview(type);
+    const tbl = box.querySelector('table'); return tbl ? headNames(tbl) : [];
   }
   function chipsHTML(pl, sel) {
     if (!pl.length) return '<span class="gc-hint">Select a device to see its parameters</span>';
@@ -15866,7 +16107,7 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
       });
     });
     const dec = Math.min(2, Math.max(...shown.map(s => s.d)));
-    return `<svg data-pie="1" viewBox="0 0 640 ${H}" style="width:100%;height:250px">${shapes}${labels}<text x="${cx}" y="${cy + 2}" text-anchor="middle" font-size="20" font-weight="700" fill="#000">${total.toFixed(dec)}</text><text x="${cx}" y="${cy + 18}" text-anchor="middle" font-size="10" fill="#6B7280">Total</text></svg>${legend}`;
+    return `<svg data-pie="1" data-slices="${esc(JSON.stringify(segs.map(s => [s.name, +s.v.toFixed(s.d), s.d, s.c])))}" data-legend="${c.legend === false ? 0 : 1}" viewBox="0 0 640 ${H}" style="width:100%;height:250px">${shapes}${labels}<text x="${cx}" y="${cy + 2}" text-anchor="middle" font-size="20" font-weight="700" fill="#000">${total.toFixed(dec)}</text><text x="${cx}" y="${cy + 18}" text-anchor="middle" font-size="10" fill="#6B7280">Total</text></svg>${legend}`;
   }
   window.wcPie = pieHTML;
   try {
@@ -15905,6 +16146,7 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
     if (NEEDS_DEVICE[fam]) {
       let d = fld('Device', true, sel('device', devs, c.device, 'Select a device'), 'Only devices you can access are listed');
       if (NEEDS_PARAM[fam]) d += fld('Parameter', true, sel('param', plOpts, c.param, c.device ? 'Select a parameter' : 'Select a device first'), '<span id="wcParamHint">' + (c.device ? pl.length + ' parameters reported by this device' : 'Parameters appear once a device is chosen') + '</span>') + fld('Label', false, inp('label', c.label, 'placeholder="' + esc(pInfo(c.param, c.device).l) + '"'), 'Leave empty to use the parameter name');
+      if (LIST_MAX[type]) d += fld('Parameters to show', true, `<div class="wc-chips" data-k="params" data-max="${LIST_MAX[type]}">${chipsHTML(pl, c.params || pl.slice(0, LIST_MAX[type]).map(p => p.k))}</div>`, 'Pick up to ' + LIST_MAX[type] + ' parameters from this device');
       if (PARAM_SERIES[type]) d += fld('Parameters to plot', true, `<div class="wc-chips" data-k="params" data-max="${PARAM_SERIES[type]}">${chipsHTML(pl, c.params)}</div>`, 'Pick up to ' + PARAM_SERIES[type] + ' parameters from this device');
       h += card('cpu', 'Data source', d);
     }
@@ -15945,6 +16187,7 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
       d += fld('Rows to show', false, sel('rows', [[3, '3'], [5, '5'], [10, '10'], [0, 'All']], c.rows)) + swt('striped', c.striped, 'Striped rows');
       h += card('table-2', 'Table', d);
     }
+    if (fam === 'fault') h += card('brain-circuit', 'Faults', fld('Faults to show', false, sel('count', [[3, '3'], [5, '5'], [0, 'All']], c.count || 0)) + fld('Severity', false, sel('severity', [['all', 'All'], ['crit', 'Critical only'], ['warn', 'Warning only']], c.severity || 'all')));
     if (fam === 'map') h += `<div class="gc-note">${li('info')} Pins and device cards come from the device locations in your account.</div>`;
     return `<div class="gc wc">${h}</div>`;
   }
@@ -15967,13 +16210,13 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
     if (!c.title) { errs.title = 'Title is required'; need.push('a title'); }
     if (NEEDS_DEVICE[fam] && !c.device) { errs.device = 'Select a device'; need.push('a device'); }
     if (NEEDS_PARAM[fam] && c.device && !c.param) { errs.param = paramsFor(c.device).length ? 'Select a parameter' : 'This device has no parameters yet'; need.push('a parameter'); }
-    if (PARAM_SERIES[type] && c.device && !(c.params || []).length) { errs.params = 'Pick at least one parameter'; need.push('a parameter to plot'); }
+    if ((PARAM_SERIES[type] || LIST_MAX[type]) && c.device && !(c.params || []).length) { errs.params = 'Pick at least one parameter'; need.push('a parameter to show'); }
     if (fam === 'gauge' || fam === 'value') {
       if (c.min === '' || c.max === '' || isNaN(c.min) || isNaN(c.max)) errs.min = 'Enter both values';
       else if (!(c.min < c.max)) { errs.min = 'Must be less than max'; errs.max = 'Must be greater than min'; }
       if (c.warn !== '' && c.crit !== '' && !isNaN(c.warn) && !isNaN(c.crit) && c.warn >= c.crit) { errs.warn = 'Must be below the critical value'; }
     }
-    if (fam === 'table' && c.cols && !c.cols.length) errs.cols = 'Choose at least one column';
+    if (fam === 'table' && c.cols && !c.cols.length) { errs.cols = 'Choose at least one column'; need.push('a column'); }
     if (type === 'n_tbl_ai' || type === 'n_pie') {
       if (!c.device && !errs.device) { errs.device = 'Select a device'; need.push('a device'); }
       if (!(c.sensors || []).length) { errs.sensors = 'Select at least one parameter'; need.push('a parameter'); }
@@ -15982,9 +16225,10 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
         if (!c.from || !c.to) errs.from = 'Choose both dates';
         else if (days < 0) errs.to = 'Must be on or after From';
         else if (days > 89) errs.to = 'Maximum 90 days';
+        else if (Date.parse(c.to) > Date.now()) errs.to = 'Cannot be in the future';
         if (errs.from || errs.to) need.push('a valid date range');
       }
-      if (type === 'n_tbl_ai' && !(c.perPage >= 1 && c.perPage <= 200) || c.perPage % 1) { errs.perPage = 'Enter a number from 1 to 200'; need.push('rows per page'); }
+      if (type === 'n_tbl_ai' && (!(c.perPage >= 1 && c.perPage <= 200) || c.perPage % 1)) { errs.perPage = 'Enter a number from 1 to 200'; need.push('rows per page'); }
     }
     if (fam === 'label' && SAMPLE[type].label && !(c.label || '').trim()) errs.label = 'Required';
     const ok = !Object.keys(errs).length;
@@ -16068,8 +16312,9 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
     if (!validate(t, c, true)) return;
     const hid = document.createElement('input'); hid.type = 'hidden'; hid.id = 'wcfgTitleInput'; hid.value = c.title; document.getElementById('widgetConfigBody').appendChild(hid);
     const editing = state.editingWidgetId, d = DASHBOARDS.find(x => x.id === state.canvasDashId);
-    if (editing === 'demo:avg' && d) {
-      d.demoCfg = d.demoCfg || {}; d.demoCfg.avg = c; d.demoTitles = d.demoTitles || {}; d.demoTitles.avg = c.title;
+    if (demoId() && d) {
+      const id = demoId();
+      d.demoCfg = d.demoCfg || {}; d.demoCfg[id] = c; d.demoTitles = d.demoTitles || {}; d.demoTitles[id] = c.title;
       state.editingWidgetId = null; CUR = null; closeWidgetModal(); persistDashboards(); renderDashboardCanvas(); return;
     }
     _add.apply(this, arguments);
@@ -16113,6 +16358,11 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
       if (window.lucide) window.lucide.createIcons();
       const avg = d && d.demoCfg && d.demoCfg.avg, ah = document.querySelector('#dashCanvasContent .dv-card[data-cid="avg"] .dv-card-h');
       if (avg && ah) paintHead(ah, avg);
+      DEMO_TABLES.concat('fault').forEach(id => {
+        const cfg = d && d.demoCfg && d.demoCfg[id], cardEl = cfg && document.querySelector('#dashCanvasContent .dv-card[data-cid="' + id + '"]'); if (!cardEl) return;
+        if (id === 'fault') shapeFaults(cardEl, cfg); else shapeTable(cardEl, cfg);
+        const b = cardEl.querySelector('.dv-card-b'); if (b && cfg.bg && cfg.bg.toUpperCase() !== '#FFFFFF') b.style.background = cfg.bg;
+      });
       ((d && d.widgets) || []).forEach((w, i) => { const t = tiles[i] && tiles[i].querySelector('.dashcv-widget-title'); if (w.cfg && w.cfg.v === 1 && t) paintHead(t.parentElement, w.cfg); });
       wclockTickNow();
     } catch (e) { console.error(e); }
