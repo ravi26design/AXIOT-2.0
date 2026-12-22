@@ -4271,6 +4271,7 @@
   html body select.ns-open { border-color: #2B4C9B !important; box-shadow: 0 0 0 3px #DCE8FB; }
   html body #pwDrawer #pwBody .field-row { column-gap: 12px; row-gap: 14px; margin-bottom: 14px; }
   html body #pwDrawer #pwBody .field-row .field { margin-bottom: 0; }
+  html body #pwDrawer #pwIndustry:disabled { background-color: #F1F3F7 !important; cursor: not-allowed; opacity: 1; }
 </style>
 <body>
 <script>try{ if (innerWidth > 768 && localStorage.getItem('axiot-sidebar-collapsed') === '1') document.body.classList.add('sidebar-collapsed'); }catch(e){}</script>
@@ -10536,7 +10537,7 @@ function pwStep1() {
       <div class="field">
         <label class="label">Industry</label>
         <select class="select" id="pwIndustry" ${w.client ? '' : 'disabled'} onchange="state._pw.industry=this.value">
-          <option value="">Select industry (optional)...</option>
+          <option value="">${w.client ? 'Select industry (optional)...' : 'Select a client first'}</option>
           ${inds.map(i => `<option ${w.industry === i.name ? 'selected' : ''}>${_kvEscape(i.name)}</option>`).join('')}
         </select>
       </div>
