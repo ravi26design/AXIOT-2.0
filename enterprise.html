@@ -4005,6 +4005,12 @@
   html body .dv-grid .dv-c6 .dv-tbl th, html body .dv-grid .dv-c6 .dv-tbl td { padding-left: 8px; padding-right: 8px; }
   @media (max-width: 1100px) { html body .dv-grid .dv-c6 { grid-column: span 12; } }
   @media (min-width: 1101px) { html body .dv-grid .dv-card.dv-c6.dv-sized { grid-column: span var(--dvw); } }
+  /* one even 12px spacing everywhere, and rows of widgets fill the full width */
+  html body #dashCanvasContent .dv-grid { gap: 12px !important; padding: 0 0 12px !important; }
+  html body #dashCanvasContent .dashcv-canvas.has-widgets { gap: 12px !important; }
+  html body #dashCanvasContent .dashcv-canvas.has-widgets > .dashcv-widget:not(.dashcv-sized) { flex: 1 1 auto; max-width: 100%; }
+  html body #dashCanvasContent .dashcv-canvas.has-widgets > .dashcv-widget:not(.dashcv-sized)[style^="width:600px"] { flex-basis: calc(50% - 6px); min-width: 420px; }
+  html body #dashCanvasContent .dashcv-canvas.has-widgets > .dashcv-widget.dashcv-sized { flex: 0 0 auto; max-width: 100%; }
 </style>
 <body>
 <script>try{ if (innerWidth > 768 && localStorage.getItem('axiot-sidebar-collapsed') === '1') document.body.classList.add('sidebar-collapsed'); }catch(e){}</script>
@@ -12524,7 +12530,7 @@ function dashResizeStart(ev, id) {
     const nw = Math.max(240, sw + (e.clientX - sx));
     const nh = Math.max(170, sh + (e.clientY - sy));
     tile.style.width = nw + 'px'; tile.style.height = nh + 'px';
-    w.w = nw; w.h = nh;
+    w.w = nw; w.h = nh; w.sized = true; tile.classList.add('dashcv-sized');
   }
   function up() {
     document.removeEventListener('mousemove', move);
@@ -13195,7 +13201,7 @@ function renderDashboardCanvas() {
         <button class="btn btn-primary btn-sm" onclick="saveDashboardCanvas()">${li('check')} Save</button>` : `
         <button class="btn btn-secondary btn-sm" onclick="dashCanvasEdit()">${li('pencil')} Edit layout</button>`);
   const tile = w => `
-          <div class="dashcv-widget${/^n_tbl_|^n_mapm$|^n_(radial|linear|digital|barlabel|ts|pie|count|clock|multi|matrix|totals|aifault|aipred|valuecard|hvalue|valuechart|simplechart|labelcard|labelvalue|progress|labelwidget|state)$/.test(w.type) ? ' dashcv-tbl' : ''}" style="width:${w.w||380}px;height:${w.h||280}px"${edit ? ` draggable="true" data-wid="${w.id}" ondragstart="dashDragStart(event,'${w.id}')" ondragover="dashDragOver(event)" ondrop="dashDrop(event,'${w.id}')" ondragend="dashDragEnd(event)"` : ''}>
+          <div class="dashcv-widget${/^n_tbl_|^n_mapm$|^n_(radial|linear|digital|barlabel|ts|pie|count|clock|multi|matrix|totals|aifault|aipred|valuecard|hvalue|valuechart|simplechart|labelcard|labelvalue|progress|labelwidget|state)$/.test(w.type) ? ' dashcv-tbl' : ''}${w.sized ? ' dashcv-sized' : ''}" style="width:${w.w||380}px;height:${w.h||280}px"${edit ? ` draggable="true" data-wid="${w.id}" ondragstart="dashDragStart(event,'${w.id}')" ondragover="dashDragOver(event)" ondrop="dashDrop(event,'${w.id}')" ondragend="dashDragEnd(event)"` : ''}>
             <div class="dashcv-widget-head">
               <span class="dashcv-widget-ico">${wgtIcon(w.bundle || '')}</span>
               <span class="dashcv-widget-title">${_kvEscape(w.title)}</span>
