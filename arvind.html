@@ -3951,6 +3951,9 @@
   html body .aih { container-type: inline-size; height: 100%; overflow: auto; }
   html body #dashCanvasContent .dashcv-widget-body .aih { margin: 0 16px; width: calc(100% - 32px); }
   html body .aih-sub { position: sticky; left: 0; width: max-content; font-size: 12px; color: #6B7280 !important; padding: 0 0 8px; }
+  /* subtitle sits directly under the widget title, lined up with its text */
+  html body #dashCanvasContent .dashcv-widget-head:has(+ .dashcv-widget-body .aih) { margin-bottom: -6px; position: relative; z-index: 1; }
+  html body #dashCanvasContent .dashcv-widget-body .aih-sub { padding: 0 0 10px 28px; line-height: 16px; }
   html body .aih table { border-collapse: separate; border-spacing: 0; width: 100%; font-variant-numeric: tabular-nums; }
   html body .aih thead th { position: sticky; top: 0; z-index: 2; background: #F1F4F9; color: #374151 !important; font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; text-align: left; white-space: normal; line-height: 1.35; padding: 8px 10px; min-width: 86px; vertical-align: bottom !important; border-bottom: 1px solid #D8DEE5 !important; }
   html body .aih thead th small { display: block; font-size: 10px; font-weight: 400; letter-spacing: 0; text-transform: none; color: #6B7280 !important; }
