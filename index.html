@@ -4079,6 +4079,102 @@
   html body #widgetConfigBody select.gc-in { -webkit-appearance: none; appearance: none; padding-right: 36px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23374151' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center !important; }
   html body .wc-headbg { margin-bottom: 0 !important; }
   html body .wc-headbg ~ .dashcv-widget-body, html body .wc-headbg ~ .wc-pv-b { margin-top: 0 !important; padding-top: 10px !important; }
+  /* pie chart configure form */
+  html body #widgetConfigBody .wc-pt-pie .wc-pt-h, html body #widgetConfigBody .wc-pt-pie .wc-pt-r { grid-template-columns: minmax(0,1fr) minmax(0,1.3fr) 82px 62px 40px 26px; }
+  html body #widgetConfigBody .wc-pt .gc-in:disabled { background: #F1F3F7; color: #6B7280 !important; }
+  html body #widgetConfigBody .wc-pt-clr { width: 40px; height: 34px; padding: 3px; border: 1px solid var(--border-strong, #CBD3E0); border-radius: 8px; background: #fff; cursor: pointer; }
+  html body .wc-pie-none { display: grid; place-items: center; height: 200px; font-size: 13px; color: #6B7280 !important; }
+  /* History Data Table and pie chart forms: as in the reference */
+  html body #widgetConfigBody .wc-ref .gc-card { border: 1px solid #D8DCE5 !important; overflow: visible; }
+  html body #widgetConfigBody .wc-ref .gc-head { background: #F0F1F5 !important; border-bottom: 1px solid #D8DCE5; padding: 14px 18px !important; margin: 0; font-size: 14.5px !important; color: #111827 !important; }
+  html body #widgetConfigBody .wc-ref .gc-head .gc-ico { display: none !important; }
+  html body #widgetConfigBody .wc-ref .gc-body { padding: 18px 18px 6px !important; }
+  html body #widgetConfigBody .wc-ref .field, html body #widgetConfigBody .wc-ref .gc-field { margin-bottom: 14px; }
+  html body #widgetConfigBody .wc-ref .gc-lbl { font-weight: 400 !important; font-size: 14px !important; }
+  html body #widgetConfigBody .wc-ref .gc-in { height: 42px !important; border-radius: 0 !important; border: 1px solid #BCC1CD !important; font-size: 14px !important; }
+  html body #widgetConfigBody .wc-ref .gc-hint { font-size: 12.5px; margin-top: 4px; }
+  html body #widgetConfigBody .wc-ref .gc-color input[type=color] { width: 42px; height: 42px; border-radius: 8px; }
+  html body #widgetConfigBody .wc-ref .wc-ms-btn { height: 42px; border-color: #BCC1CD; font-size: 14px; }
+  html body #widgetConfigBody .wc-ref .wc-pt .gc-in { height: 36px !important; }
+  html body #widgetConfigBody .wc-ref .switch.on { background: #2B4C9B !important; }
+  html body #widgetConfigBody .wc-ref .wc-box { background: #fff; border: 1px solid #D8DCE5; padding: 14px 18px; }
+  html body #widgetConfigBody .wc-ref .wc-box .wc-row { margin: 0; }
+  html body #widgetConfigBody .wc-ref .gc-hint.wc-below { margin: -8px 0 2px; }
+  html body #widgetConfigBody .wc-ref .gc-hint.wc-under { margin: -8px 0 14px; }
+  /* Totals, AI fault prediction and AI prediction share one row */
+  html body #dashCanvasContent .dashcv-canvas.has-widgets > .dashcv-widget:not(.dashcv-sized):is(.wt-n_totals, .wt-n_aifault, .wt-n_aipred) { flex: 1 1 calc(33.333% - 8px) !important; width: auto !important; min-width: 300px; }
+  @media (max-width: 900px) { html body #dashCanvasContent .dashcv-canvas.has-widgets > .dashcv-widget:is(.wt-n_totals, .wt-n_aifault, .wt-n_aipred) { flex-basis: 100% !important; } }
+  /* every widget fits its screen */
+  html body #dashCanvasContent .dashcv-canvas.has-widgets > .dashcv-widget { max-width: 100% !important; }
+  html body #dashCanvasContent .dashcv-canvas.has-widgets > .dashcv-widget:not(.dashcv-sized)[style^="width:600px"] { min-width: min(420px, 100%); }
+  @media (max-width: 1279px) {
+    html body #dashCanvasContent .dashcv-canvas.has-widgets > .dashcv-widget:not(.dashcv-sized) { flex: 1 1 320px !important; width: auto !important; min-width: 0 !important; }
+    html body #dashCanvasContent .dashcv-canvas.has-widgets > .dashcv-widget:not(.dashcv-sized).wc-wide { flex: 1 1 100% !important; }
+  }
+  @media (max-width: 640px) {
+    html body #dashCanvasContent .dashcv-canvas.has-widgets > .dashcv-widget { flex: 1 1 100% !important; width: 100% !important; min-width: 0 !important; }
+    html body #dashCanvasContent .dashcv-widget-body:has(> svg[viewBox^="0 0 1000"]), html body #dashCanvasContent .dashcv-widget-body:has(> svg[viewBox^="0 0 640"]:not([data-pie])) { overflow-x: auto; justify-content: flex-start; }
+    html body #dashCanvasContent .dashcv-widget-body > svg[viewBox^="0 0 1000"], html body #dashCanvasContent .dashcv-widget-body > svg[viewBox^="0 0 640"]:not([data-pie]) { min-width: 640px; flex: none; }
+    html body .lc-leg { gap: 4px 12px; }
+    html body .aih .aih-foot { flex-wrap: wrap; }
+  }
+  /* Aggregation table widget */
+  html body .wtbl table.wagg thead th { text-transform: uppercase; font-size: 11px; font-weight: 700 !important; letter-spacing: .05em; padding: 9px 10px; border: 0; white-space: nowrap; }
+  html body .wtbl table.wagg thead tr:first-child th:first-child { background: #E6EBF5 !important; }
+  html body .wtbl table.wagg thead tr:last-child th:first-child { background: #fff !important; color: #2B4C9B !important; text-align: left; }
+  html body .wtbl table.wagg thead th.grp { background: rgba(var(--gc), .16) !important; color: rgb(var(--gc)) !important; border-bottom: 3px solid rgb(var(--gc)) !important; text-align: center !important; }
+  html body .wtbl table.wagg thead th.gsub { background: rgba(var(--gc), .08) !important; color: #1F2937 !important; text-align: center !important; }
+  html body .wtbl table.wagg tbody td { text-align: center !important; font-weight: 400 !important; padding: 7px 10px; white-space: nowrap; }
+  html body .wtbl table.wagg tbody td:first-child { text-align: left !important; background: #fff !important; }
+  html body .wtbl table.wagg tbody td[class^="g"] { background: rgba(var(--gc), .04) !important; }
+  html body .wtbl table.wagg tbody tr:nth-child(even) td[class^="g"] { background: rgba(var(--gc), .09) !important; }
+  html body .wtbl table.wagg th.gfirst, html body .wtbl table.wagg td.gfirst { border-left: 4px solid #fff !important; }
+  /* cards in one row share one height; their drawing fits whatever size the tile is */
+  html body #dashCanvasContent .dashcv-canvas.has-widgets > .dashcv-widget.wc-card:not(.dashcv-sized) { height: auto !important; min-height: 280px; align-self: stretch !important; }
+  html body #dashCanvasContent .dashcv-canvas.has-widgets > .dashcv-widget.wc-card > .dashcv-widget-body { position: relative; flex: 1 1 228px; min-height: 0; }
+  html body #dashCanvasContent .dashcv-canvas.has-widgets > .dashcv-widget.wc-card > .dashcv-widget-body > svg { position: absolute; left: 14px; top: 6px; width: calc(100% - 28px); height: calc(100% - 20px); }
+  /* Count and Clock */
+  html body #dashCanvasContent .dashcv-widget .dashcv-widget-body:has(> .wcn, > .wck) { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; padding: 6px 16px 14px; overflow: hidden; }
+  html body .wcn, html body .wck { flex: 1 1 228px; width: 100%; min-height: 110px; container-type: size; text-align: left; }
+  html body .wc-pv-b > .wcn, html body .wc-pv-b > .wck { height: 230px; flex: none; }
+  html body .wcn-in { height: 100%; display: flex; flex-direction: column; gap: clamp(4px, 3.5cqh, 16px); }
+  html body .wcn-h { display: flex; align-items: center; gap: 9px; font-size: clamp(12px, 6cqmin, 17px); font-weight: 700; }
+  html body .wcn-h i { display: grid; place-items: center; width: 2.1em; height: 2.1em; border-radius: 50%; background: #E8F0FD; flex: none; }
+  html body .wcn-h i svg { width: 1.2em; height: 1.2em; }
+  html body .wcn-v { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; line-height: 1; }
+  html body .wcn-v b { font-size: clamp(26px, min(24cqh, 14cqw), 96px); font-weight: 700; font-variant-numeric: tabular-nums; }
+  html body .wcn-v span { font-size: clamp(11px, 5.5cqmin, 18px); font-weight: 600; color: #6B7280 !important; }
+  html body .wcn-v em { margin-left: auto; align-self: center; font-style: normal; font-size: clamp(11px, 5cqmin, 15px); font-weight: 700; padding: .45em .9em; border-radius: 999px; background: #E3F7EA; border: 1px solid #BFE8CF; color: #15803D !important; white-space: nowrap; }
+  html body .wcn-bar { flex: none; height: clamp(6px, 3cqh, 10px); background: #E5EAF2; border-radius: 99px; overflow: hidden; }
+  html body .wcn-bar i { display: block; height: 100%; }
+  html body .wcn-sp { flex: 1 1 0; min-height: 0; position: relative; }
+  html body .wcn-sp svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  html body .wcn-f { display: flex; justify-content: space-between; gap: 8px; font-size: clamp(10px, 4.5cqmin, 13px); }
+  html body .wcn-f span { color: #6B7280 !important; }
+  @container (max-height: 125px) { html body .wcn-sp, html body .wcn-f { display: none; } }
+  html body .wck-in { height: 100%; display: flex; align-items: center; justify-content: center; gap: 4cqw; overflow: hidden; }
+  html body .wck .wck-face { flex: 0 1 auto; width: min(96cqh, 44cqw) !important; height: min(96cqh, 44cqw) !important; position: static !important; }
+  html body .wck-i { flex: 0 0 auto; background: #F7F9FC; border: 1px solid #E6EBF2; padding: min(5cqh, 2.4cqw) min(7cqh, 3cqw); display: flex; flex-direction: column; gap: min(2.2cqh, 1.1cqw); font-size: clamp(8px, min(6.6cqh, 3.5cqw), 19px); }
+  html body .wck-l { display: flex; align-items: center; gap: .6em; font-size: .85em; font-weight: 700; letter-spacing: .1em; color: #6B7280; }
+  html body .wck-l span { color: #6B7280 !important; }
+  html body .wck-l i { width: .6em; height: .6em; border-radius: 50%; background: #16A34A; }
+  html body .wck-time { display: flex; align-items: baseline; line-height: 1; white-space: nowrap; }
+  html body .wck-time b { font-size: 2.9em; font-weight: 700; font-variant-numeric: tabular-nums; }
+  html body .wck-time small { font-size: 1.3em; font-weight: 600; color: #94A3B8 !important; }
+  html body .wck-wd { font-size: 1.2em; font-weight: 600; }
+  html body .wck-d { color: #6B7280 !important; white-space: nowrap; }
+  html body .wck-tags { display: flex; gap: .6em; font-size: .85em; }
+  html body .wck-tags span { padding: .25em .9em; border-radius: 999px; border: 1px solid #DDE3EC; background: #fff; white-space: nowrap; }
+  html body .wck-tags .wc-ap { background: #E8EEFA; border-color: #E8EEFA; color: #1F4E9E !important; font-weight: 700; }
+  @container (max-width: 300px) { html body .wck-d, html body .wck-tags { display: none !important; } }
+  @container (max-aspect-ratio: 5/4) {
+    html body .wck-in { flex-direction: column; gap: 3cqh; }
+    html body .wck .wck-face { width: min(50cqh, 88cqw) !important; height: min(50cqh, 88cqw) !important; }
+    html body .wck-i { align-items: center; font-size: clamp(8px, min(4.2cqh, 6.4cqw), 19px); padding: 1.6cqh 5cqw; gap: 1cqh; }
+  }
+  /* small line charts: tighter legend */
+  html body .lc { container-type: inline-size; }
+  @container (max-width: 340px) { html body .lc-head { padding-bottom: 4px; } html body .lc-u { display: none; } html body .lc-leg { gap: 2px 10px; font-size: 11px; } html body .lc-leg i { width: 7px; } }
 </style>
 <body>
 <script>try{ if (innerWidth > 768 && localStorage.getItem('axiot-sidebar-collapsed') === '1') document.body.classList.add('sidebar-collapsed'); }catch(e){}</script>
@@ -11832,8 +11928,8 @@ NEW_ITEM_PREVIEWS.n_mapm = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0
 NEW_ITEM_PREVIEWS.n_barlabel = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 232" preserveAspectRatio="xMidYMid meet" font-family="Segoe UI, system-ui, sans-serif"><text x="32" y="18" font-size="10" fill="#4B5563">Energy (kWh)</text><line x1="38" y1="176.0" x2="364" y2="176.0" stroke="#E8ECF2"/><line x1="38" y1="140.5" x2="364" y2="140.5" stroke="#E8ECF2"/><line x1="38" y1="105.0" x2="364" y2="105.0" stroke="#E8ECF2"/><line x1="38" y1="69.5" x2="364" y2="69.5" stroke="#E8ECF2"/><line x1="38" y1="34.0" x2="364" y2="34.0" stroke="#E8ECF2"/><rect x="47.3" y="76.6" width="27.9" height="99.4" rx="3" fill="#1F4E9E"/><text x="61.3" y="71.6" text-anchor="middle" font-size="9.5" font-weight="700" fill="#111827">70</text><text x="61.3" y="190" text-anchor="middle" font-size="9" fill="#374151">Mon</text><rect x="93.9" y="41.1" width="27.9" height="134.9" rx="3" fill="#7C3AED"/><text x="107.9" y="36.1" text-anchor="middle" font-size="9.5" font-weight="700" fill="#111827">95</text><text x="107.9" y="190" text-anchor="middle" font-size="9" fill="#374151">Tue</text><rect x="140.5" y="97.9" width="27.9" height="78.1" rx="3" fill="#1F4E9E"/><text x="154.4" y="92.9" text-anchor="middle" font-size="9.5" font-weight="700" fill="#111827">55</text><text x="154.4" y="190" text-anchor="middle" font-size="9" fill="#374151">Wed</text><rect x="187.0" y="55.3" width="27.9" height="120.7" rx="3" fill="#1F4E9E"/><text x="201.0" y="50.3" text-anchor="middle" font-size="9.5" font-weight="700" fill="#111827">85</text><text x="201.0" y="190" text-anchor="middle" font-size="9" fill="#374151">Thu</text><rect x="233.6" y="90.8" width="27.9" height="85.2" rx="3" fill="#1F4E9E"/><text x="247.6" y="85.8" text-anchor="middle" font-size="9.5" font-weight="700" fill="#111827">60</text><text x="247.6" y="190" text-anchor="middle" font-size="9" fill="#374151">Fri</text><rect x="280.2" y="116.4" width="27.9" height="59.6" rx="3" fill="#1F4E9E"/><text x="294.1" y="111.4" text-anchor="middle" font-size="9.5" font-weight="700" fill="#111827">42</text><text x="294.1" y="190" text-anchor="middle" font-size="9" fill="#374151">Sat</text><rect x="326.7" y="65.2" width="27.9" height="110.8" rx="3" fill="#1F4E9E"/><text x="340.7" y="60.2" text-anchor="middle" font-size="9.5" font-weight="700" fill="#111827">78</text><text x="340.7" y="190" text-anchor="middle" font-size="9" fill="#374151">Sun</text><line x1="38" y1="176" x2="364" y2="176" stroke="#374151"/><text x="32" y="179.0" text-anchor="end" font-size="9" fill="#6B7280">0</text><text x="32" y="143.5" text-anchor="end" font-size="9" fill="#6B7280">25</text><text x="32" y="108.0" text-anchor="end" font-size="9" fill="#6B7280">50</text><text x="32" y="72.5" text-anchor="end" font-size="9" fill="#6B7280">75</text><text x="32" y="37.0" text-anchor="end" font-size="9" fill="#6B7280">100</text><circle cx="150" cy="215" r="4" fill="#1F4E9E"/><text x="158" y="218" font-size="9.5" fill="#4B5563">Energy used</text><circle cx="232" cy="215" r="4" fill="#7C3AED"/><text x="240" y="218" font-size="9.5" fill="#4B5563">Peak day</text></svg>`;
 NEW_ITEM_PREVIEWS.n_ts = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 232" preserveAspectRatio="xMidYMid meet" font-family="Segoe UI, system-ui, sans-serif"><text x="32" y="18" font-size="10" fill="#4B5563">Value</text><line x1="38" y1="176.0" x2="356" y2="176.0" stroke="#E8ECF2"/><line x1="38" y1="140.5" x2="356" y2="140.5" stroke="#E8ECF2"/><line x1="38" y1="105.0" x2="356" y2="105.0" stroke="#E8ECF2"/><line x1="38" y1="69.5" x2="356" y2="69.5" stroke="#E8ECF2"/><line x1="38" y1="34.0" x2="356" y2="34.0" stroke="#E8ECF2"/><defs><linearGradient id="tsa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F4E9E" stop-opacity=".18"/><stop offset="1" stop-color="#1F4E9E" stop-opacity="0"/></linearGradient></defs><path d="M38.0 88.0 L51.8 77.4 L65.7 70.3 L79.5 68.4 L93.3 70.9 L107.1 75.6 L121.0 79.5 L134.8 81.2 L148.6 81.1 L162.4 81.3 L176.3 84.2 L190.1 90.7 L203.9 99.5 L217.7 107.7 L231.6 111.9 L245.4 110.4 L259.2 103.6 L273.0 94.3 L286.9 85.9 L300.7 80.8 L314.5 79.3 L328.3 79.8 L342.2 79.8 L356.0 77.7 L356 176 L38 176 Z" fill="url(#tsa)"/><polyline points="38.0,88.0 51.8,77.4 65.7,70.3 79.5,68.4 93.3,70.9 107.1,75.6 121.0,79.5 134.8,81.2 148.6,81.1 162.4,81.3 176.3,84.2 190.1,90.7 203.9,99.5 217.7,107.7 231.6,111.9 245.4,110.4 259.2,103.6 273.0,94.3 286.9,85.9 300.7,80.8 314.5,79.3 328.3,79.8 342.2,79.8 356.0,77.7" fill="none" stroke="#1F4E9E" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><polyline points="38.0,102.8 51.8,96.4 65.7,95.7 79.5,101.3 93.3,110.4 107.1,118.4 121.0,122.2 134.8,122.0 148.6,120.6 162.4,120.9 176.3,123.1 190.1,124.8 203.9,122.7 217.7,115.7 231.6,105.9 245.4,98.0 259.2,95.8 273.0,99.7 286.9,106.8 300.7,113.0 314.5,115.9 328.3,116.2 342.2,117.0 356.0,120.2" fill="none" stroke="#D97706" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><polyline points="38.0,129.9 51.8,129.0 65.7,129.5 79.5,131.8 93.3,135.6 107.1,140.3 121.0,145.0 134.8,148.6 148.6,150.2 162.4,149.7 176.3,147.1 190.1,143.2 203.9,139.0 217.7,135.4 231.6,132.9 245.4,131.9 259.2,132.0 273.0,132.7 286.9,133.3 300.7,133.4 314.5,132.9 328.3,132.1 342.2,131.6 356.0,132.2" fill="none" stroke="#0D9488" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><line x1="38" y1="176" x2="356" y2="176" stroke="#374151"/><text x="32" y="179.0" text-anchor="end" font-size="9" fill="#6B7280">0</text><text x="32" y="143.5" text-anchor="end" font-size="9" fill="#6B7280">25</text><text x="32" y="108.0" text-anchor="end" font-size="9" fill="#6B7280">50</text><text x="32" y="72.5" text-anchor="end" font-size="9" fill="#6B7280">75</text><text x="32" y="37.0" text-anchor="end" font-size="9" fill="#6B7280">100</text><text x="38.0" y="190" text-anchor="middle" font-size="9" fill="#374151">10:00</text><text x="101.6" y="190" text-anchor="middle" font-size="9" fill="#374151">12:00</text><text x="165.2" y="190" text-anchor="middle" font-size="9" fill="#374151">14:00</text><text x="228.8" y="190" text-anchor="middle" font-size="9" fill="#374151">16:00</text><text x="292.4" y="190" text-anchor="middle" font-size="9" fill="#374151">18:00</text><text x="356.0" y="190" text-anchor="middle" font-size="9" fill="#374151">20:00</text><circle cx="92" cy="215" r="4" fill="#1F4E9E"/><text x="100" y="218" font-size="9.5" fill="#4B5563">Temp (°C)</text><circle cx="178" cy="215" r="4" fill="#D97706"/><text x="186" y="218" font-size="9.5" fill="#4B5563">Flow (m³/h)</text><circle cx="264" cy="215" r="4" fill="#0D9488"/><text x="272" y="218" font-size="9.5" fill="#4B5563">Pressure (bar)</text></svg>`;
 NEW_ITEM_PREVIEWS.n_pie = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 232" preserveAspectRatio="xMidYMid meet" font-family="Segoe UI, system-ui, sans-serif"><text x="18" y="24" font-size="11" font-weight="700" fill="#111827">Device status</text><path d="M104.0 34.0 A78 78 0 1 1 95.6 189.5 L98.6 161.7 A50 50 0 1 0 104.0 62.0 Z" fill="#1F4E9E"/><path d="M94.2 189.4 A78 78 0 0 1 26.1 108.5 L54.1 109.7 A50 50 0 0 0 97.7 161.6 Z" fill="#0D9488"/><path d="M26.2 107.1 A78 78 0 0 1 61.1 46.9 L76.5 70.3 A50 50 0 0 0 54.1 108.9 Z" fill="#D97706"/><path d="M62.2 46.1 A78 78 0 0 1 102.6 34.0 L103.1 62.0 A50 50 0 0 0 77.2 69.8 Z" fill="#DC2626"/><text x="104" y="114" text-anchor="middle" font-size="24" font-weight="700" fill="#111827">320</text><text x="104" y="130" text-anchor="middle" font-size="9.5" fill="#6B7280">devices</text><circle cx="214" cy="66" r="5" fill="#1F4E9E"/><text x="226" y="70" font-size="11.5" font-weight="600" fill="#111827">Running</text><text x="366" y="70" text-anchor="end" font-size="11.5" font-weight="700" fill="#111827">52%</text><line x1="214" y1="80" x2="366" y2="80" stroke="#EEF1F6"/><circle cx="214" cy="100" r="5" fill="#0D9488"/><text x="226" y="104" font-size="11.5" font-weight="600" fill="#111827">Idle</text><text x="366" y="104" text-anchor="end" font-size="11.5" font-weight="700" fill="#111827">24%</text><line x1="214" y1="114" x2="366" y2="114" stroke="#EEF1F6"/><circle cx="214" cy="134" r="5" fill="#D97706"/><text x="226" y="138" font-size="11.5" font-weight="600" fill="#111827">Offline</text><text x="366" y="138" text-anchor="end" font-size="11.5" font-weight="700" fill="#111827">15%</text><line x1="214" y1="148" x2="366" y2="148" stroke="#EEF1F6"/><circle cx="214" cy="168" r="5" fill="#DC2626"/><text x="226" y="172" font-size="11.5" font-weight="600" fill="#111827">Fault</text><text x="366" y="172" text-anchor="end" font-size="11.5" font-weight="700" fill="#111827">9%</text><line x1="214" y1="182" x2="366" y2="182" stroke="#EEF1F6"/></svg>`;
-NEW_ITEM_PREVIEWS.n_count = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 232" preserveAspectRatio="xMidYMid meet" font-family="Segoe UI, system-ui, sans-serif"><defs><linearGradient id="cta" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16A34A" stop-opacity=".25"/><stop offset="1" stop-color="#16A34A" stop-opacity="0"/></linearGradient></defs><circle cx="34" cy="30" r="14" fill="#E8F0FD"/><path d="M28 36 v-8 M34 36 v-4 M40 36 v-10" stroke="#1F4E9E" stroke-width="2.4" stroke-linecap="round"/><text x="56" y="34" font-size="13" font-weight="700" fill="#111827">Active devices</text><text x="24" y="104" font-size="54" font-weight="700" fill="#111827">247</text><text x="136" y="104" font-size="13" font-weight="600" fill="#6B7280">of 320</text><rect x="250" y="76" width="106" height="26" rx="13" fill="#E3F7EA" stroke="#BFE8CF"/><text x="303" y="93" text-anchor="middle" font-size="12" font-weight="700" fill="#15803D">▲ 12 today</text><rect x="24" y="120" width="332" height="7" rx="3.5" fill="#E5EAF2"/><rect x="24" y="120" width="256" height="7" rx="3.5" fill="#16A34A"/><path d="M24.0 172.0 L54.2 166.0 L84.4 168.0 L114.5 160.0 L144.7 162.0 L174.9 154.0 L205.1 156.0 L235.3 148.0 L265.5 150.0 L295.6 142.0 L325.8 144.0 L356.0 134.0 L356 212 L24 212 Z" fill="url(#cta)" /><polyline points="24.0,172.0 54.2,166.0 84.4,168.0 114.5,160.0 144.7,162.0 174.9,154.0 205.1,156.0 235.3,148.0 265.5,150.0 295.6,142.0 325.8,144.0 356.0,134.0" fill="none" stroke="#16A34A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><text x="24" y="224" font-size="9.5" fill="#6B7280">Last 12 hours</text><text x="356" y="224" text-anchor="end" font-size="9.5" fill="#6B7280">77% online</text></svg>`;
-NEW_ITEM_PREVIEWS.n_clock = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 232" preserveAspectRatio="xMidYMid meet" font-family="Segoe UI, system-ui, sans-serif"><defs><radialGradient id="wcf" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F1F5FA"/></radialGradient></defs><circle cx="110" cy="116" r="86" fill="url(#wcf)" stroke="#DCE3EC" stroke-width="2.5"/><circle cx="110" cy="116" r="77" fill="none" stroke="#E8EDF4" stroke-width="1"/><line x1="110.0" y1="39.0" x2="110.0" y2="47.0" stroke="#1F2937" stroke-width="2.6" stroke-linecap="round"/><line x1="118.0" y1="39.4" x2="117.6" y2="43.4" stroke="#CBD5E1" stroke-width="1"/><line x1="126.0" y1="40.7" x2="125.2" y2="44.6" stroke="#CBD5E1" stroke-width="1"/><line x1="133.8" y1="42.8" x2="132.6" y2="46.6" stroke="#CBD5E1" stroke-width="1"/><line x1="141.3" y1="45.7" x2="139.7" y2="49.3" stroke="#CBD5E1" stroke-width="1"/><line x1="148.5" y1="49.3" x2="144.5" y2="56.2" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/><line x1="155.3" y1="53.7" x2="152.9" y2="56.9" stroke="#CBD5E1" stroke-width="1"/><line x1="161.5" y1="58.8" x2="158.8" y2="61.8" stroke="#CBD5E1" stroke-width="1"/><line x1="167.2" y1="64.5" x2="164.2" y2="67.2" stroke="#CBD5E1" stroke-width="1"/><line x1="172.3" y1="70.7" x2="169.1" y2="73.1" stroke="#CBD5E1" stroke-width="1"/><line x1="176.7" y1="77.5" x2="169.8" y2="81.5" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/><line x1="180.3" y1="84.7" x2="176.7" y2="86.3" stroke="#CBD5E1" stroke-width="1"/><line x1="183.2" y1="92.2" x2="179.4" y2="93.4" stroke="#CBD5E1" stroke-width="1"/><line x1="185.3" y1="100.0" x2="181.4" y2="100.8" stroke="#CBD5E1" stroke-width="1"/><line x1="186.6" y1="108.0" x2="182.6" y2="108.4" stroke="#CBD5E1" stroke-width="1"/><line x1="187.0" y1="116.0" x2="179.0" y2="116.0" stroke="#1F2937" stroke-width="2.6" stroke-linecap="round"/><line x1="186.6" y1="124.0" x2="182.6" y2="123.6" stroke="#CBD5E1" stroke-width="1"/><line x1="185.3" y1="132.0" x2="181.4" y2="131.2" stroke="#CBD5E1" stroke-width="1"/><line x1="183.2" y1="139.8" x2="179.4" y2="138.6" stroke="#CBD5E1" stroke-width="1"/><line x1="180.3" y1="147.3" x2="176.7" y2="145.7" stroke="#CBD5E1" stroke-width="1"/><line x1="176.7" y1="154.5" x2="169.8" y2="150.5" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/><line x1="172.3" y1="161.3" x2="169.1" y2="158.9" stroke="#CBD5E1" stroke-width="1"/><line x1="167.2" y1="167.5" x2="164.2" y2="164.8" stroke="#CBD5E1" stroke-width="1"/><line x1="161.5" y1="173.2" x2="158.8" y2="170.2" stroke="#CBD5E1" stroke-width="1"/><line x1="155.3" y1="178.3" x2="152.9" y2="175.1" stroke="#CBD5E1" stroke-width="1"/><line x1="148.5" y1="182.7" x2="144.5" y2="175.8" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/><line x1="141.3" y1="186.3" x2="139.7" y2="182.7" stroke="#CBD5E1" stroke-width="1"/><line x1="133.8" y1="189.2" x2="132.6" y2="185.4" stroke="#CBD5E1" stroke-width="1"/><line x1="126.0" y1="191.3" x2="125.2" y2="187.4" stroke="#CBD5E1" stroke-width="1"/><line x1="118.0" y1="192.6" x2="117.6" y2="188.6" stroke="#CBD5E1" stroke-width="1"/><line x1="110.0" y1="193.0" x2="110.0" y2="185.0" stroke="#1F2937" stroke-width="2.6" stroke-linecap="round"/><line x1="102.0" y1="192.6" x2="102.4" y2="188.6" stroke="#CBD5E1" stroke-width="1"/><line x1="94.0" y1="191.3" x2="94.8" y2="187.4" stroke="#CBD5E1" stroke-width="1"/><line x1="86.2" y1="189.2" x2="87.4" y2="185.4" stroke="#CBD5E1" stroke-width="1"/><line x1="78.7" y1="186.3" x2="80.3" y2="182.7" stroke="#CBD5E1" stroke-width="1"/><line x1="71.5" y1="182.7" x2="75.5" y2="175.8" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/><line x1="64.7" y1="178.3" x2="67.1" y2="175.1" stroke="#CBD5E1" stroke-width="1"/><line x1="58.5" y1="173.2" x2="61.2" y2="170.2" stroke="#CBD5E1" stroke-width="1"/><line x1="52.8" y1="167.5" x2="55.8" y2="164.8" stroke="#CBD5E1" stroke-width="1"/><line x1="47.7" y1="161.3" x2="50.9" y2="158.9" stroke="#CBD5E1" stroke-width="1"/><line x1="43.3" y1="154.5" x2="50.2" y2="150.5" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/><line x1="39.7" y1="147.3" x2="43.3" y2="145.7" stroke="#CBD5E1" stroke-width="1"/><line x1="36.8" y1="139.8" x2="40.6" y2="138.6" stroke="#CBD5E1" stroke-width="1"/><line x1="34.7" y1="132.0" x2="38.6" y2="131.2" stroke="#CBD5E1" stroke-width="1"/><line x1="33.4" y1="124.0" x2="37.4" y2="123.6" stroke="#CBD5E1" stroke-width="1"/><line x1="33.0" y1="116.0" x2="41.0" y2="116.0" stroke="#1F2937" stroke-width="2.6" stroke-linecap="round"/><line x1="33.4" y1="108.0" x2="37.4" y2="108.4" stroke="#CBD5E1" stroke-width="1"/><line x1="34.7" y1="100.0" x2="38.6" y2="100.8" stroke="#CBD5E1" stroke-width="1"/><line x1="36.8" y1="92.2" x2="40.6" y2="93.4" stroke="#CBD5E1" stroke-width="1"/><line x1="39.7" y1="84.7" x2="43.3" y2="86.3" stroke="#CBD5E1" stroke-width="1"/><line x1="43.3" y1="77.5" x2="50.2" y2="81.5" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/><line x1="47.7" y1="70.7" x2="50.9" y2="73.1" stroke="#CBD5E1" stroke-width="1"/><line x1="52.8" y1="64.5" x2="55.8" y2="67.2" stroke="#CBD5E1" stroke-width="1"/><line x1="58.5" y1="58.8" x2="61.2" y2="61.8" stroke="#CBD5E1" stroke-width="1"/><line x1="64.7" y1="53.7" x2="67.1" y2="56.9" stroke="#CBD5E1" stroke-width="1"/><line x1="71.5" y1="49.3" x2="75.5" y2="56.2" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/><line x1="78.7" y1="45.7" x2="80.3" y2="49.3" stroke="#CBD5E1" stroke-width="1"/><line x1="86.2" y1="42.8" x2="87.4" y2="46.6" stroke="#CBD5E1" stroke-width="1"/><line x1="94.0" y1="40.7" x2="94.8" y2="44.6" stroke="#CBD5E1" stroke-width="1"/><line x1="102.0" y1="39.4" x2="102.4" y2="43.4" stroke="#CBD5E1" stroke-width="1"/><g font-size="13" font-weight="600" fill="#475569" text-anchor="middle"><text x="110" y="69">12</text><text x="161" y="121">3</text><text x="110" y="173">6</text><text x="59" y="121">9</text></g><g class="wc-h" transform="rotate(0 110 116)"><path d="M108.4 124 L109 84 Q110 80 111 84 L111.6 124 Z" fill="#1F2937"/></g><g class="wc-m" transform="rotate(0 110 116)"><path d="M108.8 124 L109.3 62 Q110 58 110.7 62 L111.2 124 Z" fill="#1F4E9E"/></g><g class="wc-s" transform="rotate(0 110 116)"><line x1="110" y1="130" x2="110" y2="48" stroke="#D97706" stroke-width="1.1" stroke-linecap="round"/><circle cx="110" cy="130" r="2" fill="#D97706"/></g><circle cx="110" cy="116" r="5.5" fill="#fff" stroke="#1F4E9E" stroke-width="2.6"/><circle cx="110" cy="116" r="1.8" fill="#D97706"/><rect x="206" y="44" width="162" height="144" rx="12" fill="#F7F9FC" stroke="#E6EBF2"/><g transform="translate(0 -12)"><circle cx="226" cy="73" r="3.5" fill="#16A34A"/><text x="235" y="77" font-size="10" font-weight="700" letter-spacing="1.2" fill="#6B7280">LOCAL TIME</text><text x="222" y="122" font-size="38" font-weight="700" fill="#111827"><tspan class="wc-t">00:00</tspan><tspan class="wc-ss" font-size="17" font-weight="600" fill="#94A3B8" dx="2">:00</tspan></text><text class="wc-wd" x="222" y="146" font-size="15" font-weight="600" fill="#1F2937">Friday</text><text class="wc-d" x="222" y="164" font-size="12" fill="#6B7280">18 December 2026</text><rect x="222" y="178" width="84" height="21" rx="10.5" fill="#fff" stroke="#DDE3EC"/><text class="wc-z" x="264" y="192.5" text-anchor="middle" font-size="10.5" font-weight="500" fill="#4B5563">UTC+05:30</text><rect x="312" y="178" width="38" height="21" rx="10.5" fill="#E8EEFA"/><text class="wc-ap" x="331" y="192.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1F4E9E">PM</text></g></svg>`;
+NEW_ITEM_PREVIEWS.n_count = `<svg data-wx="count" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 232" preserveAspectRatio="xMidYMid meet" font-family="Segoe UI, system-ui, sans-serif"><defs><linearGradient id="cta" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16A34A" stop-opacity=".25"/><stop offset="1" stop-color="#16A34A" stop-opacity="0"/></linearGradient></defs><circle cx="34" cy="30" r="14" fill="#E8F0FD"/><path d="M28 36 v-8 M34 36 v-4 M40 36 v-10" stroke="#1F4E9E" stroke-width="2.4" stroke-linecap="round"/><text x="56" y="34" font-size="13" font-weight="700" fill="#111827">Active devices</text><text x="24" y="104" font-size="54" font-weight="700" fill="#111827">247</text><text x="136" y="104" font-size="13" font-weight="600" fill="#6B7280">of 320</text><rect x="250" y="76" width="106" height="26" rx="13" fill="#E3F7EA" stroke="#BFE8CF"/><text x="303" y="93" text-anchor="middle" font-size="12" font-weight="700" fill="#15803D">▲ 12 today</text><rect x="24" y="120" width="332" height="7" rx="3.5" fill="#E5EAF2"/><rect x="24" y="120" width="256" height="7" rx="3.5" fill="#16A34A"/><path d="M24.0 172.0 L54.2 166.0 L84.4 168.0 L114.5 160.0 L144.7 162.0 L174.9 154.0 L205.1 156.0 L235.3 148.0 L265.5 150.0 L295.6 142.0 L325.8 144.0 L356.0 134.0 L356 212 L24 212 Z" fill="url(#cta)" /><polyline points="24.0,172.0 54.2,166.0 84.4,168.0 114.5,160.0 144.7,162.0 174.9,154.0 205.1,156.0 235.3,148.0 265.5,150.0 295.6,142.0 325.8,144.0 356.0,134.0" fill="none" stroke="#16A34A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><text x="24" y="224" font-size="9.5" fill="#6B7280">Last 12 hours</text><text x="356" y="224" text-anchor="end" font-size="9.5" fill="#6B7280">77% online</text></svg>`;
+NEW_ITEM_PREVIEWS.n_clock = `<svg data-wx="clock" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 232" preserveAspectRatio="xMidYMid meet" font-family="Segoe UI, system-ui, sans-serif"><defs><radialGradient id="wcf" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F1F5FA"/></radialGradient></defs><circle cx="110" cy="116" r="86" fill="url(#wcf)" stroke="#DCE3EC" stroke-width="2.5"/><circle cx="110" cy="116" r="77" fill="none" stroke="#E8EDF4" stroke-width="1"/><line x1="110.0" y1="39.0" x2="110.0" y2="47.0" stroke="#1F2937" stroke-width="2.6" stroke-linecap="round"/><line x1="118.0" y1="39.4" x2="117.6" y2="43.4" stroke="#CBD5E1" stroke-width="1"/><line x1="126.0" y1="40.7" x2="125.2" y2="44.6" stroke="#CBD5E1" stroke-width="1"/><line x1="133.8" y1="42.8" x2="132.6" y2="46.6" stroke="#CBD5E1" stroke-width="1"/><line x1="141.3" y1="45.7" x2="139.7" y2="49.3" stroke="#CBD5E1" stroke-width="1"/><line x1="148.5" y1="49.3" x2="144.5" y2="56.2" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/><line x1="155.3" y1="53.7" x2="152.9" y2="56.9" stroke="#CBD5E1" stroke-width="1"/><line x1="161.5" y1="58.8" x2="158.8" y2="61.8" stroke="#CBD5E1" stroke-width="1"/><line x1="167.2" y1="64.5" x2="164.2" y2="67.2" stroke="#CBD5E1" stroke-width="1"/><line x1="172.3" y1="70.7" x2="169.1" y2="73.1" stroke="#CBD5E1" stroke-width="1"/><line x1="176.7" y1="77.5" x2="169.8" y2="81.5" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/><line x1="180.3" y1="84.7" x2="176.7" y2="86.3" stroke="#CBD5E1" stroke-width="1"/><line x1="183.2" y1="92.2" x2="179.4" y2="93.4" stroke="#CBD5E1" stroke-width="1"/><line x1="185.3" y1="100.0" x2="181.4" y2="100.8" stroke="#CBD5E1" stroke-width="1"/><line x1="186.6" y1="108.0" x2="182.6" y2="108.4" stroke="#CBD5E1" stroke-width="1"/><line x1="187.0" y1="116.0" x2="179.0" y2="116.0" stroke="#1F2937" stroke-width="2.6" stroke-linecap="round"/><line x1="186.6" y1="124.0" x2="182.6" y2="123.6" stroke="#CBD5E1" stroke-width="1"/><line x1="185.3" y1="132.0" x2="181.4" y2="131.2" stroke="#CBD5E1" stroke-width="1"/><line x1="183.2" y1="139.8" x2="179.4" y2="138.6" stroke="#CBD5E1" stroke-width="1"/><line x1="180.3" y1="147.3" x2="176.7" y2="145.7" stroke="#CBD5E1" stroke-width="1"/><line x1="176.7" y1="154.5" x2="169.8" y2="150.5" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/><line x1="172.3" y1="161.3" x2="169.1" y2="158.9" stroke="#CBD5E1" stroke-width="1"/><line x1="167.2" y1="167.5" x2="164.2" y2="164.8" stroke="#CBD5E1" stroke-width="1"/><line x1="161.5" y1="173.2" x2="158.8" y2="170.2" stroke="#CBD5E1" stroke-width="1"/><line x1="155.3" y1="178.3" x2="152.9" y2="175.1" stroke="#CBD5E1" stroke-width="1"/><line x1="148.5" y1="182.7" x2="144.5" y2="175.8" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/><line x1="141.3" y1="186.3" x2="139.7" y2="182.7" stroke="#CBD5E1" stroke-width="1"/><line x1="133.8" y1="189.2" x2="132.6" y2="185.4" stroke="#CBD5E1" stroke-width="1"/><line x1="126.0" y1="191.3" x2="125.2" y2="187.4" stroke="#CBD5E1" stroke-width="1"/><line x1="118.0" y1="192.6" x2="117.6" y2="188.6" stroke="#CBD5E1" stroke-width="1"/><line x1="110.0" y1="193.0" x2="110.0" y2="185.0" stroke="#1F2937" stroke-width="2.6" stroke-linecap="round"/><line x1="102.0" y1="192.6" x2="102.4" y2="188.6" stroke="#CBD5E1" stroke-width="1"/><line x1="94.0" y1="191.3" x2="94.8" y2="187.4" stroke="#CBD5E1" stroke-width="1"/><line x1="86.2" y1="189.2" x2="87.4" y2="185.4" stroke="#CBD5E1" stroke-width="1"/><line x1="78.7" y1="186.3" x2="80.3" y2="182.7" stroke="#CBD5E1" stroke-width="1"/><line x1="71.5" y1="182.7" x2="75.5" y2="175.8" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/><line x1="64.7" y1="178.3" x2="67.1" y2="175.1" stroke="#CBD5E1" stroke-width="1"/><line x1="58.5" y1="173.2" x2="61.2" y2="170.2" stroke="#CBD5E1" stroke-width="1"/><line x1="52.8" y1="167.5" x2="55.8" y2="164.8" stroke="#CBD5E1" stroke-width="1"/><line x1="47.7" y1="161.3" x2="50.9" y2="158.9" stroke="#CBD5E1" stroke-width="1"/><line x1="43.3" y1="154.5" x2="50.2" y2="150.5" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/><line x1="39.7" y1="147.3" x2="43.3" y2="145.7" stroke="#CBD5E1" stroke-width="1"/><line x1="36.8" y1="139.8" x2="40.6" y2="138.6" stroke="#CBD5E1" stroke-width="1"/><line x1="34.7" y1="132.0" x2="38.6" y2="131.2" stroke="#CBD5E1" stroke-width="1"/><line x1="33.4" y1="124.0" x2="37.4" y2="123.6" stroke="#CBD5E1" stroke-width="1"/><line x1="33.0" y1="116.0" x2="41.0" y2="116.0" stroke="#1F2937" stroke-width="2.6" stroke-linecap="round"/><line x1="33.4" y1="108.0" x2="37.4" y2="108.4" stroke="#CBD5E1" stroke-width="1"/><line x1="34.7" y1="100.0" x2="38.6" y2="100.8" stroke="#CBD5E1" stroke-width="1"/><line x1="36.8" y1="92.2" x2="40.6" y2="93.4" stroke="#CBD5E1" stroke-width="1"/><line x1="39.7" y1="84.7" x2="43.3" y2="86.3" stroke="#CBD5E1" stroke-width="1"/><line x1="43.3" y1="77.5" x2="50.2" y2="81.5" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/><line x1="47.7" y1="70.7" x2="50.9" y2="73.1" stroke="#CBD5E1" stroke-width="1"/><line x1="52.8" y1="64.5" x2="55.8" y2="67.2" stroke="#CBD5E1" stroke-width="1"/><line x1="58.5" y1="58.8" x2="61.2" y2="61.8" stroke="#CBD5E1" stroke-width="1"/><line x1="64.7" y1="53.7" x2="67.1" y2="56.9" stroke="#CBD5E1" stroke-width="1"/><line x1="71.5" y1="49.3" x2="75.5" y2="56.2" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/><line x1="78.7" y1="45.7" x2="80.3" y2="49.3" stroke="#CBD5E1" stroke-width="1"/><line x1="86.2" y1="42.8" x2="87.4" y2="46.6" stroke="#CBD5E1" stroke-width="1"/><line x1="94.0" y1="40.7" x2="94.8" y2="44.6" stroke="#CBD5E1" stroke-width="1"/><line x1="102.0" y1="39.4" x2="102.4" y2="43.4" stroke="#CBD5E1" stroke-width="1"/><g font-size="13" font-weight="600" fill="#475569" text-anchor="middle"><text x="110" y="69">12</text><text x="161" y="121">3</text><text x="110" y="173">6</text><text x="59" y="121">9</text></g><g class="wc-h" transform="rotate(0 110 116)"><path d="M108.4 124 L109 84 Q110 80 111 84 L111.6 124 Z" fill="#1F2937"/></g><g class="wc-m" transform="rotate(0 110 116)"><path d="M108.8 124 L109.3 62 Q110 58 110.7 62 L111.2 124 Z" fill="#1F4E9E"/></g><g class="wc-s" transform="rotate(0 110 116)"><line x1="110" y1="130" x2="110" y2="48" stroke="#D97706" stroke-width="1.1" stroke-linecap="round"/><circle cx="110" cy="130" r="2" fill="#D97706"/></g><circle cx="110" cy="116" r="5.5" fill="#fff" stroke="#1F4E9E" stroke-width="2.6"/><circle cx="110" cy="116" r="1.8" fill="#D97706"/><rect x="206" y="44" width="162" height="144" rx="12" fill="#F7F9FC" stroke="#E6EBF2"/><g transform="translate(0 -12)"><circle cx="226" cy="73" r="3.5" fill="#16A34A"/><text x="235" y="77" font-size="10" font-weight="700" letter-spacing="1.2" fill="#6B7280">LOCAL TIME</text><text x="222" y="122" font-size="38" font-weight="700" fill="#111827"><tspan class="wc-t">00:00</tspan><tspan class="wc-ss" font-size="17" font-weight="600" fill="#94A3B8" dx="2">:00</tspan></text><text class="wc-wd" x="222" y="146" font-size="15" font-weight="600" fill="#1F2937">Friday</text><text class="wc-d" x="222" y="164" font-size="12" fill="#6B7280">18 December 2026</text><rect x="222" y="178" width="84" height="21" rx="10.5" fill="#fff" stroke="#DDE3EC"/><text class="wc-z" x="264" y="192.5" text-anchor="middle" font-size="10.5" font-weight="500" fill="#4B5563">UTC+05:30</text><rect x="312" y="178" width="38" height="21" rx="10.5" fill="#E8EEFA"/><text class="wc-ap" x="331" y="192.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1F4E9E">PM</text></g></svg>`;
 (function wclockTick() {
   const p = x => String(x).padStart(2, '0');
   const zoned = (n, tz) => {
@@ -11847,8 +11943,9 @@ NEW_ITEM_PREVIEWS.n_clock = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 
     const now = new Date();
     document.querySelectorAll('.wc-h').forEach(hand => {
       const svg = hand.ownerSVGElement; if (!svg) return;
+      const root = svg.closest('.wck') || svg;
       const z = zoned(now, svg.dataset.tz), cfg = svg.dataset.h12 != null, h12 = svg.dataset.h12 === '1', secs = svg.dataset.secs !== '0';
-      const m = z.m + z.s / 60, h = (z.h % 12) + m / 60, q = sel => svg.querySelectorAll(sel);
+      const m = z.m + z.s / 60, h = (z.h % 12) + m / 60, q = sel => root.querySelectorAll(sel);
       hand.setAttribute('transform', `rotate(${(h * 30).toFixed(1)} 110 116)`);
       q('.wc-m').forEach(e => e.setAttribute('transform', `rotate(${(m * 6).toFixed(1)} 110 116)`));
       q('.wc-s').forEach(e => { e.setAttribute('transform', `rotate(${z.s * 6} 110 116)`); e.style.display = secs ? '' : 'none'; });
@@ -11874,6 +11971,21 @@ NEW_ITEM_PREVIEWS.n_linear = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0
 NEW_ITEM_PREVIEWS.n_digital = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 232" preserveAspectRatio="xMidYMid meet" font-family="Segoe UI, system-ui, sans-serif"><text x="18" y="32" font-size="13" font-weight="600" fill="#6B7280" >Speed</text><text x="362" y="32" font-size="11" font-weight="400" fill="#6B7280" text-anchor="end">Conveyor 02</text><rect x="18" y="46" width="344" height="76" rx="14" fill="#EDF3FD" stroke="#D3E2F7"/><text x="190" y="100" text-anchor="middle" font-size="54" font-weight="700" fill="#1F4E9E" font-family="ui-monospace, Menlo, Consolas, monospace" letter-spacing="2">76.25</text><text x="342" y="112" font-size="12" font-weight="700" fill="#6B7280" text-anchor="end" font-family="ui-monospace, Menlo, monospace">MPH</text><rect x="18.0" y="138" width="30.8" height="10" rx="5" fill="#1F4E9E"/><rect x="52.8" y="138" width="30.8" height="10" rx="5" fill="#1F4E9E"/><rect x="87.6" y="138" width="30.8" height="10" rx="5" fill="#1F4E9E"/><rect x="122.4" y="138" width="30.8" height="10" rx="5" fill="#1F4E9E"/><rect x="157.2" y="138" width="30.8" height="10" rx="5" fill="#1F4E9E"/><rect x="192.0" y="138" width="30.8" height="10" rx="5" fill="#1F4E9E"/><rect x="226.8" y="138" width="30.8" height="10" rx="5" fill="#1F4E9E"/><rect x="261.6" y="138" width="30.8" height="10" rx="5" fill="#DDE4EF"/><rect x="296.4" y="138" width="30.8" height="10" rx="5" fill="#DDE4EF"/><rect x="331.2" y="138" width="30.8" height="10" rx="5" fill="#DDE4EF"/><text x="18" y="166" font-size="10.5" font-weight="400" fill="#9CA3AF" >0</text><text x="362" y="166" font-size="10.5" font-weight="400" fill="#9CA3AF" text-anchor="end">100 MPH</text><line x1="18" y1="186" x2="362" y2="186" stroke="#EEF1F6"/><text x="18" y="210" font-size="11" font-weight="400" fill="#6B7280" >Limit 100 MPH</text><text x="362" y="210" font-size="11" font-weight="400" fill="#6B7280" text-anchor="end">Updated just now</text></svg>`;
 Object.defineProperty(NEW_ITEM_PREVIEWS, 'n_radial', { enumerable: true, configurable: true, get() { return '<div style="width:100%;max-width:300px;margin:0 auto">' + dvGaugeBig({ min: 0, max: 100, fg: '#111827', bg: '#fff', value: 78.1 }) + '</div>'; } });
 Object.assign(WIDGET_ITEMS, {"Analogue gauges": [["Radial gauge", "latest", "n_radial"], ["Linear gauge", "latest", "n_linear"], ["Digital gauge", "latest", "n_digital"]], "Cards": [["Value card", "latest", "n_valuecard"], ["Horizontal value card", "latest", "n_hvalue"], ["Value and chart card", "series", "n_valuechart"], ["Simple value and chart card", "series", "n_simplechart"], ["Label card", "static", "n_labelcard"], ["Label & value card", "latest", "n_labelvalue"], ["Progress bar", "latest", "n_progress"], ["Label widget", "static", "n_labelwidget"], ["Dashboard state widget", "static", "n_state"], ["Multi value card", "latest", "n_multi"], ["Matrix card", "latest", "n_matrix"], ["Totals card", "latest", "n_totals"], ["AI fault prediction", "latest", "n_aifault"], ["AI prediction", "latest", "n_aipred"], ["temp_to_be_deleted", "series", "n_line"]], "Charts": [["Line chart", "series", "n_line"], ["Bar chart", "series", "n_bar"], ["Bar chart with labels", "series", "n_barlabel"], ["Time series chart", "series", "n_ts"], ["Pie chart", "latest", "n_pie"]], "Count widgets": [["Count", "latest", "n_count"]], "Date": [["Clock", "static", "n_clock"]], "Maps": [["Map (markers)", "latest", "n_mapm"]], "Tables": [["Entities table", "latest", "n_tbl_ent"], ["Alarms table", "alarm", "n_tbl_alarm"], ["Time series table", "series", "n_tbl_ts"], ["Persistent RPC table", "control", "n_tbl_rpc"]]});
+/* Aggregation table widget: grouped, coloured headers like the sample dashboard's aggregation table */
+(function () {
+  const box = document.createElement('div'); box.innerHTML = NEW_ITEM_PREVIEWS.n_tbl_agg;
+  const table = box.querySelector('table'); if (!table) return;
+  const rows = table.tHead.rows, groups = [...rows[0].cells].slice(1), span = groups[0].colSpan;
+  table.className = 'dv-tbl dv-gtbl wagg';
+  groups.forEach((th, i) => { th.removeAttribute('style'); th.className = 'grp g' + (i % 6) + ' gfirst'; });
+  const sub = [...rows[1].cells].slice(-groups.length * span);
+  sub.forEach((th, i) => { th.removeAttribute('style'); th.className = 'g' + (Math.floor(i / span) % 6) + ' gsub' + (i % span ? '' : ' gfirst'); });
+  const time = rows[0].cells[0], label = document.createElement('th');
+  label.textContent = time.textContent; time.textContent = ''; time.removeAttribute('rowspan');
+  if (rows[1].cells.length === sub.length) rows[1].insertBefore(label, rows[1].firstChild);
+  [...table.tBodies[0].rows].forEach(tr => [...tr.cells].slice(1).forEach((td, i) => { td.removeAttribute('style'); td.className = 'g' + (Math.floor(i / span) % 6) + (i % span ? '' : ' gfirst'); }));
+  NEW_ITEM_PREVIEWS.n_tbl_agg = box.innerHTML;
+})();
 WIDGET_ITEMS['Tables'] = (WIDGET_ITEMS['Tables'] || []).concat([['Device table', 'latest', 'n_tbl_dev'], ['Device data table', 'series', 'n_tbl_devdata'], ['Latest values table', 'series', 'n_tbl_latest'], ['History data table', 'series', 'n_tbl_hist'], ['Aggregation table', 'series', 'n_tbl_agg']]);
 function wItemPreview(type) {
   const GRID = '<g stroke="#EEF1F5" stroke-width="1"><line x1="30" y1="20" x2="250" y2="20"/><line x1="30" y1="38" x2="250" y2="38"/><line x1="30" y1="56" x2="250" y2="56"/><line x1="30" y1="74" x2="250" y2="74"/><line x1="30" y1="92" x2="250" y2="92"/><line x1="30" y1="110" x2="250" y2="110"/></g>';
@@ -12255,7 +12367,7 @@ function liveBind() {
   const R = { root, nums: [], lines: [], bars: [], cells: [], times: [] };
   const NUM = /^\s*(-?[\d,]*\.?\d+)(%?)\s*$/;
   root.querySelectorAll('svg text').forEach(t => {
-    if (t.closest('.wmap') || t.closest('svg[data-gc]')) return;
+    if (t.closest('.wmap') || t.closest('svg[data-gc]') || t.closest('svg[data-pie]')) return;
     if (parseFloat(t.getAttribute('font-size') || 0) < 14) return;
     for (const n of t.childNodes) {
       if (n.nodeType !== 3) continue;
@@ -13151,6 +13263,8 @@ function dvGauge() {
   return `<div style="display:flex;justify-content:center;align-items:center;padding:10px 14px 14px;background:${c.bg};flex:1"><div style="width:100%;max-width:340px">${dvGaugeBig(c)}</div></div>`;
 }
 function dvDonut() {
+  const pc = (window._dvCfg || {}).avg;
+  if (pc && pc.device && window.wcPie) return window.wcPie(pc);
   const segs = [['Running PPCM', 19, '#7DB0FF'], ['Machine Run Sec', 12, '#6366F1'], ['Total End Cone Stop', 0, '#F2E05A'], ['Prod Efficiency', 0, '#4CD964'], ['Total Down Min', 15, '#4DEBFF'], ['Total Weave Hour', 0, '#6B63D6'], ['Total Weave Sec', 0, '#E84DD1']];
   const total = segs.reduce((s, x) => s + x[1], 0);
   let ang = -90, shapes = '', labels = '';
@@ -15193,8 +15307,15 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
     const b = e.target.closest && e.target.closest('.aih-pager button'); if (!b) return;
     e.preventDefault(); e.stopPropagation();
     const box = b.closest('.aih'), d = JSON.parse(box.dataset.aih);
-    box.outerHTML = build(d.c, d.p, +b.dataset.page);
+    const next = document.createElement('div'); next.innerHTML = build(d.c, d.p, +b.dataset.page);
+    next.firstChild.dataset.page = b.dataset.page;
+    box.replaceWith(next.firstChild);
   }, true);
+  let wasNarrow = innerWidth < 900, timer;
+  addEventListener('resize', () => { clearTimeout(timer); timer = setTimeout(() => {
+    const narrow = innerWidth < 900; if (narrow === wasNarrow) return; wasNarrow = narrow;
+    document.querySelectorAll('.aih[data-aih]').forEach(box => { const d = JSON.parse(box.dataset.aih), t = document.createElement('div'); t.innerHTML = build(d.c, d.p, +box.dataset.page || 0); t.firstChild.dataset.page = box.dataset.page || 0; box.replaceWith(t.firstChild); });
+  }, 200); });
   window.AIH = { build, SENSORS, AI };
   NEW_ITEM_PREVIEWS.n_tbl_ai = build({ perPage: 6 });
   /* split the table into a data pane and an AI pane with a draggable divider */
@@ -15209,6 +15330,7 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
   function split(box) {
     const table = box.querySelector('table');
     if (box.querySelector('.aih-split') || !table || !table.querySelector('.ai')) return;
+    if (box.clientWidth && box.clientWidth < 600) return;
     const left = document.createElement('div'), right = document.createElement('div'), grip = document.createElement('div'), wrap = document.createElement('div');
     const aiTable = table.cloneNode(true);
     aiTable.querySelectorAll('th:not(.ai), td:not(.ai)').forEach(c => c.remove());
@@ -15273,7 +15395,7 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
     const W = plot.clientWidth, H = plot.clientHeight;
     if (W < 60 || H < 60) return;
     const all = data.series.flatMap(s => s.v), lo0 = Math.min(...all), hi0 = Math.max(...all);
-    const step = nice((hi0 - lo0) / 4 || 1), lo = Math.floor(lo0 / step) * step, hi = Math.ceil(hi0 / step) * step || lo + step;
+    const step = nice((hi0 - lo0) / (H < 110 ? 2 : 4) || 1), lo = Math.floor(lo0 / step) * step, hi = Math.ceil(hi0 / step) * step || lo + step;
     const L = 38, R = W - 14, T = 8, B = H - 22, N = data.series[0].v.length;
     const X = i => L + (R - L) * i / (N - 1), Y = v => B - (B - T) * (v - lo) / (hi - lo);
     let g = '', x = '', lines = '';
@@ -15308,6 +15430,74 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
     draw(plot, data);
   }
   const run = () => document.querySelectorAll('.dashcv-widget-body > svg[data-lc], .wc-pv-b > svg[data-lc]').forEach(upgrade);
+  new MutationObserver(run).observe(document.body, { childList: true, subtree: true });
+  run();
+})();
+</script>
+<script id="wc-responsive">
+/* narrow screens: the donut drops its side labels and lists values in the legend; the History table stops splitting */
+(function () {
+  function fitDonut(svg) {
+    const width = svg.getBoundingClientRect().width; if (!width) return;
+    const narrow = width < 460, total = svg.querySelector('text[text-anchor="middle"]'), legend = svg.nextElementSibling;
+    if (!total) return;
+    if (!svg.dataset.vb) svg.dataset.vb = svg.getAttribute('viewBox');
+    const view = narrow ? '220 ' + (+total.getAttribute('y') - 2 - 92) + ' 200 184' : svg.dataset.vb;
+    if (svg.getAttribute('viewBox') === view) return;
+    svg.setAttribute('viewBox', view);
+    const labels = svg.querySelectorAll('polyline, text[text-anchor="start"], text[text-anchor="end"]');
+    labels.forEach(e => { e.style.display = narrow ? 'none' : ''; });
+    if (!legend) return;
+    const values = {};
+    svg.querySelectorAll('text[text-anchor="start"], text[text-anchor="end"]').forEach(t => { const k = t.textContent.lastIndexOf(': '); values[t.textContent.slice(0, k)] = t.textContent.slice(k + 2); });
+    legend.querySelectorAll('span').forEach(s => {
+      let b = s.querySelector('b'); if (b) b.remove();
+      const v = values[s.textContent];
+      if (narrow && v != null) { b = document.createElement('b'); b.textContent = ' ' + v; s.appendChild(b); }
+    });
+  }
+  const seen = new WeakSet();
+  const ro = new ResizeObserver(list => list.forEach(e => fitDonut(e.target)));
+  const run = () => document.querySelectorAll('.dv-card[data-cid="avg"] svg, svg[data-pie]').forEach(s => { if (!seen.has(s) && !s.closest('.dv-card-h')) { seen.add(s); ro.observe(s); } });
+  new MutationObserver(run).observe(document.body, { childList: true, subtree: true });
+  run();
+})();
+</script>
+<script id="count-clock-fill">
+/* Count and Clock widgets as layouts that fill the tile at any width and height (values are read from the sample or configured drawing) */
+(function () {
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  function count(svg) {
+    const t = [...svg.querySelectorAll('text')].map(x => x.textContent);
+    if (t.length < 6) return;
+    const bar = svg.querySelectorAll('rect')[2], pct = bar ? Math.max(0, Math.min(100, +bar.getAttribute('width') / 332 * 100)) : 0;
+    const colour = bar ? bar.getAttribute('fill') : '#16A34A';
+    const ys = svg.querySelector('polyline').getAttribute('points').split(' ').map(p => +p.split(',')[1]), lo = Math.min(...ys), hi = Math.max(...ys);
+    const pts = ys.map((y, i) => (i / (ys.length - 1) * 100).toFixed(2) + ',' + (4 + (y - lo) / ((hi - lo) || 1) * 32).toFixed(2)).join(' ');
+    const icon = svg.querySelector('path[stroke]'), accent = icon ? icon.getAttribute('stroke') : '#1F4E9E';
+    const box = document.createElement('div'); box.className = 'wcn';
+    box.innerHTML = `<div class="wcn-in"><div class="wcn-h"><i style="color:${esc(accent)}"><svg viewBox="0 0 24 24" fill="none" stroke="${esc(accent)}" stroke-width="2.6" stroke-linecap="round"><path d="M6 19v-7M12 19v-4M18 19V6"/></svg></i><span>${esc(t[0])}</span></div>
+      <div class="wcn-v"><b>${esc(t[1])}</b><span>${esc(t[2])}</span><em>${esc(t[3])}</em></div>
+      <div class="wcn-bar"><i style="width:${pct.toFixed(1)}%;background:${esc(colour)}"></i></div>
+      <div class="wcn-sp"><svg viewBox="0 0 100 40" preserveAspectRatio="none"><polygon points="0,40 ${pts} 100,40" fill="${esc(colour)}" opacity=".12"/><polyline points="${pts}" fill="none" stroke="${esc(colour)}" stroke-width="2.2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg></div>
+      <div class="wcn-f"><span>${esc(t[4])}</span><span>${esc(t[5])}</span></div></div>`;
+    svg.replaceWith(box);
+  }
+  function clock(svg) {
+    const label = [...svg.querySelectorAll('text')].find(x => x.getAttribute('letter-spacing'));
+    const get = c => { const e = svg.querySelector('.' + c); return e ? e.textContent : ''; };
+    const box = document.createElement('div'); box.className = 'wck';
+    const info = document.createElement('div'); info.className = 'wck-i';
+    info.innerHTML = `<div class="wck-l"><i></i><span>${esc(label ? label.textContent : 'LOCAL TIME')}</span></div>
+      <div class="wck-time"><b class="wc-t">${esc(get('wc-t'))}</b><small class="wc-ss">${esc(get('wc-ss'))}</small></div>
+      <div class="wck-wd wc-wd">${esc(get('wc-wd'))}</div><div class="wck-d wc-d">${esc(get('wc-d'))}</div>
+      <div class="wck-tags"><span class="wc-z">${esc(get('wc-z'))}</span><span class="wc-ap">${esc(get('wc-ap'))}</span></div>`;
+    const panel = svg.querySelector('rect[x="206"]'); if (panel) { if (panel.nextElementSibling) panel.nextElementSibling.remove(); panel.remove(); }
+    svg.setAttribute('viewBox', '20 26 180 180'); svg.classList.add('wck-face');
+    svg.replaceWith(box); const inner = document.createElement('div'); inner.className = 'wck-in'; inner.append(svg, info); box.append(inner);
+    try { wclockTickNow(); } catch (e) {}
+  }
+  const run = () => document.querySelectorAll('.dashcv-widget-body > svg[data-wx]:not(.wck-face), .wc-pv-b > svg[data-wx]:not(.wck-face)').forEach(s => (s.dataset.wx === 'clock' ? clock : count)(s));
   new MutationObserver(run).observe(document.body, { childList: true, subtree: true });
   run();
 })();
@@ -15397,7 +15587,7 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
   }
   function activeType() {
     const ed = String(state.editingWidgetId || '');
-    if (ed.indexOf('demo:') === 0) return null;
+    if (ed.indexOf('demo:') === 0) return ed === 'demo:avg' ? 'n_pie' : null;
     const d = DASHBOARDS.find(x => x.id === state.canvasDashId);
     let t = null;
     if (ed) { const w = d && d.widgets && d.widgets.find(x => x.id === ed); t = w && w.type; }
@@ -15406,6 +15596,7 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
   }
   function editingWidget() {
     const d = DASHBOARDS.find(x => x.id === state.canvasDashId);
+    if (state.editingWidgetId === 'demo:avg' && d) return { id: 'demo:avg', type: 'n_pie', title: (d.demoTitles && d.demoTitles.avg) || 'Avarage Parameters', cfg: d.demoCfg && d.demoCfg.avg };
     return state.editingWidgetId && d && d.widgets && d.widgets.find(x => x.id === state.editingWidgetId);
   }
 
@@ -15440,6 +15631,8 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
     return box.innerHTML;
   }
   function bodyHTML(type, c) {
+    if (type === 'n_pie' && c.device) return pieHTML(c);
+    if (type === 'n_pie' && state.editingWidgetId === 'demo:avg') return dvDonut();
     const fam = FAMILY[type];
     if (fam === 'table') return tableHTML(type, c);
     if (fam === 'map') return wItemPreview(type);
@@ -15520,7 +15713,8 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
     const fam = FAMILY[type], parts = [];
     if (c.device && (NEEDS_DEVICE[fam])) parts.push(c.device);
     if (NEEDS_PARAM[fam]) parts.push(c.label || pInfo(c.param, c.device).l);
-    if (fam === 'chart') parts.push((RANGES.find(r => r[0] === c.range) || RANGES[1])[1]);
+    if (type === 'n_pie' && c.span) parts.push(c.span === 'custom' ? c.from + ' to ' + c.to : 'Last ' + ({ '1h': 'hour', '6h': '6 hours', '24h': '24 hours', '7d': '7 days', '30d': '30 days' })[c.span]);
+    else if (fam === 'chart') parts.push((RANGES.find(r => r[0] === c.range) || RANGES[1])[1]);
     if (fam === 'clock') parts.push((ZONES.find(z => z[0] === c.tz) || ZONES[0])[1].replace(/ \(.*\)/, ''));
     return parts.join(' · ');
   }
@@ -15565,15 +15759,18 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
     return `<div class="wc-ms" data-k="${k}" data-ph="${esc(ph)}"><button type="button" class="wc-ms-btn" onclick="this.parentNode.classList.toggle('open')"><span>${msText(on, list, ph)}</span>${li('chevron-down')}</button>
       <div class="wc-ms-list">${list.length ? list.map(p => `<label><input type="checkbox" value="${esc(p.k)}"${on.indexOf(p.k) >= 0 ? ' checked' : ''} onchange="wcMs(this)"><span>${esc(p.l)}</span></label>`).join('') : '<div class="gc-hint">Select a device to see its parameters</div>'}</div></div>`;
   }
+  const PIE_COLORS = ['#4F80EE', '#D6DEF0', '#7BF47B', '#B9F2BF', '#E64BDC', '#EBC4EA', '#EEB755', '#F1DEC0'];
+  const colorOf = k => (AIF.meta[k] && AIF.meta[k].c) || PIE_COLORS[Math.max(0, AIF.list.findIndex(p => p.k === k)) % PIE_COLORS.length];
   function paramRows(on) {
+    const pie = CUR === 'n_pie';
     const rows = AIF.list.filter(p => on.indexOf(p.k) >= 0);
     if (!rows.length) return '';
-    return '<div class="wc-pt"><div class="wc-pt-h"><span>Parameter</span><span>Label</span><span>Unit</span><span>Decimals</span><span></span></div>' + rows.map(p => {
+    return '<div class="wc-pt' + (pie ? ' wc-pt-pie' : '') + '"><div class="wc-pt-h"><span>Parameter</span><span>Label</span><span>' + (pie ? 'Y-axis' : 'Unit') + '</span><span>Decimals</span>' + (pie ? '<span>Color</span>' : '') + '<span></span></div>' + rows.map(p => {
       const m = metaOf(p);
-      return `<div class="wc-pt-r" data-p="${esc(p.k)}"><span title="${esc(p.k)}">${esc(p.l)}</span><input class="gc-in" data-f="l" value="${esc(m.l)}" maxlength="40" oninput="wcMeta(this)"><input class="gc-in" data-f="u" value="${esc(m.u)}" maxlength="12" placeholder="e.g. kg, cm, L" oninput="wcMeta(this)"><input class="gc-in" data-f="d" type="number" min="0" max="4" value="${esc(m.d)}" oninput="wcMeta(this)"><button type="button" class="wc-pt-del" title="Remove" onclick="wcDrop(this)">${li('trash-2')}</button></div>`;
+      return `<div class="wc-pt-r" data-p="${esc(p.k)}"><span title="${esc(p.k)}">${esc(p.l)}</span><input class="gc-in" data-f="l" value="${esc(m.l)}" maxlength="40" oninput="wcMeta(this)">${pie ? '<input class="gc-in" value="Default" disabled>' : `<input class="gc-in" data-f="u" value="${esc(m.u)}" maxlength="12" placeholder="e.g. kg, cm, L" oninput="wcMeta(this)">`}<input class="gc-in" data-f="d" type="number" min="0" max="4" value="${esc(m.d)}" oninput="wcMeta(this)">${pie ? `<input type="color" class="wc-pt-clr" data-f="c" value="${esc(colorOf(p.k))}" oninput="wcMeta(this)" title="Slice colour">` : ''}<button type="button" class="wc-pt-del" title="Remove" onclick="wcDrop(this)">${li('trash-2')}</button></div>`;
     }).join('') + '</div>';
   }
-  const sortOpts = on => [['', 'Time (newest first)']].concat(AIF.list.filter(p => on.indexOf(p.k) >= 0).map(p => [p.k, metaOf(p).l || p.l]));
+  const sortOpts = on => [['', 'Select...']].concat(AIF.list.filter(p => on.indexOf(p.k) >= 0).map(p => [p.k, metaOf(p).l || p.l]));
   window.wcMeta = function (el) { AIF.meta[el.closest('.wc-pt-r').dataset.p][el.dataset.f] = el.value; wcChanged(); };
   window.wcMs = function (el) {
     const box = el.closest('.wc-ms'), on = Array.from(box.querySelectorAll('input:checked')).map(x => x.value);
@@ -15592,9 +15789,10 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
     const cb = Array.from(box.querySelectorAll('input')).find(x => x.value === k);
     cb.checked = false; wcMs(cb);
   };
+  const pieDefault = () => AIF.list.filter(p => p.val > 0).slice(0, 8).map(p => p.k);
   function aiDevice(name) {
     AIF.list = name ? paramsFor(name) : []; AIF.meta = {};
-    const on = AIF.list.map(p => p.k);
+    const on = CUR === 'n_pie' ? pieDefault() : AIF.list.map(p => p.k);
     document.getElementById('wcMsBox').innerHTML = msHTML('sensors', AIF.list, on, name ? 'Select parameters' : 'Select a device first');
     document.getElementById('wcParams').innerHTML = paramRows(on);
     const s = document.querySelector('#widgetConfigBody [data-k="sortBy"]');
@@ -15604,27 +15802,93 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
   window.wcAiToggle = function (el) { el.classList.toggle('on'); document.getElementById('wcModels').style.display = el.classList.contains('on') ? '' : 'none'; wcChanged(); };
   window.wcSpan = function (el) { document.getElementById('wcCustom').style.display = el.value === 'custom' ? '' : 'none'; wcChanged(el); };
   document.addEventListener('click', e => document.querySelectorAll('.wc-ms.open').forEach(m => { if (!m.contains(e.target) && !e.target.closest('.wc-pt-del')) m.classList.remove('open'); }), true);
+  const boxed = (k, on, label) => `<div class="wc-box">${swt(k, on, label)}</div>`;
+  const headerCard = c => card('heading', 'Header configuration',
+    `<div class="gc-field"><div class="gc-lbl"><span>Title <b class="gc-req">*</b></span><span class="wc-count" id="wcCount">${c.title.length} / 200</span></div><input class="gc-in" data-k="title" value="${esc(c.title)}" maxlength="200" oninput="document.getElementById('wcCount').textContent=this.value.length+' / 200';wcChanged()"><div class="gc-err" data-err></div></div>`
+    + fld('Header Background Color', false, clr('headBg', c.headBg), 'Choose a background color for the widget header')
+    + fld('Header Font Color', false, clr('headFg', c.headFg), 'Choose a font color for the widget header text'));
+  const timeCard = c => card('clock', 'Time Window',
+    fld('Time Range', true, `<select class="gc-in" data-k="span" onchange="wcSpan(this)">${SPANS.map(o => `<option value="${o[0]}"${o[0] === c.span ? ' selected' : ''}>${o[1]}</option>`).join('')}</select>`, 'Custom range supports a maximum of 90 days')
+    + `<div id="wcCustom" style="${c.span === 'custom' ? '' : 'display:none'}">${two(fld('From', true, `<input class="gc-in" type="date" data-k="from" value="${esc(c.from)}" max="2026-12-22" oninput="wcChanged()">`), fld('To', true, `<input class="gc-in" type="date" data-k="to" value="${esc(c.to)}" max="2026-12-22" oninput="wcChanged()">`))}</div>`
+    + fld('Grouping Interval', true, sel('interval', GROUPS, c.interval)));
+  const AGGS = [['avg', 'Average'], ['min', 'Minimum'], ['max', 'Maximum'], ['sum', 'Sum'], ['last', 'Latest']];
+  function pieForm(c, devs) {
+    AIF.list = c.device ? paramsFor(c.device) : [];
+    AIF.meta = JSON.parse(JSON.stringify(c.meta || {}));
+    const on = c.sensors && c.device ? c.sensors.filter(k => AIF.list.some(p => p.k === k)) : pieDefault();
+    let h = headerCard(c);
+    h += card('cpu', 'Device Configuration',
+      fld('Device', true, sel('device', devs, c.device, 'Select a device'), 'Only active devices accessible to you are shown')
+      + `<div class="gc-field"><div class="gc-lbl"><span>Parameters <b class="gc-req">*</b></span></div><div id="wcMsBox">${msHTML('sensors', AIF.list, on, c.device ? 'Select parameters' : 'Select a device first')}</div><div id="wcParams">${paramRows(on)}</div><div class="gc-hint">Each selected parameter represents one slice of the Pie Chart</div><div class="gc-err" data-err></div></div>`);
+    h += timeCard(c);
+    h += fld('Aggregation', true, sel('agg', AGGS, c.agg), 'How raw data points are aggregated within the selected interval')
+      + boxed('legend', c.legend !== false, 'Show Legend');
+    return h;
+  }
+  /* the pie itself: one slice per parameter */
+  function pieHTML(c) {
+    const list = paramsFor(c.device), step = parseInt(c.interval, 10) || 15;
+    let span = { '1h': 60, '6h': 360, '24h': 1440, '7d': 10080, '30d': 43200 }[c.span] || 1440;
+    if (c.span === 'custom') span = Math.max(1, (Date.parse(c.to) - Date.parse(c.from)) / 864e5 + 1) * 1440;
+    const n = Math.max(1, Math.min(26000, Math.floor(span / step)));
+    const segs = (c.sensors || []).map(k => {
+      const i = list.findIndex(p => p.k === k), p = list[i]; if (!p) return null;
+      const m = (c.meta || {})[k] || {}, dec = parseInt(m.d, 10);
+      let v = 0, lo = Infinity, hi = -Infinity, sum = 0;
+      for (let j = 0; j < n; j++) { const x = (p.val || 0) * (1 + (j ? 0.04 * Math.sin(j * 1.7 + i) : 0)); sum += x; lo = Math.min(lo, x); hi = Math.max(hi, x); }
+      v = { min: lo, max: hi, sum, last: p.val || 0 }[c.agg]; if (v == null) v = sum / n;
+      return { name: m.l || p.l, v, d: isNaN(dec) ? p.dec : clamp(dec, 0, 4), c: m.c || PIE_COLORS[i % PIE_COLORS.length] };
+    }).filter(Boolean);
+    const shown = segs.filter(s => s.v > 0), total = shown.reduce((a, s) => a + s.v, 0);
+    const legend = c.legend === false ? '' : `<div class="dv-legend">${segs.map(s => `<span><i style="background:${esc(s.c)}"></i>${esc(s.name)}</span>`).join('')}</div>`;
+    if (!total) return '<div class="wc-pie-none">No data for the selected parameters</div>' + legend;
+    let ang = -90;
+    shown.forEach(s => { s.sweep = 360 * s.v / total; s.a = ang; s.mid = (ang + s.sweep / 2) * Math.PI / 180; ang += s.sweep; });
+    const labelled = shown.filter(s => shown.length <= 16 || s.sweep >= 9);
+    const sides = [labelled.filter(s => Math.cos(s.mid) >= 0), labelled.filter(s => Math.cos(s.mid) < 0)];
+    const H = Math.max(250, Math.max(sides[0].length, sides[1].length) * 14 + 24), cx = 320, cy = H / 2, ro = 80, ri = 52;
+    let shapes = '', labels = '';
+    shown.forEach(s => {
+      const col = esc(s.c);
+      if (s.sweep > 359.9) shapes += `<circle cx="${cx}" cy="${cy}" r="${(ro + ri) / 2}" fill="none" stroke="${col}" stroke-width="${ro - ri}"/>`;
+      else shapes += `<path d="${dvArc(cx, cy, (ro + ri) / 2, s.a, s.a + Math.max(0.2, s.sweep - 0.3))}" fill="none" stroke="${col}" stroke-width="${ro - ri}"><title>${esc(s.name)}: ${s.v.toFixed(s.d)}</title></path>`;
+    });
+    sides.forEach((arr, side) => {
+      const right = side === 0;
+      arr.forEach(s => { s.y = cy + (ro + 24) * Math.sin(s.mid); });
+      arr.sort((a, b) => a.y - b.y);
+      arr.forEach((s, i) => { s.y = Math.max(s.y, i ? arr[i - 1].y + 14 : 12); });
+      for (let i = arr.length - 1; i >= 0; i--) arr[i].y = Math.min(arr[i].y, i === arr.length - 1 ? H - 12 : arr[i + 1].y - 14);
+      arr.forEach(s => {
+        const x1 = cx + (ro + 2) * Math.cos(s.mid), y1 = cy + (ro + 2) * Math.sin(s.mid), x2 = cx + (right ? 1 : -1) * (ro + 28), x3 = x2 + (right ? 20 : -20);
+        labels += `<polyline points="${x1.toFixed(1)},${y1.toFixed(1)} ${x2},${s.y.toFixed(1)} ${x3},${s.y.toFixed(1)}" fill="none" stroke="#B8C2D3"/><text x="${x3 + (right ? 4 : -4)}" y="${(s.y + 3).toFixed(1)}" font-size="9.5" text-anchor="${right ? 'start' : 'end'}" fill="#000">${esc(s.name)}: ${s.v.toFixed(s.d)}</text>`;
+      });
+    });
+    const dec = Math.min(2, Math.max(...shown.map(s => s.d)));
+    return `<svg data-pie="1" viewBox="0 0 640 ${H}" style="width:100%;height:250px">${shapes}${labels}<text x="${cx}" y="${cy + 2}" text-anchor="middle" font-size="20" font-weight="700" fill="#000">${total.toFixed(dec)}</text><text x="${cx}" y="${cy + 18}" text-anchor="middle" font-size="10" fill="#6B7280">Total</text></svg>${legend}`;
+  }
+  window.wcPie = pieHTML;
+  try {
+    const key = 'axiot_mig_row3b_' + location.pathname, d = DASHBOARDS.find(x => x.id === 'db-s1');
+    if (d && d.widgets && !localStorage.getItem(key)) {
+      d.widgets.forEach(x => { if (['n_totals', 'n_aifault', 'n_aipred'].indexOf(x.type) >= 0 && x.sized) { delete x.sized; } });
+      persistDashboards(); localStorage.setItem(key, '1');
+    }
+  } catch (e) { console.error(e); }
   function aiForm(c, devs) {
     AIF.list = c.device ? paramsFor(c.device) : [];
     AIF.meta = JSON.parse(JSON.stringify(c.meta || {}));
     const on = c.sensors && c.device ? c.sensors.filter(k => AIF.list.some(p => p.k === k)) : AIF.list.map(p => p.k);
-    let h = card('heading', 'Header configuration',
-      `<div class="gc-field"><div class="gc-lbl"><span>Title <b class="gc-req">*</b></span><span class="wc-count" id="wcCount">${c.title.length} / 200</span></div><input class="gc-in" data-k="title" value="${esc(c.title)}" maxlength="200" oninput="document.getElementById('wcCount').textContent=this.value.length+' / 200';wcChanged()"><div class="gc-err" data-err></div></div>`
-      + fld('Header background colour', false, clr('headBg', c.headBg), 'Choose a background colour for the widget header')
-      + fld('Header font colour', false, clr('headFg', c.headFg), 'Choose a font colour for the widget header text'));
+    let h = headerCard(c);
     h += card('cpu', 'Device / Group',
       fld('Device', true, sel('device', devs, c.device, 'Select a device'), 'Only active devices accessible to you are shown')
       + `<div class="gc-field"><div class="gc-lbl"><span>Parameters <b class="gc-req">*</b></span></div><div id="wcMsBox">${msHTML('sensors', AIF.list, on, c.device ? 'Select parameters' : 'Select a device first')}</div><div id="wcParams">${paramRows(on)}</div><div class="gc-hint">Each parameter becomes one column in the table</div><div class="gc-err" data-err></div></div>`
-      + fld('Sort by', false, sel('sortBy', sortOpts(on), c.sortBy), 'Only currently selected columns can be used for sorting')
+      + fld('Sort By', false, sel('sortBy', sortOpts(on), c.sortBy), 'Only currently selected columns can be used for sorting')
       + `<div class="wc-row"><span>Show AI predictions</span><div class="switch ${c.showAI !== false ? 'on' : ''}" data-k="showAI" onclick="wcAiToggle(this)"></div></div><div class="gc-hint wc-under">Also show what the AI/ML models on the device's profile predict (Device profile &rarr; Models)</div>`
       + `<div id="wcModels" style="${c.showAI === false ? 'display:none' : ''}">${fld('Model outputs', false, msHTML('ai', AIH.AI.map(a => ({ k: a, l: a })), c.ai || [], 'All outputs'), "Leave empty to show the final result and every output of the device's models")}</div>`);
-    h += card('clock', 'Time window',
-      fld('Time range', true, `<select class="gc-in" data-k="span" onchange="wcSpan(this)">${SPANS.map(o => `<option value="${o[0]}"${o[0] === c.span ? ' selected' : ''}>${o[1]}</option>`).join('')}</select>`, 'Custom range supports a maximum of 90 days')
-      + `<div id="wcCustom" style="${c.span === 'custom' ? '' : 'display:none'}">${two(fld('From', true, `<input class="gc-in" type="date" data-k="from" value="${esc(c.from)}" max="2026-12-22" oninput="wcChanged()">`), fld('To', true, `<input class="gc-in" type="date" data-k="to" value="${esc(c.to)}" max="2026-12-22" oninput="wcChanged()">`))}</div>`
-      + fld('Grouping interval', true, sel('interval', GROUPS, c.interval)));
-    h += card('sliders-horizontal', 'Display',
-      swt('showStatus', c.showStatus !== false, 'Show status') + '<div class="gc-hint wc-under">Show or hide the Active/Inactive status column</div>'
-      + fld('Rows per page', true, num('perPage', c.perPage, 'min="1" max="200"'), 'Number of rows shown per page'));
+    h += timeCard(c);
+    h += boxed('showStatus', c.showStatus !== false, 'Show Status') + '<div class="gc-hint wc-below">Show or hide the Active/Inactive status column</div>'
+      + fld('Rows Per Page', true, num('perPage', c.perPage, 'min="1" max="200"'), 'Number of rows shown per page');
     return h;
   }
   function formHTML(type, c) {
@@ -15633,7 +15897,10 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
     const pl = paramsFor(c.device), plOpts = pl.map(p => [p.k, p.l + (p.u ? ' (' + p.u + ')' : '') + (p.calc ? ' · calculated' : '')]);
     let h = `<div class="wc-need" id="wcNeed"></div>`;
     h += `<div class="wc-pvwrap"><div class="wc-pvlbl">${li('eye')} Live preview</div><div id="wcLive"></div></div>`;
-    if (type !== 'n_tbl_ai') h += card('heading', 'Header', fld('Title', true, inp('title', c.title, 'maxlength="80"'), 'Shown at the top of the widget') + (['gauge', 'value', 'multi', 'chart', 'clock'].indexOf(fam) >= 0 ? swt('showSub', c.showSub !== false, 'Show device and details under the title') : '') + fld('Background colour', false, clr('bg', c.bg)));
+    const names = deviceList().map(d => [d.name, d.name]);
+    if (type === 'n_pie') return `<div class="gc wc wc-ref">${h + pieForm(c, names)}</div>`;
+    if (type === 'n_tbl_ai') return `<div class="gc wc wc-ref">${h + aiForm(c, names)}</div>`;
+    h += card('heading', 'Header', fld('Title', true, inp('title', c.title, 'maxlength="80"'), 'Shown at the top of the widget') + (['gauge', 'value', 'multi', 'chart', 'clock'].indexOf(fam) >= 0 ? swt('showSub', c.showSub !== false, 'Show device and details under the title') : '') + fld('Background colour', false, clr('bg', c.bg)));
     if (NEEDS_DEVICE[fam]) {
       let d = fld('Device', true, sel('device', devs, c.device, 'Select a device'), 'Only devices you can access are listed');
       if (NEEDS_PARAM[fam]) d += fld('Parameter', true, sel('param', plOpts, c.param, c.device ? 'Select a parameter' : 'Select a device first'), '<span id="wcParamHint">' + (c.device ? pl.length + ' parameters reported by this device' : 'Parameters appear once a device is chosen') + '</span>') + fld('Label', false, inp('label', c.label, 'placeholder="' + esc(pInfo(c.param, c.device).l) + '"'), 'Leave empty to use the parameter name');
@@ -15670,8 +15937,7 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
       h += card('chart-line', 'Chart', d);
     }
     if (fam === 'clock') h += card('clock', 'Clock', fld('Time zone', true, sel('tz', ZONES, c.tz)) + fld('Label', false, inp('clockLabel', c.clockLabel, 'maxlength="24"')) + swt('h12', c.h12, '12-hour time with AM / PM') + swt('secs', c.secs, 'Show seconds hand'));
-    if (type === 'n_tbl_ai') h += aiForm(c, devs);
-    else if (fam === 'table') {
+    if (fam === 'table') {
       const heads = tableHeads(type), cols = c.cols || heads;
       let d = '';
       if (heads.length) d += fld('Columns', true, `<div class="wc-chips" data-k="cols">${heads.map(x => `<span class="wc-chip${cols.indexOf(x) >= 0 ? ' on' : ''}" data-v="${esc(x)}" onclick="this.classList.toggle('on');wcChanged()">${esc(x)}</span>`).join('')}</div>`, 'Choose the columns to show');
@@ -15692,7 +15958,7 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
       else if (/^series\d+$/.test(k)) { o.series = o.series || []; o.series[+k.slice(6)] = el.value.trim(); }
       else o[k] = (el.type === 'number' || ['dec', 'rows', 'interval'].indexOf(k) >= 0) ? (el.value === '' ? '' : parseFloat(el.value)) : el.value.trim();
     });
-    if (CUR === 'n_tbl_ai') { o.meta = {}; (o.sensors || []).forEach(k => { if (AIF.meta[k]) o.meta[k] = AIF.meta[k]; }); }
+    if (CUR === 'n_tbl_ai' || CUR === 'n_pie') { o.meta = {}; (o.sensors || []).forEach(k => { if (AIF.meta[k]) o.meta[k] = AIF.meta[k]; }); }
     return o;
   }
   function validate(type, c, show) {
@@ -15707,8 +15973,8 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
       if (c.warn !== '' && c.crit !== '' && !isNaN(c.warn) && !isNaN(c.crit) && c.warn >= c.crit) { errs.warn = 'Must be below the critical value'; }
     }
     if (fam === 'table' && c.cols && !c.cols.length) errs.cols = 'Choose at least one column';
-    if (type === 'n_tbl_ai') {
-      if (!c.device) { errs.device = 'Select a device'; need.push('a device'); }
+    if (type === 'n_tbl_ai' || type === 'n_pie') {
+      if (!c.device && !errs.device) { errs.device = 'Select a device'; need.push('a device'); }
       if (!(c.sensors || []).length) { errs.sensors = 'Select at least one parameter'; need.push('a parameter'); }
       if (c.span === 'custom') {
         const days = (Date.parse(c.to) - Date.parse(c.from)) / 864e5;
@@ -15717,7 +15983,7 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
         else if (days > 89) errs.to = 'Maximum 90 days';
         if (errs.from || errs.to) need.push('a valid date range');
       }
-      if (!(c.perPage >= 1 && c.perPage <= 200) || c.perPage % 1) { errs.perPage = 'Enter a number from 1 to 200'; need.push('rows per page'); }
+      if (type === 'n_tbl_ai' && !(c.perPage >= 1 && c.perPage <= 200) || c.perPage % 1) { errs.perPage = 'Enter a number from 1 to 200'; need.push('rows per page'); }
     }
     if (fam === 'label' && SAMPLE[type].label && !(c.label || '').trim()) errs.label = 'Required';
     const ok = !Object.keys(errs).length;
@@ -15756,7 +16022,7 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
         if (pl.length) { ps.value = pl[0].k; applyMeta(pl[0]); }
         const hint = document.getElementById('wcParamHint'); if (hint) hint.textContent = el.value ? (pl.length ? pl.length + ' parameters reported by this device' : 'This device has not reported any parameters yet') : 'Parameters appear once a device is chosen';
       }
-      if (CUR === 'n_tbl_ai') aiDevice(el.value);
+      if (CUR === 'n_tbl_ai' || CUR === 'n_pie') aiDevice(el.value);
       if (pc) { pc.innerHTML = chipsHTML(pl, pl.slice(0, parseInt(pc.dataset.max, 10) || 3).map(p => p.k)); }
     }
     if (el && el.dataset && el.dataset.k === 'param' && el.value) applyMeta(pInfo(el.value, (q('device') || {}).value));
@@ -15774,11 +16040,11 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
   function render(type) {
     const body = document.getElementById('widgetConfigBody'); if (!body) return;
     const w = editingWidget();
-    const extra = type === 'n_tbl_ai' ? { sub: 'suction line History', interval: 30, sensors: null, ai: null, meta: {}, headBg: '#FFFFFF', headFg: '#000000', sortBy: '', showAI: true, span: '24h', from: '2026-12-21', to: '2026-12-22', showStatus: true, perPage: 20, striped: true, foot: true } : {};
+    const extra = type === 'n_pie' ? { sensors: null, meta: {}, headBg: '#FFFFFF', headFg: '#000000', span: '24h', from: '2026-12-21', to: '2026-12-22', interval: 15, agg: 'avg', legend: true } : type === 'n_tbl_ai' ? { sub: 'suction line History', interval: 30, sensors: null, ai: null, meta: {}, headBg: '#FFFFFF', headFg: '#000000', sortBy: '', showAI: true, span: '24h', from: '2026-12-21', to: '2026-12-22', showStatus: true, perPage: 20, striped: true, foot: true } : {};
     const c = Object.assign(defaults(type, w ? w.title : (state.widgetItem || '')), extra, (w && w.cfg) || {});
     if (!w) c.title = state.widgetItem || '';
     c.series = (c.series && c.series.length ? c.series : (CHART_S[type] || []).slice());
-    CUR = type; EDITED.touched = !!w;
+    CUR = type; EDITED.touched = !!(w && (w.cfg || String(w.id).indexOf('demo:') !== 0));
     body.innerHTML = formHTML(type, c);
     const cc = collect(); cc.v = 1; state._wcSaved = JSON.stringify(cc);
     sync();
@@ -15801,6 +16067,10 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
     if (!validate(t, c, true)) return;
     const hid = document.createElement('input'); hid.type = 'hidden'; hid.id = 'wcfgTitleInput'; hid.value = c.title; document.getElementById('widgetConfigBody').appendChild(hid);
     const editing = state.editingWidgetId, d = DASHBOARDS.find(x => x.id === state.canvasDashId);
+    if (editing === 'demo:avg' && d) {
+      d.demoCfg = d.demoCfg || {}; d.demoCfg.avg = c; d.demoTitles = d.demoTitles || {}; d.demoTitles.avg = c.title;
+      state.editingWidgetId = null; CUR = null; closeWidgetModal(); persistDashboards(); renderDashboardCanvas(); return;
+    }
     _add.apply(this, arguments);
     const w = editing ? (d && d.widgets && d.widgets.find(x => x.id === editing)) : (d && d.widgets && d.widgets[d.widgets.length - 1]);
     if (w) { w.cfg = c; w.title = c.title; if (!editing && t === 'n_radial') { w.w = w.w || 380; w.h = 330; } }
@@ -15829,6 +16099,7 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
     try {
       const d = DASHBOARDS.find(x => x.id === state.canvasDashId);
       const tiles = document.querySelectorAll('#dashCanvasContent .dashcv-canvas.has-widgets > .dashcv-widget');
+      ((d && d.widgets) || []).forEach((w, i) => { if (tiles[i]) { tiles[i].classList.add('wt-' + w.type); if (['gauge', 'value', 'count', 'label', 'multi', 'clock'].indexOf(FAMILY[w.type]) >= 0) tiles[i].classList.add('wc-card'); if (w.w >= 560) tiles[i].classList.add('wc-wide'); } });
       ((d && d.widgets) || []).forEach((w, i) => {
         if (!w.cfg || w.cfg.v !== 1 || !FAMILY[w.type]) return;
         const tile = tiles[i]; if (!tile) return;
@@ -15839,6 +16110,8 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
         if (t && sub) { const s = document.createElement('span'); s.className = 'dashcv-widget-sub'; s.textContent = sub; t.insertAdjacentElement('afterend', s); }
       });
       if (window.lucide) window.lucide.createIcons();
+      const avg = d && d.demoCfg && d.demoCfg.avg, ah = document.querySelector('#dashCanvasContent .dv-card[data-cid="avg"] .dv-card-h');
+      if (avg && ah) paintHead(ah, avg);
       ((d && d.widgets) || []).forEach((w, i) => { const t = tiles[i] && tiles[i].querySelector('.dashcv-widget-title'); if (w.cfg && w.cfg.v === 1 && t) paintHead(t.parentElement, w.cfg); });
       wclockTickNow();
     } catch (e) { console.error(e); }
