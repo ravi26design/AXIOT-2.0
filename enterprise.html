@@ -16430,7 +16430,7 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
   function open(s) {
     close(); sel = s;
     pop = document.createElement('div'); pop.className = 'ns-pop';
-    const search = s.options.length > 7;
+    const search = true;
     pop.innerHTML = (search ? '<div class="ns-s"><input type="text" placeholder="Search..." aria-label="Search options"></div>' : '') + '<div class="ns-list" role="listbox"></div><div class="ns-none" hidden>No matches</div>';
     const list = pop.querySelector('.ns-list');
     [...s.options].forEach((o, i) => {
