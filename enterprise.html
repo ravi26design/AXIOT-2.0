@@ -4210,12 +4210,7 @@
   html body .wtbl table.wagg thead tr th:first-child { z-index: 6 !important; }
   html body .wtbl table.wagg tbody tr td:first-child { z-index: 5 !important; }
   /* device profile wizard: banded section headers, clearer payload, mapper and empty states */
-  html body #pwDrawer #pwBody .cc-card { padding: 0 18px 18px; }
-  html body #pwDrawer #pwBody .cc-card > .cc-title { display: flex; align-items: center; gap: 12px; margin: 0 -18px 16px; padding: 12px 18px; background: #F7F9FC; border-bottom: 1px solid #E6EBF2; }
-  html body #pwDrawer #pwBody .cc-title > svg { width: 18px; height: 18px; padding: 8px; box-sizing: content-box; background: #fff; border: 1px solid #E0E6F0; flex: none; }
-  html body #pwDrawer #pwBody .pw-th { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-  html body #pwDrawer #pwBody .pw-th small { font-size: 12.5px; font-weight: 400; letter-spacing: 0; text-transform: none; line-height: 1.4; }
-  html body #pwDrawer #pwBody .pw-th small { color: #6B7280 !important; }
+  html body #pwDrawer #pwBody .hint, html body #pwDrawer #pwBody .hint code { color: #6B7280 !important; }
   html body #pwDrawer #pwPayload { background: #FAFBFD; line-height: 1.6; }
   html body #pwDrawer #pwPayload:focus { background: #fff; }
   html body #pwDrawer #pwBody .pw-run { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; }
@@ -10492,8 +10487,8 @@ function renderProfileWizard() {
   if (window.lucide) window.lucide.createIcons();
 }
 
-function pwCard(tone, icon, title, inner, sub) {
-  return `<div class="cc-card"><div class="cc-title ${tone}">${li(icon)}<span class="pw-th">${title}${sub ? `<small>${sub}</small>` : ''}</span></div>${inner}</div>`;
+function pwCard(tone, icon, title, inner) {
+  return `<div class="cc-card"><div class="cc-title ${tone}">${li(icon)}${title}</div>${inner}</div>`;
 }
 function pwToggleRow(title, hint, on, fn) {
   return `<div class="pw-toggle"><div><div class="pw-toggle-title">${title}</div><div class="hint">${hint}</div></div>
@@ -10721,7 +10716,7 @@ function pwStep3() {
       <div class="field pw-run">
         <button class="btn btn-primary" onclick="pwCalculate()">${li('calculator')} Calculate</button>
         <div class="hint">Parses the payload and fills the mapper below with its fields.</div>
-      </div>`, 'One message from your device, used to build and test the decoder')
+      </div>`)
     + pwCard('t2', 'shuffle', 'Decode mode', `
       <div class="pw-seg" style="margin-bottom:14px">
         <button class="${code ? '' : 'active'}" onclick="state._pw.decodeMode='visual';renderProfileWizard()">Visual mapper</button>
@@ -10730,7 +10725,7 @@ function pwStep3() {
       ${code ? `<div class="field"><label class="label">Decode function (JavaScript)</label>
           <textarea class="pw-codearea" id="pwScript" spellcheck="false" oninput="state._pw.script=this.value">${_kvEscape(w.script)}</textarea></div>` : pwMapper()}
       ${actions}
-      ${res ? `<div class="pw-result">${res.ok ? res.out.map(o => `<div><span>${_kvEscape(o.name)}</span><b>${_kvEscape(pwFmt(o.value))}</b></div>`).join('') : `<div><span>Decode failed: ${_kvEscape(res.error)}</span></div>`}</div>` : ''}`, 'Choose how payload fields become named readings');
+      ${res ? `<div class="pw-result">${res.ok ? res.out.map(o => `<div><span>${_kvEscape(o.name)}</span><b>${_kvEscape(pwFmt(o.value))}</b></div>`).join('') : `<div><span>Decode failed: ${_kvEscape(res.error)}</span></div>`}</div>` : ''}`);
 }
 
 /* ---- Step 4: Calculations ---- */
@@ -10751,8 +10746,7 @@ function pwStep4() {
     ? `${rows}<div class="field">${add}</div>`
     : pwEmpty('No calculations yet', 'Turn a reading into a daily or monthly value, such as Yesterday Flow.',
         `<div class="pw-flow"><span>Flow reading</span><i>→</i><span>Yesterday</span><i>→</i><span class="out">Yesterday Flow</span></div>
-         <div style="margin:10px 0 4px">${add}</div>${outs.length ? '' : `<div class="pw-need">${li('alert-triangle')}<span>Add a number output in Decode &amp; calculate first.</span><button type="button" onclick="pwGoto(3)">Go to that step</button></div>`}`, 'calculator'),
-    'Optional: values worked out from the decoded readings');
+         <div style="margin:10px 0 4px">${add}</div>${outs.length ? '' : `<div class="pw-need">${li('alert-triangle')}<span>Add a number output in Decode &amp; calculate first.</span><button type="button" onclick="pwGoto(3)">Go to that step</button></div>`}`, 'calculator'));
 }
 
 /* ---- Step 5: Commands ---- */
@@ -10773,9 +10767,9 @@ function pwStep5() {
     : (w.commands.length ? `${rows}<div class="field">${add}</div>`
       : pwEmpty('No commands yet', 'Add commands such as Register Write.', `<div style="margin-top:12px">${add}</div>`, 'terminal'));
   return pwCard('t2', 'arrow-left-right', 'Command communication',
-      pwToggleRow('Enable two-way communication', "Let this profile's devices receive commands and send back an acknowledgement.", w.twoWay, 'state._pw.twoWay=!state._pw.twoWay;renderProfileWizard()'), 'Whether devices can be sent instructions')
+      pwToggleRow('Enable two-way communication', "Let this profile's devices receive commands and send back an acknowledgement.", w.twoWay, 'state._pw.twoWay=!state._pw.twoWay;renderProfileWizard()'))
     + pwCard('t1', 'terminal', 'Command definitions',
-      defs, "Reusable commands. Operators send them from a device's Commands tab; nothing is sent from here.");
+      `<div class="hint" style="margin:-6px 0 12px">Reusable commands. Operators send them from a device's Commands tab; nothing is sent from here.</div>${defs}`);
 }
 
 /* ---- Step 6: Review ---- */
