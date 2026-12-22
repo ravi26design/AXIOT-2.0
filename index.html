@@ -4032,6 +4032,24 @@
   html body .lc-tip b { display: block; margin-bottom: 4px; }
   html body .lc-tip span { display: flex; align-items: center; gap: 6px; }
   html body .lc-tip em { margin-left: auto; padding-left: 14px; font-style: normal; font-weight: 700; }
+  /* configure forms: same look as the Edit client drawer */
+  html body #widgetDrawer #widgetConfigBody { background: #F3F5F9 !important; padding: 14px 16px 22px !important; }
+  html body #widgetConfigBody .cc-form { display: flex; flex-direction: column; gap: 14px; }
+  html body #widgetConfigBody .cc-card, html body #widgetConfigBody .gc-card, html body #widgetConfigBody .wcfg-card { flex: none; background: #fff; border: 1px solid var(--border, #E3E8F0) !important; border-radius: 0 !important; box-shadow: none !important; }
+  html body #widgetConfigBody .cc-card { padding: 14px 16px 2px; }
+  html body #widgetConfigBody .cc-title, html body #widgetConfigBody .gc-head, html body #widgetConfigBody .wcfg-card-title { display: flex; align-items: center; gap: 8px; font-size: 15px !important; font-weight: 600; color: #1F4E9E !important; }
+  html body #widgetConfigBody .cc-title { margin-bottom: 14px; }
+  html body #widgetConfigBody .cc-title svg, html body #widgetConfigBody .gc-head svg { width: 18px; height: 18px; color: #1F4E9E !important; stroke: #1F4E9E !important; }
+  html body #widgetConfigBody .gc-head .gc-ico { background: none !important; width: auto; height: auto; padding: 0; display: inline-flex; }
+  html body #widgetConfigBody .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; min-width: 0; }
+  html body #widgetConfigBody .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0; }
+  html body #widgetConfigBody .label, html body #widgetConfigBody .gc-lbl { font-size: 13.5px !important; font-weight: 600; }
+  html body #widgetConfigBody .req, html body #widgetConfigBody .gc-req { color: #DC2626 !important; }
+  html body #widgetConfigBody .input, html body #widgetConfigBody .select, html body #widgetConfigBody .gc-in { width: 100%; height: 38px !important; font-size: 13.5px !important; border-radius: 8px !important; }
+  html body #widgetConfigBody .cc-hint, html body #widgetConfigBody .gc-hint { font-size: 12px; color: #6B7280 !important; margin-top: 2px; }
+  html body #widgetConfigBody .cc-inline { display: flex; gap: 10px; align-items: center; }
+  html body #widgetConfigBody .cc-colour { flex: none; width: 46px; height: 38px; padding: 3px; border: 1px solid var(--border-strong, #CBD3E0); border-radius: 8px; background: #fff; cursor: pointer; }
+  html body #widgetConfigBody .cc-form .wc-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; font-size: 13.5px; }
 </style>
 <body>
 <script>try{ if (innerWidth > 768 && localStorage.getItem('axiot-sidebar-collapsed') === '1') document.body.classList.add('sidebar-collapsed'); }catch(e){}</script>
@@ -12788,42 +12806,39 @@ function _alarmCountConfigHTML() {
     </div>
     `;
 }
+function wcfgCardDevices() { return DEVICES.filter(d => (typeof VIEW_CLIENT === 'undefined' || !VIEW_CLIENT || d.client === VIEW_CLIENT) && d.active !== false); }
+function wcfgCardCheck() {
+  const p = document.getElementById('wcfgCardParam'), ok = !!(p && p.value);
+  ['wcfgAddBtn', 'wcfgPreviewBtn'].forEach(id => { const b = document.getElementById(id); if (b) b.disabled = !ok; });
+}
+function wcfgCardDevice(el) {
+  const d = DEVICES.find(x => x.name === el.value), ps = document.getElementById('wcfgCardParam');
+  let keys = []; try { keys = d ? getDeviceTelemetry(d).map(r => r.key) : []; } catch (e) {}
+  ps.innerHTML = '<option value="">' + (d ? 'Select a parameter' : 'Select a device first') + '</option>' + keys.map(k => `<option value="${_kvEscape(k)}">${_kvEscape(k.replace(/_/g, ' '))}</option>`).join('');
+  wcfgCardCheck();
+}
 function _cardConfigHTML() {
-  const ABTN = '<span class="wcfg-ico"><span style="font-size:13px;border-bottom:1.5px solid currentColor;line-height:1.1">A</span></span>';
-  const CHK = 'width:34px;background:repeating-conic-gradient(#ccc 0 25%,#fff 0 50%) 0/12px 12px';
-  return `
-    <div class="wcfg-section">
-      <div class="wcfg-card">
-        <div class="wcfg-card-title">Datasource</div>
-        <div class="wcfg-combo">
-          <input class="wcfg-in wcfg-combo-input" placeholder="Device *" autocomplete="off" spellcheck="false" oninput="wcfgComboFilter(this)" onfocus="wcfgComboOpen(this)">
-          <span class="wcfg-combo-arrow">${li('chevron-down')}</span>
-          <div class="wcfg-combo-list"><div class="wcfg-combo-opt" onclick="wcfgComboPick(this)">Platform Gateway GW-DL01</div><div class="wcfg-combo-opt" onclick="wcfgComboPick(this)">Monitoring Server MS-01</div><div class="wcfg-combo-opt" onclick="wcfgComboPick(this)">Compressor #4</div><div class="wcfg-combo-opt" onclick="wcfgComboPick(this)">Valve Cluster V12</div><div class="wcfg-combo-opt" onclick="wcfgComboPick(this)">Conveyor Motor M3</div><div class="wcfg-combo-opt" onclick="wcfgComboPick(this)">Temperature Sensor TS-A7</div><div class="wcfg-combo-opt" onclick="wcfgComboPick(this)">Gateway-01</div><div class="wcfg-combo-opt" onclick="wcfgComboPick(this)">Sensor-A12</div></div>
-        </div>
-        <div style="margin-top:12px">
-          <div style="font-size:12px;color:var(--text-muted);margin-bottom:6px">Parameter *</div>
-          <div style="border:1px solid var(--border-strong);border-radius:5px;padding:8px"><span class="wcfg-keychip">${li('activity')} temperature ${li('pencil')} ${li('x')}</span></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="wcfg-section">
-      <div class="wcfg-card" style="padding:12px">
-        <div class="wcfg-card-title">Appearance</div>
-        <div class="wcfg-line"><span class="lbl" style="flex:1">Layout</span><select class="wcfg-in" style="width:200px"><option>Square</option><option>Horizontal</option><option>Simplified</option></select></div>
-        <div class="wcfg-line"><div class="switch on" onclick="wcfgToggle(this)"></div><span class="lbl" style="min-width:auto">Auto scale</span></div>
-        <div class="wcfg-line"><div class="switch on" onclick="wcfgToggle(this)"></div><span class="lbl" style="min-width:auto">Label</span><input class="wcfg-in" style="flex:1" value="Temperature"><span style="color:var(--text-muted);font-size:13px">(x)</span>${ABTN}<span class="wcfg-swatch" style="width:34px;background:#111"></span></div>
-        <div class="wcfg-line"><div class="switch on" onclick="wcfgToggle(this)"></div><span class="lbl" style="min-width:auto">Icon</span><input class="wcfg-in" style="width:80px" type="number" value="40"><select class="wcfg-in" style="width:90px"><option>px</option><option>%</option></select><span class="wcfg-ico">${li('thermometer')}</span><span class="wcfg-swatch" style="width:34px;background:#3b5bdb"></span></div>
-        <div class="wcfg-line"><span class="lbl" style="flex:1">Value</span><input class="wcfg-in" style="width:90px" value="\u00b0C"><input class="wcfg-in" style="width:70px" type="number" value="0"><span style="color:var(--text-muted);font-size:13px">decimals</span>${ABTN}<span class="wcfg-swatch" style="width:34px;background:#111"></span></div>
-        <div class="wcfg-line"><div class="switch on" onclick="wcfgToggle(this)"></div><span class="lbl" style="min-width:auto">Date</span><select class="wcfg-in" style="flex:1"><option>Last update N ago</option><option>Date</option><option>Time</option></select>${ABTN}<span class="wcfg-swatch" style="${CHK}"></span></div>
-        <div class="wcfg-line"><span class="lbl" style="flex:1">Background</span><span class="wcfg-swatch" style="width:34px;background:var(--surface);border:1px solid var(--border-strong)"></span></div>
-        <div class="wcfg-line"><span class="lbl" style="flex:1">Show card buttons</span><div class="wcfg-chips"><span class="wcfg-chip on" onclick="wcfgChip(this)">Fullscreen</span></div></div>
-        <div class="wcfg-line"><span class="lbl" style="flex:1">Card border radius</span><input class="wcfg-in" style="width:90px" value="0px"></div>
-        <div class="wcfg-line"><span class="lbl" style="flex:1">Card padding</span><input class="wcfg-in" style="width:90px" placeholder="Set"></div>
-      </div>
-    </div>
-
-    `;
+  const req = ' <span class="req">*</span>';
+  const field = (label, ctl, hint) => `<div class="field"><label class="label">${label}</label>${ctl}${hint ? `<div class="cc-hint">${hint}</div>` : ''}</div>`;
+  const toggle = label => `<div class="wc-row"><span>${label}</span><div class="switch on" onclick="wcfgToggle(this)"></div></div>`;
+  const colour = v => `<input type="color" class="cc-colour" value="${v}">`;
+  const card = (ico, title, body) => `<div class="cc-card"><div class="cc-title">${li(ico)}${title}</div>${body}</div>`;
+  setTimeout(() => { wcfgCardCheck(); }, 0);
+  return `<div class="cc-form">`
+    + card('cpu', 'Data source',
+      field('Device' + req, `<select class="select" onchange="wcfgCardDevice(this)"><option value="">Select a device</option>${wcfgCardDevices().map(d => `<option value="${_kvEscape(d.name)}">${_kvEscape(d.name)}</option>`).join('')}</select>`, 'Only devices you can access are listed.')
+      + field('Parameter' + req, `<select class="select" id="wcfgCardParam" onchange="wcfgCardCheck()"><option value="">Select a device first</option></select>`, 'Parameters reported by the chosen device.'))
+    + card('type', 'Content',
+      field('Label', `<div class="cc-inline"><input class="input" value="Temperature">${colour('#111111')}</div>`)
+      + `<div class="field-row">${field('Unit', `<input class="input" value="°C">`)}${field('Decimals', `<input class="input" type="number" min="0" max="4" value="0">`)}</div>`
+      + field('Date', `<select class="select"><option>Last update N ago</option><option>Date</option><option>Time</option></select>`))
+    + card('sliders-horizontal', 'Appearance',
+      field('Layout', `<select class="select"><option>Square</option><option>Horizontal</option><option>Simplified</option></select>`)
+      + `<div class="field-row">${field('Icon size', `<input class="input" type="number" value="40">`)}${field('Icon unit', `<select class="select"><option>px</option><option>%</option></select>`)}</div>`
+      + `<div class="field-row">${field('Icon colour', colour('#1F4E9E'))}${field('Background', colour('#FFFFFF'))}</div>`
+      + `<div class="field-row">${field('Card border radius', `<input class="input" value="0px">`)}${field('Card padding', `<input class="input" placeholder="Set">`)}</div>`
+      + toggle('Auto scale') + toggle('Show fullscreen button'))
+    + `</div>`;
 }
 
 const GC_DEVICES = ['Dynamicclooms Load Testing', 'DIVNAME992929', 'Temp To Be Deleted', 'Temp To Be Deleted 001'];
