@@ -13121,17 +13121,11 @@ function dashboardDemoHtml(d, edit) {
   const deviceTbl = `<div class="dv-card-b dv-devtbl"><table class="dv-tbl"><thead><tr><th>Device</th><th>Status</th><th style="text-align:right">Last seen</th></tr></thead><tbody>
     ${[['DIVNAME992929', 'Gateway', 'ok', 'Online', '2 min ago'], ['Dynamiclooms Load Testing', 'Sensor hub', 'ok', 'Online', '5 min ago'], ['Temp To Be Deleted', 'Temperature', 'warn', 'Idle', '3 h ago'], ['Temp To Be Deleted 001', 'Temperature', 'off', 'Offline', '2 d ago']].map(r => `<tr><td><span class="dvd-n"><i>${SVG.devices}</i><span class="dvd-w"><b>${r[0]}</b><small>${r[1]}</small></span></span></td><td><span class="dvd-s ${r[2]}">${r[3]}</span></td><td class="dvd-l">${r[4]}</td></tr>`).join('')}</tbody></table>
     <div class="dvd-f"><span>Showing 4 of 4 devices</span><span class="dvd-sum"><em class="ok"></em>2 online<em class="warn"></em>1 idle<em class="off"></em>1 offline</span></div></div>`;
-  const fault = `<div class="dv-card-b" style="display:flex;flex-direction:column;min-height:420px">
-    <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px"><span class="dv-muted">HVAC Unit 1 (simulated)</span><span class="dv-normal bad">Fault</span></div>
-    <div class="dv-fault is-fault"><div class="ok-wrap"><span class="ring r3"></span><span class="ring r2"></span><div class="ok"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v7.5"/><circle cx="12" cy="17.6" r=".6" fill="#fff"/></svg></div></div>
-      <div class="ft">2 active faults</div><div class="fs">HVAC Run Status is 1. Attention needed on Compressor 01.</div>
-      <div class="fstats"><div><b>2</b><span>Active faults</span></div><div><b>1</b><span>Run status</span></div><div><b>15:51</b><span>Last check</span></div></div>
+  const fault = `<div class="dv-card-b dv-faultonly"><div class="dv-fault is-fault">
       <div class="factive"><div class="fh">Active faults</div>
         <div class="fa"><span class="sev crit">Critical</span><b>High discharge pressure</b><small>Compressor 01 &middot; since <span data-since="18">15:33</span> &middot; <span data-dur="18">18 min</span></small></div>
         <div class="fa w"><span class="sev warn">Warning</span><b>Low refrigerant level</b><small>Chiller 02 &middot; since <span data-since="52">14:59</span> &middot; <span data-dur="52">52 min</span></small></div></div>
-      <div class="frisks"><div class="fh">Predicted risks &middot; next 24 h</div><div class="fr"><span>Compressor bearing wear</span><i><u style="width:26%"></u></i><em>12%</em></div><div class="fr hi"><span>Filter clogging</span><i><u style="width:59%"></u></i><em>27%</em></div><div class="fr"><span>Refrigerant leak</span><i><u style="width:13%"></u></i><em>6%</em></div></div>
-      <div class="fbtns"><a class="dv-link dv-fguide">${li('book-open')} View the fault guide</a><button class="dv-fack" onclick="dvAckFaults(this)">Acknowledge</button></div></div>
-    <div class="dv-muted" style="margin-top:auto;border-top:1px solid var(--border);padding-top:10px;font-size:11px">HVAC Run Status = 1 &middot; 15:51</div></div>`;
+    </div></div>`;
   const latest = `<div class="dv-card-b dv-scroll"><table class="dv-tbl"><thead><tr><th>Trend</th><th>Parameter</th><th>Value</th><th>Unit</th><th>Updated date</th><th>Updated time</th></tr></thead><tbody>
     ${[['Device id', '77.28', '-', 'up'], ['Device no', '98.66', '-', 'down'], ['Loop rpm', '38.93', 'rpm', 'flat']].map(r => `<tr><td>${dvTrend(r[3])}</td><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>10/10/2026</td><td>21:14:35</td></tr>`).join('')}</tbody></table></div>`;
   const groups = ['PH (PH)', 'TDS (PPM)', 'TEMP (&deg;C)', 'TOTAL FLOW (M&sup3;)', 'CURRENT FLOW (M&sup3;/H)'];
@@ -13144,8 +13138,8 @@ function dashboardDemoHtml(d, edit) {
   return `<div class="dv-grid">
     ${dvCard('Device Table', deviceTbl, 'dv-c4', 'table-2', 'device')}
     ${dvCard('Radial Gauge', dvGauge(), 'dv-c4', 'gauge', 'gauge')}
-    ${dvCard('AI Fault Predection', fault, 'dv-c4 dv-r2', 'brain-circuit', 'fault')}
-    ${dvCard('Avarage Parameters', dvDonut(), 'dv-c8', 'chart-pie', 'avg')}
+    ${dvCard('AI Fault Predection', fault, 'dv-c4', 'brain-circuit', 'fault')}
+    ${dvCard('Avarage Parameters', dvDonut(), 'dv-c12', 'chart-pie', 'avg')}
     ${dvCard('Latest Values Table', latest, 'dv-c12', 'table-properties', 'latest')}
     ${dvMoreCards()}
   </div>`;
