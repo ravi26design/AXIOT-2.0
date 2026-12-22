@@ -3946,6 +3946,29 @@
   html body .wtbl table.wc-striped tbody tr:nth-child(even) td { background: #F8FAFC; }
   html body .dashcv-widget-head .dashcv-widget-title { flex: 0 1 auto; max-width: 62%; }
   html body .dashcv-widget-head .dashcv-widget-sub { flex: 1 1 0; }
+
+  /* History Data Table (AI) */
+  html body .aih { container-type: inline-size; height: 100%; overflow: auto; }
+  html body .aih-sub { position: sticky; left: 0; width: max-content; font-size: 12px; color: #5B6470 !important; padding: 0 0 8px; }
+  html body .aih table { border-collapse: separate; border-spacing: 0; }
+  html body .aih thead th { position: sticky; top: 0; z-index: 2; background: #E4E9F2; color: #1F4E9E !important; font-size: 11px; font-weight: 700; text-transform: uppercase; text-align: left; white-space: normal; line-height: 1.3; padding: 8px 12px; min-width: 112px; vertical-align: middle; }
+  html body .aih thead th small { font-size: inherit; white-space: nowrap; }
+  html body .aih td { background: #fff; font-size: 13px; padding: 8px 12px; border: 0; white-space: nowrap; }
+  html body .aih tbody tr:nth-child(even) td { background: #F7F9FC; }
+  html body .aih th:first-child, html body .aih td:first-child { position: sticky; left: 0; z-index: 1; min-width: 100px; }
+  html body .aih thead th:first-child { z-index: 4; }
+  html body .aih th.ai, html body .aih td.ai { width: 176px; min-width: 176px; max-width: 176px; box-sizing: border-box; }
+  html body .aih th.ai { overflow-wrap: anywhere; }
+  html body .aih th.ai::before { content: '\2726 AI'; display: inline-block; margin-right: 6px; padding: 1px 6px; border-radius: 4px; background: #F1E9FE; color: #6D28D9; font-size: 10px; }
+  html body .aih-pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 11px; border-radius: 999px; background: #E3F6EA; color: #0B7A3B !important; font-size: 12px; }
+  html body .aih-pill::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #0B7A3B; }
+  @container (min-width: 820px) {
+    html body .aih th.ai, html body .aih td.ai { position: sticky; z-index: 1; }
+    html body .aih thead th.ai { z-index: 3; }
+    html body .aih .ai:nth-last-child(1) { right: 0; }
+    html body .aih .ai:nth-last-child(2) { right: 176px; }
+    html body .aih .ai:nth-last-child(3) { right: 352px; box-shadow: inset 1px 0 0 #D8DEE5; }
+  }
 </style>
 <body>
 <script>try{ if (innerWidth > 768 && localStorage.getItem('axiot-sidebar-collapsed') === '1') document.body.classList.add('sidebar-collapsed'); }catch(e){}</script>
@@ -14985,6 +15008,39 @@ document.addEventListener('keydown', e => {
 <script>
 requestAnimationFrame(function () { requestAnimationFrame(function () { document.documentElement.classList.add('ready'); }); });
 </script>
+<script id="ai-history-widget">
+/* History Data Table with AI prediction columns pinned on the right */
+(function () {
+  const cols = ['Suction line', 'Discharge line', 'Liquid line', 'Condenser inlet', 'Condenser outlet', 'Supply wet', 'Supply dry', 'Return wet', 'Return dry'];
+  const ai = ['Final result', 'rf_model_b_14feat_old_nov_1', 'stage2_rf_fault_type_w05'];
+  const rows = [
+    ['17:30:00', 23.3, 34.0, 30.3, 28.0, 33.1, 20.9, 29.4, 21.2, 29.0],
+    ['17:00:00', 21.5, 38.6, 32.9, 28.0, 34.0, 20.7, 29.1, 21.0, 29.3],
+    ['16:30:00', 23.2, 36.8, 31.8, 28.8, 33.7, 21.1, 29.8, 21.4, 29.6],
+    ['16:00:00', 24.9, 39.5, 33.7, 29.8, 33.9, 22.1, 31.6, 22.2, 31.2],
+    ['15:30:00', 22.3, 43.9, 36.2, 30.3, 35.2, 20.1, 28.4, 20.6, 28.7],
+    ['15:00:00', 21.3, 45.6, 36.8, 30.4, 33.0, 22.5, 31.8, 22.6, 31.5]
+  ];
+  const head = '<tr><th>Date</th><th>Time</th>' + cols.map(c => '<th class="num">' + c + ' <small>(&deg;C)</small></th>').join('') + ai.map(a => '<th class="ai">' + a + '</th>').join('') + '</tr>';
+  const body = rows.map(r => '<tr><td>12/22/2026</td><td>' + r[0] + '</td>' + r.slice(1).map(v => '<td>' + v.toFixed(2) + ' &deg;C</td>').join('') + ai.map((a, i) => '<td class="ai"><span class="aih-pill">' + (i ? 'Healthy' : 'Normal') + '</span></td>').join('') + '</tr>').join('');
+  NEW_ITEM_PREVIEWS.n_tbl_ai = '<div class="tbl-wrap wtbl aih"><div class="aih-sub">suction line History</div><table><thead>' + head + '</thead><tbody>' + body + '</tbody></table></div>';
+  const list = WIDGET_ITEMS['Tables'];
+  if (list && !list.some(x => x[2] === 'n_tbl_ai')) list.push(['History Data Table (AI)', 'series', 'n_tbl_ai']);
+  /* place it once on the Dynamicloms dashboard, next to the other history table */
+  try {
+    const d = DASHBOARDS.find(x => x.id === 'db-s1');
+    if (d && d.widgets && !localStorage.getItem('axiot_mig_add_ai_history')) {
+      if (!d.widgets.some(w => w.type === 'n_tbl_ai')) {
+        state._widgetSeq = (state._widgetSeq || 0) + 1;
+        const at = d.widgets.findIndex(w => w.type === 'n_tbl_hist');
+        d.widgets.splice(at < 0 ? d.widgets.length : at + 1, 0, { id: 'w' + state._widgetSeq, title: 'History Data Table', type: 'n_tbl_ai', bundle: 'Tables', w: 1180, h: 400 });
+        persistDashboards();
+      }
+      localStorage.setItem('axiot_mig_add_ai_history', '1');
+    }
+  } catch (e) { console.error(e); }
+})();
+</script>
 <script id="wc-flow">
 /* ===== Widget configuration flow: choose type > choose widget > configure (live preview) > Add / Apply > reopen to edit ===== */
 (function () {
@@ -15006,7 +15062,7 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
   [['gauge', 'n_radial n_linear n_digital n_progress'], ['value', 'n_valuecard n_hvalue n_valuechart n_simplechart n_labelvalue'], ['count', 'n_count'],
    ['label', 'n_labelcard n_labelwidget n_state'], ['multi', 'n_multi n_matrix n_totals n_aifault n_aipred'],
    ['chart', 'n_line n_line_temp n_amp_bar n_bar n_barlabel n_ts n_pie'], ['clock', 'n_clock'], ['map', 'n_mapm'],
-   ['table', 'n_tbl_ent n_tbl_alarm n_tbl_ts n_tbl_rpc n_tbl_dev n_tbl_devdata n_tbl_latest n_tbl_hist n_tbl_agg']
+   ['table', 'n_tbl_ent n_tbl_alarm n_tbl_ts n_tbl_rpc n_tbl_dev n_tbl_devdata n_tbl_latest n_tbl_hist n_tbl_agg n_tbl_ai']
   ].forEach(([f, l]) => l.split(' ').forEach(t => FAMILY[t] = f));
   /* sample text each static picture shows, replaced by the configured values */
   const SAMPLE = {
