@@ -4272,6 +4272,17 @@
   html body #pwDrawer #pwBody .field-row { column-gap: 12px; row-gap: 14px; margin-bottom: 14px; }
   html body #pwDrawer #pwBody .field-row .field { margin-bottom: 0; }
   html body #pwDrawer #pwIndustry:disabled { background-color: #F1F3F7 !important; cursor: not-allowed; opacity: 1; }
+  /* payload mapper follows the app's table style */
+  html body #pwDrawer #pwBody .pw-maptable { border: 0; border-radius: 0; }
+  html body #pwDrawer #pwBody .pw-maphead { background: #E1EAF8; border: 0; padding: 8px 14px; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+  html body #pwDrawer #pwBody .pw-maphead span { color: #1F4E9E !important; }
+  html body #pwDrawer #pwBody .pw-maprow { border: 0; padding: 7px 14px; font-size: 12px; background: #fff; }
+  html body #pwDrawer #pwBody .pw-maprow:nth-child(odd) { background: #F7F9FC; }
+  html body #pwDrawer #pwBody .pw-maprow:hover { background: #EEF3FC; }
+  html body #pwDrawer #pwBody .pw-maprow .input, html body #pwDrawer #pwBody .pw-maprow .select { height: 32px; min-height: 0; font-size: 12px; background-color: #fff; }
+  html body #pwDrawer #pwBody .pw-maprow .pw-prev { font-weight: 600; font-variant-numeric: tabular-nums; }
+  html body #pwDrawer #pwBody .pw-nomap { padding: 20px 14px; font-size: 12px; gap: 0; }
+  html body #pwDrawer #pwBody .pw-nomap svg { display: none; }
 </style>
 <body>
 <script>try{ if (innerWidth > 768 && localStorage.getItem('axiot-sidebar-collapsed') === '1') document.body.classList.add('sidebar-collapsed'); }catch(e){}</script>
