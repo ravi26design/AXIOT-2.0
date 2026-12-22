@@ -3971,6 +3971,8 @@
   html body .aih th.ai, html body .aih td.ai { width: 200px; min-width: 200px; max-width: 200px; box-sizing: border-box; }
   html body .aih thead th.ai { white-space: normal; overflow-wrap: break-word; }
   html body .aih th.ai::before { content: '\2726  AI'; display: inline-block; margin-right: 6px; color: #7C3AED; }
+  html body .wc-pv .aih { padding: 0 12px 6px; }
+  html body .aih.aih-plain tbody tr:nth-child(even) td { background: #fff; }
   html body .aih-pill { display: inline-flex; align-items: center; gap: 6px; padding: 1px 10px; border: 1px solid #BFE8CF; border-radius: 999px; background: #E3F6EA; color: #0B7A3B !important; font-size: 11px; font-weight: 500; }
   html body .aih-pill::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #16A34A; }
   html body .aih-foot { position: sticky; left: 0; font-size: 11px; color: #6B7280 !important; padding: 8px 0 4px; }
@@ -15032,19 +15034,41 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
 <script id="ai-history-widget">
 /* History Data Table with AI prediction columns pinned on the right */
 (function () {
-  const cols = ['Suction line', 'Discharge line', 'Liquid line', 'Condenser inlet', 'Condenser outlet', 'Supply wet', 'Supply dry', 'Return wet', 'Return dry'];
-  const ai = ['Final result', 'rf_model_b_14feat_old_nov_1', 'stage2_rf_fault_type_w05', 'compressor_health_v2', 'leak_detection_v1'];
-  const rows = [
-    ['17:30:00', 23.3, 34.0, 30.3, 28.0, 33.1, 20.9, 29.4, 21.2, 29.0],
-    ['17:00:00', 21.5, 38.6, 32.9, 28.0, 34.0, 20.7, 29.1, 21.0, 29.3],
-    ['16:30:00', 23.2, 36.8, 31.8, 28.8, 33.7, 21.1, 29.8, 21.4, 29.6],
-    ['16:00:00', 24.9, 39.5, 33.7, 29.8, 33.9, 22.1, 31.6, 22.2, 31.2],
-    ['15:30:00', 22.3, 43.9, 36.2, 30.3, 35.2, 20.1, 28.4, 20.6, 28.7],
-    ['15:00:00', 21.3, 45.6, 36.8, 30.4, 33.0, 22.5, 31.8, 22.6, 31.5]
+  const SENSORS = ['Suction line', 'Discharge line', 'Liquid line', 'Condenser inlet', 'Condenser outlet', 'Supply wet', 'Supply dry', 'Return wet', 'Return dry'];
+  const AI = ['Final result', 'rf_model_b_14feat_old_nov_1', 'stage2_rf_fault_type_w05', 'compressor_health_v2', 'leak_detection_v1'];
+  const SAMPLE_ROWS = [
+    [23.3, 34.0, 30.3, 28.0, 33.1, 20.9, 29.4, 21.2, 29.0],
+    [21.5, 38.6, 32.9, 28.0, 34.0, 20.7, 29.1, 21.0, 29.3],
+    [23.2, 36.8, 31.8, 28.8, 33.7, 21.1, 29.8, 21.4, 29.6],
+    [24.9, 39.5, 33.7, 29.8, 33.9, 22.1, 31.6, 22.2, 31.2],
+    [22.3, 43.9, 36.2, 30.3, 35.2, 20.1, 28.4, 20.6, 28.7],
+    [21.3, 45.6, 36.8, 30.4, 33.0, 22.5, 31.8, 22.6, 31.5]
   ];
-  const head = '<tr><th>Date</th><th>Time</th>' + cols.map(c => '<th class="num">' + c + ' <small>&deg;C</small></th>').join('') + ai.map(a => '<th class="ai">' + a.replace(/_/g, '_<wbr>') + '</th>').join('') + '</tr>';
-  const body = rows.map(r => '<tr><td>12/22/2026</td><td>' + r[0] + '</td>' + r.slice(1).map(v => '<td>' + v.toFixed(2) + '</td>').join('') + ai.map((a, i) => '<td class="ai"><span class="aih-pill">' + (i ? 'Healthy' : 'Normal') + '</span></td>').join('') + '</tr>').join('');
-  NEW_ITEM_PREVIEWS.n_tbl_ai = '<div class="tbl-wrap wtbl aih"><div class="aih-sub">suction line History</div><table><thead>' + head + '</thead><tbody>' + body + '</tbody></table><div class="aih-foot">Readings every 30 minutes &middot; latest ' + rows[0][0] + '</div></div>';
+  const escH = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const timeAt = (i, step) => { const m = 17 * 60 + 30 - i * step; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0') + ':00'; };
+  /* cfg: sub, device params (from the configure form), sensors, ai, interval, rows, striped, foot */
+  function build(cfg, params) {
+    const c = cfg || {}, step = parseInt(c.interval, 10) || 30;
+    const all = c.device && params ? params.map(p => ({ k: p.k, l: p.l, u: p.u, dec: p.dec, val: p.val }))
+      : SENSORS.map((n, i) => ({ k: n, l: n, u: '°C', dec: 2, series: SAMPLE_ROWS.map(r => r[i]) }));
+    const cols = c.sensors ? all.filter(p => c.sensors.indexOf(p.k) >= 0) : all.slice(0, 9);
+    const ai = c.ai ? AI.filter(a => c.ai.indexOf(a) >= 0) : AI;
+    const count = parseInt(c.rows, 10) > 0 ? Math.min(parseInt(c.rows, 10), 6) : 6;
+    const value = (p, i) => {
+      if (p.series) return p.series[i].toFixed(2);
+      if (p.val == null) return '—';
+      const swing = [0, -0.018, 0.012, -0.007, 0.021, -0.012][i];
+      return (p.val * (1 + swing)).toFixed(p.dec);
+    };
+    const head = '<tr><th>Date</th><th>Time</th>' + cols.map(p => '<th class="num">' + escH(p.l) + (p.u ? ' <small>' + escH(p.u) + '</small>' : '') + '</th>').join('') + ai.map(a => '<th class="ai">' + a.replace(/_/g, '_<wbr>') + '</th>').join('') + '</tr>';
+    let body = '';
+    for (let i = 0; i < count; i++) body += '<tr><td>12/22/2026</td><td>' + timeAt(i, step) + '</td>' + cols.map(p => '<td>' + value(p, i) + '</td>').join('') + ai.map(a => '<td class="ai"><span class="aih-pill">' + (a === 'Final result' ? 'Normal' : 'Healthy') + '</span></td>').join('') + '</tr>';
+    const sub = c.sub != null ? c.sub : 'suction line History';
+    const every = step >= 60 ? 'hour' : step + ' minutes';
+    return '<div class="tbl-wrap wtbl aih' + (c.striped === false ? ' aih-plain' : '') + '">' + (sub ? '<div class="aih-sub">' + escH(sub) + '</div>' : '') + '<table><thead>' + head + '</thead><tbody>' + body + '</tbody></table>' + (c.foot === false ? '' : '<div class="aih-foot">Readings every ' + every + ' &middot; latest ' + timeAt(0, step) + '</div>') + '</div>';
+  }
+  window.AIH = { build, SENSORS, AI };
+  NEW_ITEM_PREVIEWS.n_tbl_ai = build();
   /* split the table into a data pane and an AI pane with a draggable divider */
   const W_KEY = 'axiot_aih_w';
   function setW(box, w) {
@@ -15219,6 +15243,7 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
     return ['Normal', '#16A34A', '#15803D'];
   }
   function tableHTML(type, c) {
+    if (type === 'n_tbl_ai') return AIH.build(c, c.device ? paramsFor(c.device) : null);
     const box = document.createElement('div'); box.innerHTML = wItemPreview(type);
     const tbl = box.querySelector('table'); if (!tbl) return box.innerHTML;
     const heads = tbl.querySelectorAll('thead tr');
@@ -15342,6 +15367,18 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
     if (!el.classList.contains('on') && box.querySelectorAll('.wc-chip.on').length >= max) return;
     el.classList.toggle('on'); wcChanged();
   };
+  /* History Data Table (AI) has its own form */
+  function aiSensors(device) { return device ? paramsFor(device).map(p => ({ k: p.k, l: p.l })) : AIH.SENSORS.map(n => ({ k: n, l: n })); }
+  function aiForm(c, devs) {
+    const chips = (k, list, on, hint) => `<div class="wc-chips" data-k="${k}">${chipsHTML(list, on)}</div>`;
+    const sensors = aiSensors(c.device);
+    let h = card('cpu', 'Data source', fld('Device', false, sel('device', [['', 'Sample suction line data']].concat(devs), c.device), 'Choosing a device shows the parameters it reports')
+      + fld('Subtitle', false, inp('sub', c.sub, 'maxlength="60"'), 'Shown under the title') + fld('Reading interval', false, sel('interval', [[15, 'Every 15 minutes'], [30, 'Every 30 minutes'], [60, 'Every hour']], c.interval)));
+    h += card('table-2', 'Sensor columns', fld('Parameters', false, chips('sensors', sensors, c.sensors || sensors.slice(0, 9).map(p => p.k)), 'Date and Time are always shown'));
+    h += card('sparkles', 'AI prediction columns', fld('Models', false, chips('ai', AIH.AI.map(a => ({ k: a, l: a })), c.ai || AIH.AI), 'Shown in the resizable section on the right'));
+    h += card('sliders-horizontal', 'Display', fld('Rows to show', false, sel('rows', [[3, '3'], [5, '5'], [0, 'All']], c.rows)) + swt('striped', c.striped, 'Striped rows') + swt('foot', c.foot, 'Show last reading time'));
+    return h;
+  }
   function formHTML(type, c) {
     const fam = FAMILY[type];
     const devs = deviceList().map(d => [d.name, d.name + ' · ' + (d.type || 'Device')]);
@@ -15385,7 +15422,8 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
       h += card('chart-line', 'Chart', d);
     }
     if (fam === 'clock') h += card('clock', 'Clock', fld('Time zone', true, sel('tz', ZONES, c.tz)) + fld('Label', false, inp('clockLabel', c.clockLabel, 'maxlength="24"')) + swt('h12', c.h12, '12-hour time with AM / PM') + swt('secs', c.secs, 'Show seconds hand'));
-    if (fam === 'table') {
+    if (type === 'n_tbl_ai') h += aiForm(c, devs);
+    else if (fam === 'table') {
       const heads = tableHeads(type), cols = c.cols || heads;
       let d = '';
       if (heads.length) d += fld('Columns', true, `<div class="wc-chips" data-k="cols">${heads.map(x => `<span class="wc-chip${cols.indexOf(x) >= 0 ? ' on' : ''}" data-v="${esc(x)}" onclick="this.classList.toggle('on');wcChanged()">${esc(x)}</span>`).join('')}</div>`, 'Choose the columns to show');
@@ -15403,7 +15441,7 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
       if (el.classList.contains('switch')) o[k] = el.classList.contains('on');
       else if (el.classList.contains('wc-chips')) o[k] = Array.from(el.querySelectorAll('.wc-chip.on')).map(x => x.dataset.v);
       else if (/^series\d+$/.test(k)) { o.series = o.series || []; o.series[+k.slice(6)] = el.value.trim(); }
-      else o[k] = (el.type === 'number' || ['dec', 'rows'].indexOf(k) >= 0) ? (el.value === '' ? '' : parseFloat(el.value)) : el.value.trim();
+      else o[k] = (el.type === 'number' || ['dec', 'rows', 'interval'].indexOf(k) >= 0) ? (el.value === '' ? '' : parseFloat(el.value)) : el.value.trim();
     });
     return o;
   }
@@ -15419,6 +15457,7 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
       if (c.warn !== '' && c.crit !== '' && !isNaN(c.warn) && !isNaN(c.crit) && c.warn >= c.crit) { errs.warn = 'Must be below the critical value'; }
     }
     if (fam === 'table' && c.cols && !c.cols.length) errs.cols = 'Choose at least one column';
+    if (type === 'n_tbl_ai' && !(c.sensors || []).length && !(c.ai || []).length) { errs.sensors = 'Choose at least one column'; need.push('a column'); }
     if (fam === 'label' && SAMPLE[type].label && !(c.label || '').trim()) errs.label = 'Required';
     const ok = !Object.keys(errs).length;
     document.querySelectorAll('#widgetConfigBody .gc-field').forEach(f => {
@@ -15455,6 +15494,8 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
         if (pl.length) { ps.value = pl[0].k; applyMeta(pl[0]); }
         const hint = document.getElementById('wcParamHint'); if (hint) hint.textContent = el.value ? (pl.length ? pl.length + ' parameters reported by this device' : 'This device has not reported any parameters yet') : 'Parameters appear once a device is chosen';
       }
+      const sc = q('sensors');
+      if (sc) { const list = aiSensors(el.value); sc.innerHTML = chipsHTML(list, list.slice(0, 9).map(p => p.k)); }
       if (pc) { pc.innerHTML = chipsHTML(pl, pl.slice(0, parseInt(pc.dataset.max, 10) || 3).map(p => p.k)); }
     }
     if (el && el.dataset && el.dataset.k === 'param' && el.value) applyMeta(pInfo(el.value, (q('device') || {}).value));
@@ -15472,7 +15513,8 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
   function render(type) {
     const body = document.getElementById('widgetConfigBody'); if (!body) return;
     const w = editingWidget();
-    const c = Object.assign(defaults(type, w ? w.title : (state.widgetItem || '')), (w && w.cfg) || {});
+    const extra = type === 'n_tbl_ai' ? { sub: 'suction line History', interval: 30, sensors: null, ai: null, rows: 0, striped: true, foot: true } : {};
+    const c = Object.assign(defaults(type, w ? w.title : (state.widgetItem || '')), extra, (w && w.cfg) || {});
     if (!w) c.title = state.widgetItem || '';
     c.series = (c.series && c.series.length ? c.series : (CHART_S[type] || []).slice());
     CUR = type; EDITED.touched = !!w;
@@ -15501,6 +15543,7 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
     _add.apply(this, arguments);
     const w = editing ? (d && d.widgets && d.widgets.find(x => x.id === editing)) : (d && d.widgets && d.widgets[d.widgets.length - 1]);
     if (w) { w.cfg = c; w.title = c.title; if (!editing && t === 'n_radial') { w.w = w.w || 380; w.h = 330; } }
+    persistDashboards();
     CUR = null;
     renderDashboardCanvas();
   };
