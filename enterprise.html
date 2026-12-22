@@ -4050,6 +4050,35 @@
   html body #widgetConfigBody .cc-inline { display: flex; gap: 10px; align-items: center; }
   html body #widgetConfigBody .cc-colour { flex: none; width: 46px; height: 38px; padding: 3px; border: 1px solid var(--border-strong, #CBD3E0); border-radius: 8px; background: #fff; cursor: pointer; }
   html body #widgetConfigBody .cc-form .wc-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; font-size: 13.5px; }
+  /* History Data Table: status, pager and its configure form */
+  html body .aih .aih-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  html body .aih-pager { display: inline-flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
+  html body .aih-pager button { width: 24px; height: 22px; border: 1px solid #CBD3E0; background: #fff; border-radius: 0; cursor: pointer; line-height: 1; font-size: 15px; }
+  html body .aih-pager button:disabled { opacity: .4; cursor: default; }
+  html body .aih-st { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 11px; font-weight: 600; background: #EAF7EE; border: 1px solid #BFE5CB; color: #15803D !important; }
+  html body .aih-st.off { background: #F1F2F5; border-color: #DADDE3; color: #6B7280 !important; }
+  html body #widgetConfigBody .wc-count { font-weight: 400; font-size: 12px; color: #6B7280 !important; }
+  html body #widgetConfigBody .wc-under { margin: -8px 0 14px; }
+  html body #widgetConfigBody .wc-ms-btn { width: 100%; height: 38px; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 12px; background: #fff; border: 1px solid var(--border-strong, #CBD3E0); border-radius: 8px; font-size: 13.5px; cursor: pointer; text-align: left; }
+  html body #widgetConfigBody .wc-ms-btn span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  html body #widgetConfigBody .wc-ms-btn i { font-style: normal; color: #6B7280 !important; }
+  html body #widgetConfigBody .wc-ms-btn svg { flex: none; width: 15px; height: 15px; }
+  html body #widgetConfigBody .wc-ms-list { display: none; margin-top: 4px; max-height: 220px; overflow: auto; border: 1px solid #D8DEE5; border-radius: 8px; background: #fff; padding: 4px 0; }
+  html body #widgetConfigBody .wc-ms.open .wc-ms-list { display: block; }
+  html body #widgetConfigBody .wc-ms-list label { display: flex; align-items: center; gap: 10px; padding: 7px 12px; font-size: 13px; cursor: pointer; }
+  html body #widgetConfigBody .wc-ms-list label:hover { background: #F3F5F9; }
+  html body #widgetConfigBody .wc-ms-list .gc-hint { padding: 6px 12px; }
+  html body #widgetConfigBody .wc-pt { margin-top: 8px; border: 1px solid #D8DEE5; padding: 8px; max-height: 340px; overflow: auto; }
+  html body #widgetConfigBody .wc-pt-h, html body #widgetConfigBody .wc-pt-r { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.3fr) minmax(0,.9fr) 70px 28px; gap: 8px; align-items: center; }
+  html body #widgetConfigBody .wc-pt-h { background: #F1F3F7; padding: 8px 0 8px 6px; font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+  html body #widgetConfigBody .wc-pt-r { padding: 8px 0 0 6px; font-size: 13px; }
+  html body #widgetConfigBody .wc-pt-r > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  html body #widgetConfigBody .wc-pt-r .gc-in { height: 34px !important; padding: 0 9px; }
+  html body #widgetConfigBody .wc-pt-del { border: 0; background: none; cursor: pointer; padding: 4px; }
+  html body #widgetConfigBody .wc-pt-del svg { width: 15px; height: 15px; }
+  html body #widgetConfigBody select.gc-in { -webkit-appearance: none; appearance: none; padding-right: 36px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23374151' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center !important; }
+  html body .wc-headbg { margin-bottom: 0 !important; }
+  html body .wc-headbg ~ .dashcv-widget-body, html body .wc-headbg ~ .wc-pv-b { margin-top: 0 !important; padding-top: 10px !important; }
 </style>
 <body>
 <script>try{ if (innerWidth > 768 && localStorage.getItem('axiot-sidebar-collapsed') === '1') document.body.classList.add('sidebar-collapsed'); }catch(e){}</script>
@@ -15118,29 +15147,57 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
   ];
   const escH = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const timeAt = (i, step) => { const m = 17 * 60 + 30 - i * step; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0') + ':00'; };
-  /* cfg: sub, device params (from the configure form), sensors, ai, interval, rows, striped, foot */
-  function build(cfg, params) {
+  /* cfg comes from the configure form: parameters with label/unit/decimals, sort, AI outputs, time window, status, rows per page */
+  const NOW = Date.UTC(2026, 11, 22, 17, 30);
+  const SPAN_MIN = { '1h': 60, '6h': 360, '24h': 1440, '7d': 10080, '30d': 43200 };
+  const two = n => String(n).padStart(2, '0');
+  function build(cfg, params, page) {
     const c = cfg || {}, step = parseInt(c.interval, 10) || 30;
     const all = c.device && params ? params.map(p => ({ k: p.k, l: p.l, u: p.u, dec: p.dec, val: p.val }))
       : SENSORS.map((n, i) => ({ k: n, l: n, u: '°C', dec: 2, series: SAMPLE_ROWS.map(r => r[i]) }));
-    const cols = c.sensors ? all.filter(p => c.sensors.indexOf(p.k) >= 0) : all.slice(0, 9);
-    const ai = c.ai ? AI.filter(a => c.ai.indexOf(a) >= 0) : AI;
-    const count = parseInt(c.rows, 10) > 0 ? Math.min(parseInt(c.rows, 10), 6) : 6;
-    const value = (p, i) => {
-      if (p.series) return p.series[i].toFixed(2);
-      if (p.val == null) return '—';
-      const swing = [0, -0.018, 0.012, -0.007, 0.021, -0.012][i];
-      return (p.val * (1 + swing)).toFixed(p.dec);
+    const cols = (c.device && c.sensors ? all.filter(p => c.sensors.indexOf(p.k) >= 0) : all).map(p => {
+      const m = (c.meta || {})[p.k] || {}, d = parseInt(m.d, 10);
+      return Object.assign({}, p, { l: m.l || p.l, u: m.u != null ? m.u : p.u, dec: isNaN(d) ? p.dec : Math.max(0, Math.min(4, d)) });
+    });
+    const ai = c.showAI === false ? [] : (c.ai && c.ai.length ? AI.filter(a => c.ai.indexOf(a) >= 0) : AI);
+    let end = NOW, span = SPAN_MIN[c.span] || 1440;
+    if (c.span === 'custom') {
+      const from = Date.parse(c.from), to = Date.parse(c.to);
+      if (to >= from) { end = Math.min(NOW, to + (1440 - step) * 6e4); span = Math.max(step, (end - from) / 6e4 + step); }
+    }
+    const total = Math.max(1, Math.min(26000, Math.floor(span / step)));
+    const num = (p, k, i) => {
+      if (p.series) return p.series[i % 6] * (1 + (i < 6 ? 0 : 0.015 * Math.sin(i * 1.3 + k)));
+      return p.val == null ? null : p.val * (1 + (i ? 0.02 * Math.sin(i * 1.7 + k) : 0));
     };
-    const head = '<tr><th>Date</th><th>Time</th>' + cols.map(p => '<th class="num">' + escH(p.l) + (p.u ? ' <small>' + escH(p.u) + '</small>' : '') + '</th>').join('') + ai.map(a => '<th class="ai">' + a.replace(/_/g, '_<wbr>') + '</th>').join('') + '</tr>';
-    let body = '';
-    for (let i = 0; i < count; i++) body += '<tr><td>12/22/2026</td><td>' + timeAt(i, step) + '</td>' + cols.map(p => '<td>' + value(p, i) + '</td>').join('') + ai.map(a => '<td class="ai"><span class="aih-pill">' + (a === 'Final result' ? 'Normal' : 'Healthy') + '</span></td>').join('') + '</tr>';
+    const order = Array.from({ length: total }, (_, i) => i);
+    const sk = cols.findIndex(p => p.k === c.sortBy);
+    if (sk >= 0) order.sort((a, b) => (num(cols[sk], sk, b) || 0) - (num(cols[sk], sk, a) || 0) || a - b);
+    const per = parseInt(c.perPage, 10) > 0 ? parseInt(c.perPage, 10) : 20;
+    const pages = Math.max(1, Math.ceil(total / per)), pg = Math.max(0, Math.min(pages - 1, page || 0));
+    const status = c.showStatus !== false;
+    const head = '<tr><th>Date</th><th>Time</th>' + (status ? '<th>Status</th>' : '') + cols.map(p => '<th class="num">' + escH(p.l) + (p.u ? ' <small>' + escH(p.u) + '</small>' : '') + '</th>').join('') + ai.map(a => '<th class="ai">' + a.replace(/_/g, '_<wbr>') + '</th>').join('') + '</tr>';
+    const body = order.slice(pg * per, pg * per + per).map(i => {
+      const t = new Date(end - i * step * 6e4), on = i % 11 !== 7;
+      return '<tr><td>' + two(t.getUTCMonth() + 1) + '/' + two(t.getUTCDate()) + '/' + t.getUTCFullYear() + '</td><td>' + two(t.getUTCHours()) + ':' + two(t.getUTCMinutes()) + ':00</td>'
+        + (status ? '<td><span class="aih-st' + (on ? '' : ' off') + '">' + (on ? 'Active' : 'Inactive') + '</span></td>' : '')
+        + cols.map((p, k) => { const v = num(p, k, i); return '<td>' + (v == null ? '—' : v.toFixed(p.dec)) + '</td>'; }).join('')
+        + ai.map(a => '<td class="ai"><span class="aih-pill">' + (a === 'Final result' ? 'Normal' : 'Healthy') + '</span></td>').join('') + '</tr>';
+    }).join('');
     const sub = c.sub != null ? c.sub : 'suction line History';
-    const every = step >= 60 ? 'hour' : step + ' minutes';
-    return '<div class="tbl-wrap wtbl aih' + (c.striped === false ? ' aih-plain' : '') + '">' + (sub ? '<div class="aih-sub">' + escH(sub) + '</div>' : '') + '<table><thead>' + head + '</thead><tbody>' + body + '</tbody></table>' + (c.foot === false ? '' : '<div class="aih-foot">Readings every ' + every + ' &middot; latest ' + timeAt(0, step) + '</div>') + '</div>';
+    const every = step >= 1440 ? 'day' : step >= 60 ? (step === 60 ? 'hour' : step / 60 + ' hours') : step + ' minutes';
+    const btn = (to, icon, label) => '<button type="button" data-page="' + to + '" title="' + label + '"' + (to < 0 || to >= pages ? ' disabled' : '') + '>' + icon + '</button>';
+    const pager = '<span class="aih-pager"><span>' + (pg * per + 1) + '–' + Math.min(total, (pg + 1) * per) + ' of ' + total + '</span>' + btn(pg - 1, '&#8249;', 'Previous page') + btn(pg + 1, '&#8250;', 'Next page') + '</span>';
+    return '<div class="tbl-wrap wtbl aih' + (c.striped === false ? ' aih-plain' : '') + '" data-aih="' + escH(JSON.stringify({ c, p: params || null })) + '">' + (sub ? '<div class="aih-sub">' + escH(sub) + '</div>' : '') + '<table><thead>' + head + '</thead><tbody>' + body + '</tbody></table><div class="aih-foot"><span>Readings every ' + every + '</span>' + pager + '</div></div>';
   }
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('.aih-pager button'); if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    const box = b.closest('.aih'), d = JSON.parse(box.dataset.aih);
+    box.outerHTML = build(d.c, d.p, +b.dataset.page);
+  }, true);
   window.AIH = { build, SENSORS, AI };
-  NEW_ITEM_PREVIEWS.n_tbl_ai = build();
+  NEW_ITEM_PREVIEWS.n_tbl_ai = build({ perPage: 6 });
   /* split the table into a data pane and an AI pane with a draggable divider */
   const W_KEY = 'axiot_aih_w';
   function setW(box, w) {
@@ -15468,6 +15525,11 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
     if (fam === 'clock') parts.push((ZONES.find(z => z[0] === c.tz) || ZONES[0])[1].replace(/ \(.*\)/, ''));
     return parts.join(' · ');
   }
+  function paintHead(head, c) {
+    if (!head) return;
+    if (c.headBg && c.headBg.toUpperCase() !== '#FFFFFF') { head.style.setProperty('background', c.headBg, 'important'); head.classList.add('wc-headbg'); }
+    if (c.headFg && c.headFg.toUpperCase() !== '#000000') head.querySelectorAll('*').forEach(n => { n.style.setProperty('color', c.headFg, 'important'); if (n.tagName.toLowerCase() === 'svg') n.style.setProperty('stroke', c.headFg, 'important'); });
+  }
   window.wcBodyHTML = bodyHTML; window.wcSubtitle = subtitle;
 
   /* ---------- the form ---------- */
@@ -15495,15 +15557,75 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
     el.classList.toggle('on'); wcChanged();
   };
   /* History Data Table (AI) has its own form */
-  function aiSensors(device) { return device ? paramsFor(device).map(p => ({ k: p.k, l: p.l })) : AIH.SENSORS.map(n => ({ k: n, l: n })); }
+  const AIF = { meta: {}, list: [] };
+  const SPANS = [['1h', '1 Hour'], ['6h', '6 Hours'], ['24h', '24 Hours'], ['7d', '7 Days'], ['30d', '30 Days'], ['custom', 'Custom range']];
+  const GROUPS = [[5, '5 Minutes'], [15, '15 Minutes'], [30, '30 Minutes'], [60, '1 Hour'], [360, '6 Hours'], [1440, '1 Day']];
+  const metaOf = p => AIF.meta[p.k] || (AIF.meta[p.k] = { l: p.l, u: p.u || '', d: p.dec != null ? p.dec : 2 });
+  const msText = (on, list, ph) => on.length ? esc(list.filter(p => on.indexOf(p.k) >= 0).map(p => p.l).join(', ')) : '<i>' + ph + '</i>';
+  function msHTML(k, list, on, ph) {
+    return `<div class="wc-ms" data-k="${k}" data-ph="${esc(ph)}"><button type="button" class="wc-ms-btn" onclick="this.parentNode.classList.toggle('open')"><span>${msText(on, list, ph)}</span>${li('chevron-down')}</button>
+      <div class="wc-ms-list">${list.length ? list.map(p => `<label><input type="checkbox" value="${esc(p.k)}"${on.indexOf(p.k) >= 0 ? ' checked' : ''} onchange="wcMs(this)"><span>${esc(p.l)}</span></label>`).join('') : '<div class="gc-hint">Select a device to see its parameters</div>'}</div></div>`;
+  }
+  function paramRows(on) {
+    const rows = AIF.list.filter(p => on.indexOf(p.k) >= 0);
+    if (!rows.length) return '';
+    return '<div class="wc-pt"><div class="wc-pt-h"><span>Parameter</span><span>Label</span><span>Unit</span><span>Decimals</span><span></span></div>' + rows.map(p => {
+      const m = metaOf(p);
+      return `<div class="wc-pt-r" data-p="${esc(p.k)}"><span title="${esc(p.k)}">${esc(p.l)}</span><input class="gc-in" data-f="l" value="${esc(m.l)}" maxlength="40" oninput="wcMeta(this)"><input class="gc-in" data-f="u" value="${esc(m.u)}" maxlength="12" placeholder="e.g. kg, cm, L" oninput="wcMeta(this)"><input class="gc-in" data-f="d" type="number" min="0" max="4" value="${esc(m.d)}" oninput="wcMeta(this)"><button type="button" class="wc-pt-del" title="Remove" onclick="wcDrop(this)">${li('trash-2')}</button></div>`;
+    }).join('') + '</div>';
+  }
+  const sortOpts = on => [['', 'Time (newest first)']].concat(AIF.list.filter(p => on.indexOf(p.k) >= 0).map(p => [p.k, metaOf(p).l || p.l]));
+  window.wcMeta = function (el) { AIF.meta[el.closest('.wc-pt-r').dataset.p][el.dataset.f] = el.value; wcChanged(); };
+  window.wcMs = function (el) {
+    const box = el.closest('.wc-ms'), on = Array.from(box.querySelectorAll('input:checked')).map(x => x.value);
+    const list = box.dataset.k === 'ai' ? AIH.AI.map(a => ({ k: a, l: a })) : AIF.list;
+    box.querySelector('.wc-ms-btn span').innerHTML = msText(on, list, box.dataset.ph);
+    if (box.dataset.k === 'sensors') {
+      document.getElementById('wcParams').innerHTML = paramRows(on);
+      const s = document.querySelector('#widgetConfigBody [data-k="sortBy"]');
+      if (s) { const cur = s.value; s.innerHTML = sortOpts(on).map(o => `<option value="${esc(o[0])}">${esc(o[1])}</option>`).join(''); s.value = on.indexOf(cur) >= 0 ? cur : ''; }
+      if (window.lucide) window.lucide.createIcons();
+    }
+    wcChanged();
+  };
+  window.wcDrop = function (el) {
+    const k = el.closest('.wc-pt-r').dataset.p, box = document.querySelector('#widgetConfigBody .wc-ms[data-k="sensors"]');
+    const cb = Array.from(box.querySelectorAll('input')).find(x => x.value === k);
+    cb.checked = false; wcMs(cb);
+  };
+  function aiDevice(name) {
+    AIF.list = name ? paramsFor(name) : []; AIF.meta = {};
+    const on = AIF.list.map(p => p.k);
+    document.getElementById('wcMsBox').innerHTML = msHTML('sensors', AIF.list, on, name ? 'Select parameters' : 'Select a device first');
+    document.getElementById('wcParams').innerHTML = paramRows(on);
+    const s = document.querySelector('#widgetConfigBody [data-k="sortBy"]');
+    if (s) s.innerHTML = sortOpts(on).map(o => `<option value="${esc(o[0])}">${esc(o[1])}</option>`).join('');
+    if (window.lucide) window.lucide.createIcons();
+  }
+  window.wcAiToggle = function (el) { el.classList.toggle('on'); document.getElementById('wcModels').style.display = el.classList.contains('on') ? '' : 'none'; wcChanged(); };
+  window.wcSpan = function (el) { document.getElementById('wcCustom').style.display = el.value === 'custom' ? '' : 'none'; wcChanged(el); };
+  document.addEventListener('click', e => document.querySelectorAll('.wc-ms.open').forEach(m => { if (!m.contains(e.target) && !e.target.closest('.wc-pt-del')) m.classList.remove('open'); }), true);
   function aiForm(c, devs) {
-    const chips = (k, list, on, hint) => `<div class="wc-chips" data-k="${k}">${chipsHTML(list, on)}</div>`;
-    const sensors = aiSensors(c.device);
-    let h = card('cpu', 'Data source', fld('Device', false, sel('device', [['', 'Sample suction line data']].concat(devs), c.device), 'Choosing a device shows the parameters it reports')
-      + fld('Subtitle', false, inp('sub', c.sub, 'maxlength="60"'), 'Shown under the title') + fld('Reading interval', false, sel('interval', [[15, 'Every 15 minutes'], [30, 'Every 30 minutes'], [60, 'Every hour']], c.interval)));
-    h += card('table-2', 'Sensor columns', fld('Parameters', false, chips('sensors', sensors, c.sensors || sensors.slice(0, 9).map(p => p.k)), 'Date and Time are always shown'));
-    h += card('sparkles', 'AI prediction columns', fld('Models', false, chips('ai', AIH.AI.map(a => ({ k: a, l: a })), c.ai || AIH.AI), 'Shown in the resizable section on the right'));
-    h += card('sliders-horizontal', 'Display', fld('Rows to show', false, sel('rows', [[3, '3'], [5, '5'], [0, 'All']], c.rows)) + swt('striped', c.striped, 'Striped rows') + swt('foot', c.foot, 'Show last reading time'));
+    AIF.list = c.device ? paramsFor(c.device) : [];
+    AIF.meta = JSON.parse(JSON.stringify(c.meta || {}));
+    const on = c.sensors && c.device ? c.sensors.filter(k => AIF.list.some(p => p.k === k)) : AIF.list.map(p => p.k);
+    let h = card('heading', 'Header configuration',
+      `<div class="gc-field"><div class="gc-lbl"><span>Title <b class="gc-req">*</b></span><span class="wc-count" id="wcCount">${c.title.length} / 200</span></div><input class="gc-in" data-k="title" value="${esc(c.title)}" maxlength="200" oninput="document.getElementById('wcCount').textContent=this.value.length+' / 200';wcChanged()"><div class="gc-err" data-err></div></div>`
+      + fld('Header background colour', false, clr('headBg', c.headBg), 'Choose a background colour for the widget header')
+      + fld('Header font colour', false, clr('headFg', c.headFg), 'Choose a font colour for the widget header text'));
+    h += card('cpu', 'Device / Group',
+      fld('Device', true, sel('device', devs, c.device, 'Select a device'), 'Only active devices accessible to you are shown')
+      + `<div class="gc-field"><div class="gc-lbl"><span>Parameters <b class="gc-req">*</b></span></div><div id="wcMsBox">${msHTML('sensors', AIF.list, on, c.device ? 'Select parameters' : 'Select a device first')}</div><div id="wcParams">${paramRows(on)}</div><div class="gc-hint">Each parameter becomes one column in the table</div><div class="gc-err" data-err></div></div>`
+      + fld('Sort by', false, sel('sortBy', sortOpts(on), c.sortBy), 'Only currently selected columns can be used for sorting')
+      + `<div class="wc-row"><span>Show AI predictions</span><div class="switch ${c.showAI !== false ? 'on' : ''}" data-k="showAI" onclick="wcAiToggle(this)"></div></div><div class="gc-hint wc-under">Also show what the AI/ML models on the device's profile predict (Device profile &rarr; Models)</div>`
+      + `<div id="wcModels" style="${c.showAI === false ? 'display:none' : ''}">${fld('Model outputs', false, msHTML('ai', AIH.AI.map(a => ({ k: a, l: a })), c.ai || [], 'All outputs'), "Leave empty to show the final result and every output of the device's models")}</div>`);
+    h += card('clock', 'Time window',
+      fld('Time range', true, `<select class="gc-in" data-k="span" onchange="wcSpan(this)">${SPANS.map(o => `<option value="${o[0]}"${o[0] === c.span ? ' selected' : ''}>${o[1]}</option>`).join('')}</select>`, 'Custom range supports a maximum of 90 days')
+      + `<div id="wcCustom" style="${c.span === 'custom' ? '' : 'display:none'}">${two(fld('From', true, `<input class="gc-in" type="date" data-k="from" value="${esc(c.from)}" max="2026-12-22" oninput="wcChanged()">`), fld('To', true, `<input class="gc-in" type="date" data-k="to" value="${esc(c.to)}" max="2026-12-22" oninput="wcChanged()">`))}</div>`
+      + fld('Grouping interval', true, sel('interval', GROUPS, c.interval)));
+    h += card('sliders-horizontal', 'Display',
+      swt('showStatus', c.showStatus !== false, 'Show status') + '<div class="gc-hint wc-under">Show or hide the Active/Inactive status column</div>'
+      + fld('Rows per page', true, num('perPage', c.perPage, 'min="1" max="200"'), 'Number of rows shown per page'));
     return h;
   }
   function formHTML(type, c) {
@@ -15512,7 +15634,7 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
     const pl = paramsFor(c.device), plOpts = pl.map(p => [p.k, p.l + (p.u ? ' (' + p.u + ')' : '') + (p.calc ? ' · calculated' : '')]);
     let h = `<div class="wc-need" id="wcNeed"></div>`;
     h += `<div class="wc-pvwrap"><div class="wc-pvlbl">${li('eye')} Live preview</div><div id="wcLive"></div></div>`;
-    h += card('heading', 'Header', fld('Title', true, inp('title', c.title, 'maxlength="80"'), 'Shown at the top of the widget') + (['gauge', 'value', 'multi', 'chart', 'clock'].indexOf(fam) >= 0 ? swt('showSub', c.showSub !== false, 'Show device and details under the title') : '') + fld('Background colour', false, clr('bg', c.bg)));
+    if (type !== 'n_tbl_ai') h += card('heading', 'Header', fld('Title', true, inp('title', c.title, 'maxlength="80"'), 'Shown at the top of the widget') + (['gauge', 'value', 'multi', 'chart', 'clock'].indexOf(fam) >= 0 ? swt('showSub', c.showSub !== false, 'Show device and details under the title') : '') + fld('Background colour', false, clr('bg', c.bg)));
     if (NEEDS_DEVICE[fam]) {
       let d = fld('Device', true, sel('device', devs, c.device, 'Select a device'), 'Only devices you can access are listed');
       if (NEEDS_PARAM[fam]) d += fld('Parameter', true, sel('param', plOpts, c.param, c.device ? 'Select a parameter' : 'Select a device first'), '<span id="wcParamHint">' + (c.device ? pl.length + ' parameters reported by this device' : 'Parameters appear once a device is chosen') + '</span>') + fld('Label', false, inp('label', c.label, 'placeholder="' + esc(pInfo(c.param, c.device).l) + '"'), 'Leave empty to use the parameter name');
@@ -15566,10 +15688,12 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
     root.querySelectorAll('[data-k]').forEach(el => {
       const k = el.dataset.k;
       if (el.classList.contains('switch')) o[k] = el.classList.contains('on');
+      else if (el.classList.contains('wc-ms')) o[k] = Array.from(el.querySelectorAll('input:checked')).map(x => x.value);
       else if (el.classList.contains('wc-chips')) o[k] = Array.from(el.querySelectorAll('.wc-chip.on')).map(x => x.dataset.v);
       else if (/^series\d+$/.test(k)) { o.series = o.series || []; o.series[+k.slice(6)] = el.value.trim(); }
       else o[k] = (el.type === 'number' || ['dec', 'rows', 'interval'].indexOf(k) >= 0) ? (el.value === '' ? '' : parseFloat(el.value)) : el.value.trim();
     });
+    if (CUR === 'n_tbl_ai') { o.meta = {}; (o.sensors || []).forEach(k => { if (AIF.meta[k]) o.meta[k] = AIF.meta[k]; }); }
     return o;
   }
   function validate(type, c, show) {
@@ -15584,7 +15708,18 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
       if (c.warn !== '' && c.crit !== '' && !isNaN(c.warn) && !isNaN(c.crit) && c.warn >= c.crit) { errs.warn = 'Must be below the critical value'; }
     }
     if (fam === 'table' && c.cols && !c.cols.length) errs.cols = 'Choose at least one column';
-    if (type === 'n_tbl_ai' && !(c.sensors || []).length && !(c.ai || []).length) { errs.sensors = 'Choose at least one column'; need.push('a column'); }
+    if (type === 'n_tbl_ai') {
+      if (!c.device) { errs.device = 'Select a device'; need.push('a device'); }
+      if (!(c.sensors || []).length) { errs.sensors = 'Select at least one parameter'; need.push('a parameter'); }
+      if (c.span === 'custom') {
+        const days = (Date.parse(c.to) - Date.parse(c.from)) / 864e5;
+        if (!c.from || !c.to) errs.from = 'Choose both dates';
+        else if (days < 0) errs.to = 'Must be on or after From';
+        else if (days > 89) errs.to = 'Maximum 90 days';
+        if (errs.from || errs.to) need.push('a valid date range');
+      }
+      if (!(c.perPage >= 1 && c.perPage <= 200) || c.perPage % 1) { errs.perPage = 'Enter a number from 1 to 200'; need.push('rows per page'); }
+    }
     if (fam === 'label' && SAMPLE[type].label && !(c.label || '').trim()) errs.label = 'Required';
     const ok = !Object.keys(errs).length;
     document.querySelectorAll('#widgetConfigBody .gc-field').forEach(f => {
@@ -15601,6 +15736,7 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
     const sub = subtitle(type, c);
     box.innerHTML = `<div class="wc-pv"><div class="wc-pv-h"><span class="wc-pv-i">${wgtIcon(state.widgetBundle || '')}</span><span class="wc-pv-t">${esc(c.title || 'Untitled')}</span>${sub ? `<span class="wc-pv-s">${esc(sub)}</span>` : ''}</div><div class="wc-pv-b" style="background:${esc(c.bg)}">${bodyHTML(type, c)}</div></div>`;
     if (window.lucide) window.lucide.createIcons();
+    paintHead(box.querySelector('.wc-pv-h'), c);
     try { wclockTickNow(); } catch (e) {}
   }
   let CUR = null;
@@ -15621,8 +15757,7 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
         if (pl.length) { ps.value = pl[0].k; applyMeta(pl[0]); }
         const hint = document.getElementById('wcParamHint'); if (hint) hint.textContent = el.value ? (pl.length ? pl.length + ' parameters reported by this device' : 'This device has not reported any parameters yet') : 'Parameters appear once a device is chosen';
       }
-      const sc = q('sensors');
-      if (sc) { const list = aiSensors(el.value); sc.innerHTML = chipsHTML(list, list.slice(0, 9).map(p => p.k)); }
+      if (CUR === 'n_tbl_ai') aiDevice(el.value);
       if (pc) { pc.innerHTML = chipsHTML(pl, pl.slice(0, parseInt(pc.dataset.max, 10) || 3).map(p => p.k)); }
     }
     if (el && el.dataset && el.dataset.k === 'param' && el.value) applyMeta(pInfo(el.value, (q('device') || {}).value));
@@ -15640,7 +15775,7 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
   function render(type) {
     const body = document.getElementById('widgetConfigBody'); if (!body) return;
     const w = editingWidget();
-    const extra = type === 'n_tbl_ai' ? { sub: 'suction line History', interval: 30, sensors: null, ai: null, rows: 0, striped: true, foot: true } : {};
+    const extra = type === 'n_tbl_ai' ? { sub: 'suction line History', interval: 30, sensors: null, ai: null, meta: {}, headBg: '#FFFFFF', headFg: '#000000', sortBy: '', showAI: true, span: '24h', from: '2026-12-21', to: '2026-12-22', showStatus: true, perPage: 20, striped: true, foot: true } : {};
     const c = Object.assign(defaults(type, w ? w.title : (state.widgetItem || '')), extra, (w && w.cfg) || {});
     if (!w) c.title = state.widgetItem || '';
     c.series = (c.series && c.series.length ? c.series : (CHART_S[type] || []).slice());
@@ -15685,6 +15820,7 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
     m.innerHTML = `<div class="dv-pm-box" style="width:min(640px,94%)"><div class="dv-pm-h"><span>Preview</span><button type="button" class="icon-btn" title="Close" onclick="gcClosePreview()">${li('x')}</button></div>
       <div class="dv-pm-b"><div class="wc-pv wc-pv-big"><div class="wc-pv-h"><span class="wc-pv-i">${wgtIcon(state.widgetBundle || '')}</span><span class="wc-pv-t">${esc(c.title)}</span>${sub ? `<span class="wc-pv-s">${esc(sub)}</span>` : ''}</div><div class="wc-pv-b" style="background:${esc(c.bg)}">${bodyHTML(t, c)}</div></div></div></div>`;
     if (window.lucide) window.lucide.createIcons();
+    paintHead(m.querySelector('.wc-pv-h'), c);
     try { wclockTickNow(); } catch (e) {}
   };
   /* dashboard tiles: apply saved configuration after every render */
@@ -15704,6 +15840,7 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
         if (t && sub) { const s = document.createElement('span'); s.className = 'dashcv-widget-sub'; s.textContent = sub; t.insertAdjacentElement('afterend', s); }
       });
       if (window.lucide) window.lucide.createIcons();
+      ((d && d.widgets) || []).forEach((w, i) => { const t = tiles[i] && tiles[i].querySelector('.dashcv-widget-title'); if (w.cfg && w.cfg.v === 1 && t) paintHead(t.parentElement, w.cfg); });
       wclockTickNow();
     } catch (e) { console.error(e); }
     return r;
