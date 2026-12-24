@@ -4283,6 +4283,9 @@
   html body #pwDrawer #pwBody .pw-maprow .pw-prev { font-weight: 600; font-variant-numeric: tabular-nums; }
   html body #pwDrawer #pwBody .pw-nomap { padding: 20px 14px; font-size: 12px; gap: 0; }
   html body #pwDrawer #pwBody .pw-nomap svg { display: none; }
+  /* Roles panel: the header is the Add Role button */
+  html body .role-list-head .rl-add.rl-add-cta { width: 100%; height: 40px; gap: 8px; border-radius: 8px; font-size: 13.5px !important; font-weight: 600 !important; }
+  html body .role-list-head .rl-add.rl-add-cta, html body .role-list-head .rl-add.rl-add-cta * { color: #fff !important; }
 </style>
 <body>
 <script>try{ if (innerWidth > 768 && localStorage.getItem('axiot-sidebar-collapsed') === '1') document.body.classList.add('sidebar-collapsed'); }catch(e){}</script>
@@ -4375,8 +4378,7 @@
         <div class="two-col">
           <div class="role-list">
             <div class="role-list-head">
-              <span class="rl-title">Roles<button type="button" class="rl-add" title="New role" aria-label="New role" onclick="openNewRoleDrawer()"><i data-lucide="plus"></i></button></span>
-              <span class="count" id="roleCount">-</span>
+              <button type="button" class="rl-add rl-add-cta" onclick="openNewRoleDrawer()"><i data-lucide="plus"></i>Add Role</button>
             </div>
             <div class="role-list-items" id="roleList"></div>
           </div>
@@ -14763,8 +14765,6 @@ function renderRoles() {
   const visible = filteredRoles();
   const allClients = [...new Set(state.roles.map(r => r.client).filter(Boolean))];
   const allIndustries = [...new Set(state.roles.map(r => r.industry).filter(Boolean))];
-
-  document.getElementById('roleCount').textContent = `${visible.length} of ${state.roles.length}`;
 
   // Resolve active selection label for the dropdown
   const f = state.roleClientFilter;
