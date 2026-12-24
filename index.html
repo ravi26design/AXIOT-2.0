@@ -8693,7 +8693,7 @@ function renderIndustries() {
   }
 
   tbody.innerHTML = list.map(i => `
-    <tr class="row-clickable" onclick="openIndustryDrawer('${i.id}')">
+    <tr class="row-clickable" onclick="viewIndustry('${i.id}')">
       <td>
         <div class="cell-user">
           <div class="dev-ico">${SVG.industries}</div>
@@ -8716,6 +8716,76 @@ function renderIndustries() {
       </td>
     </tr>
   `).join('');
+}
+
+/* Industry details: same side panel as Client details */
+function viewIndustry(id) {
+  const i = state.industries.find(x => x.id === id); if (!i) return;
+  closeCustomerDrawer();
+  const v = x => (x && String(x).trim()) ? _kvEscape(x) : '<span class="cv-na">—</span>';
+  const row = (ico, label, val) => `<div class="cv-row"><div class="cv-lbl">${li(ico)}<span>${label}</span></div><div class="cv-val">${val}</div></div>`;
+  const card = (cls, ico, title, rows) => `<div class="cv-card"><div class="cv-title"><span class="cv-ico ${cls}">${li(ico)}</span>${title}</div>${rows}</div>`;
+  const ent = (typeof ENTERPRISES !== 'undefined' && ENTERPRISES[0]) ? ENTERPRISES[0].name : 'Dynamic Looms';
+  const devs = DEVICES.filter(d => d.client === i.client && d.location === i.name);
+  const total = devs.length || i.devices || 0, on = devs.filter(d => d.active !== false).length;
+  const pct = devs.length ? Math.round(on / devs.length * 100) : 0;
+  const tone = !on ? 'off' : (pct >= 80 ? 'ok' : 'warn');
+  const note = !total ? 'no devices yet' : !on ? 'monitoring offline' : on === devs.length ? 'all reporting' : on + ' reporting (' + pct + '%)';
+  const types = {}; devs.forEach(d => { types[d.type] = (types[d.type] || 0) + 1; });
+  const parts = Object.keys(types).sort((a, b) => types[b] - types[a]).map(k => _scPlural(k, types[k])).join(' · ') || 'No devices added';
+  const backdrop = document.createElement('div');
+  backdrop.className = 'drawer-backdrop'; backdrop.id = 'customerDrawerBackdrop'; backdrop.onclick = closeCustomerDrawer;
+  const drawer = document.createElement('aside');
+  drawer.className = 'drawer'; drawer.id = 'customerDrawer'; drawer.dataset.industry = i.id;
+  drawer.innerHTML = `${CV_STYLE}
+    <div class="drawer-head">
+      <div><div class="drawer-title">Industry details</div></div>
+      <div style="display:flex;align-items:center;gap:4px">
+        <button class="icon-btn cv-a cv-a-users" title="Industry users" aria-label="Industry users" onclick="viewIndustryGo('${i.id}','users')">${li('users')}</button>
+        <button class="icon-btn cv-a cv-a-dev" title="Industry devices" aria-label="Industry devices" onclick="viewIndustryGo('${i.id}','devices')">${li('cpu')}</button>
+        <button class="icon-btn cv-a cv-a-edit" title="Edit" aria-label="Edit" onclick="viewIndustryGo('${i.id}','edit')">${li('pencil')}</button>
+        <button class="icon-btn cv-a cv-a-del" title="Delete" aria-label="Delete" onclick="viewIndustryGo('${i.id}','delete')">${li('trash-2')}</button>
+        <span style="width:1px;height:20px;background:var(--border);margin:0 2px"></span>
+        <button class="icon-btn" onclick="closeCustomerDrawer()" aria-label="Close"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+      </div>
+    </div>
+    <div class="drawer-body">
+      <div class="cv-hero">
+        ${clientAvatar({ title: i.name }, 56)}
+        <div><div class="cv-name">${_kvEscape(i.name)}</div>${i.active ? '<span class="chip chip-active"><span class="dot"></span>Active</span>' : '<span class="chip chip-inactive"><span class="dot"></span>Inactive</span>'}</div>
+      </div>
+      <div class="cv-stats">
+        <div class="cv-stat" style="--sc:#0D9488;--sb:#E6F5F3"><div class="cv-stat-ico">${li('users')}</div><div><b>${i.users || 0}</b><span>Users</span></div></div>
+        <div class="cv-stat" style="--sc:#7C3AED;--sb:#F0EAFD"><div class="cv-stat-ico">${li('cpu')}</div><div><b>${total}</b><span>Devices</span></div></div>
+        <div class="cv-stat" style="--sc:#D97706;--sb:#FBF0E0"><div class="cv-stat-ico">${li('activity')}</div><div><b>${on}</b><span>Reporting</span></div></div>
+      </div>
+      <div class="cv-health sc-${tone}">
+        <div class="sc-line"><b>${total} ${total === 1 ? 'device' : 'devices'}</b><span class="sc-note">${note}</span></div>
+        <div class="sc-bar"><i style="width:${pct}%"></i></div>
+        <div class="sc-parts">${_kvEscape(parts)}</div>
+      </div>
+      ${card('c1', 'network', 'Organization', row('network', 'Enterprise', v(ent)) + row('building-2', 'Client', v(i.client)) + row('factory', 'Industry type', v(i.type)))}
+      ${card('c2', 'map-pin', 'Address', row('building', 'Address', v(i.address)) + row('building-2', 'City', v(i.city)) + row('flag', 'Country', v(i.country)))}
+      ${card('c4', 'info', 'Metadata',
+        row('hash', 'Industry ID', `<span class="cv-mono">${_kvEscape(i.id)}</span>`) +
+        row('user-plus', 'Created by', v(ent)) +
+        row('calendar-plus', 'Created date', v(i.createdTime && _cvDate(i.createdTime))) +
+        row('user-cog', 'Last modified by', v(i.modifiedTime && 'Super Admin')) +
+        row('calendar-check', 'Last modified date', v(i.modifiedTime && _cvDate(i.modifiedTime))))}
+    </div>`;
+  document.body.appendChild(backdrop);
+  document.body.appendChild(drawer);
+  if (window.lucide) window.lucide.createIcons();
+  requestAnimationFrame(() => { backdrop.classList.add('open'); drawer.classList.add('open'); });
+}
+function viewIndustryGo(id, what) {
+  const i = state.industries.find(x => x.id === id); if (!i) return;
+  const b = document.getElementById('customerDrawerBackdrop'), d = document.getElementById('customerDrawer');
+  if (b) b.remove(); if (d) d.remove();
+  if (what === 'edit') openIndustryDrawer(id);
+  else if (what === 'delete') deleteIndustry(id);
+  else if (what === 'users') { viewClientUsers(i.client); userFilters.location = new Set([i.name]); renderUsers(); toast(`Showing users for ${i.name}`); }
+  else { state.deviceClientFilter = i.client; state.deviceIndustryFilter = i.name; switchScreen('devices'); renderDevicesPage(); toast(`Showing devices for ${i.name}`); }
 }
 
 function openIndustryDrawer(id) {
@@ -8758,10 +8828,10 @@ function submitIndustry() {
     active:  document.getElementById('industryActive').classList.contains('on')
   };
   if (state.editingIndustryId) {
-    Object.assign(state.industries.find(x => x.id === state.editingIndustryId), data);
+    Object.assign(state.industries.find(x => x.id === state.editingIndustryId), data, { modifiedTime: new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 19) });
     toast('Industry updated', 'success');
   } else {
-    state.industries.push({ id: 'i-' + Date.now(), users: 0, devices: 0, ...data });
+    state.industries.push({ id: 'i-' + Date.now(), users: 0, devices: 0, createdTime: new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 19), ...data });
     toast('Industry created', 'success');
   }
   closeIndustryDrawer();
@@ -9383,23 +9453,7 @@ function clientAvatar(c, size) {
   if (c && c.photo) return `<span class="cl-av cl-av-logo" style="--sz:${sz}px"><img src="${c.photo}" alt=""></span>`;
   return `<span class="cl-av" style="--sz:${sz}px;--av:${avatarColor(name)}">${ini}</span>`;
 }
-function viewCustomer(id) {
-  const c = CUSTOMERS.find(x => x.id === id); if (!c) return;
-  closeCustomerDrawer();
-  const k = _clientCounts(c);
-  const ent = (typeof ENTERPRISES !== 'undefined' && ENTERPRISES[0]) ? ENTERPRISES[0].name : 'Dynamic Looms';
-  const v = x => (x && String(x).trim()) ? _kvEscape(x) : '<span class="cv-na">—</span>';
-  const initials = (c.title || '?').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
-  const cityLine = [c.city, c.state, c.pin || c.zip].filter(Boolean).join(', ');
-  const row = (ico, label, val) => `<div class="cv-row"><div class="cv-lbl">${li(ico)}<span>${label}</span></div><div class="cv-val">${val}</div></div>`;
-  const card = (cls, ico, title, rows) => `<div class="cv-card"><div class="cv-title"><span class="cv-ico ${cls}">${li(ico)}</span>${title}</div>${rows}</div>`;
-  const active = c.active !== false;
-  const backdrop = document.createElement('div');
-  backdrop.className = 'drawer-backdrop'; backdrop.id = 'customerDrawerBackdrop'; backdrop.onclick = closeCustomerDrawer;
-  const drawer = document.createElement('aside');
-  drawer.className = 'drawer'; drawer.id = 'customerDrawer';
-  drawer.innerHTML = `
-    <style>
+const CV_STYLE = `    <style>
       #customerDrawer .drawer-body { background: #F3F5F9; padding: 14px 16px; display: flex; flex-direction: column; gap: 14px; }
       #customerDrawer .drawer-head { align-items: center; min-height: 64px; padding-top: 0; padding-bottom: 0; }
       #customerDrawer .cv-hero { background: #fff; border: 1px solid var(--border); padding: 16px; display: flex; align-items: center; gap: 14px; }
@@ -9440,7 +9494,24 @@ function viewCustomer(id) {
       html body #customerDrawer .cv-a-del svg { stroke: #DC2626 !important; }
       #customerDrawer .cv-a { width: 32px; height: 32px; }
       @media (max-width: 520px) { #customerDrawer .cv-row { grid-template-columns: 1fr; gap: 2px; } }
-    </style>
+    </style>`;
+function viewCustomer(id) {
+  const c = CUSTOMERS.find(x => x.id === id); if (!c) return;
+  closeCustomerDrawer();
+  const k = _clientCounts(c);
+  const ent = (typeof ENTERPRISES !== 'undefined' && ENTERPRISES[0]) ? ENTERPRISES[0].name : 'Dynamic Looms';
+  const v = x => (x && String(x).trim()) ? _kvEscape(x) : '<span class="cv-na">—</span>';
+  const initials = (c.title || '?').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+  const cityLine = [c.city, c.state, c.pin || c.zip].filter(Boolean).join(', ');
+  const row = (ico, label, val) => `<div class="cv-row"><div class="cv-lbl">${li(ico)}<span>${label}</span></div><div class="cv-val">${val}</div></div>`;
+  const card = (cls, ico, title, rows) => `<div class="cv-card"><div class="cv-title"><span class="cv-ico ${cls}">${li(ico)}</span>${title}</div>${rows}</div>`;
+  const active = c.active !== false;
+  const backdrop = document.createElement('div');
+  backdrop.className = 'drawer-backdrop'; backdrop.id = 'customerDrawerBackdrop'; backdrop.onclick = closeCustomerDrawer;
+  const drawer = document.createElement('aside');
+  drawer.className = 'drawer'; drawer.id = 'customerDrawer';
+  drawer.innerHTML = `
+    ${CV_STYLE}
     <div class="drawer-head">
       <div>
         <div class="drawer-title">Client details</div>
