@@ -15529,59 +15529,17 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
 })();
 </script>
 <script id="line-chart-fill">
-/* Line chart widgets fill their tile: redrawn at the real size, with latest values and a hover read-out */
-(function () {
-  const NS = 'http://www.w3.org/2000/svg';
-  const nice = r => { const p = Math.pow(10, Math.floor(Math.log10(r))); for (const m of [1, 2, 2.5, 5, 10]) if (m * p >= r) return m * p; return 10 * p; };
+/* Line charts: read the drawn readings; the time series renderer (below) draws them */
+window.readLineChart = function (svg) {
+  const B = 270, T = 44, max = +svg.dataset.max;
+  const names = [...svg.querySelectorAll('.lc-name')].map(t => t.textContent);
+  const series = [...svg.querySelectorAll('polyline')].map((p, k) => ({ name: names[k], c: p.getAttribute('stroke'), v: p.getAttribute('points').split(' ').map(s => (B - +s.split(',')[1]) * max / (B - T)) }));
   const clock = i => { const m = (11 * 60 + i * 15) % 1440; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
-  function read(svg) {
-    const L = 56, R = 624, T = 44, B = 270, max = +svg.dataset.max;
-    const names = [...svg.querySelectorAll('.lc-name')].map(t => t.textContent);
-    const series = [...svg.querySelectorAll('polyline')].map((p, k) => ({ name: names[k], c: p.getAttribute('stroke'), v: p.getAttribute('points').split(' ').map(s => (B - +s.split(',')[1]) * max / (B - T)) }));
-    return { unit: (svg.querySelector('.lc-unit') || {}).textContent || '', series };
-  }
-  function draw(plot, data) {
-    const W = plot.clientWidth, H = plot.clientHeight;
-    if (W < 60 || H < 60) return;
-    const all = data.series.flatMap(s => s.v), lo0 = Math.min(...all), hi0 = Math.max(...all);
-    const step = nice((hi0 - lo0) / (H < 110 ? 2 : 4) || 1), lo = Math.floor(lo0 / step) * step, hi = Math.ceil(hi0 / step) * step || lo + step;
-    const L = 38, R = W - 14, T = 8, B = H - 22, N = data.series[0].v.length;
-    const X = i => L + (R - L) * i / (N - 1), Y = v => B - (B - T) * (v - lo) / (hi - lo);
-    let g = '', x = '', lines = '';
-    for (let v = lo; v <= hi + step / 2; v += step) g += `<line x1="${L}" y1="${Y(v).toFixed(1)}" x2="${R}" y2="${Y(v).toFixed(1)}" class="lc-grid"/><text x="${L - 8}" y="${(Y(v) + 4).toFixed(1)}" text-anchor="end">${+v.toFixed(2)}</text>`;
-    const every = W < 420 ? 32 : 16;
-    for (let i = 4; i < N; i += every) { const t = clock(i); x += `<text x="${X(i).toFixed(1)}" y="${H - 5}" text-anchor="middle"${t === '00:00' ? ' class="lc-day"' : ''}>${t === '00:00' ? '18 Dec' : t}</text>`; }
-    data.series.forEach(s => {
-      const pts = s.v.map((v, i) => X(i).toFixed(1) + ',' + Y(v).toFixed(1)).join(' ');
-      lines += `<polygon points="${L},${B} ${pts} ${R},${B}" fill="${s.c}" opacity=".06"/><polyline points="${pts}" fill="none" stroke="${s.c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${X(N - 1).toFixed(1)}" cy="${Y(s.v[N - 1]).toFixed(1)}" r="3.5" fill="#fff" stroke="${s.c}" stroke-width="2"/>`;
-    });
-    plot.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${g}<line x1="${L}" y1="${B}" x2="${R}" y2="${B}" class="lc-axis"/>${x}${lines}<g class="lc-cur" style="display:none"><line y1="${T}" y2="${B}"/>${data.series.map(s => `<circle r="4" fill="${s.c}" stroke="#fff" stroke-width="2"/>`).join('')}</g></svg><div class="lc-tip"></div>`;
-    const svg = plot.querySelector('svg'), cur = svg.querySelector('.lc-cur'), tip = plot.querySelector('.lc-tip');
-    svg.addEventListener('mousemove', e => {
-      const px = e.clientX - svg.getBoundingClientRect().left, i = Math.max(0, Math.min(N - 1, Math.round((px - L) / (R - L) * (N - 1))));
-      cur.style.display = ''; cur.querySelector('line').setAttribute('x1', X(i)); cur.querySelector('line').setAttribute('x2', X(i));
-      cur.querySelectorAll('circle').forEach((c, k) => { c.setAttribute('cx', X(i)); c.setAttribute('cy', Y(data.series[k].v[i])); });
-      tip.innerHTML = `<b>${clock(i)}</b>` + data.series.map(s => `<span><i style="background:${s.c}"></i>${s.name}<em>${s.v[i].toFixed(1)}</em></span>`).join('');
-      tip.style.display = 'block';
-      tip.style.left = Math.max(0, X(i) + 12 + tip.offsetWidth > W ? X(i) - 12 - tip.offsetWidth : X(i) + 12) + 'px';
-    });
-    svg.addEventListener('mouseleave', () => { cur.style.display = 'none'; tip.style.display = 'none'; });
-  }
-  function upgrade(svg) {
-    const data = read(svg); if (!data.series.length) return;
-    const box = document.createElement('div'); box.className = 'lc';
-    box.innerHTML = `<div class="lc-head"><span class="lc-u"></span><span class="lc-leg">${data.series.map(s => `<span><i style="background:${s.c}"></i><span></span><b>${s.v[s.v.length - 1].toFixed(1)}</b></span>`).join('')}</span></div><div class="lc-plot"></div>`;
-    box.querySelector('.lc-u').textContent = data.unit;
-    box.querySelectorAll('.lc-leg > span > span').forEach((el, k) => { el.textContent = data.series[k].name; });
-    svg.replaceWith(box);
-    const plot = box.querySelector('.lc-plot');
-    new ResizeObserver(() => draw(plot, data)).observe(plot);
-    draw(plot, data);
-  }
-  const run = () => document.querySelectorAll('.dashcv-widget-body > svg[data-lc], .wc-pv-b > svg[data-lc]').forEach(upgrade);
-  new MutationObserver(run).observe(document.body, { childList: true, subtree: true });
-  run();
-})();
+  const all = series.flatMap(s => s.v), lo = Math.min(...all), hi = Math.max(...all);
+  const p = Math.pow(10, Math.floor(Math.log10((hi - lo) / 4 || 1))), step = [1, 2, 2.5, 5, 10].map(m => m * p).find(s => s >= ((hi - lo) / 4 || 1));
+  return { unit: (svg.querySelector('.lc-unit') || {}).textContent || '', series, labels: series[0] ? series[0].v.map((_, i) => clock(i)) : [],
+    min: Math.floor(lo / step) * step, max: Math.ceil(hi / step) * step, step, day: '18 Dec' };
+};
 </script>
 <script id="donut-fill">
 /* Pie widgets: donut beside a value list; slices and rows highlight each other; stacks when narrow */
@@ -15768,14 +15726,16 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
       const W = plot.clientWidth, H = plot.clientHeight;
       if (W < 60 || H < 60) return;
       const L = 34, R = W - 18, T = 10, B = H - 40, lo = t0 + (t1 - t0) * a, hi = t0 + (t1 - t0) * b;
-      const X = m => L + (R - L) * (m - lo) / (hi - lo), Y = v => B - (B - T) * v / data.max;
+      const X = m => L + (R - L) * (m - lo) / (hi - lo), y0 = data.min || 0, Y = v => B - (B - T) * (v - y0) / (data.max - y0);
       const every = H < 190 ? 2 : 1;
       let g = '';
-      for (let k = 0; k <= 5; k += every) { const v = data.max * k / 5; g += `<line x1="${L}" y1="${Y(v).toFixed(1)}" x2="${R}" y2="${Y(v).toFixed(1)}" class="lc-grid"/><text x="${L - 7}" y="${(Y(v) + 4).toFixed(1)}" text-anchor="end">${num(v)}</text>`; }
-      const fit = Math.max(2, (R - L) / 52), step = [1, 5, 10, 15, 30, 60, 120, 180, 360, 720].find(s => (hi - lo) / s <= fit) || 1440;
+      const unit = data.step || data.max / 5;
+      for (let v = y0; v <= data.max + unit / 100; v += unit * every) { g += `<line x1="${L}" y1="${Y(v).toFixed(1)}" x2="${R}" y2="${Y(v).toFixed(1)}" class="lc-grid"/><text x="${L - 7}" y="${(Y(v) + 4).toFixed(1)}" text-anchor="end">${num(v)}</text>`; }
+      const fit = Math.max(2, (R - L) / 52), step = [1, 5, 10, 15, 30, 60, 120, 180, 240, 360, 720].find(s => (hi - lo) / s <= fit) || 1440;
       let xl = '';
-      for (let m = Math.ceil(lo / step - 1e-6) * step; m <= hi + 1e-6; m += step) { const x = X(m); xl += `<line x1="${x.toFixed(1)}" y1="${B}" x2="${x.toFixed(1)}" y2="${B + 6}" class="lc-axis"/><text x="${x.toFixed(1)}" y="${B + 19}" text-anchor="middle"${m === t0 || m === t1 ? ' class="lc-day"' : ''}>${hm(m)}</text>`; }
-      const marks = data.series.map(s => `<polyline points="${s.v.map((v, i) => X(at[i]).toFixed(1) + ',' + Y(v).toFixed(1)).join(' ')}" fill="none" stroke="${s.c}" stroke-width="2.5" stroke-linejoin="round"/>` + s.v.map((v, i) => `<circle cx="${X(at[i]).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="3.5" fill="${s.c}"/>`).join('')).join('');
+      for (let m = Math.ceil(lo / step - 1e-6) * step; m <= hi + 1e-6; m += step) { const x = X(m); xl += `<line x1="${x.toFixed(1)}" y1="${B}" x2="${x.toFixed(1)}" y2="${B + 6}" class="lc-axis"/><text x="${x.toFixed(1)}" y="${B + 19}" text-anchor="middle"${(data.day ? m % 1440 === 0 : m === t0 || m === t1) ? ' class="lc-day"' : ''}>${data.day && m % 1440 === 0 ? data.day : hm(m)}</text>`; }
+      const dots = (R - L) * (t1 - t0) / (hi - lo) / Math.max(1, n - 1) >= 18;
+      const marks = data.series.map(s => `<polyline points="${s.v.map((v, i) => X(at[i]).toFixed(1) + ',' + Y(v).toFixed(1)).join(' ')}" fill="none" stroke="${s.c}" stroke-width="2.5" stroke-linejoin="round"/>` + (dots ? s.v : []).map((v, i) => `<circle cx="${X(at[i]).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="3.5" fill="${s.c}"/>`).join('')).join('');
       plot.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><clipPath id="${id}"><rect x="${L - 5}" y="0" width="${R - L + 10}" height="${B + 5}"/></clipPath>${g}<line x1="${L}" y1="${B}" x2="${R}" y2="${B}" class="lc-axis"/><g clip-path="url(#${id})">${marks}</g>${xl}<text x="${(L + R) / 2}" y="${H - 3}" text-anchor="middle">Time</text><g class="lc-cur" style="display:none"><line y1="${T}" y2="${B}"/></g></svg><div class="lc-tip"></div>`;
       const svg = plot.querySelector('svg'), cur = svg.querySelector('.lc-cur'), tip = plot.querySelector('.lc-tip');
       svg.addEventListener('mousemove', e => {
@@ -15817,10 +15777,10 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
     paint();
   }
   function upgrade(svg) {
-    let data; try { data = read(svg); } catch (e) { console.error(e); return; }
+    let data; try { data = svg.dataset.lc !== undefined ? window.readLineChart(svg) : read(svg); } catch (e) { console.error(e); return; }
     if (!data.series.length || !data.series[0].v.length) return;
     const legend = data.extra ? data.series.concat(data.extra) : data.series;
-    const box = document.createElement('div'); const isTs = svg.dataset.bc === 'trend';
+    const box = document.createElement('div'); const isTs = svg.dataset.bc === 'trend' || svg.dataset.lc !== undefined;
     if (isTs && data.unit === 'Value') data.unit = '';
     box.className = 'lc lc-bars' + (isTs ? ' lc-series' : '');
     box.innerHTML = `<div class="lc-head"><span class="lc-u">${esc(data.unit)}</span><span class="lc-leg">${legend.map(s => `<span><i style="background:${s.c}"></i><span>${esc(s.name)}</span></span>`).join('')}</span></div><div class="lc-plot"></div>` + (isTs ? '<div class="lc-zoom"><div class="lc-win"><b data-z="a" tabindex="0" role="slider" aria-label="Start of time range"></b><b data-z="b" tabindex="0" role="slider" aria-label="End of time range"></b></div></div>' : '');
@@ -15830,7 +15790,7 @@ requestAnimationFrame(function () { requestAnimationFrame(function () { document
     new ResizeObserver(() => draw(plot, data)).observe(plot);
     draw(plot, data);
   }
-  const run = () => document.querySelectorAll('.dashcv-widget-body > svg[data-bc], .wc-pv-b > svg[data-bc]').forEach(upgrade);
+  const run = () => document.querySelectorAll('.dashcv-widget-body > svg[data-bc], .wc-pv-b > svg[data-bc], .dashcv-widget-body > svg[data-lc], .wc-pv-b > svg[data-lc]').forEach(upgrade);
   new MutationObserver(run).observe(document.body, { childList: true, subtree: true });
   run();
 })();
