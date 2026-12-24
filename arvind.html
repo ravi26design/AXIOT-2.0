@@ -4302,6 +4302,11 @@
   html body .aih-grip::after { background-image: linear-gradient(#8A94A8, #8A94A8), linear-gradient(#8A94A8, #8A94A8); }
   html body .aih-grip:hover, html body .aih-grip:focus-visible, html body .aih-grip.on { background: #1F4E9E; }
   html body .aih-grip:hover::after, html body .aih-grip:focus-visible::after, html body .aih-grip.on::after { border-color: #1F4E9E; background-color: #EEF3FC; }
+  /* chart legends sit under the plot, unit stays above it */
+  html body .lc-head { display: contents; }
+  html body .lc-u { order: 0; align-self: flex-start; padding: 2px 0 8px; }
+  html body .lc-plot { order: 1; }
+  html body .lc-leg { order: 2; justify-content: center; padding: 8px 0 2px; }
 </style>
 <body>
 <script>try{ if (innerWidth > 768 && localStorage.getItem('axiot-sidebar-collapsed') === '1') document.body.classList.add('sidebar-collapsed'); }catch(e){}</script>
