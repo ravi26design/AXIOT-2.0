@@ -10508,8 +10508,7 @@ function dpCalculationsTab(p) {
   const rows = (p.calculations || []).map(c => `<tr><td><b style="font-weight:600">${_kvEscape(c.name || '—')}</b></td><td>${_kvEscape(c.source || '—')}</td>
     <td>${_kvEscape(c.period || '—')}</td><td>${_kvEscape(unit(c.source))}</td></tr>`).join('');
   return dpCard('calculator', 'Calculations', 'Daily or monthly values computed from parameters.',
-    dpTable(['Output', 'From', 'Period', 'Unit'], rows, 'calculator', 'No calculations on this profile.'), dpEditorBtn(p, 4))
-    + renderProfileCalculatedTab(p);
+    dpTable(['Output', 'From', 'Period', 'Unit'], rows, 'calculator', 'No calculations on this profile.'), dpEditorBtn(p, 4));
 }
 function dpCommandsTab(p) {
   const list = p.commands || [];
@@ -10610,26 +10609,20 @@ function renderDeviceProfileDetails() {
       <div class="dd-tabs">
         ${dpTab('overview', 'Overview')}
         ${dpTab('devices', 'Devices <span class="badge">' + dpDevices(p).length + '</span>')}
-        ${dpTab('connection', 'Connection')}
         ${dpTab('decode', 'Decode &amp; calculate')}
         ${dpTab('calculated', 'Calculations')}
         ${dpTab('commands', 'Commands')}
         ${dpTab('models', 'Models')}
-        ${dpTab('alarms', 'Alarm rules')}
-        ${dpTab('audit', 'Audit logs')}
       </div>
     </div>
 
     ${
       tab === 'overview' ? dpOverviewTab(p)
       : tab === 'devices' ? dpDevicesTab(p)
-      : tab === 'connection' ? renderProfileConnectionTab(p)
       : tab === 'decode' ? dpDecodeTab(p)
       : tab === 'calculated' ? dpCalculationsTab(p)
       : tab === 'commands' ? dpCommandsTab(p)
       : tab === 'models' ? dpModelsTab(p)
-      : tab === 'alarms' ? renderAlarmRulesTab(p, 'profile')
-      : tab === 'audit' ? renderAuditTab(p)
       : dpOverviewTab(p)
     }
   `;
