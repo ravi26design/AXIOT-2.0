@@ -5367,6 +5367,10 @@
         <div class="field"><label class="label">City</label><input class="input" id="industryCity" placeholder="City" /></div>
         <div class="field"><label class="label">Country</label><input class="input" id="industryCountry" placeholder="Country" /></div>
       </div>
+      <div class="field">
+        <label class="label">Pin Code</label>
+        <input class="input" id="industryPin" placeholder="Pin Code" maxlength="10" />
+      </div>
     </div>
     <div class="cc-card">
       <div class="cc-title t4"><i data-lucide="toggle-right"></i>Status</div>
@@ -5835,17 +5839,17 @@ const initialRoles = [
 })();
 
 const initialIndustries = [
-  { id: 'i-1',  name: 'Mumbai HQ',           client: 'Dynamic Looms',  type: 'Textiles & Apparel',     address: 'Nariman Point',         city: 'Mumbai',     country: 'India',                    active: true,  users: 2, devices: 2 },
-  { id: 'i-2',  name: 'Pune Plant - Line A', client: 'Arvind',         type: 'Textiles & Apparel',     address: 'MIDC Hinjewadi',        city: 'Pune',       country: 'India',                    active: true,  users: 1, devices: 6 },
-  { id: 'i-3',  name: 'Pune Plant - Line B', client: 'Arvind',         type: 'Textiles & Apparel',     address: 'MIDC Hinjewadi',        city: 'Pune',       country: 'India',                    active: true,  users: 0, devices: 4 },
-  { id: 'i-4',  name: 'Chennai Plant',       client: 'Arvind',         type: 'Manufacturing',          address: 'Sriperumbudur',         city: 'Chennai',    country: 'India',                    active: true,  users: 0, devices: 4 },
-  { id: 'i-5',  name: 'Ahmedabad HQ',        client: 'Arvind',         type: 'Textiles & Apparel',     address: 'Naroda',                city: 'Ahmedabad',  country: 'India',                    active: false, users: 1, devices: 2 },
-  { id: 'i-6',  name: 'Thara',               client: 'Thara Client',   type: 'Textiles & Apparel',     address: '12 Industrial Area',    city: 'Thara',      country: 'India',                    active: true,  users: 2, devices: 3 },
-  { id: 'i-7',  name: 'Austin',              client: 'Client A',       type: 'Manufacturing',          address: '500 W 2nd St',          city: 'Austin',     country: 'United States',            active: true,  users: 2, devices: 4 },
-  { id: 'i-8',  name: 'Berlin',              client: 'Client B',       type: 'Electronics',            address: 'Friedrichstraße 88',    city: 'Berlin',     country: 'Germany',                  active: true,  users: 1, devices: 3 },
-  { id: 'i-9',  name: 'London',              client: 'Client C',       type: 'Logistics & Warehousing', address: '24 Tabernacle Street', city: 'London',     country: 'United Kingdom',           active: true,  users: 2, devices: 3 },
-  { id: 'i-10', name: 'Osaka',               client: 'NovaWeave KK',   type: 'Textiles & Apparel',     address: '1-1 Umeda',             city: 'Osaka',      country: 'Japan',                    active: true,  users: 1, devices: 2 },
-  { id: 'i-11', name: 'Dubai',               client: 'Helio Energies', type: 'Energy & Utilities',     address: 'Sheikh Zayed Rd',       city: 'Dubai',      country: 'United Arab Emirates',     active: true,  users: 2, devices: 4 }
+  { id: 'i-1',  name: 'Mumbai HQ',           client: 'Dynamic Looms',  type: 'Textiles & Apparel',     address: 'Nariman Point',         city: 'Mumbai',     country: 'India', pin: '400021',                    active: true,  users: 2, devices: 2 },
+  { id: 'i-2',  name: 'Pune Plant - Line A', client: 'Arvind',         type: 'Textiles & Apparel',     address: 'MIDC Hinjewadi',        city: 'Pune',       country: 'India', pin: '411057',                    active: true,  users: 1, devices: 6 },
+  { id: 'i-3',  name: 'Pune Plant - Line B', client: 'Arvind',         type: 'Textiles & Apparel',     address: 'MIDC Hinjewadi',        city: 'Pune',       country: 'India', pin: '411057',                    active: true,  users: 0, devices: 4 },
+  { id: 'i-4',  name: 'Chennai Plant',       client: 'Arvind',         type: 'Manufacturing',          address: 'Sriperumbudur',         city: 'Chennai',    country: 'India', pin: '602105',                    active: true,  users: 0, devices: 4 },
+  { id: 'i-5',  name: 'Ahmedabad HQ',        client: 'Arvind',         type: 'Textiles & Apparel',     address: 'Naroda',                city: 'Ahmedabad',  country: 'India', pin: '382330',                    active: false, users: 1, devices: 2 },
+  { id: 'i-6',  name: 'Thara',               client: 'Thara Client',   type: 'Textiles & Apparel',     address: '12 Industrial Area',    city: 'Thara',      country: 'India', pin: '385565',                    active: true,  users: 2, devices: 3 },
+  { id: 'i-7',  name: 'Austin',              client: 'Client A',       type: 'Manufacturing',          address: '500 W 2nd St',          city: 'Austin',     country: 'United States', pin: '78701',            active: true,  users: 2, devices: 4 },
+  { id: 'i-8',  name: 'Berlin',              client: 'Client B',       type: 'Electronics',            address: 'Friedrichstraße 88',    city: 'Berlin',     country: 'Germany', pin: '10115',                  active: true,  users: 1, devices: 3 },
+  { id: 'i-9',  name: 'London',              client: 'Client C',       type: 'Logistics & Warehousing', address: '24 Tabernacle Street', city: 'London',     country: 'United Kingdom', pin: 'EC1A 1BB',           active: true,  users: 2, devices: 3 },
+  { id: 'i-10', name: 'Osaka',               client: 'NovaWeave KK',   type: 'Textiles & Apparel',     address: '1-1 Umeda',             city: 'Osaka',      country: 'Japan', pin: '530-0001',                    active: true,  users: 1, devices: 2 },
+  { id: 'i-11', name: 'Dubai',               client: 'Helio Energies', type: 'Energy & Utilities',     address: 'Sheikh Zayed Rd',       city: 'Dubai',      country: 'United Arab Emirates', pin: '00000',     active: true,  users: 2, devices: 4 }
 ];
 
 const state = {
@@ -8663,7 +8667,7 @@ function visibleIndustries() {
   return state.industries.filter(i => {
     if (VIEW_CLIENT && i.client !== VIEW_CLIENT) return false;
     if (!VIEW_CLIENT && state.industryClientFilter !== 'all' && i.client !== state.industryClientFilter) return false;
-    if (q && !(i.name.toLowerCase().includes(q) || (i.city||'').toLowerCase().includes(q) || (i.address||'').toLowerCase().includes(q))) return false;
+    if (q && !(i.name.toLowerCase().includes(q) || (i.city||'').toLowerCase().includes(q) || (i.address||'').toLowerCase().includes(q) || (i.pin||'').toLowerCase().includes(q))) return false;
     return true;
   });
 }
@@ -8704,7 +8708,7 @@ function renderIndustries() {
         </div>
       </td>
       <td class="industry-client-col" style="color:var(--text-muted)">${i.client}</td>
-      <td style="color:var(--text-muted)">${[i.address, i.city, i.country].filter(Boolean).join(', ') || '-'}</td>
+      <td style="color:var(--text-muted)">${[i.address, [i.city, i.pin].filter(Boolean).join(' '), i.country].filter(Boolean).join(', ') || '-'}</td>
       <td style="color:var(--text-muted)">${i.users || 0}</td>
       <td style="color:var(--text-muted)">${i.devices || 0}</td>
       <td>${i.active ? '<span class="chip chip-active"><span class="dot"></span>Active</span>' : '<span class="chip chip-inactive"><span class="dot"></span>Inactive</span>'}</td>
@@ -8765,7 +8769,7 @@ function viewIndustry(id) {
         <div class="sc-parts">${_kvEscape(parts)}</div>
       </div>
       ${card('c1', 'network', 'Organization', row('network', 'Enterprise', v(ent)) + row('building-2', 'Client', v(i.client)) + row('factory', 'Industry type', v(i.type)))}
-      ${card('c2', 'map-pin', 'Address', row('building', 'Address', v(i.address)) + row('building-2', 'City', v(i.city)) + row('flag', 'Country', v(i.country)))}
+      ${card('c2', 'map-pin', 'Address', row('building', 'Address', v(i.address)) + row('building-2', 'City', v(i.city)) + row('flag', 'Country', v(i.country)) + row('map-pin', 'Pin Code', v(i.pin)))}
       ${card('c4', 'info', 'Metadata',
         row('hash', 'Industry ID', `<span class="cv-mono">${_kvEscape(i.id)}</span>`) +
         row('user-plus', 'Created by', v(ent)) +
@@ -8797,6 +8801,7 @@ function openIndustryDrawer(id) {
   document.getElementById('industryAddress').value = i ? (i.address || '') : '';
   document.getElementById('industryCity').value = i ? (i.city || '') : '';
   document.getElementById('industryCountry').value = i ? (i.country || '') : '';
+  document.getElementById('industryPin').value = i ? (i.pin || '') : '';
   document.getElementById('industryType').value = i ? (i.type || 'Textiles & Apparel') : 'Textiles & Apparel';
   const cs = document.getElementById('industryClient');
   cs.innerHTML = CLIENTS.map(c => `<option value="${c}">${c}</option>`).join('');
@@ -8825,6 +8830,7 @@ function submitIndustry() {
     address: document.getElementById('industryAddress').value.trim(),
     city:    document.getElementById('industryCity').value.trim(),
     country: document.getElementById('industryCountry').value.trim(),
+    pin:     document.getElementById('industryPin').value.trim(),
     active:  document.getElementById('industryActive').classList.contains('on')
   };
   if (state.editingIndustryId) {
