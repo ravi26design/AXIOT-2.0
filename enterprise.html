@@ -4278,6 +4278,21 @@
   html body #pwDrawer #pwBody .pw-maprow .pw-prev { font-weight: 600; font-variant-numeric: tabular-nums; }
   html body #pwDrawer #pwBody .pw-nomap { padding: 20px 14px; font-size: 12px; gap: 0; }
   html body #pwDrawer #pwBody .pw-nomap svg { display: none; }
+  /* decode step: toolbar, payload footer, app table */
+  html body #pwDrawer #pwBody .pw-run { flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 14px; margin-bottom: 0; }
+  html body #pwDrawer #pwBody .pw-run .hint { flex: 1 1 260px; }
+  html body #pwDrawer #pwBody .pw-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+  html body #pwDrawer #pwBody .pw-toolbar .pw-actions { margin: 0; }
+  html body #pwDrawer #pwBody .pw-maptable { border: 1px solid #E3E8F0; }
+  html body #pwDrawer #pwBody .pw-maphead { padding: 12px 14px; font-size: 12px; border-bottom: 1px solid #E3E8F0; }
+  html body #pwDrawer #pwBody .pw-maprow { padding: 10px 14px; border-bottom: 1px solid #EEF1F6; }
+  html body #pwDrawer #pwBody .pw-maprow:last-child { border-bottom: 0; }
+  html body #pwDrawer #pwBody .pw-maphead, html body #pwDrawer #pwBody .pw-maprow { grid-template-columns: 1.4fr 1.3fr 62px 64px 70px 102px 30px; }
+  html body #pwDrawer #pwBody .pw-nomap { padding: 30px 14px; gap: 4px; background: #fff; }
+  html body #pwDrawer #pwBody .pw-nomap b { font-size: 14px; font-weight: 600; }
+  html body #pwDrawer #pwBody .pw-nomap span { color: #6B7280 !important; font-size: 12.5px; }
+  html body #pwDrawer #pwBody .pw-tip { margin: 10px 0 0; font-size: 12px; line-height: 1.5; color: #6B7280 !important; }
+  html body #pwDrawer #pwBody .pw-tip b { font-weight: 600; }
   /* Roles panel: the header is the Add Role button */
   html body .role-list-head .rl-add.rl-add-cta { width: 100%; height: 40px; gap: 8px; border-radius: 8px; font-size: 13.5px !important; font-weight: 600 !important; }
   html body .role-list-head .rl-add.rl-add-cta, html body .role-list-head .rl-add.rl-add-cta * { color: #fff !important; }
@@ -10846,7 +10861,6 @@ function pwPayloadInput(el) {
   state._pw.payload = el.value;
   const has = !!el.value.trim();
   const b = document.getElementById('pwTestBtn'); if (b) b.disabled = !has;
-  const h = document.getElementById('pwTestHint'); if (h) h.hidden = has;
   pwRefreshPreview();
 }
 function pwRefreshPreview() {
@@ -10868,11 +10882,11 @@ function pwMapper() {
       <button class="icon-btn" title="Remove" onclick="pwDelMap(${i})" style="color:var(--danger)">${li('trash-2')}</button>
     </div>`).join('');
   return `
-    <div class="pw-note">${li('lightbulb')}<span><b>No calculation?</b> Set Op to × and Scalar to 1. For complex multi-field expressions switch to <b>Code editor</b>.</span></div>
     <div class="pw-maptable">
       <div class="pw-maphead"><span>Input field</span><span>Output name</span><span>Op</span><span>Scalar</span><span>Unit</span><span>Preview</span><span></span></div>
-      ${rows || `<div class="pw-nomap">${li('table-2')}<span>No mappings yet. Add a row and type the JSON key from your payload (e.g. <code>temp</code>).</span></div>`}
-    </div>`;
+      ${rows || `<div class="pw-nomap"><b>No mappings yet</b><span>Click Calculate to fill this from your payload, or add a row yourself.</span></div>`}
+    </div>
+    <div class="pw-tip"><b>No calculation?</b> Set Op to × and Scalar to 1. For complex multi-field expressions use the <b>Code editor</b>.</div>`;
 }
 function pwStep3() {
   const w = state._pw;
@@ -10883,7 +10897,6 @@ function pwStep3() {
     <div class="pw-actions">
       ${code ? '' : '<button class="btn btn-secondary btn-sm" onclick="pwAddMap()">+ Add row</button>'}
       <button class="btn btn-secondary btn-sm" id="pwTestBtn" ${has ? '' : 'disabled'} onclick="pwTestDecode()">${li('play')} Test decode</button>
-      <span class="hint" id="pwTestHint" ${has ? 'hidden' : ''}>Add a sample payload above to enable testing.</span>
     </div>`;
   return pwCard('t1', 'braces', 'Sample payload', `
       <div class="field">
@@ -10892,17 +10905,19 @@ function pwStep3() {
         <div class="hint">Paste a real payload from your device — nested objects and arrays are flattened automatically (e.g. <code>data.0.PH</code>).</div>
       </div>
       <div class="field pw-run">
-        <button class="btn btn-primary" onclick="pwCalculate()">${li('calculator')} Calculate</button>
         <div class="hint">Parses the payload and fills the mapper below with its fields.</div>
+        <button class="btn btn-primary" onclick="pwCalculate()">${li('calculator')} Calculate</button>
       </div>`)
     + pwCard('t2', 'shuffle', 'Decode mode', `
-      <div class="pw-seg" style="margin-bottom:14px">
-        <button class="${code ? '' : 'active'}" onclick="state._pw.decodeMode='visual';renderProfileWizard()">Visual mapper</button>
-        <button class="${code ? 'active' : ''}" onclick="state._pw.decodeMode='code';renderProfileWizard()">Code editor</button>
+      <div class="pw-toolbar">
+        <div class="pw-seg">
+          <button class="${code ? '' : 'active'}" onclick="state._pw.decodeMode='visual';renderProfileWizard()">Visual mapper</button>
+          <button class="${code ? 'active' : ''}" onclick="state._pw.decodeMode='code';renderProfileWizard()">Code editor</button>
+        </div>
+        ${actions}
       </div>
       ${code ? `<div class="field"><label class="label">Decode function (JavaScript)</label>
           <textarea class="pw-codearea" id="pwScript" spellcheck="false" oninput="state._pw.script=this.value">${_kvEscape(w.script)}</textarea></div>` : pwMapper()}
-      ${actions}
       ${res ? `<div class="pw-result">${res.ok ? res.out.map(o => `<div><span>${_kvEscape(o.name)}</span><b>${_kvEscape(pwFmt(o.value))}</b></div>`).join('') : `<div><span>Decode failed: ${_kvEscape(res.error)}</span></div>`}</div>` : ''}`);
 }
 
