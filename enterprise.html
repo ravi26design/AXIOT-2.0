@@ -4359,6 +4359,15 @@
   html body #screen-deviceProfileDetails .dd-tab { background: #fff; border: 1px solid #E3E8F0; padding: 9px 16px; }
   html body #screen-deviceProfileDetails .dd-tab:hover { border-color: #B9CCF0; }
   html body #screen-deviceProfileDetails .dd-tab.active { border-color: #1F4E9E; }
+  /* overview: label above value, in a grid */
+  html body #screen-deviceProfileDetails .dpo { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 12px; padding: 0 14px 14px; }
+  html body #screen-deviceProfileDetails .dpo-i { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 12px 14px; background: #F9FAFD; border: 1px solid #EAEEF5; }
+  html body #screen-deviceProfileDetails .dpo-i.wide { grid-column: 1 / -1; }
+  html body #screen-deviceProfileDetails .dpo-ico { width: 34px; height: 34px; flex: none; display: grid; place-items: center; background: var(--sb); }
+  html body #screen-deviceProfileDetails .dpo-ico svg { width: 16px; height: 16px; }
+  html body #screen-deviceProfileDetails .dpo-ico svg:not(#_), html body #screen-deviceProfileDetails .dpo-ico svg:not(#_) * { color: var(--sc) !important; stroke: var(--sc) !important; }
+  html body #screen-deviceProfileDetails .dpo-l { font-size: 11px; font-weight: 600; color: #6B7280 !important; }
+  html body #screen-deviceProfileDetails .dpo-v { margin-top: 3px; font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
   html body .dpc { background: #fff; border: 1px solid #E3E8F0; padding: 18px; }
   html body .dpc-title { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; }
   html body .dpc-title, html body .dpc-title * { color: #1F4E9E !important; }
@@ -10502,15 +10511,17 @@ function dpEditorBtn(p, step) {
 }
 function dpOpenEditor(id, step) { openProfileWizard(id); state._pw.step = step; renderProfileWizard(); }
 function dpOverviewTab(p) {
-  const row = (l, v) => `<div class="dpt-row"><span>${l}</span><span>${v}</span></div>`;
-  return dpCard('info', 'Profile information', 'Set in the profile editor.',
-    row('Description', _kvEscape(p.description || '—'))
-    + row('Profile ID', _kvEscape(p.id))
-    + row('Protocol', dpProtocolText(p))
-    + (protocolOf(p) === 'Gateway' ? row('Gateway', _kvEscape(pwGatewayName(p.gatewayId) || '—')) : '')
-    + row('Reports every', (p.reportEvery || 60) + ' s')
-    + row('Created', _cvDate(p.createdTime))
-    + row('Last updated', _cvDate(p.modifiedTime || p.createdTime)));
+  const item = (ico, sc, sb, l, v, wide) => `<div class="dpo-i${wide ? ' wide' : ''}" style="--sc:${sc};--sb:${sb}"><div class="dpo-ico">${li(ico)}</div><div style="min-width:0"><div class="dpo-l">${l}</div><div class="dpo-v">${v}</div></div></div>`;
+  const blue = ['#1F4E9E', '#EAF0FB'], teal = ['#0D9488', '#E6F5F3'], violet = ['#7C3AED', '#F0EAFD'], amber = ['#D97706', '#FBF0E0'];
+  return dpCard('info', 'Profile information', 'Set in the profile editor.', '<div class="dpo">'
+    + item('file-text', ...blue, 'Description', _kvEscape(p.description || '—'), true)
+    + item('hash', ...blue, 'Profile ID', _kvEscape(p.id))
+    + item('radio', ...violet, 'Protocol', dpProtocolText(p))
+    + (protocolOf(p) === 'Gateway' ? item('router', ...teal, 'Gateway', _kvEscape(pwGatewayName(p.gatewayId) || '—')) : '')
+    + item('timer', ...amber, 'Reports every', (p.reportEvery || 60) + ' s')
+    + item('calendar-plus', ...teal, 'Created', _cvDate(p.createdTime))
+    + item('calendar-check', ...violet, 'Last updated', _cvDate(p.modifiedTime || p.createdTime))
+    + '</div>');
 }
 function dpDevicesTab(p) {
   const rows = dpDevices(p).map(d => `<tr class="row-clickable" style="cursor:pointer" onclick="openDeviceDetails('${d.id}')">
