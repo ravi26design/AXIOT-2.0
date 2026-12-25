@@ -3535,6 +3535,7 @@
   /* Device profiles: colour-coded protocol chips */
   html body #deviceProfileRows .proto-chip { border: 1px solid; font-weight: 600; letter-spacing: .3px; }
   html body #deviceProfileRows .proto-mqtt { background: #F3EEFE !important; border-color: #D9CBFB !important; color: #6D28D9 !important; }
+  html body #deviceProfileRows .proto-gateway { background: #FFF4E5 !important; border-color: #F6D9A8 !important; color: #B45309 !important; }
   html body #deviceProfileRows .proto-http { background: #E6F6F4 !important; border-color: #B5E3DD !important; color: #0F766E !important; }
   /* Device profiles: green download icon (title becomes data-tip at runtime) */
   html body #deviceProfileRows .icon-btn[onclick^="exportDeviceProfile"], html body #deviceProfileRows .icon-btn[onclick^="exportDeviceProfile"] svg, html body #deviceProfileRows .icon-btn[onclick^="exportDeviceProfile"] svg * { color: #15803D !important; stroke: #15803D !important; }
@@ -7146,7 +7147,7 @@ function ensureDeviceConn(d) {
     d.transportType = proto;
     d.host = hostFor(proto);
     if (proto === 'MQTT') { d.username = genUsername(); d.password = genPassword(); }
-    else { d.accessToken = genAccessToken(); }
+    else if (proto === 'HTTP') { d.accessToken = genAccessToken(); }
   }
 }
 function renderDeviceConnectionTab(d) {
@@ -8336,6 +8337,11 @@ function dwStep3() {
   const did = w.deviceId || '{deviceId}';
   const tok = '<span style="color:var(--primary);font-weight:600">' + _kvEscape(did) + '</span>';
   const dataTopic = isMqtt ? ('devices/' + tok + '/data') : ('/api/v1/' + tok + '/telemetry');
+  if (proto === 'Gateway') return `
+    <div style="font-weight:600;font-size:15px;margin-bottom:4px">Connect through the gateway</div>
+    <div class="hint" style="margin-bottom:18px"><b>${_kvEscape(w.profile)}</b> sends data through a gateway, so the device needs no credentials of its own.</div>
+    ${copyFieldHtml('Gateway', pwGatewayName(p.gatewayId))}${copyFieldHtml('Topic', p.topic)}
+    <div style="margin-top:16px"><button class="btn btn-secondary" onclick="dwDownloadConfig()">${li('download')} Download config file</button></div>`;
   const creds = isMqtt
     ? copyFieldHtml('Broker', broker) + copyFieldHtml('Username', p ? p.username : '') + copyFieldHtml('Password', p ? p.password : '')
     : copyFieldHtml('Endpoint', broker) + copyFieldHtml('Access token', p ? p.accessToken : '');
@@ -8360,7 +8366,8 @@ function dwDownloadConfig() {
     dataTopic: (isMqtt ? 'devices/' : '/api/v1/') + did + (isMqtt ? '/data' : '/telemetry'),
     broker: broker
   };
-  if (isMqtt) { cfg.username = p ? p.username : ''; cfg.password = p ? p.password : ''; }
+  if (proto === 'Gateway') { delete cfg.broker; cfg.gateway = pwGatewayName(p.gatewayId); cfg.dataTopic = p.topic || ''; cfg.deviceIdFrom = p.idFrom; cfg.deviceIdRule = p.idRule; }
+  else if (isMqtt) { cfg.username = p ? p.username : ''; cfg.password = p ? p.password : ''; }
   else { cfg.accessToken = p ? p.accessToken : ''; }
   const blob = new Blob([JSON.stringify(cfg, null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
@@ -8405,7 +8412,7 @@ function dwStep4() {
   const did = w.deviceId || 'device';
   const p = DEVICE_PROFILES.find(x => x.name === w.profile);
   const isMqtt = p ? protocolOf(p) === 'MQTT' : true;
-  const dataTopic = (isMqtt ? 'devices/' : '/api/v1/') + did + (isMqtt ? '/data' : '/telemetry');
+  const dataTopic = p && protocolOf(p) === 'Gateway' ? (p.topic || 'via gateway') : (isMqtt ? 'devices/' : '/api/v1/') + did + (isMqtt ? '/data' : '/telemetry');
   let bd = '';
   if (w.confirmState === 'listening') {
     bd = `<div style="text-align:center;padding:14px 0 6px">
@@ -9707,7 +9714,7 @@ function toggleProfileProtocolFilter(evt) {
   const existing = document.getElementById('dpProtoPop');
   if (existing) { existing.remove(); return; }
   const wrap = evt.currentTarget.parentElement;
-  const opts = ['all', 'HTTP', 'MQTT'];
+  const opts = ['all', 'HTTP', 'MQTT', 'Gateway'];
   wrap.insertAdjacentHTML('beforeend', `
     <div class="filter-pop open" id="dpProtoPop" style="min-width:180px">
       <div class="filter-pop-head"><span>Filter by protocol</span></div>
@@ -9768,7 +9775,10 @@ function toggleSecret(id, btn) {
 
 function renderProfileConnectionTab(p) {
   const proto = protocolOf(p);
-  const fields = proto === 'MQTT'
+  const gp = p.gatewayId ? p : (DEVICE_PROFILES.find(x => x.name === p.deviceProfile) || {});
+  const fields = proto === 'Gateway'
+    ? [['Gateway', pwGatewayName(gp.gatewayId) || '-', 'router', false], ['Topic', gp.topic || '-', 'hash', false], ['Device ID from', gp.idFrom || 'Topic', 'fingerprint', false], ['Device ID rule', gp.idRule || '-', 'ruler', false]]
+    : proto === 'MQTT'
     ? [['Host', p.host, 'server', false], ['Username', p.username, 'user-round', false], ['Password', p.password, 'key-round', true]]
     : [['Host URL', p.host, 'link', false], ['Access token', p.accessToken, 'key-round', true]];
 
@@ -9797,16 +9807,16 @@ function renderProfileConnectionTab(p) {
       <div class="info-section-head">
         <div class="ico-box">${li('share-2')}</div>
         <div>
-          <div class="info-section-title">Connection credentials</div>
-          <div class="info-section-sub">Auto-generated · ${proto} transport</div>
+          <div class="info-section-title">${proto === 'Gateway' ? 'Gateway connection' : 'Connection credentials'}</div>
+          <div class="info-section-sub">${proto === 'Gateway' ? 'Devices send data through the gateway' : 'Auto-generated · ' + proto + ' transport'}</div>
         </div>
       </div>
       <div style="padding:20px 22px">
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px">${rows}</div>
-        <div style="display:flex;align-items:flex-start;gap:10px;margin-top:18px;padding:12px 14px;border-radius:8px;background:var(--warn-soft);color:var(--warn);font-size:12.5px;line-height:1.5">
+        ${proto === 'Gateway' ? '' : `<div style="display:flex;align-items:flex-start;gap:10px;margin-top:18px;padding:12px 14px;border-radius:8px;background:var(--warn-soft);color:var(--warn);font-size:12.5px;line-height:1.5">
           ${li('shield-alert')}
           <div>Keep these credentials secret. Anyone with the ${proto === 'MQTT' ? 'username and password' : 'access token'} can connect and publish data as devices using this profile.</div>
-        </div>
+        </div>`}
       </div>
     </div>
   `;
@@ -10551,6 +10561,7 @@ function _pwNewDraft(p) {
     qos: d.qos || '1',
     payloadFormat: d.payloadFormat || 'JSON',
     readingTime: d.readingTime || 'received',
+    gatewayId: d.gatewayId || '', topic: d.topic || '', idFrom: d.idFrom || 'Topic', idRule: d.idRule || '',
     decodeMode: d.decodeMode || 'visual',
     payload: d.samplePayload || '',
     script: d.decodeScript || PW_DEFAULT_SCRIPT,
@@ -10582,6 +10593,7 @@ function pwNext() {
     if (!w.name.trim()) { toast('Profile name is required', 'danger'); return; }
     if (!w.client) { toast('Please select a client', 'danger'); return; }
   }
+  if (w.step === 2 && w.protocol === 'Gateway' && !w.gatewayId) { toast('Please select a gateway', 'danger'); return; }
   if (w.step === 3 && !w.editing && !w.payload.trim()) { toast('Sample payload is required', 'danger'); return; }
   if (w.step < PW_STEPS.length) { w.step++; renderProfileWizard(); }
 }
@@ -10696,11 +10708,39 @@ function pwRemoveImage() { state._pw.image = null; state._pw.imageName = ''; sta
 function pwEnsureCreds() {
   const w = state._pw;
   w.host = hostFor(w.protocol);
+  if (w.protocol === 'Gateway') return;
   if (w.protocol === 'MQTT') { if (!w.username) w.username = genUsername(); if (!w.password) w.password = genPassword(); }
   else { if (!w.accessToken) w.accessToken = genAccessToken(); }
 }
-function pwBrokerFor(proto) { return proto === 'MQTT' ? 'mqtt.axiot.io:8883' : 'http.axiot.io/api/v1'; }
-function pwSetProtocol(v) { state._pw.protocol = v; state._pw.qos = v === 'MQTT' ? '1' : 'POST'; renderProfileWizard(); }
+function pwBrokerFor(proto) { return proto === 'MQTT' ? 'wss://staging-mqtt.axiot.io:8883' : proto === 'HTTP' ? 'https://deviot.axiot.in/api/v1' : ''; }
+function pwGatewayName(id) { const g = GATEWAYS.find(x => x.id === id); return g ? g.name : ''; }
+const PW_ID_RULE = {
+  Topic: ['e.g. sensors/{device}/data', 'Topic pattern with <code>{device}</code> marking the device-ID segment, e.g. <code>sensors/{device}/data</code>.'],
+  Payload: ['e.g. deviceId', 'Payload field that holds the device ID, e.g. <code>deviceId</code>.']
+};
+function pwGatewayFields() {
+  const w = state._pw, rule = PW_ID_RULE[w.idFrom] || PW_ID_RULE.Topic;
+  const list = GATEWAYS.filter(g => g.status === 'Active' || g.id === w.gatewayId);
+  return `
+      <div class="field">
+        <label class="label">Gateway <span class="req">*</span></label>
+        <select class="select" id="pwGateway" onchange="state._pw.gatewayId=this.value">
+          <option value="">Select a gateway…</option>
+          ${list.map(g => `<option value="${g.id}" ${w.gatewayId === g.id ? 'selected' : ''}>${_kvEscape(g.name)}</option>`).join('')}
+        </select>
+      </div>
+      <div class="field-row pw-cols3">
+        <div class="field"><label class="label">Topic</label>
+          <input class="input" id="pwTopicIn" value="${_kvEscape(w.topic)}" placeholder="e.g. sensors/+/data" oninput="state._pw.topic=this.value" />
+          <div class="hint">Wildcards supported: <code>+</code> (one level), <code>#</code> (rest of topic).</div></div>
+        <div class="field"><label class="label">Device ID from</label>
+          <select class="select" id="pwIdFrom" onchange="state._pw.idFrom=this.value;state._pw.idRule='';renderProfileWizard()">${Object.keys(PW_ID_RULE).map(k => `<option ${w.idFrom === k ? 'selected' : ''}>${k}</option>`).join('')}</select></div>
+        <div class="field"><label class="label">Device ID rule</label>
+          <input class="input" id="pwIdRule" value="${_kvEscape(w.idRule)}" placeholder="${rule[0]}" oninput="state._pw.idRule=this.value" />
+          <div class="hint">${rule[1]}</div></div>
+      </div>`;
+}
+function pwSetProtocol(v) { state._pw.protocol = v; state._pw.qos = v === 'HTTP' ? 'POST' : '1'; renderProfileWizard(); }
 function pwStep2() {
   const w = state._pw;
   const isMqtt = w.protocol === 'MQTT';
@@ -10709,17 +10749,17 @@ function pwStep2() {
       <div class="field">
         <label class="label">Protocol <span class="req">*</span></label>
         <select class="select" id="pwProtocol" onchange="pwSetProtocol(this.value)">
-          ${['MQTT', 'HTTP'].map(p => `<option ${w.protocol === p ? 'selected' : ''}>${p}</option>`).join('')}
+          ${['MQTT', 'HTTP', 'Gateway'].map(p => `<option ${w.protocol === p ? 'selected' : ''}>${p}</option>`).join('')}
         </select>
       </div>
-      <div class="field-row pw-cols3">
+      ${w.protocol === 'Gateway' ? pwGatewayFields() : `<div class="field-row pw-cols3">
         <div class="field"><label class="label">${isMqtt ? 'QoS' : 'Method'}</label>
           <select class="select" onchange="state._pw.qos=this.value">${opts.map(o => `<option value="${o[0]}" ${w.qos === o[0] ? 'selected' : ''}>${o[1]}</option>`).join('')}</select></div>
         <div class="field"><label class="label">Payload format</label>
           <select class="select" onchange="state._pw.payloadFormat=this.value">${['JSON', 'Hex string', 'Binary'].map(f => `<option ${w.payloadFormat === f ? 'selected' : ''}>${f}</option>`).join('')}</select></div>
         <div class="field"><label class="label">${isMqtt ? 'Broker' : 'Endpoint'}</label>
           <input class="input" value="${_kvEscape(pwBrokerFor(w.protocol))}" readonly style="background:#F3F5F9" /></div>
-      </div>`)
+      </div>`}`)
     + pwCard('t3', 'clock', 'Reading time', `
       <div class="field" style="max-width:280px">
         <label class="label">Time of each reading</label>
@@ -10924,9 +10964,11 @@ function pwStep6() {
       + pwReviewRow('Status', status))
     + pwCard('t2', 'radio-tower', 'Protocol',
       pwReviewRow('Protocol', _kvEscape(w.protocol))
-      + pwReviewRow('Payload format', _kvEscape(w.payloadFormat))
-      + pwReviewRow('Reading time', PW_READING[w.readingTime][0])
-      + pwReviewRow(w.protocol === 'MQTT' ? 'QoS' : 'Method', _kvEscape(w.qos)))
+      + (w.protocol === 'Gateway'
+        ? pwReviewRow('Gateway', _kvEscape(pwGatewayName(w.gatewayId) || '-')) + pwReviewRow('Topic', _kvEscape(w.topic || '-'))
+          + pwReviewRow('Device ID from', _kvEscape(w.idFrom)) + pwReviewRow('Device ID rule', _kvEscape(w.idRule || '-'))
+        : pwReviewRow(w.protocol === 'MQTT' ? 'QoS' : 'Method', _kvEscape(w.qos)) + pwReviewRow('Payload format', _kvEscape(w.payloadFormat)))
+      + pwReviewRow('Reading time', PW_READING[w.readingTime][0]))
     + pwCard('t3', 'braces', 'Decode &amp; calculate',
       pwReviewRow('Mode', w.decodeMode === 'code' ? 'Code editor' : 'Visual mapper')
       + (w.decodeMode === 'code' ? '' : pwReviewRow('Mappings', `${mapped} row${mapped === 1 ? '' : 's'}`))
@@ -10939,8 +10981,10 @@ function pwStep6() {
 function pwSave() {
   const w = state._pw;
   if (!w.name.trim()) { toast('Profile name is required', 'danger'); w.step = 1; renderProfileWizard(); return; }
+  if (w.protocol === 'Gateway' && !w.gatewayId) { toast('Please select a gateway', 'danger'); w.step = 2; renderProfileWizard(); return; }
   pwEnsureCreds();
   const extra = {
+    gatewayId: w.gatewayId, topic: w.topic.trim(), idFrom: w.idFrom, idRule: w.idRule.trim(),
     decodeMode: w.decodeMode, samplePayload: w.payload, decodeScript: w.script,
     decodeMaps: _pwCopy(w.maps), direction: w.direction,
     qos: w.qos, payloadFormat: w.payloadFormat, broker: pwBrokerFor(w.protocol), industry: w.industry,
@@ -10952,7 +10996,7 @@ function pwSave() {
     const p = DEVICE_PROFILES.find(x => x.id === w.id);
     if (p) {
       p.name = w.name.trim(); p.client = w.client; p.transportType = w.protocol; p.host = hostFor(w.protocol);
-      if (w.protocol === 'MQTT') { p.username = w.username; p.password = w.password; } else { p.accessToken = w.accessToken; }
+      if (w.protocol === 'MQTT') { p.username = w.username; p.password = w.password; } else if (w.protocol === 'HTTP') { p.accessToken = w.accessToken; }
       Object.assign(p, extra);
     }
     closeProfileWizard();
@@ -10968,7 +11012,7 @@ function pwSave() {
     profileType: 'Default', transportType: w.protocol, isDefault: false, host: hostFor(w.protocol)
   };
   Object.assign(profile, extra);
-  if (w.protocol === 'MQTT') { profile.username = w.username; profile.password = w.password; } else { profile.accessToken = w.accessToken; }
+  if (w.protocol === 'MQTT') { profile.username = w.username; profile.password = w.password; } else if (w.protocol === 'HTTP') { profile.accessToken = w.accessToken; }
   DEVICE_PROFILES.unshift(profile);
   renderDeviceProfilesPage();
   closeProfileWizard();
@@ -10997,7 +11041,7 @@ function genPassword() {
   return s;
 }
 function hostFor(protocol) {
-  return protocol === 'MQTT' ? 'mqtt://mqtt.axiot.io:1883' : 'https://http.axiot.io/api/v1';
+  return protocol === 'MQTT' ? 'mqtt://mqtt.axiot.io:1883' : protocol === 'Gateway' ? 'via gateway' : 'https://http.axiot.io/api/v1';
 }
 // Backfill connection credentials + client + protocol for seeded profiles
 const _seedProfileClients = {
@@ -11048,10 +11092,11 @@ function copyFieldHtml(label, value) {
     </div>`;
 }
 function protocolOf(p) {
-  return p.transportType === 'MQTT' ? 'MQTT' : 'HTTP';
+  return p.transportType === 'MQTT' ? 'MQTT' : p.transportType === 'Gateway' ? 'Gateway' : 'HTTP';
 }
 function credFieldsHtml(p) {
   const proto = protocolOf(p);
+  if (proto === 'Gateway') return copyFieldHtml('Gateway', pwGatewayName(p.gatewayId)) + copyFieldHtml('Topic', p.topic);
   if (proto === 'MQTT') {
     return copyFieldHtml('Host', p.host) + copyFieldHtml('Username', p.username) + copyFieldHtml('Password', p.password);
   }
