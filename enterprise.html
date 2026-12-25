@@ -4310,6 +4310,29 @@
   html body #screen-deviceProfileDetails .dd-tabs-wrap { background: #fff; border: 1px solid #E3E8F0; padding: 0 6px; margin-bottom: 14px; }
   html body #screen-deviceProfileDetails .dd-tab { padding: 12px 14px; }
   html body #screen-deviceProfileDetails .dd-tab.active, html body #screen-deviceProfileDetails .dd-tab.active * { color: #1F4E9E !important; }
+  /* device profile tabs */
+  html body #screen-deviceProfileDetails .dd-status { display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 600; letter-spacing: .06em; }
+  html body #screen-deviceProfileDetails .dd-status > span:first-child { color: #6B7280 !important; }
+  html body #screen-deviceProfileDetails .dd-head-main { align-self: center; }
+  html body #screen-deviceProfileDetails .dpt { background: #fff; border: 1px solid #E3E8F0; margin-bottom: 14px; min-width: 0; }
+  html body #screen-deviceProfileDetails .dpt-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 12px 14px; }
+  html body #screen-deviceProfileDetails .dpt-title { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; }
+  html body #screen-deviceProfileDetails .dpt-title, html body #screen-deviceProfileDetails .dpt-title * { color: #1F4E9E !important; }
+  html body #screen-deviceProfileDetails .dpt-title svg { width: 17px; height: 17px; }
+  html body #screen-deviceProfileDetails .dpt-sub { margin-top: 4px; font-size: 12px; color: #6B7280 !important; }
+  html body #screen-deviceProfileDetails .dpt-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 14px; border-top: 1px solid #EEF1F6; font-size: 12px; }
+  html body #screen-deviceProfileDetails .dpt-row > span:first-child { color: #6B7280 !important; }
+  html body #screen-deviceProfileDetails .dpt-row > span:last-child { text-align: right; font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+  html body #screen-deviceProfileDetails .dpt .tbl-wrap { overflow-x: auto; border: 0; box-shadow: none; border-radius: 0; margin: 0; }
+  html body #screen-deviceProfileDetails .dpt table { width: 100%; min-width: 560px; border-collapse: collapse; }
+  html body #screen-deviceProfileDetails .dpt-empty { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 44px 18px; border-top: 1px solid #EEF1F6; }
+  html body #screen-deviceProfileDetails .dpt-empty > svg { width: 34px; height: 34px; color: #B6C0CE !important; }
+  html body #screen-deviceProfileDetails .dpt-empty b { font-size: 14px; font-weight: 600; }
+  html body #screen-deviceProfileDetails .dpt-empty span { font-size: 12.5px; color: #6B7280 !important; }
+  html body #screen-deviceProfileDetails .dpt-empty > svg * { color: #B6C0CE !important; }
+  html body #screen-deviceProfileDetails .dd-meta-cell .lbl svg * { color: var(--sc) !important; }
+  html body #screen-deviceProfileDetails .panel { border: 1px solid #E3E8F0; border-radius: 0; box-shadow: none; }
+  html body #screen-deviceProfileDetails .panel > .toolbar { padding: 12px 14px; margin: 0; }
   html body .dpc { background: #fff; border: 1px solid #E3E8F0; padding: 18px; }
   html body .dpc-title { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; }
   html body .dpc-title, html body .dpc-title * { color: #1F4E9E !important; }
@@ -9778,7 +9801,7 @@ function clearProfileFilters() {
 }
 function openDeviceProfileDetails(id) {
   state.detailsDeviceProfileId = id;
-  state.detailsProfileTab = 'connection';
+  state.detailsProfileTab = 'overview';
   switchScreen('deviceProfileDetails');
   renderDeviceProfileDetails();
   const aside = document.querySelector('#screen-deviceProfileDetails [data-sidebar]');
@@ -10435,12 +10458,114 @@ function renderAuditTab(p) {
       </table></div>
     </div>`;
 }
+/* ---- Device profile details tabs ---- */
+function dpProtocolText(p) { return (protocolOf(p) + ' · ' + (p.payloadFormat || 'JSON')).toUpperCase(); }
+function dpDevices(p) { return DEVICES.filter(d => d.deviceProfile === p.name); }
+function dpCard(icon, title, sub, body, action) {
+  return `<div class="dpt"><div class="dpt-head"><div><div class="dpt-title">${li(icon)}${title}</div><div class="dpt-sub">${sub}</div></div>${action || ''}</div>${body}</div>`;
+}
+function dpTable(heads, rows, icon, emptyTitle, emptyText) {
+  return `<div class="tbl-wrap"><table><thead><tr>${heads.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`
+    + (rows ? '' : dpEmpty(icon, emptyTitle, emptyText));
+}
+function dpEmpty(icon, title, text, extra) {
+  return `<div class="dpt-empty">${li(icon)}<b>${title}</b>${text ? `<span>${text}</span>` : ''}${extra || ''}</div>`;
+}
+function dpEditorBtn(p, step) {
+  return `<button class="btn btn-secondary btn-sm" onclick="dpOpenEditor('${p.id}',${step})">${li('pencil')} Open in profile editor</button>`;
+}
+function dpOpenEditor(id, step) { openProfileWizard(id); state._pw.step = step; renderProfileWizard(); }
+function dpOverviewTab(p) {
+  const row = (l, v) => `<div class="dpt-row"><span>${l}</span><span>${v}</span></div>`;
+  return dpCard('info', 'Profile information', 'Set in the profile editor.',
+    row('Description', _kvEscape(p.description || '—'))
+    + row('Profile ID', _kvEscape(p.id))
+    + row('Protocol', dpProtocolText(p))
+    + (protocolOf(p) === 'Gateway' ? row('Gateway', _kvEscape(pwGatewayName(p.gatewayId) || '—')) : '')
+    + row('Reports every', (p.reportEvery || 60) + ' s')
+    + row('Created', _cvDate(p.createdTime))
+    + row('Last updated', _cvDate(p.modifiedTime || p.createdTime)));
+}
+function dpDevicesTab(p) {
+  const rows = dpDevices(p).map(d => `<tr class="row-clickable" style="cursor:pointer" onclick="openDeviceDetails('${d.id}')">
+    <td><div class="cell-user"><div class="dev-ico">${li('cpu')}</div><div class="cell-user-name">${_kvEscape(d.name)}</div></div></td><td>${_kvEscape(d.deviceId || d.serial || d.id)}</td>
+    <td>${d.active !== false ? '<span class="chip chip-active"><span class="dot"></span>Active</span>' : '<span class="chip chip-inactive"><span class="dot"></span>Inactive</span>'}</td>
+    <td>${_kvEscape(d.lastSeen || '—')}</td></tr>`).join('');
+  return dpCard('cpu', 'Devices', 'Devices that use this profile.',
+    dpTable(['Device', 'Device ID', 'Status', 'Last seen'], rows, 'cpu', 'No devices use this profile yet.'));
+}
+function dpDecodeTab(p) {
+  const code = p.decodeMode === 'code';
+  const ops = { '*': '×', '/': '÷', '+': '+', '-': '−' };
+  const rows = (p.decodeMaps || []).map(m => `<tr><td>${_kvEscape(m.input || '—')}</td><td>${_kvEscape(m.output || '—')}</td>
+    <td>${ops[m.op] || '×'} ${_kvEscape(String(m.val === undefined ? 1 : m.val))}</td><td>${_kvEscape(m.unit || '—')}</td></tr>`).join('');
+  return dpCard('braces', 'Decode &amp; calculate', 'Payload keys and the parameters they become.',
+    code ? dpEmpty('code', 'This profile decodes with a script.', 'Open the editor to see the decode function.')
+         : dpTable(['Payload key', 'Parameter', 'Scaling', 'Unit'], rows, 'braces', 'No payload keys are mapped yet.'),
+    dpEditorBtn(p, 3));
+}
+function dpCalculationsTab(p) {
+  const unit = src => ((p.decodeMaps || []).find(m => m.output === src) || {}).unit || '—';
+  const rows = (p.calculations || []).map(c => `<tr><td><b style="font-weight:600">${_kvEscape(c.name || '—')}</b></td><td>${_kvEscape(c.source || '—')}</td>
+    <td>${_kvEscape(c.period || '—')}</td><td>${_kvEscape(unit(c.source))}</td></tr>`).join('');
+  return dpCard('calculator', 'Calculations', 'Daily or monthly values computed from parameters.',
+    dpTable(['Output', 'From', 'Period', 'Unit'], rows, 'calculator', 'No calculations on this profile.'), dpEditorBtn(p, 4))
+    + renderProfileCalculatedTab(p);
+}
+function dpCommandsTab(p) {
+  const list = p.commands || [];
+  if (!list.length) return `<div class="dpt">${dpEmpty('terminal', 'Commands are set up in the profile editor.', 'Open the editor and go to its Commands step.', dpEditorBtn(p, 5))}</div>`;
+  const rows = list.map(c => `<tr><td><b style="font-weight:600">${_kvEscape(c.name || '—')}</b></td><td style="font-family:'SF Mono',Menlo,monospace">${_kvEscape(c.payload || '—')}</td></tr>`).join('');
+  return dpCard('terminal', 'Commands', p.twoWay ? 'Two-way communication is on.' : 'Two-way communication is off.',
+    dpTable(['Command', 'Payload'], rows), dpEditorBtn(p, 5));
+}
+function dpModelsTab(p) {
+  const rows = (p.models || []).map((m, i) => `<tr><td><b style="font-weight:600">${_kvEscape(m.name)}</b></td>
+    <td>${m.active ? '<span class="chip chip-active"><span class="dot"></span>Active</span>' : '<span class="chip chip-inactive"><span class="dot"></span>Inactive</span>'}</td>
+    <td>${_kvEscape(m.writesTo)}</td><td><button class="icon-btn" title="Remove" onclick="dpRemoveModel('${p.id}',${i})" style="color:var(--danger)">${li('trash-2')}</button></td></tr>`).join('');
+  return dpCard('bot', 'Models on this profile', 'Predictions are advisory and never control equipment.',
+      dpTable(['Model', 'Status', 'Writes to', 'Actions'], rows, 'bot', 'No models on this profile yet.', 'Add a model to predict device health from its readings.'),
+      `<button class="btn btn-primary btn-sm" onclick="dpAddModel('${p.id}')">+ Add model</button>`)
+    + dpCard('calculator', 'Final result', 'Combine the scores of the models into one final score, and say what each score range means: for example Normal, Check soon, Fault. Dashboards can then show one result per device.', '');
+}
+function dpCloseModel() { document.querySelectorAll('#modelDrawer, #modelDrawerBackdrop').forEach(e => e.remove()); }
+function dpAddModel(id) {
+  dpCloseModel();
+  const back = document.createElement('div');
+  back.className = 'drawer-backdrop'; back.id = 'modelDrawerBackdrop'; back.onclick = dpCloseModel;
+  const d = document.createElement('aside');
+  d.className = 'drawer'; d.id = 'modelDrawer';
+  d.innerHTML = `
+    <div class="drawer-head"><div><div class="drawer-title">Add model</div></div>
+      <button class="icon-btn" onclick="dpCloseModel()" aria-label="Close">${li('x')}</button></div>
+    <div class="drawer-body"><div class="cc-card"><div class="cc-title t1">${li('bot')}Model</div>
+      <div class="field"><label class="label">Model name <span class="req">*</span></label><input class="input" id="mdName" placeholder="e.g. Pump health" /></div>
+      <div class="field"><label class="label">Writes to <span class="req">*</span></label><input class="input" id="mdOut" placeholder="e.g. health_score" /></div>
+      <div class="field"><label class="label">Status</label><select class="select" id="mdActive"><option value="1">Active</option><option value="0">Inactive</option></select></div>
+    </div></div>
+    <div class="drawer-foot"><button class="btn btn-primary" onclick="dpSaveModel('${id}')">Add model</button></div>`;
+  document.body.appendChild(back); document.body.appendChild(d);
+  if (window.lucide) window.lucide.createIcons();
+  requestAnimationFrame(() => { back.classList.add('open'); d.classList.add('open'); });
+}
+function dpSaveModel(id) {
+  const p = DEVICE_PROFILES.find(x => x.id === id);
+  const name = document.getElementById('mdName').value.trim(), out = document.getElementById('mdOut').value.trim();
+  if (!name || !out) { toast('Model name and Writes to are required', 'danger'); return; }
+  (p.models = p.models || []).push({ name: name, writesTo: out, active: document.getElementById('mdActive').value === '1' });
+  dpCloseModel(); renderDeviceProfileDetails(); toast('Model added', 'success');
+}
+function dpRemoveModel(id, i) {
+  const p = DEVICE_PROFILES.find(x => x.id === id);
+  p.models.splice(i, 1); renderDeviceProfileDetails(); toast('Model removed');
+}
+
 function renderDeviceProfileDetails() {
   const p = DEVICE_PROFILES.find(x => x.id === state.detailsDeviceProfileId);
   if (!p) { switchScreen('deviceProfiles'); return; }
   const c = document.getElementById('deviceProfileDetailsContent');
   if (!c) return;
-  const tab = state.detailsProfileTab || 'details';
+  const tab = state.detailsProfileTab || 'overview';
   const iconInner = (p.image && String(p.image).startsWith('data:'))
     ? `<img src="${p.image}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:inherit" />`
     : li('layers');
@@ -10451,8 +10576,9 @@ function renderDeviceProfileDetails() {
         <div class="dd-icon">${iconInner}</div>
         <div class="dd-head-main">
           <div class="dd-name">${_kvEscape(p.name)}</div>
-          <div class="dd-chips">${p.active === false ? '<span class="chip chip-inactive"><span class="dot"></span>Inactive</span>' : '<span class="chip chip-active"><span class="dot"></span>Active</span>'}${p.isDefault ? '<span class="chip">Default</span>' : ''}</div>
+          ${p.isDefault ? '<div class="dd-chips"><span class="chip">Default</span></div>' : ''}
         </div>
+        <div class="dd-status"><span>STATUS</span>${p.active === false ? '<span class="chip chip-inactive"><span class="dot"></span>Inactive</span>' : '<span class="chip chip-active"><span class="dot"></span>Active</span>'}</div>
         <div class="dd-actions">
         <button class="btn btn-secondary btn-sm" onclick="exportDeviceProfile('${p.id}')">${li('download')} Download</button>
         <button class="btn btn-secondary btn-sm" onclick="openDeviceProfileDrawer('${p.id}')">${li('pencil')} Edit</button>
@@ -10462,20 +10588,20 @@ function renderDeviceProfileDetails() {
 
       <div class="dd-meta-grid">
         <div class="dd-meta-cell">
-          <div class="lbl">${li('hash')} Profile ID</div>
-          <div class="val mono">${p.id}</div>
-        </div>
-        <div class="dd-meta-cell">
-          <div class="lbl">${li('briefcase-business')} Client</div>
+          <div class="lbl">${li('user-round')} Client</div>
           <div class="val">${_kvEscape(p.client || '-')}</div>
         </div>
         <div class="dd-meta-cell">
-          <div class="lbl">${li('share-2')} Protocol</div>
-          <div class="val">${protocolOf(p)}</div>
+          <div class="lbl">${li('map-pin')} Industry</div>
+          <div class="val">${_kvEscape(p.industry || '—')}</div>
         </div>
         <div class="dd-meta-cell">
-          <div class="lbl">${li('clock')} Created</div>
-          <div class="val">${p.createdTime}</div>
+          <div class="lbl">${li('radio')} Protocol</div>
+          <div class="val">${dpProtocolText(p)}</div>
+        </div>
+        <div class="dd-meta-cell">
+          <div class="lbl">${li('cpu')} Devices</div>
+          <div class="val">${dpDevices(p).length}</div>
         </div>
       </div>
     </div>
@@ -10483,19 +10609,29 @@ function renderDeviceProfileDetails() {
     <!-- TABS -->
     <div class="dd-tabs-wrap">
       <div class="dd-tabs">
+        ${dpTab('overview', 'Overview')}
+        ${dpTab('devices', 'Devices <span class="badge">' + dpDevices(p).length + '</span>')}
         ${dpTab('connection', 'Connection')}
-        ${dpTab('calculated', 'Calculated fields')}
+        ${dpTab('decode', 'Decode &amp; calculate')}
+        ${dpTab('calculated', 'Calculations')}
+        ${dpTab('commands', 'Commands')}
+        ${dpTab('models', 'Models')}
         ${dpTab('alarms', 'Alarm rules')}
         ${dpTab('audit', 'Audit logs')}
       </div>
     </div>
 
     ${
-      tab === 'connection' ? renderProfileConnectionTab(p)
+      tab === 'overview' ? dpOverviewTab(p)
+      : tab === 'devices' ? dpDevicesTab(p)
+      : tab === 'connection' ? renderProfileConnectionTab(p)
+      : tab === 'decode' ? dpDecodeTab(p)
+      : tab === 'calculated' ? dpCalculationsTab(p)
+      : tab === 'commands' ? dpCommandsTab(p)
+      : tab === 'models' ? dpModelsTab(p)
       : tab === 'alarms' ? renderAlarmRulesTab(p, 'profile')
-      : tab === 'calculated' ? renderProfileCalculatedTab(p)
       : tab === 'audit' ? renderAuditTab(p)
-      : renderProfileTabPlaceholder(tab)
+      : dpOverviewTab(p)
     }
   `;
   if (window.lucide) window.lucide.createIcons();
@@ -11014,7 +11150,7 @@ function pwSave() {
     if (p) {
       p.name = w.name.trim(); p.client = w.client; p.transportType = w.protocol; p.host = hostFor(w.protocol);
       if (w.protocol === 'MQTT') { p.username = w.username; p.password = w.password; } else if (w.protocol === 'HTTP') { p.accessToken = w.accessToken; }
-      Object.assign(p, extra);
+      Object.assign(p, extra, { modifiedTime: new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 19) });
     }
     closeProfileWizard();
     renderDeviceProfilesPage();
@@ -11072,6 +11208,8 @@ const _seedProfileProtocols = {
 };
 DEVICE_PROFILES.forEach(p => {
   if (!p.client) p.client = VIEW_CLIENT || _seedProfileClients[p.id] || CLIENTS[0];
+  if (!p.industry) p.industry = (LOCATIONS_BY_CLIENT[p.client] || [])[0] || '';
+  if (!p.decodeMaps) p.decodeMaps = [['device_no', 'Device No'], ['device_id', 'Device Id'], ['sid', 'Sid'], ['fw_ver', 'Fw Ver'], ['RTC', 'RTC'], ['packet_no', 'Packet No']].map(k => ({ input: k[0], output: k[1], op: '*', val: 1, unit: '' }));
   if (!p.alarmRules) p.alarmRules = [
     { id: 'ar-' + p.id + '-1', createdTime: p.createdTime, alarmType: 'High Temperature', severity: 'Critical', clearCondition: 'Temperature < 70' },
     { id: 'ar-' + p.id + '-2', createdTime: p.createdTime, alarmType: 'Device Inactivity', severity: 'Major', clearCondition: 'Device reports telemetry' }
