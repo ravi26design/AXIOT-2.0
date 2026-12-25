@@ -3498,6 +3498,18 @@
   html body #industryDrawer .cc-title.t2, html body #industryDrawer .cc-title.t2 * { color: #0D9488 !important; }
   html body #industryDrawer .cc-card { padding-bottom: 14px; }
 
+  /* Add model drawer: same card style as the industry drawer */
+  html body #modelDrawer .drawer-head { align-items: center; min-height: 64px; padding: 0 22px; }
+  html body #modelDrawer .drawer-body { background: #F3F5F9; padding: 14px 16px; display: flex; flex-direction: column; gap: 14px; }
+  html body #modelDrawer .cc-card { flex: none; background: #fff; border: 1px solid var(--border); border-radius: 0; padding: 14px 16px 2px; margin: 0; }
+  html body #modelDrawer .cc-title { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; margin-bottom: 14px; }
+  html body #modelDrawer .cc-title.t1, html body #modelDrawer .cc-title.t1 * { color: #1F4E9E !important; stroke: #1F4E9E; }
+  html body #modelDrawer .cc-title.t2, html body #modelDrawer .cc-title.t2 * { color: #0D9488 !important; stroke: #0D9488; }
+  html body #modelDrawer .cc-title.t4, html body #modelDrawer .cc-title.t4 * { color: #16A34A !important; stroke: #16A34A; }
+  html body #modelDrawer .cc-title svg { width: 18px; height: 18px; }
+  html body #modelDrawer .cc-title.t2, html body #modelDrawer .cc-title.t2 * { color: #0D9488 !important; }
+  html body #modelDrawer .cc-card { padding-bottom: 14px; }
+
   /* Roles list: accent line on the selected role */
   html body .role-item.active { box-shadow: inset 4px 0 0 #1F4E9E !important; }
 
@@ -10514,17 +10526,19 @@ function dpOpenEditor(id, step) { openProfileWizard(id); state._pw.step = step; 
 function dpLocation(d) {
   if (!d.location) return '—';
   const i = state.industries.find(x => x.name === d.location && x.client === d.client);
-  const place = i ? [i.city, i.country].filter(Boolean).join(', ') : '';
-  return `${_kvEscape(d.location)}${place ? `<div style="font-size:11px;margin-top:1px">${_kvEscape(place)}</div>` : ''}`;
+  const place = i ? [i.city, i.country].filter(Boolean) : [];
+  if (place[0] === d.location) place.shift();   /* "Dubai, Dubai" reads once */
+  const full = _kvEscape([d.location, ...place].join(', '));
+  return `<div title="${full.replace(/"/g, '&quot;')}" style="max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${full}</div>`;
 }
 function dpDevicesTab(p) {
   const rows = dpDevices(p).map(d => `<tr class="row-clickable" style="cursor:pointer" onclick="openDeviceDetails('${d.id}')">
-    <td><div class="cell-user"><div class="dev-ico">${li('cpu')}</div><div class="cell-user-name">${_kvEscape(d.name)}</div></div></td><td>${_kvEscape(d.deviceId || d.serial || d.id)}</td>
+    <td><div class="cell-user"><div class="dev-ico">${li('cpu')}</div><div><div class="cell-user-name">${_kvEscape(d.name)}</div><div class="cell-user-sub">${_kvEscape(d.deviceId || d.serial || d.id)}</div></div></div></td>
     <td>${dpLocation(d)}</td>
     <td>${d.active !== false ? '<span class="chip chip-active"><span class="dot"></span>Active</span>' : '<span class="chip chip-inactive"><span class="dot"></span>Inactive</span>'}</td>
     <td>${_kvEscape(d.lastSeen || '—')}</td></tr>`).join('');
   return dpCard('cpu', 'Devices', 'Devices that use this profile.',
-    dpTable(['Device', 'Device ID', 'Location', 'Status', 'Last seen'], rows, 'cpu', 'No devices use this profile yet.'));
+    dpTable(['Device', 'Location', 'Status', 'Last seen'], rows, 'cpu', 'No devices use this profile yet.'));
 }
 function dpDecodeTab(p) {
   const code = p.decodeMode === 'code';
