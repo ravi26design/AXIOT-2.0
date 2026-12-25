@@ -4221,18 +4221,18 @@
   html body #pwDrawer #pwBody .pw-nomap { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 26px 12px; }
   html body #pwDrawer #pwBody .pw-nomap svg { width: 22px; height: 22px; color: #94A3B8 !important; }
   html body #pwDrawer #pwBody .pw-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
-  html body #pwDrawer #pwBody .pw-empty { border: 1px dashed #C9D3E3; background: #FAFBFD; padding: 30px 20px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
-  html body #pwDrawer #pwBody .pw-empty-ico { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: #EAF0FB; margin-bottom: 6px; }
-  html body #pwDrawer #pwBody .pw-empty-ico svg { width: 24px; height: 24px; color: #2B4C9B !important; }
-  html body #pwDrawer #pwBody .pw-empty-title { font-size: 15px; font-weight: 700; margin: 0; }
-  html body #pwDrawer #pwBody .pw-empty > div:not(.pw-empty-ico):not(.pw-empty-title) { max-width: 460px; }
-  html body #pwDrawer #pwBody .pw-flow { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
-  html body #pwDrawer #pwBody .pw-flow span { background: #fff; border: 1px solid #DDE3EC; padding: 6px 12px; font-size: 12px; font-weight: 600; }
-  html body #pwDrawer #pwBody .pw-flow span.out { background: #EEF4FF; border-color: #C7D7F5; color: #1F4E9E !important; }
-  html body #pwDrawer #pwBody .pw-flow i { font-style: normal; color: #94A3B8 !important; }
-  html body #pwDrawer #pwBody .pw-need { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px; margin-top: 4px; font-size: 12.5px; }
-  html body #pwDrawer #pwBody .pw-need svg { width: 14px; height: 14px; color: #B45309 !important; }
-  html body #pwDrawer #pwBody .pw-need button { background: none; border: 0; padding: 0; font: inherit; font-weight: 700; color: #1F4E9E !important; text-decoration: underline; cursor: pointer; }
+  html body #pwDrawer #pwBody .pw-empty { border: 1px dashed var(--border); background: #FBFCFE; border-radius: var(--radius-lg); padding: 44px 24px; display: flex; flex-direction: column; align-items: center; gap: 5px; }
+  html body #pwDrawer #pwBody .pw-empty-ico { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--primary-soft); margin-bottom: 12px; }
+  html body #pwDrawer #pwBody .pw-empty-ico svg { width: 21px; height: 21px; color: var(--primary) !important; }
+  html body #pwDrawer #pwBody .pw-empty-title { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; color: var(--text); margin: 0; }
+  html body #pwDrawer #pwBody .pw-empty > div:not(.pw-empty-ico):not(.pw-empty-title) { max-width: 400px; font-size: 13px; line-height: 1.5; color: var(--text-muted); }
+  html body #pwDrawer #pwBody .pw-flow { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 20px 0 2px; }
+  html body #pwDrawer #pwBody .pw-flow span { background: #fff; border: 1px solid var(--border); border-radius: 999px; padding: 7px 15px; font-size: 12px; font-weight: 600; color: var(--text-muted) !important; }
+  html body #pwDrawer #pwBody .pw-flow span.out { background: var(--primary-soft); border-color: #C6D5F0; color: var(--primary) !important; }
+  html body #pwDrawer #pwBody .pw-flow i { font-style: normal; font-size: 13px; color: #B6C0CE !important; }
+  html body #pwDrawer #pwBody .pw-need { display: inline-flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 7px; margin-top: 18px; padding: 8px 14px; border-radius: 999px; background: var(--warn-soft); font-size: 12.5px; color: var(--warn); }
+  html body #pwDrawer #pwBody .pw-need svg { width: 14px; height: 14px; color: var(--warn) !important; }
+  html body #pwDrawer #pwBody .pw-need button { background: none; border: 0; padding: 0; font: inherit; font-weight: 700; color: var(--warn) !important; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
   html body #pwDrawer #pwBody .pw-toggle { border: 1px solid #E6EBF2; padding: 14px 16px; }
   html body #pwDrawer #pwBody .pw-toggle:has(.switch.on) { border-color: #B9CCF0; background: #F5F8FF; }
   /* wizard frame: connected steps and a footer that says where you are */
@@ -4288,6 +4288,41 @@
   html body #pwDrawer #pwBody .pw-maprow { padding: 10px 14px; border-bottom: 1px solid #EEF1F6; }
   html body #pwDrawer #pwBody .pw-maprow:last-child { border-bottom: 0; }
   html body #pwDrawer #pwBody .pw-maphead, html body #pwDrawer #pwBody .pw-maprow { grid-template-columns: 1.4fr 1.3fr 62px 64px 70px 102px 30px; }
+  /* device profile details: square cards, actions in the header, form-card connection tab */
+  html body #screen-deviceProfileDetails .dd-header, html body #screen-deviceProfileDetails .info-section, html body #screen-deviceProfileDetails .dd-panel { border: 1px solid #E3E8F0; border-radius: 0; box-shadow: none; }
+  html body #screen-deviceProfileDetails .dd-head-top { gap: 14px; padding: 16px 18px; flex-wrap: wrap; }
+  html body #screen-deviceProfileDetails .dd-icon { width: 52px; height: 52px; border-radius: 0; background: #EAF0FB; border: 1px solid #D3DFF5; }
+  html body #screen-deviceProfileDetails .dd-icon svg { width: 24px; height: 24px; color: #1F4E9E !important; }
+  html body #screen-deviceProfileDetails .dd-head-main { flex: 1 1 200px; }
+  html body #screen-deviceProfileDetails .dd-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+  html body #screen-deviceProfileDetails .dd-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  html body #screen-deviceProfileDetails .dd-actions .dd-del, html body #screen-deviceProfileDetails .dd-actions .dd-del * { color: #B42318 !important; }
+  html body #screen-deviceProfileDetails .dd-meta-grid { background: #fff; border-top: 1px solid #E3E8F0; }
+  html body #screen-deviceProfileDetails .dd-meta-cell { position: relative; min-width: 0; padding: 14px 16px 14px 62px; border-color: #E3E8F0; }
+  html body #screen-deviceProfileDetails .dd-meta-cell .lbl { margin-bottom: 4px; font-size: 11px; }
+  html body #screen-deviceProfileDetails .dd-meta-cell .lbl svg { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; padding: 9px; box-sizing: border-box; background: var(--sb); color: var(--sc) !important; }
+  html body #screen-deviceProfileDetails .dd-meta-cell:nth-child(1) { --sc: #1F4E9E; --sb: #EAF0FB; }
+  html body #screen-deviceProfileDetails .dd-meta-cell:nth-child(2) { --sc: #0D9488; --sb: #E6F5F3; }
+  html body #screen-deviceProfileDetails .dd-meta-cell:nth-child(3) { --sc: #7C3AED; --sb: #F0EAFD; }
+  html body #screen-deviceProfileDetails .dd-meta-cell:nth-child(4) { --sc: #D97706; --sb: #FBF0E0; }
+  html body #screen-deviceProfileDetails .dd-meta-cell .val { font-size: 13px !important; font-weight: 600 !important; overflow-wrap: anywhere; }
+  @media (max-width: 640px) { html body #screen-deviceProfileDetails .dd-meta-grid .dd-meta-cell { border-right: 0; border-bottom: 1px solid #E3E8F0; } html body #screen-deviceProfileDetails .dd-meta-grid .dd-meta-cell:last-child { border-bottom: 0; } }
+  html body #screen-deviceProfileDetails .dd-tabs-wrap { background: #fff; border: 1px solid #E3E8F0; padding: 0 6px; margin-bottom: 14px; }
+  html body #screen-deviceProfileDetails .dd-tab { padding: 12px 14px; }
+  html body #screen-deviceProfileDetails .dd-tab.active, html body #screen-deviceProfileDetails .dd-tab.active * { color: #1F4E9E !important; }
+  html body .dpc { background: #fff; border: 1px solid #E3E8F0; padding: 18px; }
+  html body .dpc-title { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; }
+  html body .dpc-title, html body .dpc-title * { color: #1F4E9E !important; }
+  html body .dpc-title svg { width: 17px; height: 17px; }
+  html body .dpc-sub { margin-top: 4px; font-size: 12px; color: #6B7280 !important; }
+  html body .dpc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 14px; margin-top: 16px; }
+  html body .dpc-field { min-width: 0; }
+  html body .dpc-label { font-size: 12px; font-weight: 600; margin-bottom: 6px; }
+  html body .dpc-box { display: flex; align-items: center; gap: 4px; height: 42px; padding: 0 5px 0 12px; border: 1px solid #C9D3E3; border-radius: 8px; background: #FAFBFD; }
+  html body .dpc-box > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: 'SF Mono', Menlo, monospace; font-size: 13px; }
+  html body .dpc-box .icon-btn { width: 30px; height: 30px; flex: none; }
+  html body .dpc-note { display: flex; align-items: flex-start; gap: 9px; margin-top: 16px; padding: 11px 14px; background: #FFF7EB; border-left: 3px solid #D97706; font-size: 12.5px; line-height: 1.5; }
+  html body .dpc-note svg { width: 16px; height: 16px; flex: none; color: #B45309 !important; }
   html body #pwDrawer #pwBody .pw-nomap { padding: 30px 14px; gap: 4px; background: #fff; }
   html body #pwDrawer #pwBody .pw-nomap b { font-size: 14px; font-weight: 600; }
   html body #pwDrawer #pwBody .pw-nomap span { color: #6B7280 !important; font-size: 12.5px; }
@@ -9788,36 +9823,23 @@ function renderProfileConnectionTab(p) {
     const mask = '•'.repeat(Math.max(Math.min(v.length, 24), 8));
     const id = `cred-${p.id}-${idx}`;
     return `
-      <div style="border:1px solid var(--border);border-radius:10px;padding:14px 16px;background:var(--surface);box-shadow:var(--shadow-sm)">
-        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
-          <div style="width:30px;height:30px;border-radius:7px;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center;flex-shrink:0">${li(icon)}</div>
-          <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.6px;color:var(--text-muted)">${label}</div>
-        </div>
-        <div style="display:flex;align-items:center;gap:6px;background:var(--bg);border:1px solid var(--border-subtle);border-radius:8px;padding:7px 7px 7px 12px">
-          <span id="${id}" data-full="${esc}" data-mask="${mask}" data-shown="${secret ? '0' : '1'}" style="flex:1;min-width:0;font-family:'SF Mono',Menlo,monospace;font-size:13.5px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${secret ? mask : esc}</span>
-          ${secret ? `<button class="icon-btn" title="Show" onclick="toggleSecret('${id}', this)" style="width:30px;height:30px;flex-shrink:0">${li('eye')}</button>` : ''}
-          <button class="icon-btn" title="Copy ${label}" onclick="copyText('${esc}','${label}')" style="width:30px;height:30px;flex-shrink:0">${li('copy')}</button>
+      <div class="dpc-field">
+        <div class="dpc-label">${label}</div>
+        <div class="dpc-box">
+          <span id="${id}" data-full="${esc}" data-mask="${mask}" data-shown="${secret ? '0' : '1'}">${secret ? mask : esc}</span>
+          ${secret ? `<button class="icon-btn" title="Show" onclick="toggleSecret('${id}', this)">${li('eye')}</button>` : ''}
+          <button class="icon-btn" title="Copy ${label}" onclick="copyText('${esc}','${label}')">${li('copy')}</button>
         </div>
       </div>
     `;
   }).join('');
 
   return `
-    <div class="info-section">
-      <div class="info-section-head">
-        <div class="ico-box">${li('share-2')}</div>
-        <div>
-          <div class="info-section-title">${proto === 'Gateway' ? 'Gateway connection' : 'Connection credentials'}</div>
-          <div class="info-section-sub">${proto === 'Gateway' ? 'Devices send data through the gateway' : 'Auto-generated · ' + proto + ' transport'}</div>
-        </div>
-      </div>
-      <div style="padding:20px 22px">
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px">${rows}</div>
-        ${proto === 'Gateway' ? '' : `<div style="display:flex;align-items:flex-start;gap:10px;margin-top:18px;padding:12px 14px;border-radius:8px;background:var(--warn-soft);color:var(--warn);font-size:12.5px;line-height:1.5">
-          ${li('shield-alert')}
-          <div>Keep these credentials secret. Anyone with the ${proto === 'MQTT' ? 'username and password' : 'access token'} can connect and publish data as devices using this profile.</div>
-        </div>`}
-      </div>
+    <div class="dpc">
+      <div class="dpc-title">${li('share-2')}${proto === 'Gateway' ? 'Gateway connection' : 'Connection credentials'}</div>
+      <div class="dpc-sub">${proto === 'Gateway' ? 'Devices send data through the gateway.' : 'Auto-generated for ' + proto + ' transport.'}</div>
+      <div class="dpc-grid">${rows}</div>
+      ${proto === 'Gateway' ? '' : `<div class="dpc-note">${li('shield-alert')}<div>Keep these credentials secret. Anyone with the ${proto === 'MQTT' ? 'username and password' : 'access token'} can connect and publish data as devices using this profile.</div></div>`}
     </div>
   `;
 }
@@ -10422,23 +10444,18 @@ function renderDeviceProfileDetails() {
     ? `<img src="${p.image}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:inherit" />`
     : li('layers');
   c.innerHTML = `
-    <div style="display:flex;justify-content:flex-end;align-items:center;gap:16px;margin-bottom:10px;flex-wrap:wrap">
-      <div>
-      </div>
-      <div style="display:flex;gap:8px;flex-shrink:0;flex-wrap:wrap">
-        <button class="btn btn-secondary btn-sm" onclick="exportDeviceProfile('${p.id}')">${li('download')} Download</button>
-        <button class="btn btn-secondary btn-sm" onclick="openDeviceProfileDrawer('${p.id}')">${li('pencil')} Edit</button>
-        <button class="btn btn-secondary btn-sm" onclick="deleteDeviceProfile('${p.id}')" ${p.isDefault ? 'disabled style="opacity:.5;cursor:not-allowed"' : 'style="color:var(--danger)"'}>${li('trash-2')} Delete</button>
-      </div>
-    </div>
-
     <!-- HEADER CARD -->
     <div class="dd-header">
       <div class="dd-head-top">
         <div class="dd-icon">${iconInner}</div>
         <div class="dd-head-main">
           <div class="dd-name">${_kvEscape(p.name)}</div>
-          <div class="dd-type">${protocolOf(p)} · ${_kvEscape(p.client || '-')}</div>
+          <div class="dd-chips">${p.active === false ? '<span class="chip chip-inactive"><span class="dot"></span>Inactive</span>' : '<span class="chip chip-active"><span class="dot"></span>Active</span>'}${p.isDefault ? '<span class="chip">Default</span>' : ''}</div>
+        </div>
+        <div class="dd-actions">
+        <button class="btn btn-secondary btn-sm" onclick="exportDeviceProfile('${p.id}')">${li('download')} Download</button>
+        <button class="btn btn-secondary btn-sm" onclick="openDeviceProfileDrawer('${p.id}')">${li('pencil')} Edit</button>
+        <button class="btn btn-secondary btn-sm dd-del" onclick="deleteDeviceProfile('${p.id}')" ${p.isDefault ? 'disabled style="opacity:.5;cursor:not-allowed"' : ''}>${li('trash-2')} Delete</button>
         </div>
       </div>
 
