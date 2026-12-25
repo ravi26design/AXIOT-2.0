@@ -4885,7 +4885,6 @@
     <div id="assignList"></div>
   </div>
   <div class="drawer-foot">
-    <button class="btn btn-ghost" onclick="closeAssignModal()">Cancel</button>
     <button class="btn btn-primary" onclick="assignUpdate()">Update</button>
   </div>
 </aside>
@@ -4927,7 +4926,6 @@
     </div>
   </div>
   <div class="drawer-foot">
-    <button class="btn btn-ghost" onclick="closeDashboardDrawer()">Cancel</button>
     <button class="btn btn-primary" onclick="submitDashboard()" id="dashSubmitBtn">Create</button>
   </div>
 </aside>
@@ -5112,7 +5110,6 @@
     </div>
   </div>
   <div class="drawer-foot">
-    <button class="btn btn-ghost" onclick="closeEnterpriseDrawer()">Cancel</button>
     <button class="btn btn-primary" onclick="submitEnterprise()">Add</button>
   </div>
 </aside>
@@ -5174,7 +5171,6 @@
     </div>
   </div>
   <div class="drawer-foot">
-    <button class="btn btn-ghost" onclick="closeUserDrawer()">Cancel</button>
     <button class="btn btn-primary" id="inviteSubmit" onclick="submitInvite()">Send invite</button>
   </div>
 </aside>
@@ -5220,7 +5216,6 @@
     </div>
   </div>
   <div class="drawer-foot">
-    <button class="btn btn-ghost" onclick="closeRoleDrawer()">Cancel</button>
     <button class="btn btn-primary" onclick="submitNewRole()">Create role</button>
   </div>
 </aside>
@@ -5317,7 +5312,6 @@
     </div>
   </div>
   <div class="drawer-foot">
-    <button class="btn btn-ghost" onclick="closeDeviceDrawer()">Cancel</button>
     <button class="btn btn-primary" onclick="submitDevice()" id="deviceSubmitBtn">Create device</button>
   </div>
 </aside>
@@ -5396,7 +5390,6 @@
     </div>
   </div>
   <div class="drawer-foot">
-    <button class="btn btn-ghost" onclick="closeIndustryDrawer()">Cancel</button>
     <button class="btn btn-primary" onclick="submitIndustry()" id="industrySubmitBtn">Create industry</button>
   </div>
 </aside>
@@ -5549,7 +5542,6 @@
     </div>
   </div>
   <div class="drawer-foot" id="dpFormFoot">
-    <button class="btn btn-ghost" onclick="closeDeviceProfileDrawer()">Cancel</button>
     <button class="btn btn-primary" onclick="submitDeviceProfile()" id="deviceProfileSubmitBtn">Create</button>
   </div>
   <div class="drawer-foot" id="dpDoneFoot" style="display:none">
@@ -5573,7 +5565,6 @@
   </div>
   <div class="drawer-foot">
     <button class="btn btn-secondary" id="calcBackBtn" onclick="calcBack()" style="display:none;margin-right:auto">Back</button>
-    <button class="btn btn-ghost" onclick="closeCalcDrawer()">Cancel</button>
     <button class="btn btn-primary" id="calcNextBtn" onclick="calcNext()">Next</button>
     <button class="btn btn-primary" id="calcSaveBtn" onclick="submitCalc()" style="display:none">Save</button>
   </div>
@@ -5650,7 +5641,6 @@
   </div>
   <div class="drawer-foot">
     <button class="btn btn-secondary" id="arBackBtn" onclick="alarmBack()" style="display:none;margin-right:auto">Back</button>
-    <button class="btn btn-ghost" onclick="closeAlarmRuleDrawer()">Cancel</button>
     <button class="btn btn-primary" id="arNextBtn" onclick="alarmNext()">Next</button>
     <button class="btn btn-primary" id="arAddBtn" onclick="submitAlarmRule()" style="display:none">Add</button>
   </div>
@@ -7040,7 +7030,6 @@ function openKVDrawer(opts) {
       </div>
     </div>
     <div class="drawer-foot">
-      <button class="btn btn-ghost" onclick="closeTelAdd()">Cancel</button>
       <button class="btn btn-primary" id="telAddBtn" onclick="kvSubmit()" disabled>${_kvEscape(opts.submitLabel || 'Add')}</button>
     </div>
   `;
@@ -7411,7 +7400,6 @@ function addCalculatedField(existing) {
       </div>
     </div>
     <div class="drawer-foot">
-      <button class="btn btn-ghost" onclick="closeCalcAdd()">Cancel</button>
       <button class="btn btn-primary" id="calcAddBtn" onclick="submitCalcField()" disabled>${editing ? 'Save changes' : 'Add'}</button>
     </div>
   `;
@@ -9403,7 +9391,6 @@ function addCustomer(existing) {
       </div>
     </div>
     <div class="drawer-foot">
-      <button class="btn btn-ghost" onclick="closeCustomerDrawer()">Cancel</button>
       <button class="btn btn-primary" id="custAddBtn" onclick="submitCustomer()" disabled>${editing ? 'Save changes' : 'Add'}</button>
     </div>
   `;
@@ -10639,7 +10626,6 @@ function renderProfileWizard() {
   document.getElementById('pwFoot').innerHTML = `
     <div>${w.step > 1 ? '<button class="btn btn-secondary" onclick="pwBack()">Back</button>' : ''}</div>
     <div style="display:flex;gap:10px">
-      <button class="btn btn-ghost" onclick="closeProfileWizard()">Cancel</button>
       <button class="btn btn-primary" onclick="${last ? 'pwSave()' : 'pwNext()'}">${last ? (w.editing ? 'Save changes' : 'Create profile') : 'Next: ' + PW_STEPS[w.step]}</button>
     </div>`;
 
@@ -11373,7 +11359,6 @@ function addGateway(existing) {
       </div>
     </div>
     <div class="drawer-foot">
-      <button class="btn btn-ghost" onclick="closeGatewayDrawer()">Cancel</button>
       <button class="btn btn-primary" id="gwSubmitBtn" onclick="submitGateway()" disabled>${editing ? 'Save changes' : 'Create'}</button>
     </div>
   `;
