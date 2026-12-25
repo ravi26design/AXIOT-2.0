@@ -10509,13 +10509,20 @@ function dpEditorBtn(p, step) {
   return `<button class="btn btn-secondary btn-sm" onclick="dpOpenEditor('${p.id}',${step})">${li('pencil')} Open in profile editor</button>`;
 }
 function dpOpenEditor(id, step) { openProfileWizard(id); state._pw.step = step; renderProfileWizard(); }
+function dpLocation(d) {
+  if (!d.location) return '—';
+  const i = state.industries.find(x => x.name === d.location && x.client === d.client);
+  const place = i ? [i.city, i.country].filter(Boolean).join(', ') : '';
+  return `${_kvEscape(d.location)}${place ? `<div style="font-size:11px;margin-top:1px">${_kvEscape(place)}</div>` : ''}`;
+}
 function dpDevicesTab(p) {
   const rows = dpDevices(p).map(d => `<tr class="row-clickable" style="cursor:pointer" onclick="openDeviceDetails('${d.id}')">
     <td><div class="cell-user"><div class="dev-ico">${li('cpu')}</div><div class="cell-user-name">${_kvEscape(d.name)}</div></div></td><td>${_kvEscape(d.deviceId || d.serial || d.id)}</td>
+    <td>${dpLocation(d)}</td>
     <td>${d.active !== false ? '<span class="chip chip-active"><span class="dot"></span>Active</span>' : '<span class="chip chip-inactive"><span class="dot"></span>Inactive</span>'}</td>
     <td>${_kvEscape(d.lastSeen || '—')}</td></tr>`).join('');
   return dpCard('cpu', 'Devices', 'Devices that use this profile.',
-    dpTable(['Device', 'Device ID', 'Status', 'Last seen'], rows, 'cpu', 'No devices use this profile yet.'));
+    dpTable(['Device', 'Device ID', 'Location', 'Status', 'Last seen'], rows, 'cpu', 'No devices use this profile yet.'));
 }
 function dpDecodeTab(p) {
   const code = p.decodeMode === 'code';
