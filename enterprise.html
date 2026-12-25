@@ -4359,15 +4359,15 @@
   html body #screen-deviceProfileDetails .dd-tab { background: #fff; border: 1px solid #E3E8F0; padding: 9px 16px; }
   html body #screen-deviceProfileDetails .dd-tab:hover { border-color: #B9CCF0; }
   html body #screen-deviceProfileDetails .dd-tab.active { border-color: #1F4E9E; }
-  /* overview: label above value, in a grid */
-  html body #screen-deviceProfileDetails .dpo { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 12px; padding: 0 14px 14px; }
-  html body #screen-deviceProfileDetails .dpo-i { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 12px 14px; background: #F9FAFD; border: 1px solid #EAEEF5; }
-  html body #screen-deviceProfileDetails .dpo-i.wide { grid-column: 1 / -1; }
-  html body #screen-deviceProfileDetails .dpo-ico { width: 34px; height: 34px; flex: none; display: grid; place-items: center; background: var(--sb); }
-  html body #screen-deviceProfileDetails .dpo-ico svg { width: 16px; height: 16px; }
-  html body #screen-deviceProfileDetails .dpo-ico svg:not(#_), html body #screen-deviceProfileDetails .dpo-ico svg:not(#_) * { color: var(--sc) !important; stroke: var(--sc) !important; }
-  html body #screen-deviceProfileDetails .dpo-l { font-size: 11px; font-weight: 600; color: #6B7280 !important; }
-  html body #screen-deviceProfileDetails .dpo-v { margin-top: 3px; font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
+  /* header card carries every profile detail */
+  html body #screen-deviceProfileDetails .dd-desc { margin-top: 3px; font-size: 12px; color: #6B7280 !important; overflow-wrap: anywhere; }
+  html body #screen-deviceProfileDetails .dd-meta-cell:nth-child(5) { --sc: #1F4E9E; --sb: #EAF0FB; }
+  html body #screen-deviceProfileDetails .dd-meta-cell:nth-child(6) { --sc: #D97706; --sb: #FBF0E0; }
+  html body #screen-deviceProfileDetails .dd-meta-cell:nth-child(7) { --sc: #0D9488; --sb: #E6F5F3; }
+  html body #screen-deviceProfileDetails .dd-meta-cell:nth-child(8) { --sc: #7C3AED; --sb: #F0EAFD; }
+  html body #screen-deviceProfileDetails .dd-meta-cell .via { display: block; margin-top: 1px; font-size: 11.5px; font-weight: 400; color: #6B7280 !important; }
+  @media (min-width: 1101px) { html body #screen-deviceProfileDetails .dd-meta-grid .dd-meta-cell { border-right: 1px solid #E3E8F0; border-bottom: 1px solid #E3E8F0; } html body #screen-deviceProfileDetails .dd-meta-grid .dd-meta-cell:nth-child(4n) { border-right: 0; } html body #screen-deviceProfileDetails .dd-meta-grid .dd-meta-cell:nth-child(n+5) { border-bottom: 0; } }
+  @media (min-width: 641px) and (max-width: 1100px) { html body #screen-deviceProfileDetails .dd-meta-grid .dd-meta-cell { border-right: 1px solid #E3E8F0; border-bottom: 1px solid #E3E8F0; } html body #screen-deviceProfileDetails .dd-meta-grid .dd-meta-cell:nth-child(2n) { border-right: 0; } html body #screen-deviceProfileDetails .dd-meta-grid .dd-meta-cell:nth-child(n+7) { border-bottom: 0; } }
   html body .dpc { background: #fff; border: 1px solid #E3E8F0; padding: 18px; }
   html body .dpc-title { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; }
   html body .dpc-title, html body .dpc-title * { color: #1F4E9E !important; }
@@ -9836,7 +9836,7 @@ function clearProfileFilters() {
 }
 function openDeviceProfileDetails(id) {
   state.detailsDeviceProfileId = id;
-  state.detailsProfileTab = 'overview';
+  state.detailsProfileTab = 'devices';
   switchScreen('deviceProfileDetails');
   renderDeviceProfileDetails();
   const aside = document.querySelector('#screen-deviceProfileDetails [data-sidebar]');
@@ -9845,7 +9845,7 @@ function openDeviceProfileDetails(id) {
 }
 
 function dpTab(key, label) {
-  const active = state.detailsProfileTab === key;
+  const active = (['decode', 'calculated', 'commands', 'models'].includes(state.detailsProfileTab) ? state.detailsProfileTab : 'devices') === key;
   return `<div class="dd-tab ${active ? 'active' : ''}" onclick="switchProfileTab('${key}')">${label}</div>`;
 }
 function switchProfileTab(tab) { state.detailsProfileTab = tab; renderDeviceProfileDetails(); }
@@ -10510,19 +10510,6 @@ function dpEditorBtn(p, step) {
   return `<button class="btn btn-secondary btn-sm" onclick="dpOpenEditor('${p.id}',${step})">${li('pencil')} Open in profile editor</button>`;
 }
 function dpOpenEditor(id, step) { openProfileWizard(id); state._pw.step = step; renderProfileWizard(); }
-function dpOverviewTab(p) {
-  const item = (ico, sc, sb, l, v, wide) => `<div class="dpo-i${wide ? ' wide' : ''}" style="--sc:${sc};--sb:${sb}"><div class="dpo-ico">${li(ico)}</div><div style="min-width:0"><div class="dpo-l">${l}</div><div class="dpo-v">${v}</div></div></div>`;
-  const blue = ['#1F4E9E', '#EAF0FB'], teal = ['#0D9488', '#E6F5F3'], violet = ['#7C3AED', '#F0EAFD'], amber = ['#D97706', '#FBF0E0'];
-  return dpCard('info', 'Profile information', 'Set in the profile editor.', '<div class="dpo">'
-    + item('file-text', ...blue, 'Description', _kvEscape(p.description || '—'), true)
-    + item('hash', ...blue, 'Profile ID', _kvEscape(p.id))
-    + item('radio', ...violet, 'Protocol', dpProtocolText(p))
-    + (protocolOf(p) === 'Gateway' ? item('router', ...teal, 'Gateway', _kvEscape(pwGatewayName(p.gatewayId) || '—')) : '')
-    + item('timer', ...amber, 'Reports every', (p.reportEvery || 60) + ' s')
-    + item('calendar-plus', ...teal, 'Created', _cvDate(p.createdTime))
-    + item('calendar-check', ...violet, 'Last updated', _cvDate(p.modifiedTime || p.createdTime))
-    + '</div>');
-}
 function dpDevicesTab(p) {
   const rows = dpDevices(p).map(d => `<tr class="row-clickable" style="cursor:pointer" onclick="openDeviceDetails('${d.id}')">
     <td><div class="cell-user"><div class="dev-ico">${li('cpu')}</div><div class="cell-user-name">${_kvEscape(d.name)}</div></div></td><td>${_kvEscape(d.deviceId || d.serial || d.id)}</td>
@@ -10601,7 +10588,7 @@ function renderDeviceProfileDetails() {
   if (!p) { switchScreen('deviceProfiles'); return; }
   const c = document.getElementById('deviceProfileDetailsContent');
   if (!c) return;
-  const tab = state.detailsProfileTab || 'overview';
+  const tab = ['decode', 'calculated', 'commands', 'models'].includes(state.detailsProfileTab) ? state.detailsProfileTab : 'devices';
   const iconInner = (p.image && String(p.image).startsWith('data:'))
     ? `<img src="${p.image}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:inherit" />`
     : li('layers');
@@ -10612,6 +10599,7 @@ function renderDeviceProfileDetails() {
         <div class="dd-icon">${iconInner}</div>
         <div class="dd-head-main">
           <div class="dd-name">${_kvEscape(p.name)}</div>
+          ${p.description ? `<div class="dd-desc">${_kvEscape(p.description)}</div>` : ''}
           ${p.isDefault ? '<div class="dd-chips"><span class="chip">Default</span></div>' : ''}
         </div>
         <div class="dd-status"><span>STATUS</span>${p.active === false ? '<span class="chip chip-inactive"><span class="dot"></span>Inactive</span>' : '<span class="chip chip-active"><span class="dot"></span>Active</span>'}</div>
@@ -10633,11 +10621,27 @@ function renderDeviceProfileDetails() {
         </div>
         <div class="dd-meta-cell">
           <div class="lbl">${li('radio')} Protocol</div>
-          <div class="val">${dpProtocolText(p)}</div>
+          <div class="val">${dpProtocolText(p)}${protocolOf(p) === 'Gateway' ? `<span class="via">via ${_kvEscape(pwGatewayName(p.gatewayId) || '—')}</span>` : ''}</div>
         </div>
         <div class="dd-meta-cell">
           <div class="lbl">${li('cpu')} Devices</div>
           <div class="val">${dpDevices(p).length}</div>
+        </div>
+        <div class="dd-meta-cell">
+          <div class="lbl">${li('hash')} Profile ID</div>
+          <div class="val">${_kvEscape(p.id)}</div>
+        </div>
+        <div class="dd-meta-cell">
+          <div class="lbl">${li('timer')} Reports every</div>
+          <div class="val">${p.reportEvery || 60} s</div>
+        </div>
+        <div class="dd-meta-cell">
+          <div class="lbl">${li('calendar-plus')} Created</div>
+          <div class="val">${_cvDate(p.createdTime)}</div>
+        </div>
+        <div class="dd-meta-cell">
+          <div class="lbl">${li('calendar-check')} Last updated</div>
+          <div class="val">${_cvDate(p.modifiedTime || p.createdTime)}</div>
         </div>
       </div>
     </div>
@@ -10645,7 +10649,6 @@ function renderDeviceProfileDetails() {
     <!-- TABS -->
     <div class="dd-tabs-wrap">
       <div class="dd-tabs">
-        ${dpTab('overview', li('info') + 'Overview')}
         ${dpTab('devices', li('cpu') + 'Devices <span class="badge">' + dpDevices(p).length + '</span>')}
         ${dpTab('decode', li('braces') + 'Decode &amp; calculate')}
         ${dpTab('calculated', li('calculator') + 'Calculations')}
@@ -10655,13 +10658,12 @@ function renderDeviceProfileDetails() {
     </div>
 
     ${
-      tab === 'overview' ? dpOverviewTab(p)
-      : tab === 'devices' ? dpDevicesTab(p)
+      tab === 'devices' ? dpDevicesTab(p)
       : tab === 'decode' ? dpDecodeTab(p)
       : tab === 'calculated' ? dpCalculationsTab(p)
       : tab === 'commands' ? dpCommandsTab(p)
       : tab === 'models' ? dpModelsTab(p)
-      : dpOverviewTab(p)
+      : dpDevicesTab(p)
     }
   `;
   if (window.lucide) window.lucide.createIcons();
