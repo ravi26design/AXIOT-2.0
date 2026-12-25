@@ -6044,7 +6044,7 @@ DEVICES.forEach((d, i) => {
   if (!d.lastSeen)             d.lastSeen = ['2 min ago','12 min ago','1 hour ago','3 hours ago','Yesterday','2 days ago'][i % 6];
   if (!d.serial)               d.serial   = 'SN-' + (10000 + i);
   if (!d.firmware)             d.firmware = '2.4.' + (i % 5);
-  if (!d.deviceProfile)        d.deviceProfile = ['default','Flow-Meter','Pump','thermostat','Tanks-GSR','Tanks-ESR'][i % 6];
+  if (!d.deviceProfile)        d.deviceProfile = ['default','Flow-Meter','Pump','thermostat','Tanks-GSR','Tanks-ESR','test'][i % 7];
 });
 
 // Device actions and role defaults (used when no override present)
@@ -11205,13 +11205,22 @@ const _seedProfileClients = {
 };
 // Mix of protocols so both HTTP and MQTT are represented in the list/details
 const _seedProfileProtocols = {
-  'dp-1': 'HTTP', 'dp-2': 'MQTT', 'dp-3': 'HTTP', 'dp-4': 'MQTT',
+  'dp-1': 'HTTP', 'dp-2': 'MQTT', 'dp-3': 'Gateway', 'dp-4': 'MQTT',
   'dp-5': 'MQTT', 'dp-6': 'HTTP', 'dp-7': 'HTTP'
 };
 DEVICE_PROFILES.forEach(p => {
   if (!p.client) p.client = VIEW_CLIENT || _seedProfileClients[p.id] || CLIENTS[0];
   if (!p.industry) p.industry = (LOCATIONS_BY_CLIENT[p.client] || [])[0] || '';
-  if (!p.decodeMaps) p.decodeMaps = [['device_no', 'Device No'], ['device_id', 'Device Id'], ['sid', 'Sid'], ['fw_ver', 'Fw Ver'], ['RTC', 'RTC'], ['packet_no', 'Packet No']].map(k => ({ input: k[0], output: k[1], op: '*', val: 1, unit: '' }));
+  if (!p.decodeMaps) p.decodeMaps = [['device_no', 'Device No'], ['device_id', 'Device Id'], ['sid', 'Sid'], ['fw_ver', 'Fw Ver'], ['RTC', 'RTC'], ['packet_no', 'Packet No']].map(k => ({ input: k[0], output: k[1], op: '*', val: 1, unit: '' }))
+    .concat([['temp', 'Temperature', '*', 0.1, '°C'], ['flow', 'Flow', '*', 1, 'm³/h'], ['press', 'Pressure', '/', 100, 'bar']].map(k => ({ input: k[0], output: k[1], op: k[2], val: k[3], unit: k[4] })));
+  /* sample information for the profile details tabs */
+  if (!p.description) p.description = 'Sample profile for ' + p.name + ' readings';
+  if (!p.reportEvery) p.reportEvery = [30, 60, 120, 300][(p.name.length) % 4];
+  if (!p.modifiedTime) p.modifiedTime = '2026-12-18T10:53:00';
+  if (!p.calculations) p.calculations = [{ name: 'Yesterday Flow', source: 'Flow', period: 'Yesterday' }, { name: 'Monthly Flow', source: 'Flow', period: 'This month' }, { name: 'Today Temperature', source: 'Temperature', period: 'Today' }];
+  if (!p.commands) { p.twoWay = true; p.commands = [{ name: 'Register Write', payload: '{"register":1,"value":0}' }, { name: 'Restart Device', payload: '{"cmd":"restart"}' }, { name: 'Set Interval', payload: '{"interval":60}' }]; }
+  if (!p.models) p.models = [{ name: 'Pump health', writesTo: 'health_score', active: true }, { name: 'Leak detection', writesTo: 'leak_risk', active: false }];
+  if (p.id === 'dp-3' && !p.gatewayId) Object.assign(p, { gatewayId: 'gw-1', topic: 'sensors/+/data', idFrom: 'Topic', idRule: 'sensors/{device}/data' });
   if (!p.alarmRules) p.alarmRules = [
     { id: 'ar-' + p.id + '-1', createdTime: p.createdTime, alarmType: 'High Temperature', severity: 'Critical', clearCondition: 'Temperature < 70' },
     { id: 'ar-' + p.id + '-2', createdTime: p.createdTime, alarmType: 'Device Inactivity', severity: 'Major', clearCondition: 'Device reports telemetry' }
@@ -15453,7 +15462,7 @@ renderTopbar();
   fill(DEVICES, (d, i) => Object.assign(d, { id: 'd-s' + i, name: ['Temperature Sensor', 'Flow Meter', 'Energy Meter', 'Vibration Sensor', 'Pressure Sensor'][i % 5] + ' ' + pad(i + 21) }));
   fill(state.industries, (x, i) => Object.assign(x, { id: 'i-s' + i, name: ['Surat Unit', 'Vapi Plant', 'Rajkot Works', 'Nashik Line', 'Indore Hub', 'Coimbatore Mill'][i % 6] + ' ' + (i + 1) }));
   fill(CUSTOMERS, (c, i) => Object.assign(c, { id: 'cu-p' + i, title: ['Zenith Fabrics', 'Silverline Metals', 'Harbor Logistics', 'Prime Agro', 'Vertex Plastics'][i % 5] + ' ' + (i + 1), email: 'contact' + i + '@example.com' }));
-  fill(DEVICE_PROFILES, (p, i) => Object.assign(p, { id: 'dp-s' + i, name: ['Energy-Meter', 'Temp-Probe', 'Pump-Controller', 'Boiler-Monitor', 'HVAC-Unit', 'Tank-Level'][i % 6] + '-' + pad(i + 1), isDefault: false }));
+  fill(DEVICE_PROFILES, (p, i) => Object.assign(JSON.parse(JSON.stringify(p)), { id: 'dp-s' + i, name: ['Energy-Meter', 'Temp-Probe', 'Pump-Controller', 'Boiler-Monitor', 'HVAC-Unit', 'Tank-Level'][i % 6] + '-' + pad(i + 1), isDefault: false }));
   fill(GATEWAYS, (g, i) => Object.assign(g, { id: 'gw-s' + i, name: ['Plant Gateway', 'Substation GW', 'Edge Gateway', 'Boiler House GW'][i % 4] + ' ' + pad(i + 6), status: i % 4 === 3 ? 'Inactive' : 'Active' }));
   fill(ENTERPRISES, (e, i) => Object.assign(e, { id: 'e-p' + i, name: ['Sterling Industries', 'Lotus Chemicals', 'Pioneer Packaging', 'Summit Steel'][i % 4] + ' ' + (i + 1), admin: 'admin' + i + '@example.com' }));
 })();
