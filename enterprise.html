@@ -10528,7 +10528,7 @@ const PW_OPS = [
 const PW_QOS = [['0', '0 — At most once'], ['1', '1 — At least once'], ['2', '2 — Exactly once']];
 const PW_READING = {
   received: ['When received', 'The time the platform receives the packet.'],
-  payload: ['From the payload', 'The time sent by the device inside the packet.']
+  payload: ['From the device data', 'The time sent by the device inside the packet.']
 };
 const PW_PERIODS = ['Today', 'Yesterday', 'This month', 'Last month'];
 const PW_DEFAULT_SCRIPT = 'function decode(raw) {\n  return {\n    temperature: raw.t1 * 0.1,\n    pressure: raw.p1\n  };\n}';
