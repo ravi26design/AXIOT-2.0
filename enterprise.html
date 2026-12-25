@@ -4353,6 +4353,12 @@
   html body #screen-deviceProfileDetails .dd-tab.active:not(#_):not(#__), html body #screen-deviceProfileDetails .dd-tab.active:not(#_):not(#__) * { color: #fff !important; }
   html body #screen-deviceProfileDetails .dd-tab .badge { background: #E8EEF8; }
   html body #screen-deviceProfileDetails .dd-tab.active .badge { background: rgba(255,255,255,.22); }
+  /* each tab stands on its own */
+  html body #screen-deviceProfileDetails .dd-tabs-wrap { background: transparent; border: 0; padding: 0; }
+  html body #screen-deviceProfileDetails .dd-tabs { gap: 10px; padding: 1px 1px 4px; }
+  html body #screen-deviceProfileDetails .dd-tab { background: #fff; border: 1px solid #E3E8F0; padding: 9px 16px; }
+  html body #screen-deviceProfileDetails .dd-tab:hover { border-color: #B9CCF0; }
+  html body #screen-deviceProfileDetails .dd-tab.active { border-color: #1F4E9E; }
   html body .dpc { background: #fff; border: 1px solid #E3E8F0; padding: 18px; }
   html body .dpc-title { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; }
   html body .dpc-title, html body .dpc-title * { color: #1F4E9E !important; }
