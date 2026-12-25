@@ -4343,6 +4343,16 @@
   html body #screen-deviceProfileDetails .dd-meta-cell .lbl svg * { color: var(--sc) !important; }
   html body #screen-deviceProfileDetails .panel { border: 1px solid #E3E8F0; border-radius: 0; box-shadow: none; }
   html body #screen-deviceProfileDetails .panel > .toolbar { padding: 12px 14px; margin: 0; }
+  /* segmented tabs with icons */
+  html body #screen-deviceProfileDetails .dd-tabs-wrap { padding: 6px; }
+  html body #screen-deviceProfileDetails .dd-tabs { gap: 4px; max-width: 100%; }
+  html body #screen-deviceProfileDetails .dd-tab { display: inline-flex; align-items: center; gap: 7px; margin: 0; padding: 9px 14px; border: 0; border-radius: 8px; font-weight: 600; }
+  html body #screen-deviceProfileDetails .dd-tab svg { width: 15px; height: 15px; }
+  html body #screen-deviceProfileDetails .dd-tab:hover { background: #F1F5FB; }
+  html body #screen-deviceProfileDetails .dd-tab.active { background: #1F4E9E; box-shadow: 0 1px 3px rgba(31,78,158,.25); }
+  html body #screen-deviceProfileDetails .dd-tab.active:not(#_):not(#__), html body #screen-deviceProfileDetails .dd-tab.active:not(#_):not(#__) * { color: #fff !important; }
+  html body #screen-deviceProfileDetails .dd-tab .badge { background: #E8EEF8; }
+  html body #screen-deviceProfileDetails .dd-tab.active .badge { background: rgba(255,255,255,.22); }
   html body .dpc { background: #fff; border: 1px solid #E3E8F0; padding: 18px; }
   html body .dpc-title { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; }
   html body .dpc-title, html body .dpc-title * { color: #1F4E9E !important; }
@@ -10618,12 +10628,12 @@ function renderDeviceProfileDetails() {
     <!-- TABS -->
     <div class="dd-tabs-wrap">
       <div class="dd-tabs">
-        ${dpTab('overview', 'Overview')}
-        ${dpTab('devices', 'Devices <span class="badge">' + dpDevices(p).length + '</span>')}
-        ${dpTab('decode', 'Decode &amp; calculate')}
-        ${dpTab('calculated', 'Calculations')}
-        ${dpTab('commands', 'Commands')}
-        ${dpTab('models', 'Models')}
+        ${dpTab('overview', li('info') + 'Overview')}
+        ${dpTab('devices', li('cpu') + 'Devices <span class="badge">' + dpDevices(p).length + '</span>')}
+        ${dpTab('decode', li('braces') + 'Decode &amp; calculate')}
+        ${dpTab('calculated', li('calculator') + 'Calculations')}
+        ${dpTab('commands', li('terminal') + 'Commands')}
+        ${dpTab('models', li('bot') + 'Models')}
       </div>
     </div>
 
