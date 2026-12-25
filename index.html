@@ -4296,7 +4296,17 @@
   html body #screen-deviceProfileDetails .dd-head-main { flex: 1 1 200px; }
   html body #screen-deviceProfileDetails .dd-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
   html body #screen-deviceProfileDetails .dd-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-  html body #screen-deviceProfileDetails .dd-actions .dd-del, html body #screen-deviceProfileDetails .dd-actions .dd-del * { color: #B42318 !important; }
+  /* one colour per action icon, everywhere (not on filled primary buttons) */
+  html:root body svg.lucide-pencil:not(#_):not(#__), html:root body svg.lucide-pencil:not(#_):not(#__) * { color: #1F4E9E !important; stroke: #1F4E9E !important; }
+  html:root body svg.lucide-trash-2:not(#_):not(#__), html:root body svg.lucide-trash-2:not(#_):not(#__) * { color: #DC2626 !important; stroke: #DC2626 !important; }
+  html:root body svg.lucide-download:not(#_):not(#__), html:root body svg.lucide-download:not(#_):not(#__) * { color: #15803D !important; stroke: #15803D !important; }
+  html:root body .icon-btn svg.lucide-users:not(#_):not(#__), html:root body .icon-btn svg.lucide-users:not(#_):not(#__) * { color: #0D9488 !important; stroke: #0D9488 !important; }
+  html:root body .icon-btn svg.lucide-cpu:not(#_):not(#__), html:root body .icon-btn svg.lucide-cpu:not(#_):not(#__) * { color: #7C3AED !important; stroke: #7C3AED !important; }
+  html:root body .icon-btn svg.lucide-factory:not(#_):not(#__), html:root body .icon-btn svg.lucide-factory:not(#_):not(#__) * { color: #D97706 !important; stroke: #D97706 !important; }
+  html:root body .btn-primary svg.lucide:not(#_):not(#__):not(#___), html:root body .btn-primary svg.lucide:not(#_):not(#__):not(#___) * { color: #fff !important; stroke: #fff !important; }
+  html body #screen-deviceProfileDetails .dd-actions .icon-btn { width: 36px; height: 36px; display: grid; place-items: center; padding: 0; background: #fff; border: 1px solid #D5DCE8; border-radius: 8px; }
+  html body #screen-deviceProfileDetails .dd-actions .icon-btn svg { width: 17px; height: 17px; }
+  html body #screen-deviceProfileDetails .dd-actions .icon-btn:disabled { opacity: .4; cursor: not-allowed; }
   html body #screen-deviceProfileDetails .dd-meta-grid { background: #fff; border-top: 1px solid #E3E8F0; }
   html body #screen-deviceProfileDetails .dd-meta-cell { position: relative; min-width: 0; padding: 14px 16px 14px 62px; border-color: #E3E8F0; }
   html body #screen-deviceProfileDetails .dd-meta-cell .lbl { margin-bottom: 4px; font-size: 11px; }
@@ -10578,9 +10588,9 @@ function renderDeviceProfileDetails() {
         </div>
         <div class="dd-status"><span>STATUS</span>${p.active === false ? '<span class="chip chip-inactive"><span class="dot"></span>Inactive</span>' : '<span class="chip chip-active"><span class="dot"></span>Active</span>'}</div>
         <div class="dd-actions">
-        <button class="btn btn-secondary btn-sm" onclick="exportDeviceProfile('${p.id}')">${li('download')} Download</button>
-        <button class="btn btn-secondary btn-sm" onclick="openDeviceProfileDrawer('${p.id}')">${li('pencil')} Edit</button>
-        <button class="btn btn-secondary btn-sm dd-del" onclick="deleteDeviceProfile('${p.id}')" ${p.isDefault ? 'disabled style="opacity:.5;cursor:not-allowed"' : ''}>${li('trash-2')} Delete</button>
+        <button class="icon-btn" title="Download" aria-label="Download" onclick="exportDeviceProfile('${p.id}')">${li('download')}</button>
+        <button class="icon-btn" title="Edit" aria-label="Edit" onclick="openDeviceProfileDrawer('${p.id}')">${li('pencil')}</button>
+        <button class="icon-btn" onclick="deleteDeviceProfile('${p.id}')" ${p.isDefault ? 'disabled title="The default profile cannot be deleted"' : 'title="Delete"'} aria-label="Delete">${li('trash-2')}</button>
         </div>
       </div>
 
