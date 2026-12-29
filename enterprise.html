@@ -3569,6 +3569,11 @@
   html body #fwDrawer .cc-title.t2, html body #fwDrawer .cc-title.t2 * { color: #0D9488 !important; }
   html body #fwDrawer .cc-card { padding-bottom: 14px; }
 
+  /* details tabs: one row, scroll sideways when they don't fit */
+  html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dd-tabs-wrap { min-width: 0; max-width: 100%; }
+  html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dd-tabs { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; padding-bottom: 6px; scrollbar-width: thin; }
+  html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dd-tab { flex: none; white-space: nowrap; }
+
   /* Roles list: accent line on the selected role */
   html body .role-item.active { box-shadow: inset 4px 0 0 #1F4E9E !important; }
 
@@ -10143,6 +10148,35 @@ function dpTab(key, label) {
   return `<div class="dd-tab ${active ? 'active' : ''}" onclick="switchProfileTab('${key}')">${label}</div>`;
 }
 function switchProfileTab(tab) { state.detailsProfileTab = tab; renderDeviceProfileDetails(); }
+
+/* keep the tab row where it was after a re-render, with the open tab in view; a mouse wheel scrolls it sideways */
+function keepTabsInView(render, screenId) {
+  return function () {
+    const find = () => document.querySelector('#' + screenId + ' .dd-tabs');
+    const left = find() ? find().scrollLeft : 0;
+    const out = render.apply(this, arguments);
+    const row = find();
+    if (row) {
+      if (window.lucide) window.lucide.createIcons();
+      row.scrollLeft = left;
+      const on = row.querySelector('.dd-tab.active');
+      if (on) {
+        const r = row.getBoundingClientRect(), a = on.getBoundingClientRect();
+        if (a.left < r.left) row.scrollLeft += a.left - r.left - 24;
+        else if (a.right > r.right) row.scrollLeft += a.right - r.right + 24;
+      }
+      row.addEventListener('wheel', e => {
+        if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+        const before = row.scrollLeft; row.scrollLeft += e.deltaY;
+        if (row.scrollLeft !== before) e.preventDefault();
+      }, { passive: false });
+    }
+    return out;
+  };
+}
+renderDeviceDetails = keepTabsInView(renderDeviceDetails, 'screen-deviceDetails');
+renderDeviceProfileDetails = keepTabsInView(renderDeviceProfileDetails, 'screen-deviceProfileDetails');
+
 
 function toggleSecret(id, btn) {
   const span = document.getElementById(id);
