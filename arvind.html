@@ -3541,6 +3541,8 @@
   html body #dwDrawer .dw-check { margin: 0 0 12px; }
 
   /* wizards: stepper and cards run edge to edge */
+  html:root body #dwDrawer .drawer-body, html:root body #pwDrawer .drawer-body { gap: 0; }
+  html:root body #dwDrawer #dwBody > .cc-card:first-child, html:root body #pwDrawer #pwBody > .cc-card:first-child { border-top: 0; }
   html:root body #dwDrawer .drawer-body, html:root body #pwDrawer .drawer-body { padding: 0 0 16px; }
   html:root body #dwDrawer #dwSteps, html:root body #pwDrawer #pwSteps { border-width: 0 0 1px; }
   html:root body #dwDrawer #dwBody .cc-card, html:root body #pwDrawer #pwBody .cc-card { border-left: 0; border-right: 0; }
