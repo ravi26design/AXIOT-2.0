@@ -3540,12 +3540,10 @@
   html body #dwDrawer .dw-actions { margin-bottom: 12px; }
   html body #dwDrawer .dw-check { margin: 0 0 12px; }
 
-  /* wizards: stepper and cards run edge to edge */
-  html:root body #dwDrawer .drawer-body, html:root body #pwDrawer .drawer-body { gap: 0; }
-  html:root body #dwDrawer #dwBody > .cc-card:first-child, html:root body #pwDrawer #pwBody > .cc-card:first-child { border-top: 0; }
-  html:root body #dwDrawer .drawer-body, html:root body #pwDrawer .drawer-body { padding: 0 0 16px; }
+  /* wizards: stepper runs edge to edge, every card has space on all four sides */
+  html:root body #dwDrawer .drawer-body, html:root body #pwDrawer .drawer-body { padding: 0; gap: 0; }
   html:root body #dwDrawer #dwSteps, html:root body #pwDrawer #pwSteps { border-width: 0 0 1px; }
-  html:root body #dwDrawer #dwBody .cc-card, html:root body #pwDrawer #pwBody .cc-card { border-left: 0; border-right: 0; }
+  html:root body #dwDrawer #dwBody, html:root body #pwDrawer #pwBody { padding: 14px 16px; }
   @media (min-width: 481px) { html:root body #dwDrawer #dwSteps, html:root body #pwDrawer #pwSteps { padding-left: 16px; padding-right: 16px; } }
 
   /* Roles list: accent line on the selected role */
