@@ -6528,10 +6528,28 @@ function openDeviceDetails(id) {
 }
 function switchDeviceTab(tab) { state.detailsDeviceTab = tab; renderDeviceDetails(); }
 
+/* sample calculated fields and alarm rules for the seeded devices */
+function dvSeedSample(d) {
+  if (d._sample || /\d{10}/.test(d.id)) return;   /* devices added by the user start empty */
+  d._sample = true;
+  const at = '2026-04-30 11:52:00';
+  if (!d.alarmRules) d.alarmRules = [
+    ['High Voltage', 'Critical', 'Voltage_R_N < 240'],
+    ['Power Overload', 'Major', 'KW < 1500'],
+    ['Device Inactivity', 'Warning', 'Device reports telemetry']
+  ].map((r, i) => ({ id: 'ar-' + d.id + '-' + i, createdTime: at, alarmType: r[0], severity: r[1], clearCondition: r[2] }));
+  if (!state._calcCache) state._calcCache = {};
+  if (!(state._calcCache[d.id] || []).length) state._calcCache[d.id] = [
+    ['Power Factor', '[KW] / [KVA]', ['KW', 'KVA'], 1.09],
+    ['Energy Cost', '[kWh] * 8', ['kWh'], 13504],
+    ['Average Voltage', '([Voltage_R_N] + [Voltage_B_N]) / 2', ['Voltage_R_N', 'Voltage_B_N'], 228]
+  ].map((c, i) => ({ id: 'cf-' + d.id + '-' + i, createdTime: at, name: c[0], type: 'simple', formulaText: c[1], inputs: c[2], preview: c[3] }));
+}
 function renderDeviceDetails() {
   const d = DEVICES.find(x => x.id === state.detailsDeviceId);
   if (!d) { switchScreen('devices'); return; }
   const c = document.getElementById('deviceDetailsContent');
+  dvSeedSample(d);
   const isCritical = d.active === false || (state.detailsDeviceId && state.detailsDeviceId.endsWith('1'));
   const statusChipHtml = isCritical
     ? '<span class="chip chip-pending" style="background:var(--danger-soft);color:var(--danger)">Critical</span>'
