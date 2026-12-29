@@ -4301,13 +4301,13 @@
   html body #pwDrawer #pwBody .pw-maprow:last-child { border-bottom: 0; }
   html body #pwDrawer #pwBody .pw-maphead, html body #pwDrawer #pwBody .pw-maprow { grid-template-columns: 1.4fr 1.3fr 62px 64px 70px 102px 30px; }
   /* device profile details: square cards, actions in the header, form-card connection tab */
-  html body #screen-deviceProfileDetails .dd-header, html body #screen-deviceProfileDetails .info-section, html body #screen-deviceProfileDetails .dd-panel { border: 1px solid #E3E8F0; border-radius: 0; box-shadow: none; }
-  html body #screen-deviceProfileDetails .dd-head-top { gap: 14px; padding: 16px 18px; flex-wrap: wrap; }
-  html body #screen-deviceProfileDetails .dd-icon { width: 52px; height: 52px; border-radius: 0; background: #EAF0FB; border: 1px solid #D3DFF5; }
-  html body #screen-deviceProfileDetails .dd-icon svg { width: 24px; height: 24px; color: #1F4E9E !important; }
-  html body #screen-deviceProfileDetails .dd-head-main { flex: 1 1 200px; }
-  html body #screen-deviceProfileDetails .dd-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
-  html body #screen-deviceProfileDetails .dd-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dd-header, html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .info-section, html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dd-panel { border: 1px solid #E3E8F0; border-radius: 0; box-shadow: none; }
+  html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dd-head-top { gap: 14px; padding: 16px 18px; flex-wrap: wrap; }
+  html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dd-icon { width: 52px; height: 52px; border-radius: 0; background: #EAF0FB; border: 1px solid #D3DFF5; }
+  html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dd-icon svg { width: 24px; height: 24px; color: #1F4E9E !important; }
+  html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dd-head-main { flex: 1 1 200px; }
+  html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dd-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+  html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dd-actions { display: flex; flex-wrap: wrap; gap: 8px; }
   /* one colour per action icon, everywhere (not on filled primary buttons) */
   html:root body svg.lucide-pencil:not(#_):not(#__), html:root body svg.lucide-pencil:not(#_):not(#__) * { color: #1F4E9E !important; stroke: #1F4E9E !important; }
   html:root body svg.lucide-trash-2:not(#_):not(#__), html:root body svg.lucide-trash-2:not(#_):not(#__) * { color: #DC2626 !important; stroke: #DC2626 !important; }
@@ -4316,70 +4316,83 @@
   html:root body .icon-btn svg.lucide-cpu:not(#_):not(#__), html:root body .icon-btn svg.lucide-cpu:not(#_):not(#__) * { color: #7C3AED !important; stroke: #7C3AED !important; }
   html:root body .icon-btn svg.lucide-factory:not(#_):not(#__), html:root body .icon-btn svg.lucide-factory:not(#_):not(#__) * { color: #D97706 !important; stroke: #D97706 !important; }
   html:root body .btn-primary svg.lucide:not(#_):not(#__):not(#___), html:root body .btn-primary svg.lucide:not(#_):not(#__):not(#___) * { color: #fff !important; stroke: #fff !important; }
-  html body #screen-deviceProfileDetails .dd-actions .icon-btn { width: 36px; height: 36px; display: grid; place-items: center; padding: 0; background: #fff; border: 1px solid #D5DCE8; border-radius: 8px; }
-  html body #screen-deviceProfileDetails .dd-actions .icon-btn svg { width: 17px; height: 17px; }
-  html body #screen-deviceProfileDetails .dd-actions .icon-btn:disabled { opacity: .4; cursor: not-allowed; }
-  html body #screen-deviceProfileDetails .dd-meta-grid { background: #fff; border-top: 1px solid #E3E8F0; }
-  html body #screen-deviceProfileDetails .dd-meta-cell { position: relative; min-width: 0; padding: 14px 16px 14px 62px; border-color: #E3E8F0; }
-  html body #screen-deviceProfileDetails .dd-meta-cell .lbl { margin-bottom: 4px; font-size: 11px; }
-  html body #screen-deviceProfileDetails .dd-meta-cell .lbl svg { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; padding: 9px; box-sizing: border-box; background: var(--sb); color: var(--sc) !important; }
-  html body #screen-deviceProfileDetails .dd-meta-cell:nth-child(1) { --sc: #1F4E9E; --sb: #EAF0FB; }
-  html body #screen-deviceProfileDetails .dd-meta-cell:nth-child(2) { --sc: #0D9488; --sb: #E6F5F3; }
-  html body #screen-deviceProfileDetails .dd-meta-cell:nth-child(3) { --sc: #7C3AED; --sb: #F0EAFD; }
-  html body #screen-deviceProfileDetails .dd-meta-cell:nth-child(4) { --sc: #D97706; --sb: #FBF0E0; }
-  html body #screen-deviceProfileDetails .dd-meta-cell .val { font-size: 13px !important; font-weight: 600 !important; overflow-wrap: anywhere; }
-  @media (max-width: 640px) { html body #screen-deviceProfileDetails .dd-meta-grid .dd-meta-cell { border-right: 0; border-bottom: 1px solid #E3E8F0; } html body #screen-deviceProfileDetails .dd-meta-grid .dd-meta-cell:last-child { border-bottom: 0; } }
-  html body #screen-deviceProfileDetails .dd-tabs-wrap { background: #fff; border: 1px solid #E3E8F0; padding: 0 6px; margin-bottom: 14px; }
-  html body #screen-deviceProfileDetails .dd-tab { padding: 12px 14px; }
-  html body #screen-deviceProfileDetails .dd-tab.active, html body #screen-deviceProfileDetails .dd-tab.active * { color: #1F4E9E !important; }
+  html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dd-actions .icon-btn { width: 36px; height: 36px; display: grid; place-items: center; padding: 0; background: #fff; border: 1px solid #D5DCE8; border-radius: 8px; }
+  html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dd-actions .icon-btn svg { width: 17px; height: 17px; }
+  html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dd-actions .icon-btn:disabled { opacity: .4; cursor: not-allowed; }
+  html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dd-meta-grid { background: #fff; border-top: 1px solid #E3E8F0; }
+  html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dd-meta-cell { position: relative; min-width: 0; padding: 14px 16px 14px 62px; border-color: #E3E8F0; }
+  html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dd-meta-cell .lbl { margin-bottom: 4px; font-size: 11px; }
+  html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dd-meta-cell .lbl svg { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; padding: 9px; box-sizing: border-box; background: var(--sb); color: var(--sc) !important; }
+  html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dd-meta-cell:nth-child(1) { --sc: #1F4E9E; --sb: #EAF0FB; }
+  html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dd-meta-cell:nth-child(2) { --sc: #0D9488; --sb: #E6F5F3; }
+  html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dd-meta-cell:nth-child(3) { --sc: #7C3AED; --sb: #F0EAFD; }
+  html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dd-meta-cell:nth-child(4) { --sc: #D97706; --sb: #FBF0E0; }
+  html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dd-meta-cell .val { font-size: 13px !important; font-weight: 600 !important; overflow-wrap: anywhere; }
+  @media (max-width: 640px) { html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dd-meta-grid .dd-meta-cell { border-right: 0; border-bottom: 1px solid #E3E8F0; } html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dd-meta-grid .dd-meta-cell:last-child { border-bottom: 0; } }
+  html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dd-tabs-wrap { background: #fff; border: 1px solid #E3E8F0; padding: 0 6px; margin-bottom: 14px; }
+  html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dd-tab { padding: 12px 14px; }
+  html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dd-tab.active, html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dd-tab.active * { color: #1F4E9E !important; }
   /* device profile tabs */
-  html body #screen-deviceProfileDetails .dd-status { display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 600; letter-spacing: .06em; }
-  html body #screen-deviceProfileDetails .dd-status > span:first-child { color: #6B7280 !important; }
-  html body #screen-deviceProfileDetails .dd-head-main { align-self: center; }
-  html body #screen-deviceProfileDetails .dpt { background: #fff; border: 1px solid #E3E8F0; margin-bottom: 14px; min-width: 0; }
-  html body #screen-deviceProfileDetails .dpt-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 12px 14px; }
-  html body #screen-deviceProfileDetails .dpt-title { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; }
-  html body #screen-deviceProfileDetails .dpt-title, html body #screen-deviceProfileDetails .dpt-title * { color: #1F4E9E !important; }
-  html body #screen-deviceProfileDetails .dpt-title svg { width: 17px; height: 17px; }
-  html body #screen-deviceProfileDetails .dpt-sub { margin-top: 4px; font-size: 12px; color: #6B7280 !important; }
-  html body #screen-deviceProfileDetails .dpt-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 14px; border-top: 1px solid #EEF1F6; font-size: 12px; }
-  html body #screen-deviceProfileDetails .dpt-row > span:first-child { color: #6B7280 !important; }
-  html body #screen-deviceProfileDetails .dpt-row > span:last-child { text-align: right; font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
-  html body #screen-deviceProfileDetails .dpt .tbl-wrap { overflow-x: auto; border: 0; box-shadow: none; border-radius: 0; margin: 0; }
-  html body #screen-deviceProfileDetails .dpt table { width: 100%; min-width: 560px; border-collapse: collapse; }
-  html body #screen-deviceProfileDetails .dpt-empty { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 44px 18px; border-top: 1px solid #EEF1F6; }
-  html body #screen-deviceProfileDetails .dpt-empty > svg { width: 34px; height: 34px; color: #B6C0CE !important; }
-  html body #screen-deviceProfileDetails .dpt-empty b { font-size: 14px; font-weight: 600; }
-  html body #screen-deviceProfileDetails .dpt-empty span { font-size: 12.5px; color: #6B7280 !important; }
-  html body #screen-deviceProfileDetails .dpt-empty > svg * { color: #B6C0CE !important; }
-  html body #screen-deviceProfileDetails .dd-meta-cell .lbl svg * { color: var(--sc) !important; }
-  html body #screen-deviceProfileDetails .panel { border: 1px solid #E3E8F0; border-radius: 0; box-shadow: none; }
-  html body #screen-deviceProfileDetails .panel > .toolbar { padding: 12px 14px; margin: 0; }
+  html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dd-status { display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 600; letter-spacing: .06em; }
+  html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dd-status > span:first-child { color: #6B7280 !important; }
+  html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dd-head-main { align-self: center; }
+  html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dpt { background: #fff; border: 1px solid #E3E8F0; margin-bottom: 14px; min-width: 0; }
+  html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dpt-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 12px 14px; }
+  html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dpt-title { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; }
+  html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dpt-title, html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dpt-title * { color: #1F4E9E !important; }
+  html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dpt-title svg { width: 17px; height: 17px; }
+  html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dpt-sub { margin-top: 4px; font-size: 12px; color: #6B7280 !important; }
+  html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dpt-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 14px; border-top: 1px solid #EEF1F6; font-size: 12px; }
+  html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dpt-row > span:first-child { color: #6B7280 !important; }
+  html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dpt-row > span:last-child { text-align: right; font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+  html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dpt .tbl-wrap { overflow-x: auto; border: 0; box-shadow: none; border-radius: 0; margin: 0; }
+  html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dpt table { width: 100%; min-width: 560px; border-collapse: collapse; }
+  html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dpt-empty { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 44px 18px; border-top: 1px solid #EEF1F6; }
+  html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dpt-empty > svg { width: 34px; height: 34px; color: #B6C0CE !important; }
+  html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dpt-empty b { font-size: 14px; font-weight: 600; }
+  html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dpt-empty span { font-size: 12.5px; color: #6B7280 !important; }
+  html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dpt-empty > svg * { color: #B6C0CE !important; }
+  html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dd-meta-cell .lbl svg * { color: var(--sc) !important; }
+  html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .panel { border: 1px solid #E3E8F0; border-radius: 0; box-shadow: none; }
+  html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .panel > .toolbar { padding: 12px 14px; margin: 0; }
   /* segmented tabs with icons */
-  html body #screen-deviceProfileDetails .dd-tabs-wrap { padding: 6px; }
-  html body #screen-deviceProfileDetails .dd-tabs { gap: 4px; max-width: 100%; }
-  html body #screen-deviceProfileDetails .dd-tab { display: inline-flex; align-items: center; gap: 7px; margin: 0; padding: 9px 14px; border: 0; border-radius: 8px; font-weight: 600; }
-  html body #screen-deviceProfileDetails .dd-tab svg { width: 15px; height: 15px; }
-  html body #screen-deviceProfileDetails .dd-tab:hover { background: #F1F5FB; }
-  html body #screen-deviceProfileDetails .dd-tab.active { background: #1F4E9E; box-shadow: 0 1px 3px rgba(31,78,158,.25); }
-  html body #screen-deviceProfileDetails .dd-tab.active:not(#_):not(#__), html body #screen-deviceProfileDetails .dd-tab.active:not(#_):not(#__) * { color: #fff !important; }
-  html body #screen-deviceProfileDetails .dd-tab .badge { background: #E8EEF8; }
-  html body #screen-deviceProfileDetails .dd-tab.active .badge { background: rgba(255,255,255,.22); }
+  html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dd-tabs-wrap { padding: 6px; }
+  html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dd-tabs { gap: 4px; max-width: 100%; }
+  html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dd-tab { display: inline-flex; align-items: center; gap: 7px; margin: 0; padding: 9px 14px; border: 0; border-radius: 8px; font-weight: 600; }
+  html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dd-tab svg { width: 15px; height: 15px; }
+  html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dd-tab:hover { background: #F1F5FB; }
+  html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dd-tab.active { background: #1F4E9E; box-shadow: 0 1px 3px rgba(31,78,158,.25); }
+  html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dd-tab.active:not(#_):not(#__), html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dd-tab.active:not(#_):not(#__) * { color: #fff !important; }
+  html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dd-tab .badge { background: #E8EEF8; }
+  html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dd-tab.active .badge { background: rgba(255,255,255,.22); }
   /* each tab stands on its own */
-  html body #screen-deviceProfileDetails .dd-tabs-wrap { background: transparent; border: 0; padding: 0; }
-  html body #screen-deviceProfileDetails .dd-tabs { gap: 10px; padding: 1px 1px 4px; }
-  html body #screen-deviceProfileDetails .dd-tab { background: #fff; border: 1px solid #E3E8F0; padding: 9px 16px; }
-  html body #screen-deviceProfileDetails .dd-tab:hover { border-color: #B9CCF0; }
-  html body #screen-deviceProfileDetails .dd-tab.active { border-color: #1F4E9E; }
+  html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dd-tabs-wrap { background: transparent; border: 0; padding: 0; }
+  html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dd-tabs { gap: 10px; padding: 1px 1px 4px; }
+  html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dd-tab { background: #fff; border: 1px solid #E3E8F0; padding: 9px 16px; }
+  html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dd-tab:hover { border-color: #B9CCF0; }
+  html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dd-tab.active { border-color: #1F4E9E; }
   /* header card carries every profile detail */
-  html body #screen-deviceProfileDetails .dd-desc { margin-top: 3px; font-size: 12px; color: #6B7280 !important; overflow-wrap: anywhere; }
-  html body #screen-deviceProfileDetails .dd-meta-cell:nth-child(5) { --sc: #1F4E9E; --sb: #EAF0FB; }
-  html body #screen-deviceProfileDetails .dd-meta-cell:nth-child(6) { --sc: #D97706; --sb: #FBF0E0; }
-  html body #screen-deviceProfileDetails .dd-meta-cell:nth-child(7) { --sc: #0D9488; --sb: #E6F5F3; }
-  html body #screen-deviceProfileDetails .dd-meta-cell:nth-child(8) { --sc: #7C3AED; --sb: #F0EAFD; }
-  html body #screen-deviceProfileDetails .dd-meta-cell .via { display: block; margin-top: 1px; font-size: 11.5px; font-weight: 400; color: #6B7280 !important; }
-  @media (min-width: 1101px) { html body #screen-deviceProfileDetails .dd-meta-grid .dd-meta-cell { border-right: 1px solid #E3E8F0; border-bottom: 1px solid #E3E8F0; } html body #screen-deviceProfileDetails .dd-meta-grid .dd-meta-cell:nth-child(4n) { border-right: 0; } html body #screen-deviceProfileDetails .dd-meta-grid .dd-meta-cell:nth-child(n+5) { border-bottom: 0; } }
-  @media (min-width: 641px) and (max-width: 1100px) { html body #screen-deviceProfileDetails .dd-meta-grid .dd-meta-cell { border-right: 1px solid #E3E8F0; border-bottom: 1px solid #E3E8F0; } html body #screen-deviceProfileDetails .dd-meta-grid .dd-meta-cell:nth-child(2n) { border-right: 0; } html body #screen-deviceProfileDetails .dd-meta-grid .dd-meta-cell:nth-child(n+7) { border-bottom: 0; } }
+  html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dd-desc { margin-top: 3px; font-size: 12px; color: #6B7280 !important; overflow-wrap: anywhere; }
+  html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dd-meta-cell:nth-child(5) { --sc: #1F4E9E; --sb: #EAF0FB; }
+  html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dd-meta-cell:nth-child(6) { --sc: #D97706; --sb: #FBF0E0; }
+  html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dd-meta-cell:nth-child(7) { --sc: #0D9488; --sb: #E6F5F3; }
+  html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dd-meta-cell:nth-child(8) { --sc: #7C3AED; --sb: #F0EAFD; }
+  html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dd-meta-cell .via { display: block; margin-top: 1px; font-size: 11.5px; font-weight: 400; color: #6B7280 !important; }
+  @media (min-width: 1101px) { html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dd-meta-grid .dd-meta-cell { border-right: 1px solid #E3E8F0; border-bottom: 1px solid #E3E8F0; } html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dd-meta-grid .dd-meta-cell:nth-child(4n) { border-right: 0; } html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dd-meta-grid .dd-meta-cell:nth-child(n+5) { border-bottom: 0; } }
+  @media (min-width: 641px) and (max-width: 1100px) { html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dd-meta-grid .dd-meta-cell { border-right: 1px solid #E3E8F0; border-bottom: 1px solid #E3E8F0; } html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dd-meta-grid .dd-meta-cell:nth-child(2n) { border-right: 0; } html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dd-meta-grid .dd-meta-cell:nth-child(n+7) { border-bottom: 0; } }
+  /* device details: panels, tables and empty states match the profile page */
+  html body #screen-deviceDetails .panel, html body #screen-deviceDetails .msg-stat, html body #screen-deviceDetails .trend-panel { background: #fff; border: 1px solid #E3E8F0; border-radius: 0; box-shadow: none; }
+  html body #screen-deviceDetails .panel > .toolbar { padding: 12px 14px; flex-wrap: wrap; gap: 10px; }
+  html body #screen-deviceDetails .dv-title { display: inline-flex; align-items: center; gap: 8px; }
+  html body #screen-deviceDetails .panel > .toolbar > div:first-child, html body #screen-deviceDetails .panel > .toolbar > div:first-child * { color: #1F4E9E !important; }
+  html body #screen-deviceDetails .dv-title:not(#_), html body #screen-deviceDetails .dv-title:not(#_) * { color: #1F4E9E !important; }
+  html body #screen-deviceDetails .tel-card { background: #fff; border: 1px solid #E3E8F0; border-radius: 0; box-shadow: none; }
+  html body #screen-deviceDetails .dv-title svg { width: 17px; height: 17px; }
+  html body #screen-deviceDetails table thead th { background: #E1EAF8; color: #1F4E9E !important; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; padding: 8px 14px; }
+  html body #screen-deviceDetails table thead th * { color: #1F4E9E !important; }
+  html body #screen-deviceDetails .empty-state > div:nth-child(2) { color: #6B7280 !important; }
+  html body #screen-deviceDetails .empty-state::before { content: ''; display: block; width: 44px; height: 44px; margin: 0 auto 10px; border-radius: 10px; background: #EAF0FB url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='%231F4E9E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='22 12 16 12 14 15 10 15 8 12 2 12'/%3E%3Cpath d='M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z'/%3E%3C/svg%3E") center no-repeat; }
+
   html body .dpc { background: #fff; border: 1px solid #E3E8F0; padding: 18px; }
   html body .dpc-title { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; }
   html body .dpc-title, html body .dpc-title * { color: #1F4E9E !important; }
@@ -5349,7 +5362,7 @@
 <aside class="drawer" id="dwDrawer">
   <div class="drawer-head">
     <div>
-      <div class="drawer-title" id="dwTitle">Connect a device</div>
+      <div class="drawer-title" id="dwTitle">Add device</div>
       <div class="drawer-sub">Four steps. The hard parts were already set up in the device profile.</div>
     </div>
     <button class="icon-btn" title="Close" onclick="closeDeviceWizard()"><i data-lucide="x"></i></button>
@@ -6508,16 +6521,10 @@ function renderDeviceDetails() {
     ? '<span class="chip chip-active"><span class="dot"></span>Online</span>'
     : '<span class="chip chip-inactive"><span class="dot"></span>Offline</span>';
 
+  const prof = DEVICE_PROFILES.find(x => x.name === d.deviceProfile);
+  const site = state.industries.find(x => x.name === d.location && x.client === d.client);
+  const place = site ? [site.city, site.country].filter(Boolean).join(', ') : '';
   c.innerHTML = `
-    <div style="display:flex;justify-content:flex-end;align-items:center;gap:16px;margin-bottom:10px;flex-wrap:wrap">
-      <div>
-      </div>
-      <div style="display:flex;gap:8px;flex-shrink:0">
-        <button class="btn btn-secondary btn-sm" onclick="openDeviceDrawer('${d.id}')">${SVG.edit} Edit</button>
-        <button class="btn btn-secondary btn-sm" onclick="deleteDevice('${d.id}')" style="color:var(--danger)">${SVG.trash} Delete</button>
-      </div>
-    </div>
-
     <!-- HEADER CARD -->
     <div class="dd-header">
       <div class="dd-head-top">
@@ -6525,30 +6532,45 @@ function renderDeviceDetails() {
         <div class="dd-head-main">
           <div class="dd-name">${d.name}</div>
         </div>
-        <div class="dd-head-status">
-          <div style="display:flex;align-items:center;gap:10px">
-            <span style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-muted)">Status</span>
-            ${d.active !== false ? '<span class="chip chip-active"><span class="dot"></span>Active</span>' : '<span class="chip chip-inactive"><span class="dot"></span>Inactive</span>'}
-          </div>
+        <div class="dd-status"><span>STATUS</span>${d.active !== false ? '<span class="chip chip-active"><span class="dot"></span>Active</span>' : '<span class="chip chip-inactive"><span class="dot"></span>Inactive</span>'}</div>
+        <div class="dd-actions">
+          <button class="icon-btn" title="Edit device" aria-label="Edit device" onclick="openDeviceDrawer('${d.id}')">${li('pencil')}</button>
+          <button class="icon-btn" title="Delete device" aria-label="Delete device" onclick="deleteDevice('${d.id}')">${li('trash-2')}</button>
         </div>
       </div>
 
       <div class="dd-meta-grid">
         <div class="dd-meta-cell">
           <div class="lbl">${li('hash')} Device ID</div>
-          <div class="val mono">${_kvEscape(d.deviceId || d.serial || '-')}</div>
+          <div class="val">${_kvEscape(d.deviceId || d.serial || '—')}</div>
         </div>
         <div class="dd-meta-cell">
           <div class="lbl">${li('briefcase-business')} Client</div>
-          <div class="val">${_kvEscape(d.client || '-')}</div>
+          <div class="val">${_kvEscape(d.client || '—')}</div>
         </div>
         <div class="dd-meta-cell">
           <div class="lbl">${li('map-pin')} Industry</div>
-          <div class="val">${_kvEscape(d.location || '-')}</div>
+          <div class="val">${_kvEscape(d.location || '—')}${place ? `<span class="via">${_kvEscape(place)}</span>` : ''}</div>
         </div>
         <div class="dd-meta-cell">
           <div class="lbl">${li('layers')} Device profile</div>
-          <div class="val">${_kvEscape(d.deviceProfile || '-')}</div>
+          <div class="val">${_kvEscape(d.deviceProfile || '—')}</div>
+        </div>
+        <div class="dd-meta-cell">
+          <div class="lbl">${li('radio')} Protocol</div>
+          <div class="val">${prof ? dpProtocolText(prof) : '—'}</div>
+        </div>
+        <div class="dd-meta-cell">
+          <div class="lbl">${li('shapes')} Type</div>
+          <div class="val">${_kvEscape(d.type || '—')}</div>
+        </div>
+        <div class="dd-meta-cell">
+          <div class="lbl">${li('cpu')} Firmware</div>
+          <div class="val">${_kvEscape(d.firmware || '—')}</div>
+        </div>
+        <div class="dd-meta-cell">
+          <div class="lbl">${li('clock')} Last seen</div>
+          <div class="val">${_kvEscape(d.lastSeen || '—')}</div>
         </div>
       </div>
     </div>
@@ -6556,13 +6578,13 @@ function renderDeviceDetails() {
     <!-- TABS -->
     <div class="dd-tabs-wrap">
       <div class="dd-tabs">
-        ${ddTab('connection', 'Connection')}
-        ${ddTab('telemetry', 'Telemetry')}
-        ${ddTab('calculated', 'Calculated fields')}
-        ${ddTab('alarmrules', 'Alarm rules')}
-        ${ddTab('alarms', 'Alarms')}
-        ${ddTab('messages', 'Messages')}
-        ${ddTab('audit', 'Audit logs')}
+        ${ddTab('connection', li('share-2') + 'Connection')}
+        ${ddTab('telemetry', li('activity') + 'Telemetry')}
+        ${ddTab('calculated', li('calculator') + 'Calculated fields')}
+        ${ddTab('alarmrules', li('bell-ring') + 'Alarm rules')}
+        ${ddTab('alarms', li('triangle-alert') + 'Alarms')}
+        ${ddTab('messages', li('message-square') + 'Messages')}
+        ${ddTab('audit', li('history') + 'Audit logs')}
       </div>
     </div>
 
@@ -6577,6 +6599,10 @@ function renderDeviceDetails() {
       : renderDeviceTabPlaceholder(state.detailsDeviceTab)
     }
   `;
+  /* panel titles get the icon of the open tab */
+  if (window.lucide) window.lucide.createIcons();
+  const title = c.querySelector('.panel > .toolbar > div:first-child, .tel-head > div:first-child'), tabIcon = c.querySelector('.dd-tab.active svg');
+  if (title && tabIcon) { title.classList.add('dv-title'); title.insertBefore(tabIcon.cloneNode(true), title.firstChild); }
 }
 
 function renderDeviceTimelineTab(d) {
@@ -8350,7 +8376,7 @@ function renderDeviceWizard() {
   const w = state._dw;
   const body = document.getElementById('dwBody');
   if (!body) return;
-  document.getElementById('dwTitle').textContent = w.name ? w.name : 'Connect a device';
+  document.getElementById('dwTitle').textContent = w.name ? w.name : 'Add device';
 
   document.getElementById('dwSteps').innerHTML = DW_STEPS.map((label, i) => {
     const n = i + 1;
@@ -8396,7 +8422,7 @@ function dwStep1() {
     <div>
       <div style="font-weight:600;font-size:15px;margin-bottom:16px">Where does this device live?</div>
       <div class="field"><label class="label">Device name <span class="req">*</span></label>
-        <input class="input" value="${_kvEscape(w.name)}" placeholder="e.g. Compressor #4" oninput="state._dw.name=this.value;document.getElementById('dwTitle').textContent=this.value||'Connect a device'" /></div>
+        <input class="input" value="${_kvEscape(w.name)}" placeholder="e.g. Compressor #4" oninput="state._dw.name=this.value;document.getElementById('dwTitle').textContent=this.value||'Add device'" /></div>
       <div class="field"><label class="label">Device ID <span class="req">*</span></label>
         <input class="input" value="${_kvEscape(w.deviceId)}" placeholder="e.g. pmp-010" oninput="state._dw.deviceId=this.value" /></div>
       ${IS_AXIOT_ADMIN ? `<div class="field"><label class="label">Enterprise <span class="req">*</span></label><select class="select ent-scope-select" onchange="state._dw.enterprise=this.value"></select></div>` : ''}
