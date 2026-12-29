@@ -3574,6 +3574,25 @@
   html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dd-tabs { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; padding-bottom: 6px; scrollbar-width: thin; }
   html body :is(#screen-deviceProfileDetails, #screen-deviceDetails) .dd-tab { flex: none; white-space: nowrap; }
 
+  /* gateway table */
+  html body #screen-gateways .gw-mono { font-family: 'SF Mono', Menlo, monospace; }
+  html body #screen-gateways td .row-actions { justify-content: flex-end; }
+  html body #screen-gateways .gw-toggle.is-pause:not(#_), html body #screen-gateways .gw-toggle.is-pause:not(#_) * { color: #B45309 !important; }
+  html body #screen-gateways .gw-toggle.is-play:not(#_), html body #screen-gateways .gw-toggle.is-play:not(#_) * { color: #15803D !important; }
+
+  /* add gateway sheet */
+  html body #gatewayDrawer .drawer-head { align-items: center; min-height: 64px; padding: 0 22px; }
+  html body #gatewayDrawer .drawer-body { background: #F3F5F9; padding: 14px 16px; display: flex; flex-direction: column; gap: 14px; }
+  html body #gatewayDrawer .cc-card { flex: none; background: #fff; border: 1px solid var(--border); border-radius: 0; padding: 14px 16px 2px; margin: 0; }
+  html body #gatewayDrawer .cc-title { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; margin-bottom: 14px; }
+  html body #gatewayDrawer .cc-title.t1, html body #gatewayDrawer .cc-title.t1 * { color: #1F4E9E !important; stroke: #1F4E9E; }
+  html body #gatewayDrawer .cc-title.t2, html body #gatewayDrawer .cc-title.t2 * { color: #0D9488 !important; stroke: #0D9488; }
+  html body #gatewayDrawer .cc-title.t4, html body #gatewayDrawer .cc-title.t4 * { color: #16A34A !important; stroke: #16A34A; }
+  html body #gatewayDrawer .cc-title svg { width: 18px; height: 18px; }
+  html body #gatewayDrawer .cc-title.t2, html body #gatewayDrawer .cc-title.t2 * { color: #0D9488 !important; }
+  html body #gatewayDrawer .cc-card { padding-bottom: 14px; }
+  html body #gatewayDrawer .gw-row { display: grid; grid-template-columns: minmax(0, 1fr) 110px; gap: 10px; }
+
   /* Roles list: accent line on the selected role */
   html body .role-item.active { box-shadow: inset 4px 0 0 #1F4E9E !important; }
 
@@ -5122,12 +5141,14 @@
             <table>
               <thead>
                 <tr>
-                  <th>Created time</th>
-                  <th>Gateway name</th>
+                  <th>Gateway</th>
+                  <th>Host</th>
+                  <th>Port</th>
                   <th>Status</th>
-                  <th>Enabled Connectors</th>
-                  <th>Version</th>
-                  <th style="width:80px"></th>
+                  <th>Profiles</th>
+                  <th>Devices</th>
+                  <th>Last seen</th>
+                  <th style="text-align:right">Actions</th>
                 </tr>
               </thead>
               <tbody id="gatewayRows"></tbody>
@@ -6567,7 +6588,7 @@ function dvChip(text, tone) { return `<span class="chip ${tone}"><span class="do
 function dvConnectTest(d) {
   const p = dvProfile(d), proto = d.transportType || (p ? protocolOf(p) : 'HTTP'), did = d.deviceId || d.serial || d.id;
   const rows = proto === 'Gateway'
-    ? dvRow('Gateway', _kvEscape((p && pwGatewayName(p.gatewayId)) || '—')) + dvRow('Host', '192.168.1.10:1883') + dvRow('Topic', _kvEscape((p && p.topic) || '+'))
+    ? dvRow('Gateway', _kvEscape((p && pwGatewayName(p.gatewayId)) || '—')) + dvRow('Host', _kvEscape(gwAddress(p && p.gatewayId))) + dvRow('Topic', _kvEscape((p && p.topic) || '+'))
     : proto === 'MQTT'
     ? dvRow('Broker', _kvEscape(d.host || '')) + dvRow('Topic', _kvEscape('devices/' + did + '/data'))
     : dvRow('Endpoint', _kvEscape((d.host || '') + '/' + did + '/telemetry')) + dvRow('Method', 'POST');
@@ -8725,7 +8746,7 @@ function dwStep3() {
   if (proto === 'Gateway') {
     const gw = pwGatewayName(p.gatewayId);
     return dwCard('share-2', 'Point your device here', sub,
-      copyFieldHtml('Gateway', gw ? gw + ' (192.168.1.10:1883)' : '-') + copyFieldHtml('Topic', p.topic || '+')
+      copyFieldHtml('Gateway', gw ? gw + ' (' + gwAddress(p.gatewayId) + ')' : '-') + copyFieldHtml('Topic', p.topic || '+')
       + note('If your physical device is already publishing to this gateway, it will connect automatically. Use <b>Test connection</b> to check without waiting.')
       + dwTestHtml());
   }
@@ -11811,9 +11832,29 @@ const GATEWAYS = [
   { id: 'gw-6', name: 'Site Gateway GW-OSK01', deviceProfile: 'default',   status: 'Active',   connectors: 2, version: '3.5.1', createdTime: '2026-04-12 19:33:27' }
 ];
 
+/* gateway connection details and counts */
+function gwFill(g) {
+  g.protocol = g.protocol || 'MQTT';
+  g.host = g.host || (g.id === 'gw-2' ? '13.127.246.57' : '3.111.97.8');
+  g.port = g.port || 1883;
+  if (g.lastSeen === undefined) g.lastSeen = g.status === 'Active' && g.version !== '-' ? '2 min ago' : '';
+  return g;
+}
+function gwAddress(id) { const g = GATEWAYS.find(x => x.id === id); if (!g) return '—'; gwFill(g); return g.host + ':' + g.port; }
+function gwProfiles(g) { return DEVICE_PROFILES.filter(p => p.gatewayId === g.id || p.name === g.deviceProfile); }
+function gwDeviceCount(g) { const names = gwProfiles(g).map(p => p.name); return DEVICES.filter(d => names.includes(d.deviceProfile)).length; }
+function gwToggle(id) {
+  const g = GATEWAYS.find(x => x.id === id); if (!g) return;
+  g.status = g.status === 'Active' ? 'Inactive' : 'Active';
+  renderGatewaysPage();
+  toast(g.status === 'Active' ? 'Gateway resumed' : 'Gateway paused', 'success');
+}
+
 function renderGatewaysPage() {
   const q = (document.getElementById('gatewaySearch') && document.getElementById('gatewaySearch').value || '').toLowerCase();
+  GATEWAYS.forEach(gwFill);
   const list = q ? GATEWAYS.filter(g =>
+    (g.host || '').includes(q) ||
     (g.name || '').toLowerCase().includes(q) ||
     (g.deviceProfile || '').toLowerCase().includes(q)) : GATEWAYS;
   const cnt = document.getElementById('gatewaysCount');
@@ -11824,20 +11865,23 @@ function renderGatewaysPage() {
   const tbody = document.getElementById('gatewayRows');
   if (!tbody) return;
   if (!list.length) {
-    tbody.innerHTML = `<tr><td colspan="6" style="padding:60px 22px;text-align:center;color:var(--text-muted)">No entities found</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="8" style="padding:60px 22px;text-align:center;color:var(--text-muted)">No entities found</td></tr>`;
     return;
   }
   tbody.innerHTML = list.map(g => `
     <tr class="row-clickable" onclick="openGatewayDetails('${g.id}')">
-      <td>${g.createdTime}</td>
-      <td>${_kvEscape(g.name)}</td>
+      <td><div class="cell-user"><div class="dev-ico">${li('router')}</div><div><div class="cell-user-name">${_kvEscape(g.name)}</div><div class="cell-user-sub">${_kvEscape(g.protocol)}</div></div></div></td>
+      <td class="gw-mono">${_kvEscape(g.host)}</td>
+      <td class="gw-mono">${_kvEscape(String(g.port))}</td>
       <td>${g.status === 'Active'
         ? '<span class="chip chip-active"><span class="dot"></span>Active</span>'
         : '<span class="chip chip-inactive"><span class="dot"></span>Inactive</span>'}</td>
-      <td style="color:var(--text-muted)">${g.connectors || 0}</td>
-      <td style="color:var(--text-muted)">${_kvEscape(g.version || '-')}</td>
+      <td>${gwProfiles(g).length}</td>
+      <td>${gwDeviceCount(g)}</td>
+      <td>${_kvEscape(g.lastSeen || '—')}</td>
       <td onclick="event.stopPropagation()">
         <div class="row-actions">
+          <button class="icon-btn gw-toggle ${g.status === 'Active' ? 'is-pause' : 'is-play'}" title="${g.status === 'Active' ? 'Pause' : 'Resume'}" aria-label="${g.status === 'Active' ? 'Pause' : 'Resume'}" onclick="gwToggle('${g.id}')">${li(g.status === 'Active' ? 'circle-pause' : 'circle-play')}</button>
           <button class="icon-btn" title="Edit" onclick="editGateway('${g.id}')">${li('pencil')}</button>
           <button class="icon-btn" title="Delete" onclick="deleteGateway('${g.id}')" style="color:var(--danger)">${li('trash-2')}</button>
         </div>
@@ -11853,7 +11897,9 @@ function addGateway(existing) {
   state._gatewayDraft = {
     id:            editing ? existing.id : null,
     name:          existing && existing.name          || '',
-    deviceProfile: existing && existing.deviceProfile || ''
+    deviceProfile: existing && existing.deviceProfile || '',
+    host:          existing && existing.host          || '',
+    port:          existing && existing.port          || 1883
   };
 
   const backdrop = document.createElement('div');
@@ -11872,27 +11918,45 @@ function addGateway(existing) {
     <div class="drawer-head">
       <div>
         <div class="drawer-title">${editing ? 'Edit' : 'Add'} gateway</div>
-        <div class="drawer-sub">IoT gateway aggregating telemetry from connectors.</div>
+        <div class="drawer-sub">Collects readings from your devices and sends them to the platform.</div>
       </div>
-      <button class="icon-btn" title="Close" onclick="closeGatewayDrawer()">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
-      </button>
+      <button class="icon-btn" title="Close" aria-label="Close" onclick="closeGatewayDrawer()">${li('x')}</button>
     </div>
     <div class="drawer-body">
-      <div class="field">
-        <label class="label">Name <span class="req">*</span></label>
-        <input class="input" id="gwName" placeholder="e.g. Plant Gateway 01" value="${_kvEscape(state._gatewayDraft.name)}" oninput="state._gatewayDraft.name=this.value;validateGatewayForm()" />
-      </div>
-      <div class="field">
-        <label class="label">Device profile <span class="req">*</span></label>
+      <div class="cc-card">
+        <div class="cc-title t1">${li('router')}Gateway details</div>
+        <div class="field">
+          <label class="label">Name <span class="req">*</span></label>
+          <input class="input" id="gwName" placeholder="e.g. Plant Gateway 01" value="${_kvEscape(state._gatewayDraft.name)}" oninput="state._gatewayDraft.name=this.value;validateGatewayForm()" />
+        </div>
+        <div class="field">
+          <label class="label">Device profile <span class="req">*</span></label>
         <select class="select" id="gwDeviceProfile" onchange="state._gatewayDraft.deviceProfile=this.value;validateGatewayForm()">
           <option value="">Select device profile…</option>
           ${profileNames.map(name => `<option value="${name}" ${state._gatewayDraft.deviceProfile===name?'selected':''}>${_kvEscape(name)}</option>`).join('')}
         </select>
+        </div>
+      </div>
+      <div class="cc-card">
+        <div class="cc-title t1">${li('plug-zap')}Connection</div>
+        <div class="field">
+          <label class="label">Protocol</label>
+          <input class="input" value="MQTT" readonly />
+        </div>
+        <div class="gw-row">
+          <div class="field">
+            <label class="label">Host <span class="req">*</span></label>
+            <input class="input" id="gwHost" placeholder="e.g. 3.111.97.8" value="${_kvEscape(state._gatewayDraft.host)}" oninput="state._gatewayDraft.host=this.value;validateGatewayForm()" />
+          </div>
+          <div class="field">
+            <label class="label">Port <span class="req">*</span></label>
+            <input class="input" id="gwPort" type="number" min="1" max="65535" value="${state._gatewayDraft.port}" oninput="state._gatewayDraft.port=Number(this.value);validateGatewayForm()" />
+          </div>
+        </div>
       </div>
     </div>
     <div class="drawer-foot">
-      <button class="btn btn-primary" id="gwSubmitBtn" onclick="submitGateway()" disabled>${editing ? 'Save changes' : 'Create'}</button>
+      <button class="btn btn-primary" id="gwSubmitBtn" onclick="submitGateway()" disabled>${editing ? 'Save changes' : 'Create gateway'}</button>
     </div>
   `;
 
@@ -11923,14 +11987,14 @@ function closeGatewayDrawer() {
 
 function validateGatewayForm() {
   const d = state._gatewayDraft;
-  const valid = !!(d && d.name && d.name.trim() && d.deviceProfile && d.deviceProfile.trim());
+  const valid = !!(d && d.name && d.name.trim() && d.deviceProfile && d.deviceProfile.trim() && d.host && d.host.trim() && d.port >= 1 && d.port <= 65535);
   const btn = document.getElementById('gwSubmitBtn');
   if (btn) btn.disabled = !valid;
 }
 
 function submitGateway() {
   const d = state._gatewayDraft;
-  if (!d || !d.name.trim() || !d.deviceProfile.trim()) return;
+  if (!d || !d.name.trim() || !d.deviceProfile.trim() || !d.host.trim() || !(d.port >= 1 && d.port <= 65535)) return;
   const pad = n => String(n).padStart(2, '0');
   const now = new Date();
   const fmt = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
@@ -11944,6 +12008,8 @@ function submitGateway() {
       id: newId,
       name: d.name,
       deviceProfile: d.deviceProfile,
+      host: d.host.trim(),
+      port: d.port,
       status: 'Inactive',
       connectors: 0,
       version: '-',
