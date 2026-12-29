@@ -3546,6 +3546,29 @@
   html:root body #dwDrawer #dwBody, html:root body #pwDrawer #pwBody { padding: 14px 16px; }
   @media (min-width: 481px) { html:root body #dwDrawer #dwSteps, html:root body #pwDrawer #pwSteps { padding-left: 16px; padding-right: 16px; } }
 
+  /* device details: live values, notes and filters */
+  html body #screen-deviceDetails .dv-live { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; padding: 0 14px 14px; }
+  html body #screen-deviceDetails .dv-tile { display: flex; flex-direction: column; gap: 3px; padding: 10px 12px; border: 1px solid #E3E8F0; background: #F9FAFD; min-width: 0; }
+  html body #screen-deviceDetails .dv-tile span, html body #screen-deviceDetails .dv-tile small { font-size: 11px; color: #6B7280 !important; }
+  html body #screen-deviceDetails .dv-tile b { font-size: 18px; font-weight: 700; overflow-wrap: anywhere; }
+  html body #screen-deviceDetails .dv-note { display: flex; gap: 8px; align-items: flex-start; padding: 12px 14px; border-top: 1px solid #EEF1F6; font-size: 12px; }
+  html body #screen-deviceDetails .dv-note svg { width: 15px; height: 15px; flex: none; }
+  html body #screen-deviceDetails .dv-mono { font-family: 'SF Mono', Menlo, monospace; font-size: 11.5px; }
+  html body #screen-deviceDetails .dv-filter { display: flex; align-items: center; gap: 6px; }
+  html body #screen-deviceDetails .dv-filter .input { height: 32px; min-height: 0; width: 160px; }
+  html body #screen-deviceDetails .tel-card { margin-bottom: 14px; }
+
+  html body #fwDrawer .drawer-head { align-items: center; min-height: 64px; padding: 0 22px; }
+  html body #fwDrawer .drawer-body { background: #F3F5F9; padding: 14px 16px; display: flex; flex-direction: column; gap: 14px; }
+  html body #fwDrawer .cc-card { flex: none; background: #fff; border: 1px solid var(--border); border-radius: 0; padding: 14px 16px 2px; margin: 0; }
+  html body #fwDrawer .cc-title { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; margin-bottom: 14px; }
+  html body #fwDrawer .cc-title.t1, html body #fwDrawer .cc-title.t1 * { color: #1F4E9E !important; stroke: #1F4E9E; }
+  html body #fwDrawer .cc-title.t2, html body #fwDrawer .cc-title.t2 * { color: #0D9488 !important; stroke: #0D9488; }
+  html body #fwDrawer .cc-title.t4, html body #fwDrawer .cc-title.t4 * { color: #16A34A !important; stroke: #16A34A; }
+  html body #fwDrawer .cc-title svg { width: 18px; height: 18px; }
+  html body #fwDrawer .cc-title.t2, html body #fwDrawer .cc-title.t2 * { color: #0D9488 !important; }
+  html body #fwDrawer .cc-card { padding-bottom: 14px; }
+
   /* Roles list: accent line on the selected role */
   html body .role-item.active { box-shadow: inset 4px 0 0 #1F4E9E !important; }
 
@@ -6528,10 +6551,149 @@ function openDeviceDetails(id) {
 }
 function switchDeviceTab(tab) { state.detailsDeviceTab = tab; renderDeviceDetails(); }
 
-/* sample calculated fields and alarm rules for the seeded devices */
+/* device details: sections shared with the live app */
+function dvDevice() { return DEVICES.find(x => x.id === state.detailsDeviceId); }
+function dvProfile(d) { return DEVICE_PROFILES.find(x => x.name === d.deviceProfile); }
+function dvStamp() { const n = new Date(), p = v => String(v).padStart(2, '0'); return `${n.getFullYear()}-${p(n.getMonth() + 1)}-${p(n.getDate())} ${p(n.getHours())}:${p(n.getMinutes())}:${p(n.getSeconds())}`; }
+function dvRow(label, value) { return `<div class="dpt-row"><span>${label}</span><span>${value}</span></div>`; }
+function dvChip(text, tone) { return `<span class="chip ${tone}"><span class="dot"></span>${_kvEscape(text)}</span>`; }
+
+/* Connection */
+function dvConnectTest(d) {
+  const p = dvProfile(d), proto = d.transportType || (p ? protocolOf(p) : 'HTTP'), did = d.deviceId || d.serial || d.id;
+  const rows = proto === 'Gateway'
+    ? dvRow('Gateway', _kvEscape((p && pwGatewayName(p.gatewayId)) || '—')) + dvRow('Host', '192.168.1.10:1883') + dvRow('Topic', _kvEscape((p && p.topic) || '+'))
+    : proto === 'MQTT'
+    ? dvRow('Broker', _kvEscape(d.host || '')) + dvRow('Topic', _kvEscape('devices/' + did + '/data'))
+    : dvRow('Endpoint', _kvEscape((d.host || '') + '/' + did + '/telemetry')) + dvRow('Method', 'POST');
+  const rotate = proto === 'Gateway' ? '' : dpCard('refresh-cw', 'Rotate credentials', `Rotate to invalidate the existing ${proto === 'MQTT' ? 'password' : 'access token'} and generate a new one.`, '',
+    `<button class="btn btn-secondary btn-sm" onclick="dvRotate()">${li('refresh-cw')} Rotate</button>`);
+  return rotate + dpCard('radio', 'Connect &amp; test', `${proto.toUpperCase()} · Send your device payload to this endpoint to see live values.`,
+    rows
+    + (d._tested ? dvRow('Result', dvChip('Connection test passed (sample)', 'chip-active')) : '')
+    + `<div class="dv-note">${li('info')}<span>Include <code>DeviceId</code> (or <code>deviceId</code>) in every payload — the platform uses it to identify the device.</span></div>`,
+    `<button class="btn btn-secondary btn-sm" onclick="dvTest()">${li('radio')} Test connection</button>`);
+}
+function dvRotate() {
+  const d = dvDevice(); if (!d) return;
+  if (d.transportType === 'MQTT') d.password = genPassword(); else d.accessToken = genAccessToken();
+  renderDeviceDetails(); toast('New credentials generated', 'success');
+}
+function dvTest() { dvDevice()._tested = true; renderDeviceDetails(); }
+
+/* Telemetry */
+function dvLiveValues(d) {
+  const tiles = getDeviceTelemetry(d).slice(0, 6).map(r => `<div class="dv-tile"><span>${_kvEscape(r.key)}</span><b>${_kvEscape(r.value)}</b><small>${_kvEscape(r.time)}</small></div>`).join('');
+  return dpCard('radio', 'Live values', 'This section refreshes automatically every 15 s.',
+    tiles ? `<div class="dv-live">${tiles}</div>` : dpEmpty('radio', 'No readings yet.', 'Send a test payload from the Connection tab, or power on the device.'),
+    `<button class="icon-btn" title="Refresh" aria-label="Refresh" onclick="renderDeviceDetails();toast('Live values refreshed')">${li('rotate-cw')}</button>`);
+}
+function dvDeviceInfo(d) {
+  return dpCard('info', 'Device info', 'Current state of this device.',
+    dvRow('Status', d.active !== false ? dvChip('Active', 'chip-active') : dvChip('Inactive', 'chip-inactive'))
+    + dvRow('Last seen', _kvEscape(d.lastSeen || 'Never')) + dvRow('Created', _kvEscape(d.createdTime || '—')));
+}
+
+/* Firmware */
+function dvFirmwareTab(d) {
+  const hist = d.fwHistory || [];
+  const rows = hist.map(h => `<tr><td>${_kvEscape(h.version)}</td><td>${_kvEscape(h.date)}</td><td>${_kvEscape(h.by)}</td><td>${_kvEscape(h.note || '—')}</td></tr>`).join('');
+  return dpCard('cpu', 'Current version', d.firmware ? 'Reported or entered for this device.' : 'The device hasn’t reported a version yet.',
+      dvRow('Version', _kvEscape(d.firmware || 'Unknown')),
+      `<button class="btn btn-secondary btn-sm" onclick="dvOpenFirmware()">${li('square-pen')} Record a version change</button>`)
+    + dpCard('history', 'Version history', 'Changes recorded for this device.',
+      dpTable(['Version', 'Changed on', 'Changed by', 'Note'], rows, 'history', 'No version changes yet.', ''));
+}
+function dvCloseFirmware() { document.querySelectorAll('#fwDrawer, #fwDrawerBackdrop').forEach(e => e.remove()); }
+function dvOpenFirmware() {
+  dvCloseFirmware();
+  const back = document.createElement('div');
+  back.className = 'drawer-backdrop'; back.id = 'fwDrawerBackdrop'; back.onclick = dvCloseFirmware;
+  const a = document.createElement('aside');
+  a.className = 'drawer'; a.id = 'fwDrawer';
+  a.innerHTML = `
+    <div class="drawer-head"><div><div class="drawer-title">Record a version change</div></div>
+      <button class="icon-btn" onclick="dvCloseFirmware()" aria-label="Close">${li('x')}</button></div>
+    <div class="drawer-body"><div class="cc-card"><div class="cc-title t1">${li('cpu')}Firmware</div>
+      <div class="field"><label class="label">Version <span class="req">*</span></label><input class="input" id="fwVersion" placeholder="e.g. 2.5.0" /></div>
+      <div class="field"><label class="label">Note</label><textarea class="textarea" id="fwNote" placeholder="What changed?"></textarea></div>
+    </div></div>
+    <div class="drawer-foot"><button class="btn btn-primary" onclick="dvSaveFirmware()">Save version</button></div>`;
+  document.body.appendChild(back); document.body.appendChild(a);
+  if (window.lucide) window.lucide.createIcons();
+  requestAnimationFrame(() => { back.classList.add('open'); a.classList.add('open'); });
+}
+function dvSaveFirmware() {
+  const d = dvDevice(), v = document.getElementById('fwVersion').value.trim();
+  if (!v) { toast('Version is required', 'danger'); return; }
+  (d.fwHistory = d.fwHistory || []).unshift({ version: v, date: dvStamp(), by: 'Ravi Prasad', note: document.getElementById('fwNote').value.trim() });
+  d.firmware = v;
+  dvCloseFirmware(); renderDeviceDetails(); toast('Version recorded', 'success');
+}
+
+/* Commands */
+function dvCommandsTab(d) {
+  const p = dvProfile(d), list = p && p.twoWay ? (p.commands || []) : [];
+  const sub = `Inherited from the ${_kvEscape(d.deviceProfile || '—')} profile.`;
+  if (!p || !p.twoWay) return dpCard('terminal', 'Available commands', sub, dpEmpty('radio', 'Commands aren’t available for this device', 'Two-way communication is off for this device’s profile.'));
+  const rows = list.map((c, i) => `<tr><td>${_kvEscape(c.name)}</td><td class="dv-mono">${_kvEscape(c.payload)}</td>
+    <td><button class="btn btn-secondary btn-sm" onclick="dvSendCommand(${i})">${li('send')} Send</button></td></tr>`).join('');
+  return dpCard('terminal', 'Available commands', sub, dpTable(['Command', 'Payload', 'Action'], rows, 'terminal', 'No commands on this profile.', ''));
+}
+function dvSendCommand(i) {
+  const d = dvDevice(), c = dvProfile(d).commands[i];
+  (d.cmdHistory = d.cmdHistory || []).unshift({ time: dvStamp(), name: c.name, payload: c.payload, status: 'Sent', by: 'Ravi Prasad' });
+  renderDeviceDetails(); toast(c.name + ' sent', 'success');
+}
+function dvCommandHistoryTab(d) {
+  const tone = { Delivered: 'chip-active', Sent: 'chip-pending', Failed: 'chip-inactive' };
+  const rows = (d.cmdHistory || []).map(h => `<tr><td>${_kvEscape(h.time)}</td><td>${_kvEscape(h.name)}</td><td class="dv-mono">${_kvEscape(h.payload)}</td><td>${dvChip(h.status, tone[h.status] || 'chip-inactive')}</td><td>${_kvEscape(h.by)}</td></tr>`).join('');
+  return dpCard('list-checks', 'Command history', 'Commands sent to this device.',
+    dpTable(['Sent at', 'Command', 'Payload', 'Status', 'Sent by'], rows, 'list-checks', 'No commands sent yet.', ''));
+}
+
+/* Calculations from the profile, and models */
+function dvProfileCalcs(d) {
+  const p = dvProfile(d);
+  const rows = ((p && p.calculations) || []).map(c => `<tr><td>${_kvEscape(c.name)}</td><td>${_kvEscape(c.source)}</td><td>${_kvEscape(c.period)}</td></tr>`).join('');
+  return dpCard('layers', 'From the profile', 'Daily or monthly values set in the device profile (step 4).',
+    dpTable(['Output', 'From', 'Period'], rows, 'calculator', 'No calculated fields.', 'Add calculations to this device’s profile.'));
+}
+function dvModelsTab(d) {
+  const p = dvProfile(d);
+  const inputs = ((p && p.decodeMaps) || []).filter(m => m.unit).map(m => m.output).join(', ') || '—';
+  const rows = ((p && p.models) || []).map(m => `<tr><td>${_kvEscape(m.name)}</td><td>${m.active ? dvChip('Active', 'chip-active') : dvChip('Inactive', 'chip-inactive')}</td>
+    <td>${_kvEscape(inputs)}</td><td>Cloud</td><td class="dv-mono">${_kvEscape(m.writesTo)}</td></tr>`).join('');
+  return dpCard('bot', 'Models on this device', `From the profile ${_kvEscape(d.deviceProfile || '—')}. Predictions are advisory and never control equipment.`,
+    dpTable(['Model', 'Status', 'Inputs ← profile parameters', 'Runs on', 'Writes to'], rows, 'bot', 'No models on this device’s profile.', 'Add a model on the profile’s Models tab.'),
+    p ? `<button class="btn btn-secondary btn-sm" onclick="openDeviceProfileDetails('${p.id}');switchProfileTab('models')">${li('external-link')} Manage on profile</button>` : '');
+}
+
+/* Messages */
+function dvMessageList(d) {
+  const day = state.dvMsgDate || '';
+  const rows = (d.messages || []).filter(m => !day || m.time.startsWith(day)).map(m => `<tr><td>${_kvEscape(m.time)}</td><td class="dv-mono">${_kvEscape(m.payload)}</td></tr>`).join('');
+  return dpCard('message-square', 'Messages', 'Payloads received from this device.',
+    dpTable(['Received at', 'Payload'], rows, 'inbox', 'No messages received yet.', ''),
+    `<div class="dv-filter"><input type="date" class="input" aria-label="Date" value="${day}" onchange="state.dvMsgDate=this.value;renderDeviceDetails()" />
+      <button class="icon-btn" title="Clear date" aria-label="Clear date" onclick="state.dvMsgDate='';renderDeviceDetails()">${li('x')}</button>
+      <button class="icon-btn" title="Refresh" aria-label="Refresh" onclick="renderDeviceDetails();toast('Messages refreshed')">${li('rotate-cw')}</button></div>`);
+}
+
+/* sample data for the seeded devices */
 function dvSeedSample(d) {
   if (d._sample || /\d{10}/.test(d.id)) return;   /* devices added by the user start empty */
   d._sample = true;
+  d.createdTime = d.createdTime || '2026-04-30 11:51:00';
+  const who = 'Ravi Prasad';
+  if (!d.fwHistory) d.fwHistory = d.firmware ? [{ version: d.firmware, date: '2026-12-18 10:53:00', by: who, note: 'Stability fixes' }, { version: '2.3.1', date: '2026-04-30 11:51:00', by: who, note: 'Initial install' }] : [];
+  if (!d.cmdHistory) d.cmdHistory = [
+    { time: '2026-12-29 09:12:40', name: 'Set Interval', payload: '{"interval":60}', status: 'Delivered', by: who },
+    { time: '2026-12-28 17:45:02', name: 'Restart Device', payload: '{"cmd":"restart"}', status: 'Delivered', by: who },
+    { time: '2026-12-27 11:03:19', name: 'Register Write', payload: '{"register":1,"value":0}', status: 'Failed', by: who }
+  ];
+  if (!d.messages) d.messages = [['2026-12-29 14:05:12', 458.2, 12.4], ['2026-12-29 14:04:12', 231.6, 12.1], ['2026-12-29 14:03:12', 229.8, 11.9], ['2026-12-28 18:22:40', 230.4, 12.0], ['2026-12-28 18:21:40', 228.9, 11.7]]
+    .map(m => ({ time: m[0], payload: JSON.stringify({ deviceId: d.deviceId || d.serial || d.id, voltage: m[1], current: m[2] }) }));
   const at = '2026-04-30 11:52:00';
   if (!d.alarmRules) d.alarmRules = [
     ['High Voltage', 'Critical', 'Voltage_R_N < 240'],
@@ -6617,7 +6779,11 @@ function renderDeviceDetails() {
       <div class="dd-tabs">
         ${ddTab('connection', li('share-2') + 'Connection')}
         ${ddTab('telemetry', li('activity') + 'Telemetry')}
+        ${ddTab('firmware', li('cpu') + 'Firmware')}
+        ${ddTab('commands', li('terminal') + 'Commands')}
+        ${ddTab('cmdhistory', li('list-checks') + 'Command history')}
         ${ddTab('calculated', li('calculator') + 'Calculated fields')}
+        ${ddTab('models', li('bot') + 'Models')}
         ${ddTab('alarmrules', li('bell-ring') + 'Alarm rules')}
         ${ddTab('alarms', li('triangle-alert') + 'Alarms')}
         ${ddTab('messages', li('message-square') + 'Messages')}
@@ -6626,12 +6792,16 @@ function renderDeviceDetails() {
     </div>
 
     ${
-      state.detailsDeviceTab === 'telemetry' ? renderDeviceTelemetryTab(d)
-      : state.detailsDeviceTab === 'connection' ? renderDeviceConnectionTab(d)
-      : state.detailsDeviceTab === 'calculated' ? renderDeviceCalcTab(d)
+      state.detailsDeviceTab === 'telemetry' ? dvLiveValues(d) + renderDeviceTelemetryTab(d) + dvDeviceInfo(d)
+      : state.detailsDeviceTab === 'firmware' ? dvFirmwareTab(d)
+      : state.detailsDeviceTab === 'commands' ? dvCommandsTab(d)
+      : state.detailsDeviceTab === 'cmdhistory' ? dvCommandHistoryTab(d)
+      : state.detailsDeviceTab === 'models' ? dvModelsTab(d)
+      : state.detailsDeviceTab === 'connection' ? renderDeviceConnectionTab(d) + dvConnectTest(d)
+      : state.detailsDeviceTab === 'calculated' ? renderDeviceCalcTab(d) + dvProfileCalcs(d)
       : state.detailsDeviceTab === 'alarmrules' ? renderAlarmRulesTab(d, 'device')
       : state.detailsDeviceTab === 'alarms' ? renderDeviceAlarmsTab(d)
-      : state.detailsDeviceTab === 'messages' ? renderDeviceMessagesTab(d)
+      : state.detailsDeviceTab === 'messages' ? dvMessageList(d) + renderDeviceMessagesTab(d)
       : state.detailsDeviceTab === 'audit' ? renderAuditTab(d)
       : renderDeviceTabPlaceholder(state.detailsDeviceTab)
     }
