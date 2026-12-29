@@ -3521,7 +3521,13 @@
   html body #dwDrawer .cc-title svg { width: 18px; height: 18px; }
   html body #dwDrawer .cc-title.t2, html body #dwDrawer .cc-title.t2 * { color: #0D9488 !important; }
   html body #dwDrawer .cc-card { padding-bottom: 14px; }
-  html body #dwDrawer #dwSteps { flex: none; margin: 0; padding: 12px 16px; background: #fff; border: 1px solid var(--border); overflow-x: auto; }
+  html body #dwDrawer #dwSteps, html body #pwDrawer #pwSteps { flex: none; margin: 0; padding: 12px 16px; background: #fff; border: 1px solid var(--border); overflow-x: auto; }
+  @media (max-width: 760px) { html body #pwDrawer #pwSteps .pw-step:not(.active) .pw-step-label { display: none; } }
+  html body #pwDrawer #pwSteps .pw-step { flex: none; }
+  html body #pwDrawer #pwSteps .pw-step-line { min-width: 8px; margin: 0 8px; }
+  @media (max-width: 480px) { html body #pwDrawer #pwSteps { padding: 12px 8px; } html body #pwDrawer #pwSteps .pw-step-line { min-width: 4px; margin: 0 3px; } html body #pwDrawer #pwSteps .pw-step { gap: 6px; } }
+  html body #pwDrawer #pwSteps .pw-step.done + .pw-step-line { background: #16A34A; }
+  html body #pwDrawer #pwBody .pw-plain .pw-toggle, html body #pwDrawer #pwBody .pw-plain .pw-toggle:has(.switch.on) { border: 0; background: none; padding: 0; }
   html body #dwDrawer #dwBody { flex: none; }
   html body #dwDrawer .dw-sub { margin: -8px 0 14px; }
   html body #dwDrawer .dw-card { border-radius: 0; background: #fff; }
@@ -3578,13 +3584,8 @@
   /* Device profile wizard: six steps, card style */
   html body #pwDrawer { width: min(860px, 100vw) !important; max-width: 100vw !important; }
   html body #pwDrawer .drawer-head { align-items: center; min-height: 64px; padding: 0 22px; }
-  html body #pwDrawer .drawer-body { background: #F3F5F9; padding: 0 0 16px; }
-  html body #pwDrawer #pwSteps { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; gap: 4px; margin: 0; padding: 0 16px; background: #fff; border-bottom: 1px solid var(--border); overflow-x: auto; }
-  html body #pwDrawer .pw-step { padding: 11px 4px 9px; border-bottom: 2px solid transparent; gap: 6px; }
-  html body #pwDrawer .pw-step.active { border-bottom-color: #1F4E9E; }
-  html body #pwDrawer .pw-step .pw-step-num { width: 22px; height: 22px; font-size: 11px; }
-  html body #pwDrawer .pw-step-label { font-size: 12.5px; }
-  html body #pwDrawer #pwBody { display: flex; flex-direction: column; gap: 14px; padding: 14px 16px 0; }
+  html body #pwDrawer .drawer-body { background: #F3F5F9; padding: 14px 16px; display: flex; flex-direction: column; gap: 14px; }
+  html body #pwDrawer #pwBody { flex: none; display: flex; flex-direction: column; gap: 14px; padding: 0; }
   html body #pwDrawer .cc-card { background: #fff; border: 1px solid var(--border); border-radius: 0; padding: 14px 16px; margin: 0; }
   html body #pwDrawer .cc-title { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; margin-bottom: 14px; }
   html body #pwDrawer .cc-title svg { width: 18px; height: 18px; }
@@ -4271,19 +4272,6 @@
   html body #pwDrawer #pwBody .pw-need button { background: none; border: 0; padding: 0; font: inherit; font-weight: 700; color: var(--warn) !important; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
   html body #pwDrawer #pwBody .pw-toggle { border: 1px solid #E6EBF2; padding: 14px 16px; }
   html body #pwDrawer #pwBody .pw-toggle:has(.switch.on) { border-color: #B9CCF0; background: #F5F8FF; }
-  /* wizard frame: connected steps and a footer that says where you are */
-  html body #pwDrawer #pwSteps { justify-content: stretch; gap: 0; padding: 12px 8px 0; overflow: visible; }
-  html body #pwDrawer #pwSteps .pw-step { flex: 1 1 0; min-width: 0; position: relative; flex-direction: column; align-items: center; gap: 6px; padding: 0 2px 10px; text-align: center; }
-  html body #pwDrawer #pwSteps .pw-step::before { content: ''; position: absolute; top: 13px; right: 50%; width: 100%; height: 2px; background: #E3E8F0; }
-  html body #pwDrawer #pwSteps .pw-step:first-child::before { display: none; }
-  html body #pwDrawer #pwSteps .pw-step.done::before, html body #pwDrawer #pwSteps .pw-step.active::before { background: #16A34A; }
-  html body #pwDrawer #pwSteps .pw-step-num { position: relative; z-index: 1; width: 28px; height: 28px; font-size: 12px; }
-  html body #pwDrawer #pwSteps .pw-step.idle .pw-step-num { background: #fff; border: 2px solid #D5DCE8; box-sizing: border-box; }
-  html body #pwDrawer #pwSteps .pw-step-label { display: block; max-width: 100%; white-space: normal; line-height: 1.3; font-size: 12px !important; }
-  html body #pwDrawer #pwSteps .pw-step.done:hover .pw-step-label { text-decoration: underline; }
-  @media (max-width: 640px) {
-    html body #pwDrawer #pwSteps .pw-step:not(.active) .pw-step-label { display: none; }
-  }
   /* dropdown list */
   html body .ns-pop { position: fixed; z-index: 100000; background: #fff; border: 1px solid #D5DCE8; border-radius: 8px; box-shadow: 0 10px 28px rgba(15,23,42,.14), 0 2px 6px rgba(15,23,42,.08); box-sizing: border-box; overflow: hidden; font-size: 13.5px; text-align: left; }
   html body .ns-s { padding: 8px; border-bottom: 1px solid #EEF1F6; }
@@ -5588,6 +5576,7 @@
   <div class="drawer-head">
     <div>
       <div class="drawer-title" id="pwTitle">New device profile</div>
+      <div class="drawer-sub">Set up once. Devices that use this profile follow it.</div>
     </div>
     <button class="icon-btn" title="Close" onclick="closeProfileWizard()"><i data-lucide="x"></i></button>
   </div>
@@ -10916,7 +10905,7 @@ function renderProfileWizard() {
     const st = n < w.step ? 'done' : (n === w.step ? 'active' : 'idle');
     const num = st === 'done' ? _PW_CHECK : String(n);
     const click = n < w.step ? `onclick="pwGoto(${n})"` : '';
-    return `<div class="pw-step ${st}" ${click}><span class="pw-step-num">${num}</span><span class="pw-step-label">${label}</span></div>`;
+    return `<div class="pw-step ${st}" ${click}><span class="pw-step-num">${num}</span><span class="pw-step-label">${label}</span></div>${i < PW_STEPS.length - 1 ? '<div class="pw-step-line"></div>' : ''}`;
   }).join('');
 
   const scroller = body.closest('.drawer-body');
@@ -10927,9 +10916,9 @@ function renderProfileWizard() {
 
   const last = w.step === PW_STEPS.length;
   document.getElementById('pwFoot').innerHTML = `
-    <div>${w.step > 1 ? '<button class="btn btn-secondary" onclick="pwBack()">Back</button>' : ''}</div>
+    <div>${w.step > 1 ? '<button class="btn btn-secondary" onclick="pwBack()">← Back</button>' : ''}</div>
     <div style="display:flex;gap:10px">
-      <button class="btn btn-primary" onclick="${last ? 'pwSave()' : 'pwNext()'}">${last ? (w.editing ? 'Save changes' : 'Create profile') : 'Next: ' + PW_STEPS[w.step]}</button>
+      <button class="btn btn-primary" onclick="${last ? 'pwSave()' : 'pwNext()'}">${last ? (w.editing ? 'Save changes' : 'Create profile') : 'Continue →'}</button>
     </div>`;
 
   if (w.step === 1 && IS_AXIOT_ADMIN) {
@@ -10941,7 +10930,7 @@ function renderProfileWizard() {
 }
 
 function pwCard(tone, icon, title, inner) {
-  return `<div class="cc-card"><div class="cc-title ${tone}">${li(icon)}${title}</div>${inner}</div>`;
+  return `<div class="cc-card"><div class="cc-title t1">${li(icon)}${title}</div>${inner}</div>`;
 }
 function pwToggleRow(title, hint, on, fn) {
   return `<div class="pw-toggle"><div><div class="pw-toggle-title">${title}</div><div class="hint">${hint}</div></div>
@@ -10990,8 +10979,8 @@ function pwStep1() {
             ? `<img src="${w.image}" alt="" /><div>${_kvEscape(w.imageName)} ${w.imageSize ? '· ' + _kvEscape(w.imageSize) : ''}</div><button type="button" class="pw-link danger" onclick="event.stopPropagation();pwRemoveImage()">Remove</button>`
             : `${li('cloud-upload')}<div><span class="pw-blue">Click to upload</span> or drag and drop</div><div class="hint">PNG, JPG, SVG or WEBP — up to 2 MB</div>`}
         </div>
-      </div>`)
-    + pwCard('t4', 'toggle-right', 'Status', pwToggleRow('Active', 'Inactive profiles cannot be used for new devices.', w.active, 'state._pw.active=!state._pw.active;renderProfileWizard()'));
+      </div>
+      <div class="field pw-plain">${pwToggleRow('Active', 'Inactive profiles cannot be used for new devices.', w.active, 'state._pw.active=!state._pw.active;renderProfileWizard()')}</div>`);
 }
 function pwImageSelect(e) { const f = e.target.files && e.target.files[0]; if (f) pwReadImage(f); }
 function pwImageDrop(e) {
@@ -11271,7 +11260,7 @@ function pwStep6() {
       + (w.protocol === 'Gateway'
         ? pwReviewRow('Gateway', _kvEscape(pwGatewayName(w.gatewayId) || '-')) + pwReviewRow('Topic', _kvEscape(w.topic || '-'))
           + pwReviewRow('Device ID from', _kvEscape(w.idFrom)) + pwReviewRow('Device ID rule', _kvEscape(w.idRule || '-'))
-        : pwReviewRow(w.protocol === 'MQTT' ? 'QoS' : 'Method', _kvEscape(w.qos)) + pwReviewRow('Payload format', _kvEscape(w.payloadFormat)))
+        : pwReviewRow(w.protocol === 'MQTT' ? 'QoS' : 'Method', _kvEscape(w.protocol === 'MQTT' || ['POST', 'PUT'].includes(w.qos) ? w.qos : 'POST')) + pwReviewRow('Payload format', _kvEscape(w.payloadFormat)))
       + pwReviewRow('Reading time', PW_READING[w.readingTime][0]))
     + pwCard('t3', 'braces', 'Decode &amp; calculate',
       pwReviewRow('Mode', w.decodeMode === 'code' ? 'Code editor' : 'Visual mapper')
