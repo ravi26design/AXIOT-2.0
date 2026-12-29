@@ -3510,6 +3510,30 @@
   html body #modelDrawer .cc-title.t2, html body #modelDrawer .cc-title.t2 * { color: #0D9488 !important; }
   html body #modelDrawer .cc-card { padding-bottom: 14px; }
 
+  /* Add device wizard */
+  html body #dwDrawer .drawer-head { align-items: center; min-height: 64px; padding: 0 22px; }
+  html body #dwDrawer .drawer-body { background: #F3F5F9; padding: 14px 16px; display: flex; flex-direction: column; gap: 14px; }
+  html body #dwDrawer .cc-card { flex: none; background: #fff; border: 1px solid var(--border); border-radius: 0; padding: 14px 16px 2px; margin: 0; }
+  html body #dwDrawer .cc-title { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; margin-bottom: 14px; }
+  html body #dwDrawer .cc-title.t1, html body #dwDrawer .cc-title.t1 * { color: #1F4E9E !important; stroke: #1F4E9E; }
+  html body #dwDrawer .cc-title.t2, html body #dwDrawer .cc-title.t2 * { color: #0D9488 !important; stroke: #0D9488; }
+  html body #dwDrawer .cc-title.t4, html body #dwDrawer .cc-title.t4 * { color: #16A34A !important; stroke: #16A34A; }
+  html body #dwDrawer .cc-title svg { width: 18px; height: 18px; }
+  html body #dwDrawer .cc-title.t2, html body #dwDrawer .cc-title.t2 * { color: #0D9488 !important; }
+  html body #dwDrawer .cc-card { padding-bottom: 14px; }
+  html body #dwDrawer #dwSteps { flex: none; margin: 0; padding: 12px 16px; background: #fff; border: 1px solid var(--border); overflow-x: auto; }
+  html body #dwDrawer #dwBody { flex: none; }
+  html body #dwDrawer .dw-sub { margin: -8px 0 14px; }
+  html body #dwDrawer .dw-card { border-radius: 0; background: #fff; }
+  html body #dwDrawer .dw-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  html body #dwDrawer .dw-tags:not(:empty) { margin-bottom: 8px; }
+  html body #dwDrawer .dw-tag { display: inline-flex; align-items: center; gap: 6px; padding: 3px 6px 3px 10px; font-size: 12px; background: #EAF0FB; border: 1px solid #D3DFF5; }
+  html body #dwDrawer .dw-tag button { border: 0; background: none; cursor: pointer; font-size: 15px; line-height: 1; padding: 0 2px; }
+  html body #dwDrawer .dw-info { margin: 0 0 12px; background: #EEF4FF; border: 0; border-left: 3px solid #2B4C9B; border-radius: 0; }
+  html body #dwDrawer .dw-info svg { width: 15px; height: 15px; flex: none; }
+  html body #dwDrawer .dw-actions { margin-bottom: 12px; }
+  html body #dwDrawer .dw-check { margin: 0 0 12px; }
+
   /* Roles list: accent line on the selected role */
   html body .role-item.active { box-shadow: inset 4px 0 0 #1F4E9E !important; }
 
@@ -5363,7 +5387,7 @@
   <div class="drawer-head">
     <div>
       <div class="drawer-title" id="dwTitle">Add device</div>
-      <div class="drawer-sub">Four steps. The hard parts were already set up in the device profile.</div>
+      <div class="drawer-sub">The hard parts were already set up in the device profile.</div>
     </div>
     <button class="icon-btn" title="Close" onclick="closeDeviceWizard()"><i data-lucide="x"></i></button>
   </div>
@@ -8333,7 +8357,9 @@ function _dwNewDraft(d) {
     step: 1, editing: editing, id: editing ? d.id : null, saved: false,
     name: editing ? (d.name || '') : '',
     deviceId: editing ? (d.deviceId || d.serial || '') : '',
-    client: editing ? d.client : (VIEW_CLIENT || (state.deviceClientFilter !== 'all' ? state.deviceClientFilter : CLIENTS[0])),
+    client: editing ? d.client : (VIEW_CLIENT || (state.deviceClientFilter !== 'all' ? state.deviceClientFilter : '')),
+    tags: editing ? (d.tags || []).slice() : [],
+    offlineAfter: editing ? (d.offlineAfter || '') : '',
     industry: editing ? (d.location || '') : '',
     enterprise: '',
     active: editing ? d.active !== false : true,
@@ -8364,9 +8390,9 @@ function dwNext() {
     if (!w.name.trim()) { toast('Device name is required', 'danger'); return; }
     if (!w.deviceId.trim()) { toast('Device ID is required', 'danger'); return; }
     if (!w.client) { toast('Please select a client', 'danger'); return; }
-    if (!w.industry) { toast('Please select an industry', 'danger'); return; }
+    if (w.offlineAfter && !(Number(w.offlineAfter) > 0)) { toast('Offline after must be a number above 0', 'danger'); return; }
   }
-  if (w.step === 2 && !w.profile) { toast('Please pick a device type', 'danger'); return; }
+  if (w.step === 2 && !w.profile) { toast('Please pick a device profile', 'danger'); return; }
   if (w.step < 4) { w.step++; renderDeviceWizard(); }
 }
 
@@ -8374,7 +8400,7 @@ function renderDeviceWizard() {
   const w = state._dw;
   const body = document.getElementById('dwBody');
   if (!body) return;
-  document.getElementById('dwTitle').textContent = w.name ? w.name : 'Add device';
+  document.getElementById('dwTitle').textContent = w.editing ? 'Edit device' : 'Add device';
 
   document.getElementById('dwSteps').innerHTML = DW_STEPS.map((label, i) => {
     const n = i + 1;
@@ -8406,60 +8432,96 @@ function renderDeviceWizard() {
     if (es && w.enterprise) es.value = w.enterprise;
   }
   if (window.lucide) window.lucide.createIcons();
+  dwStartTimer();
 }
+
+function dwStartTimer() {
+  clearInterval(window._dwTimer);
+  const w = state._dw;
+  if (w.step !== 4 || w.confirmState !== 'listening') return;
+  if (!w.listenStart) w.listenStart = Date.now();
+  const tick = () => {
+    const el = document.getElementById('dwTimer');
+    if (!el || !document.getElementById('dwDrawer').classList.contains('open')) { clearInterval(window._dwTimer); return; }
+    const s = Math.floor((Date.now() - w.listenStart) / 1000);
+    el.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  };
+  tick(); window._dwTimer = setInterval(tick, 1000);
+}
+
+function dwCard(icon, title, sub, inner) {
+  return `<div class="cc-card"><div class="cc-title t1">${li(icon)}${title}</div>${sub ? `<div class="hint dw-sub">${sub}</div>` : ''}${inner}</div>`;
+}
+function dwTagChips() {
+  return state._dw.tags.map((t, i) => `<span class="dw-tag">${_kvEscape(t)}<button type="button" title="Remove tag" aria-label="Remove tag" onclick="dwRemoveTag(${i})">×</button></span>`).join('');
+}
+function dwRefreshTags() { const el = document.getElementById('dwTagList'); if (el) el.innerHTML = dwTagChips(); }
+function dwAddTags(input) {
+  const w = state._dw;
+  input.value.split(',').map(t => t.trim()).filter(Boolean).forEach(t => { if (!w.tags.includes(t)) w.tags.push(t); });
+  input.value = ''; dwRefreshTags();
+}
+function dwTagKey(e) { if (e.key === 'Enter' || e.key === ',') { e.preventDefault(); dwAddTags(e.target); } }
+function dwRemoveTag(i) { state._dw.tags.splice(i, 1); dwRefreshTags(); }
 
 /* ---- Step 1: Place ---- */
 function dwStep1() {
   const w = state._dw;
   const inds = state.industries.filter(i => i.client === w.client && i.active !== false);
-  if (!w.industry && inds.length) w.industry = inds[0].name;
-  const industryOpts = inds.length
-    ? inds.map(i => `<option ${w.industry === i.name ? 'selected' : ''}>${_kvEscape(i.name)}</option>`).join('')
-    : '<option value="" disabled>No industries - add one first</option>';
-  return `
-    <div>
-      <div style="font-weight:600;font-size:15px;margin-bottom:16px">Where does this device live?</div>
+  const industryOpts = `<option value="">Select industry…</option>`
+    + inds.map(i => `<option ${w.industry === i.name ? 'selected' : ''}>${_kvEscape(i.name)}</option>`).join('');
+  return dwCard('map-pin', 'Where does this device live?', '', `
       <div class="field"><label class="label">Device name <span class="req">*</span></label>
-        <input class="input" value="${_kvEscape(w.name)}" placeholder="e.g. Compressor #4" oninput="state._dw.name=this.value;document.getElementById('dwTitle').textContent=this.value||'Add device'" /></div>
+        <input class="input" value="${_kvEscape(w.name)}" placeholder="e.g. Compressor #4" oninput="state._dw.name=this.value" /></div>
       <div class="field"><label class="label">Device ID <span class="req">*</span></label>
         <input class="input" value="${_kvEscape(w.deviceId)}" placeholder="e.g. pmp-010" oninput="state._dw.deviceId=this.value" /></div>
       ${IS_AXIOT_ADMIN ? `<div class="field"><label class="label">Enterprise <span class="req">*</span></label><select class="select ent-scope-select" onchange="state._dw.enterprise=this.value"></select></div>` : ''}
       ${VIEW_CLIENT ? '' : `<div class="field"><label class="label">Client <span class="req">*</span></label>
-        <select class="select" onchange="state._dw.client=this.value;state._dw.industry='';renderDeviceWizard()">
+        <select class="select" onchange="state._dw.client=this.value;state._dw.industry='';state._dw.profile='';renderDeviceWizard()">
+          <option value="">Select client…</option>
           ${CLIENTS.map(c => `<option ${w.client === c ? 'selected' : ''}>${_kvEscape(c)}</option>`).join('')}
-        </select><div class="hint">Which client owns this device.</div></div>`}
-      <div class="field"><label class="label">Industry <span class="req">*</span></label>
-        <select class="select" onchange="state._dw.industry=this.value">${industryOpts}</select>
+        </select></div>`}
+      <div class="field"><label class="label">Industry</label>
+        <select class="select" ${w.client ? '' : 'disabled'} onchange="state._dw.industry=this.value">${industryOpts}</select>
         <div class="hint">Which industry/location this device sits at.</div></div>
+      <div class="field"><label class="label">Tags</label>
+        <div class="dw-tags" id="dwTagList">${dwTagChips()}</div>
+        <input class="input" id="dwTagInput" placeholder="Add tags (press Enter or comma)" onkeydown="dwTagKey(event)" onblur="dwAddTags(this)" />
+        <div class="hint">Tags help filter and group devices.</div></div>
+      <div class="field"><label class="label">Offline after (minutes)</label>
+        <input class="input" type="number" min="1" value="${_kvEscape(String(w.offlineAfter || ''))}" placeholder="Use the profile's" oninput="state._dw.offlineAfter=this.value" />
+        <div class="hint">No data for longer than this shows Offline. Leave empty to use the profile's.</div></div>
       <div class="field"><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px">
         <div><div style="font-size:14px;font-weight:500">Active</div><div class="hint" style="margin-top:4px">Inactive devices stop reporting telemetry.</div></div>
         <div class="switch ${w.active !== false ? 'on' : ''}" onclick="this.classList.toggle('on');state._dw.active=this.classList.contains('on')"></div>
-      </div></div>
-    </div>`;
+      </div></div>`);
 }
 
 /* ---- Step 2: Type ---- */
 function dwCreateProfile() { openProfileWizard(); }
 function dwStep2() {
   const w = state._dw;
-  const cards = DEVICE_PROFILES.map(p => {
+  const list = DEVICE_PROFILES.filter(p => p.client === w.client && p.active !== false);
+  const cards = list.map(p => {
     const count = DEVICES.filter(x => x.deviceProfile === p.name).length;
-    const proto = protocolOf(p);
     const sel = w.profile === p.name;
-    return `<div class="dw-card ${sel ? 'selected' : ''}" onclick="state._dw.profile='${_kvEscape(p.name)}';renderDeviceWizard()">
+    return `<div class="dw-card ${sel ? 'selected' : ''}" onclick="state._dw.profile='${_kvEscape(p.name)}';state._dw.tested=false;renderDeviceWizard()">
       <div class="dw-card-ico">${li(dwProfileIcon(p.name))}</div>
       <div class="dw-card-main"><div class="dw-card-name">${_kvEscape(p.name)}</div><div class="dw-card-sub">${_kvEscape(p.client || '-')} · ${count} device${count === 1 ? '' : 's'}</div></div>
-      <span class="dw-badge">${_kvEscape(proto)}</span>
+      <span class="dw-badge">${_kvEscape(protocolOf(p).toUpperCase())}</span>
     </div>`;
   }).join('');
-  return `
-    <div style="font-weight:600;font-size:15px;margin-bottom:4px">Choose a device profile</div>
-    <div class="hint" style="margin-bottom:16px">Pick a profile. It sets the protocol and decoding automatically - you won't choose a protocol yourself.</div>
-    ${cards}
-    <div style="margin-top:6px"><a style="color:var(--primary);font-size:13.5px;font-weight:500;cursor:pointer" onclick="dwCreateProfile()">+ Create a new device type</a></div>`;
+  return dwCard('layers', 'Choose a device profile', 'Pick a profile. It sets the protocol and decoding automatically.',
+    (cards || `<div class="hint" style="margin-bottom:12px">${_kvEscape(w.client)} has no device profile yet.</div>`)
+    + `<div style="margin-top:6px"><a style="color:var(--primary);font-size:13.5px;font-weight:500;cursor:pointer" onclick="dwCreateProfile()">+ Create a new device profile</a></div>`);
 }
 
 /* ---- Step 3: Connect ---- */
+function dwTest() { state._dw.tested = true; renderDeviceWizard(); }
+function dwTestHtml() {
+  return `<div class="dw-actions"><button class="btn btn-secondary" onclick="dwTest()">${li('radio')} Test connection</button></div>
+    ${state._dw.tested ? `<div class="dw-check" style="color:var(--success)">${li('circle-check-big')} Connection test passed (sample result)</div>` : ''}`;
+}
 function dwStep3() {
   const w = state._dw;
   const p = DEVICE_PROFILES.find(x => x.name === w.profile);
@@ -8468,22 +8530,24 @@ function dwStep3() {
   const broker = (p && p.host) ? p.host : pwBrokerFor(proto);
   const did = w.deviceId || '{deviceId}';
   const tok = '<span style="color:var(--primary);font-weight:600">' + _kvEscape(did) + '</span>';
+  const sub = `<b>${_kvEscape(w.profile)}</b> already defines the protocol &amp; decoding. Copy these into your device firmware.`;
+  const note = text => `<div class="pw-note dw-info">${li('info')} <span>${text}</span></div>`;
+  if (proto === 'Gateway') {
+    const gw = pwGatewayName(p.gatewayId);
+    return dwCard('share-2', 'Point your device here', sub,
+      copyFieldHtml('Gateway', gw ? gw + ' (192.168.1.10:1883)' : '-') + copyFieldHtml('Topic', p.topic || '+')
+      + note('If your physical device is already publishing to this gateway, it will connect automatically. Use <b>Test connection</b> to check without waiting.')
+      + dwTestHtml());
+  }
   const dataTopic = isMqtt ? ('devices/' + tok + '/data') : ('/api/v1/' + tok + '/telemetry');
-  if (proto === 'Gateway') return `
-    <div style="font-weight:600;font-size:15px;margin-bottom:4px">Connect through the gateway</div>
-    <div class="hint" style="margin-bottom:18px"><b>${_kvEscape(w.profile)}</b> sends data through a gateway, so the device needs no credentials of its own.</div>
-    ${copyFieldHtml('Gateway', pwGatewayName(p.gatewayId))}${copyFieldHtml('Topic', p.topic)}
-    <div style="margin-top:16px"><button class="btn btn-secondary" onclick="dwDownloadConfig()">${li('download')} Download config file</button></div>`;
   const creds = isMqtt
     ? copyFieldHtml('Broker', broker) + copyFieldHtml('Username', p ? p.username : '') + copyFieldHtml('Password', p ? p.password : '')
     : copyFieldHtml('Endpoint', broker) + copyFieldHtml('Access token', p ? p.accessToken : '');
-  return `
-    <div style="font-weight:600;font-size:15px;margin-bottom:4px">Point your device here</div>
-    <div class="hint" style="margin-bottom:18px"><b>${_kvEscape(w.profile)}</b> already defines the protocol &amp; decoding. Copy these into your device.</div>
-    <div class="field"><label class="label">Data topic</label><div class="pw-topic">${dataTopic}</div></div>
-    ${creds}
-    <div class="pw-note" style="background:var(--primary-soft);border-color:rgba(31,78,158,.18);color:var(--primary)">${li('info')} <span>These credentials are unique to <b>${_kvEscape(did)}</b>. Paste them into the device firmware, then continue.</span></div>
-    <div style="margin-top:16px"><button class="btn btn-secondary" onclick="dwDownloadConfig()">${li('download')} Download config file</button></div>`;
+  return dwCard('share-2', 'Point your device here', sub,
+    `<div class="field"><label class="label">Data topic</label><div class="pw-topic">${dataTopic}</div></div>` + creds
+    + note(`These credentials are unique to <b>${_kvEscape(did)}</b>. Paste them into the device firmware, then use <b>Test connection</b> or continue.`)
+    + dwTestHtml()
+    + `<div class="dw-actions"><button class="btn btn-secondary" onclick="dwDownloadConfig()">${li('download')} Download config file</button></div>`);
 }
 
 function dwDownloadConfig() {
@@ -8522,7 +8586,8 @@ function dwEnsureSaved() {
   if (w.saved) return;
   const data = {
     name: w.name.trim(), client: w.client, deviceId: w.deviceId.trim(), serial: w.deviceId.trim(),
-    deviceProfile: w.profile, location: w.industry, industry: 'Textiles & Apparel', active: w.active !== false
+    deviceProfile: w.profile, location: w.industry, industry: 'Textiles & Apparel', active: w.active !== false,
+    tags: w.tags.slice(), offlineAfter: w.offlineAfter ? Number(w.offlineAfter) : null
   };
   if (w.editing) { const d = DEVICES.find(x => x.id === w.id); if (d) Object.assign(d, data); }
   else { DEVICES.push({ id: 'd-' + Date.now(), lastSeen: 'just now', type: 'Sensor', ...data }); }
@@ -8547,12 +8612,20 @@ function dwStep4() {
   const dataTopic = p && protocolOf(p) === 'Gateway' ? (p.topic || 'via gateway') : (isMqtt ? 'devices/' : '/api/v1/') + did + (isMqtt ? '/data' : '/telemetry');
   let bd = '';
   if (w.confirmState === 'listening') {
+    const gw = p && protocolOf(p) === 'Gateway' ? pwGatewayName(p.gatewayId) : '';
+    const how = gw
+      ? `This device receives data via Gateway <b>${_kvEscape(gw)}</b> — there's no command to run here. Make sure your physical device is publishing to that broker, or check the connection without waiting:`
+      : 'Make sure your physical device is publishing with the details from the Connect step, or check the connection without waiting:';
     bd = `<div style="text-align:center;padding:14px 0 6px">
       <div style="width:60px;height:60px;border-radius:50%;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center;margin:0 auto 16px">${li('wifi')}</div>
-      <div style="font-size:17px;font-weight:600">Listening for ${_kvEscape(did)}…</div>
+      <div style="font-size:17px;font-weight:600">Listening for ${_kvEscape(w.name || did)}…</div>
       <div class="hint" style="margin-top:6px">Power on your device. Its first reading appears here automatically.</div>
-      <div style="margin:18px 0"><span class="dw-chip-state">${li('clock')} listening · 0:01 · topic ${_kvEscape(dataTopic)}</span></div>
-    </div>`;
+      <div style="margin:18px 0 12px"><span class="dw-chip-state">${li('clock')} <span id="dwTimer">0:00</span> · topic ${_kvEscape(dataTopic)}</span></div>
+      <button class="btn btn-secondary" onclick="toast('No reading yet. Still listening.')">${li('rotate-cw')} Check now</button>
+    </div>
+    <div class="pw-note dw-info">${li('info')} <span>${how}</span></div>
+    ${dwTestHtml()}
+    <div class="dw-actions"><button class="btn btn-secondary" onclick="dwGoToDevices()">Go to devices →</button></div>`;
   } else if (w.confirmState === 'success') {
     bd = `<div style="display:flex;align-items:center;gap:14px;margin-bottom:18px">
         <div style="width:44px;height:44px;border-radius:50%;background:var(--success-soft);color:var(--success);display:grid;place-items:center;flex-shrink:0">${li('check')}</div>
@@ -8596,7 +8669,7 @@ function dwStep4() {
     <div style="display:flex;gap:8px;flex-wrap:wrap">
       ${states.map(s => `<button class="dw-prev-btn ${w.confirmState === s[0] ? 'active' : ''}" onclick="dwSetConfirm('${s[0]}')">${s[1]}</button>`).join('')}
     </div></div>`;
-  return bd + preview;
+  return `<div class="cc-card">${bd}${preview}</div>`;
 }
 
 function openDeviceDrawer(id) {
