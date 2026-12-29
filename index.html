@@ -4838,6 +4838,8 @@
                   <th>Name</th>
                   <th style="min-width:200px">Client</th>
                   <th>Protocol</th>
+                  <th>Devices</th>
+                  <th>Status</th>
                   <th>Created time</th>
                   <th style="width:140px"></th>
                 </tr>
@@ -10059,7 +10061,7 @@ function renderDeviceProfilesPage() {
   const tbody = document.getElementById('deviceProfileRows');
   if (!tbody) return;
   if (!list.length) {
-    tbody.innerHTML = `<tr><td colspan="6"><div class="empty-state">
+    tbody.innerHTML = `<tr><td colspan="8"><div class="empty-state">
       <div style="font-size:15px;font-weight:500;color:var(--text);margin-bottom:4px">No device profiles match</div>
       <div style="font-size:13px;color:var(--text-muted)">Try adjusting your search or add a profile.</div>
       <div style="margin-top:14px"><button class="btn btn-primary btn-sm" onclick="addDeviceProfile()">+ Add device profile</button></div>
@@ -10073,6 +10075,8 @@ function renderDeviceProfilesPage() {
       <td>${_kvEscape(p.name)}</td>
       <td style="color:var(--text-muted)">${_kvEscape(p.client || '-')}</td>
       <td><span class="chip proto-chip proto-${protocolOf(p).toLowerCase()}">${protocolOf(p)}</span></td>
+      <td>${dpDevices(p).length}</td>
+      <td>${p.active === false ? '<span class="chip chip-inactive"><span class="dot"></span>Inactive</span>' : '<span class="chip chip-active"><span class="dot"></span>Active</span>'}</td>
       <td style="color:var(--text-muted)">${p.createdTime}</td>
       <td onclick="event.stopPropagation()">
         <div class="row-actions">
