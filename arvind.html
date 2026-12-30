@@ -3599,6 +3599,79 @@
   html:root body :is(.drawer, #_) .drawer-head [data-tip]:hover::after { top: calc(100% + 6px); bottom: auto; left: auto; right: 0; transform: none; animation: none; }
   html:root body :is(.drawer, #_) .drawer-head [data-tip]:hover::before { top: 100%; bottom: auto; border-top-color: transparent; border-bottom-color: rgba(11, 18, 32, 0.92); }
 
+  /* create derived parameter: same wizard style as Add device */
+  html body #calcDrawer .drawer-head { align-items: center; min-height: 64px; padding: 0 22px; }
+  html body #calcDrawer .drawer-body { background: #F3F5F9; padding: 14px 16px; display: flex; flex-direction: column; gap: 14px; }
+  html body #calcDrawer .cc-card { flex: none; background: #fff; border: 1px solid var(--border); border-radius: 0; padding: 14px 16px 2px; margin: 0; }
+  html body #calcDrawer .cc-title { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; margin-bottom: 14px; }
+  html body #calcDrawer .cc-title.t1, html body #calcDrawer .cc-title.t1 * { color: #1F4E9E !important; stroke: #1F4E9E; }
+  html body #calcDrawer .cc-title.t2, html body #calcDrawer .cc-title.t2 * { color: #0D9488 !important; stroke: #0D9488; }
+  html body #calcDrawer .cc-title.t4, html body #calcDrawer .cc-title.t4 * { color: #16A34A !important; stroke: #16A34A; }
+  html body #calcDrawer .cc-title svg { width: 18px; height: 18px; }
+  html body #calcDrawer .cc-title.t2, html body #calcDrawer .cc-title.t2 * { color: #0D9488 !important; }
+  html body #calcDrawer .cc-card { padding-bottom: 14px; }
+  html body #calcDrawer #calcBody { flex: none; }
+  html:root body #calcDrawer .drawer-body { padding: 0; gap: 0; }
+  html:root body #calcDrawer #calcStepper { display: flex; align-items: center; flex: none; margin: 0; padding: 12px 16px; background: #fff; border: solid var(--border); border-width: 0 0 1px; }
+  html:root body #calcDrawer #calcBody { display: flex; flex-direction: column; gap: 14px; padding: 14px 16px; }
+  html body #calcDrawer .calc-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+  html body #calcDrawer .calc-choice { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid #E3E8F0; background: #fff; cursor: pointer; margin: 0 0 8px; }
+  html body #calcDrawer .calc-choices .calc-choice { margin: 0; }
+  html body #calcDrawer .calc-choice.on { border-color: #1F4E9E; background: #EEF4FF; }
+  html body #calcDrawer .calc-choice input { accent-color: #1F4E9E; flex: none; }
+  html body #calcDrawer .calc-choice svg { width: 18px; height: 18px; flex: none; }
+  html body #calcDrawer .calc-choice b { display: block; font-size: 13px; font-weight: 600; }
+  html body #calcDrawer .calc-choice small, html body #calcDrawer .calc-hint { display: block; font-size: 12px; color: #6B7280 !important; }
+  html body #calcDrawer .calc-formula { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 52px; padding: 10px 12px; border: 1px dashed #B9CCF0; background: #F9FAFD; }
+  html body #calcDrawer .calc-token { display: inline-flex; align-items: center; gap: 6px; padding: 4px 6px 4px 10px; border: 1px solid #CBD5E1; background: #fff; font: 500 12.5px 'SF Mono', Menlo, monospace; }
+  html body #calcDrawer .calc-token.is-param { border-color: #1F4E9E; background: #EAF0FB; }
+  html body #calcDrawer .calc-token button { border: 0; background: none; cursor: pointer; font-size: 15px; line-height: 1; padding: 0 2px; }
+  html body #calcDrawer .calc-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+  html body #calcDrawer .calc-op { min-width: 38px; justify-content: center; }
+  html body #calcDrawer .calc-num { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  html body #calcDrawer .calc-num .input { flex: 1; min-width: 120px; }
+  html body #calcDrawer .calc-preview { font-size: 24px; font-weight: 700; }
+  html body #calcDrawer .calc-code { border: 1px solid #E3E8F0; }
+  html body #calcDrawer .calc-code-line { padding: 8px 12px; background: #F9FAFD; font: 13px 'SF Mono', Menlo, monospace; color: #6B7280 !important; }
+  html body #calcDrawer .calc-code textarea { display: block; width: 100%; min-height: 200px; border: 0; border-radius: 0; resize: vertical; font: 13px/1.6 'SF Mono', Menlo, monospace; }
+  html body #calcDrawer .calc-result { margin-top: 10px; padding: 10px 12px; border: 1px solid #E3E8F0; background: #F9FAFD; }
+
+  /* add telemetry / attribute sheet */
+  html body #telAddDrawer .drawer-head { align-items: center; min-height: 64px; padding: 0 22px; }
+  html body #telAddDrawer .drawer-body { background: #F3F5F9; padding: 14px 16px; display: flex; flex-direction: column; gap: 14px; }
+  html body #telAddDrawer .cc-card { flex: none; background: #fff; border: 1px solid var(--border); border-radius: 0; padding: 14px 16px 2px; margin: 0; }
+  html body #telAddDrawer .cc-title { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; margin-bottom: 14px; }
+  html body #telAddDrawer .cc-title.t1, html body #telAddDrawer .cc-title.t1 * { color: #1F4E9E !important; stroke: #1F4E9E; }
+  html body #telAddDrawer .cc-title.t2, html body #telAddDrawer .cc-title.t2 * { color: #0D9488 !important; stroke: #0D9488; }
+  html body #telAddDrawer .cc-title.t4, html body #telAddDrawer .cc-title.t4 * { color: #16A34A !important; stroke: #16A34A; }
+  html body #telAddDrawer .cc-title svg { width: 18px; height: 18px; }
+  html body #telAddDrawer .cc-title.t2, html body #telAddDrawer .cc-title.t2 * { color: #0D9488 !important; }
+  html body #telAddDrawer .cc-card { padding-bottom: 14px; }
+
+  /* add alarm rule: same wizard style as Add device */
+  html body #alarmRuleDrawer .drawer-head { align-items: center; min-height: 64px; padding: 0 22px; }
+  html body #alarmRuleDrawer .drawer-body { background: #F3F5F9; padding: 14px 16px; display: flex; flex-direction: column; gap: 14px; }
+  html body #alarmRuleDrawer .cc-card { flex: none; background: #fff; border: 1px solid var(--border); border-radius: 0; padding: 14px 16px 2px; margin: 0; }
+  html body #alarmRuleDrawer .cc-title { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; margin-bottom: 14px; }
+  html body #alarmRuleDrawer .cc-title.t1, html body #alarmRuleDrawer .cc-title.t1 * { color: #1F4E9E !important; stroke: #1F4E9E; }
+  html body #alarmRuleDrawer .cc-title.t2, html body #alarmRuleDrawer .cc-title.t2 * { color: #0D9488 !important; stroke: #0D9488; }
+  html body #alarmRuleDrawer .cc-title.t4, html body #alarmRuleDrawer .cc-title.t4 * { color: #16A34A !important; stroke: #16A34A; }
+  html body #alarmRuleDrawer .cc-title svg { width: 18px; height: 18px; }
+  html body #alarmRuleDrawer .cc-title.t2, html body #alarmRuleDrawer .cc-title.t2 * { color: #0D9488 !important; }
+  html body #alarmRuleDrawer .cc-card { padding-bottom: 14px; }
+  html:root body #alarmRuleDrawer .drawer-body { padding: 0; gap: 0; }
+  html:root body #alarmRuleDrawer #arStepper { display: flex; align-items: center; flex: none; margin: 0; padding: 12px 16px; background: #fff; border: solid var(--border); border-width: 0 0 1px; }
+  html:root body #alarmRuleDrawer .ar-step:not([style*="none"]) { display: flex; flex-direction: column; gap: 14px; padding: 14px 16px; }
+  html body #alarmRuleDrawer .ar-add { margin-top: 10px; }
+  html body #alarmRuleDrawer .ar-cond { border: 1px solid #E3E8F0; background: #F9FAFD; padding: 10px 12px 12px; }
+  html body #alarmRuleDrawer .ar-cond-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; font-size: 12px; font-weight: 600; }
+  html body #alarmRuleDrawer .ar-cond-head .icon-btn { width: 26px; height: 26px; }
+  html body #alarmRuleDrawer .ar-cond-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+  @media (max-width: 600px) { html body #alarmRuleDrawer #arStepper .pw-step:not(.active) .pw-step-label { display: none; } }
+
+  /* alarm schedule rows stack on narrow screens */
+  @media (max-width: 600px) { html body #alarmRuleDrawer :is(#trigSched, #clearSched) > div { flex-wrap: wrap; } html body #alarmRuleDrawer :is(#trigSched, #clearSched) > div > button[onclick^="schedToggleCustomDay"] { flex: 1 0 100% !important; } html body #alarmRuleDrawer :is(#trigSched, #clearSched) input[type="time"] { min-width: 0; flex: 1 1 0 !important; width: auto; } }
+
   /* Roles list: accent line on the selected role */
   html body .role-item.active { box-shadow: inset 4px 0 0 #1F4E9E !important; }
 
@@ -5739,18 +5812,17 @@
   <div class="drawer-head">
     <div>
       <div class="drawer-title">Create derived parameter</div>
-      <div class="drawer-sub">Compute a new parameter from device telemetry.</div>
     </div>
     <button class="icon-btn" title="Close" onclick="closeCalcDrawer()"><i data-lucide="x"></i></button>
   </div>
   <div class="drawer-body">
-    <div id="calcStepper" style="display:flex;align-items:center;padding-bottom:18px;border-bottom:1px solid var(--border);margin-bottom:22px"></div>
+    <div class="pw-steps" id="calcStepper"></div>
     <div id="calcBody"></div>
   </div>
   <div class="drawer-foot">
-    <button class="btn btn-secondary" id="calcBackBtn" onclick="calcBack()" style="display:none;margin-right:auto">Back</button>
-    <button class="btn btn-primary" id="calcNextBtn" onclick="calcNext()">Next</button>
-    <button class="btn btn-primary" id="calcSaveBtn" onclick="submitCalc()" style="display:none">Save</button>
+    <button class="btn btn-secondary" id="calcBackBtn" onclick="calcBack()" style="display:none;margin-right:auto">← Back</button>
+    <button class="btn btn-primary" id="calcNextBtn" onclick="calcNext()">Continue →</button>
+    <button class="btn btn-primary" id="calcSaveBtn" onclick="submitCalc()" style="display:none">Create parameter</button>
   </div>
 </aside>
 
@@ -5760,15 +5832,14 @@
   <div class="drawer-head">
     <div>
       <div class="drawer-title">Add alarm rule</div>
-      <div class="drawer-sub">Raise an alarm when conditions are met for devices of this profile.</div>
     </div>
     <button class="icon-btn" title="Close" onclick="closeAlarmRuleDrawer()"><i data-lucide="x"></i></button>
   </div>
   <div class="drawer-body">
-    <div id="arStepper" style="display:flex;align-items:center;padding-bottom:18px;border-bottom:1px solid var(--border);margin-bottom:22px"></div>
-    <div id="arStep1">
-    <div class="form-section">
-      <div class="form-section-title">Alarm details</div>
+    <div class="pw-steps" id="arStepper"></div>
+    <div id="arStep1" class="ar-step">
+    <div class="cc-card">
+      <div class="cc-title t1"><i data-lucide="bell-ring"></i>Alarm details</div>
       <div class="field">
         <label class="label">Alarm name <span class="req">*</span></label>
         <input class="input" id="arName" placeholder="e.g. High Temperature" />
@@ -5784,9 +5855,9 @@
       </div>
     </div>
     </div>
-    <div id="arStep2" style="display:none">
-    <div class="form-section">
-      <div class="form-section-title">Trigger condition</div>
+    <div id="arStep2" class="ar-step" style="display:none">
+    <div class="cc-card">
+      <div class="cc-title t1"><i data-lucide="triangle-alert"></i>Trigger condition</div>
       <div class="field">
         <label class="label">Severity <span class="req">*</span></label>
         <select class="select" id="arSeverity">
@@ -5800,33 +5871,37 @@
       <div class="field">
         <label class="label">Condition <span class="req">*</span></label>
         <div id="trigCondRows"></div>
-        <button type="button" class="btn btn-secondary btn-sm" style="margin-top:10px" onclick="addCondRow('trig')"><i data-lucide="plus"></i> Add condition</button>
+        <button type="button" class="btn btn-secondary btn-sm ar-add" onclick="addCondRow('trig')"><i data-lucide="plus"></i> Add condition</button>
       </div>
+    </div>
+    <div class="cc-card">
+      <div class="cc-title t1"><i data-lucide="calendar-clock"></i>Schedule</div>
       <div class="field">
-        <label class="label">Schedule</label>
         <div id="trigSched"></div>
       </div>
     </div>
     </div>
-    <div id="arStep3" style="display:none">
-    <div class="form-section">
-      <div class="form-section-title">Clear condition</div>
+    <div id="arStep3" class="ar-step" style="display:none">
+    <div class="cc-card">
+      <div class="cc-title t1"><i data-lucide="circle-check"></i>Clear condition</div>
       <div class="field">
         <label class="label">Condition</label>
         <div id="clearCondRows"></div>
-        <button type="button" class="btn btn-secondary btn-sm" style="margin-top:10px" onclick="addCondRow('clear')"><i data-lucide="plus"></i> Add condition</button>
+        <button type="button" class="btn btn-secondary btn-sm ar-add" onclick="addCondRow('clear')"><i data-lucide="plus"></i> Add condition</button>
       </div>
+    </div>
+    <div class="cc-card">
+      <div class="cc-title t1"><i data-lucide="calendar-clock"></i>Schedule</div>
       <div class="field">
-        <label class="label">Schedule</label>
         <div id="clearSched"></div>
       </div>
     </div>
     </div>
   </div>
   <div class="drawer-foot">
-    <button class="btn btn-secondary" id="arBackBtn" onclick="alarmBack()" style="display:none;margin-right:auto">Back</button>
-    <button class="btn btn-primary" id="arNextBtn" onclick="alarmNext()">Next</button>
-    <button class="btn btn-primary" id="arAddBtn" onclick="submitAlarmRule()" style="display:none">Add</button>
+    <button class="btn btn-secondary" id="arBackBtn" onclick="alarmBack()" style="display:none;margin-right:auto">← Back</button>
+    <button class="btn btn-primary" id="arNextBtn" onclick="alarmNext()">Continue →</button>
+    <button class="btn btn-primary" id="arAddBtn" onclick="submitAlarmRule()" style="display:none">Add rule</button>
   </div>
 </aside>
 
@@ -7045,7 +7120,6 @@ function addTelemetryRow() {
   if (!d) return;
   openKVDrawer({
     title: 'Add telemetry',
-    sub: `Append a new reading to ${d.name}.`,
     submitLabel: 'Add telemetry',
     type: 'string',
     onSubmit: ({ key, value, type }) => {
@@ -7353,13 +7427,13 @@ function openKVDrawer(opts) {
     <div class="drawer-head">
       <div>
         <div class="drawer-title">${_kvEscape(opts.title || 'Add')}</div>
-        <div class="drawer-sub">${_kvEscape(opts.sub || '')}</div>
+        ${opts.sub ? `<div class="drawer-sub">${_kvEscape(opts.sub)}</div>` : ''}
       </div>
-      <button class="icon-btn" onclick="closeTelAdd()" aria-label="Close">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
-      </button>
+      <button class="icon-btn" title="Close" onclick="closeTelAdd()" aria-label="Close">${li('x')}</button>
     </div>
     <div class="drawer-body">
+      <div class="cc-card">
+      <div class="cc-title t1">${li(/attribute/i.test(opts.title || '') ? 'tags' : 'activity')}${/attribute/i.test(opts.title || '') ? 'Attribute details' : 'Reading details'}</div>
       <div class="field">
         <label class="label">Key <span class="req">*</span></label>
         <input class="input" id="telAddKey" placeholder="e.g. temperatureAlarmThreshold" value="${_kvEscape(opts.key || '')}" autocomplete="off" />
@@ -7386,6 +7460,7 @@ function openKVDrawer(opts) {
         <label class="label">Value <span class="req">*</span></label>
         <input class="input" id="telAddValue" placeholder="${_kvEscape(TEL_TYPE_PLACEHOLDER[initType])}" value="${_kvEscape(opts.value || '')}" autocomplete="off" />
       </div>
+      </div>
     </div>
     <div class="drawer-foot">
       <button class="btn btn-primary" id="telAddBtn" onclick="kvSubmit()" disabled>${_kvEscape(opts.submitLabel || 'Add')}</button>
@@ -7394,6 +7469,7 @@ function openKVDrawer(opts) {
 
   document.body.appendChild(backdrop);
   document.body.appendChild(drawer);
+  if (window.lucide) window.lucide.createIcons();
 
   requestAnimationFrame(() => {
     backdrop.classList.add('open');
@@ -10332,12 +10408,12 @@ function updateCond(which, id, field, value) {
 }
 function condRowHtml(which, r, idx) {
   return `
-    <div style="border:1px solid var(--border);border-radius:10px;padding:14px 16px;background:var(--surface);box-shadow:var(--shadow-sm)">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
-        <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-muted)">Condition ${idx + 1}</div>
-        <button type="button" class="icon-btn" title="Remove condition" onclick="removeCondRow('${which}','${r.id}')" style="width:26px;height:26px;color:var(--text-subtle)">${li('x')}</button>
+    <div class="ar-cond">
+      <div class="ar-cond-head">
+        <span>Condition ${idx + 1}</span>
+        <button type="button" class="icon-btn" title="Remove condition" onclick="removeCondRow('${which}','${r.id}')">${li('x')}</button>
       </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div class="ar-cond-grid">
         <div>
           <label class="label">Operation</label>
           <select class="select" onchange="updateCond('${which}','${r.id}','op',this.value)">${ALARM_OPS.map(o => `<option ${o === r.op ? 'selected' : ''}>${o}</option>`).join('')}</select>
@@ -10444,19 +10520,9 @@ function renderAlarmStepper() {
   if (!cont) return;
   const cur = state.alarmStep || 1;
   cont.innerHTML = ALARM_STEPS.map((label, i) => {
-    const n = i + 1, done = n < cur, active = n === cur;
-    let circle;
-    if (done) {
-      circle = `<div style="width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--primary);color:#fff;flex-shrink:0">${li('check')}</div>`;
-    } else if (active) {
-      circle = `<div style="width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--primary);color:#fff;font-size:13px;font-weight:700;flex-shrink:0;box-shadow:0 0 0 4px var(--primary-soft)">${n}</div>`;
-    } else {
-      circle = `<div style="width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--surface);color:var(--text-subtle);font-size:13px;font-weight:600;border:1.5px solid var(--border-strong);flex-shrink:0">${n}</div>`;
-    }
-    const cap = `<div style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-subtle)">Step ${n}</div>`;
-    const name = `<div style="font-size:13px;font-weight:${active ? '600' : '500'};color:${active || done ? 'var(--text)' : 'var(--text-muted)'};white-space:nowrap;line-height:1.25;margin-top:1px">${label}</div>`;
-    const conn = i < 2 ? `<div style="flex:1;height:2px;border-radius:2px;margin:0 12px;background:${n < cur ? 'var(--primary)' : 'var(--border)'};transition:background .2s"></div>` : '';
-    return `<div style="display:flex;align-items:center${i < 2 ? ';flex:1' : ''}">${circle}<div style="margin-left:10px">${cap}${name}</div>${conn}</div>`;
+    const n = i + 1, st = n < cur ? 'done' : n === cur ? 'active' : 'idle';
+    const click = n < cur ? `onclick="alarmGoStep(${n})" style="cursor:pointer"` : '';
+    return `<div class="pw-step ${st}" ${click}><span class="pw-step-num">${n < cur ? li('check') : n}</span><span class="pw-step-label">${label}</span></div>${i < ALARM_STEPS.length - 1 ? '<div class="pw-step-line"></div>' : ''}`;
   }).join('');
   if (window.lucide) window.lucide.createIcons();
 }
@@ -10625,16 +10691,11 @@ function renderCalcStepper() {
   const cont = document.getElementById('calcStepper');
   if (!cont) return;
   const cur = state._calc.step;
-  const last = CALC_STEPS.length - 1;
   cont.innerHTML = CALC_STEPS.map((label, i) => {
-    const n = i + 1, done = n < cur, active = n === cur;
-    let circle;
-    if (done) circle = `<div style="width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--primary);color:#fff;flex-shrink:0">${li('check')}</div>`;
-    else if (active) circle = `<div style="width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--primary);color:#fff;font-size:13px;font-weight:700;flex-shrink:0;box-shadow:0 0 0 4px var(--primary-soft)">${n}</div>`;
-    else circle = `<div style="width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--surface);color:var(--text-subtle);font-size:13px;font-weight:600;border:1.5px solid var(--border-strong);flex-shrink:0">${n}</div>`;
-    const name = `<div style="font-size:13px;font-weight:${active ? '600' : '500'};color:${active || done ? 'var(--text)' : 'var(--text-muted)'};white-space:nowrap">${(i === 2 && state._calc.type === 'script') ? 'Script' : label}</div>`;
-    const conn = i < last ? `<div style="flex:1;height:2px;border-radius:2px;margin:0 12px;background:${n < cur ? 'var(--primary)' : 'var(--border)'};transition:background .2s"></div>` : '';
-    return `<div style="display:flex;align-items:center;gap:10px${i < last ? ';flex:1' : ''}">${circle}${name}${conn}</div>`;
+    const n = i + 1, st = n < cur ? 'done' : n === cur ? 'active' : 'idle';
+    const click = n < cur ? `onclick="calcGoStep(${n})" style="cursor:pointer"` : '';
+    const text = (i === 2 && state._calc.type === 'script') ? 'Script' : label;
+    return `<div class="pw-step ${st}" ${click}><span class="pw-step-num">${n < cur ? li('check') : n}</span><span class="pw-step-label">${text}</span></div>${i < CALC_STEPS.length - 1 ? '<div class="pw-step-line"></div>' : ''}`;
   }).join('');
   if (window.lucide) window.lucide.createIcons();
 }
@@ -10671,50 +10732,40 @@ function testScriptFunction() {
     el.innerHTML = `<div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--text-muted);margin-bottom:6px">Result <span style="font-weight:400;text-transform:none;letter-spacing:0">(sample: temperatureF = 96.08)</span></div>${resultHtml}`;
   }
 }
+function calcCard(icon, title, body, tone) { return `<div class="cc-card"><div class="cc-title ${tone || 't1'}">${li(icon)}${title}</div>${body}</div>`; }
 function renderScriptEditor(c) {
   if (c.script == null) c.script = CALC_DEFAULT_SCRIPT;
-  return `
+  return calcCard('code', 'Script', `
     <div class="field">
-      <label class="label">Script <span class="req">*</span></label>
-      <div style="border:1px solid var(--border);border-radius:8px;overflow:hidden">
-        <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:var(--bg);border-bottom:1px solid var(--border)">
-          <span style="font-family:'SF Mono',Menlo,monospace;font-size:13px;color:var(--text-muted)">function calculate(ctx) {</span>
-        </div>
-        <textarea class="input" id="calcScript" spellcheck="false" oninput="state._calc.script=this.value" style="font-family:'SF Mono',Menlo,monospace;font-size:13px;line-height:1.6;border:none;border-radius:0;min-height:220px;width:100%;resize:vertical;outline:none">${_kvEscape(c.script)}</textarea>
-        <div style="padding:8px 12px;border-top:1px solid var(--border);font-family:'SF Mono',Menlo,monospace;font-size:13px;color:var(--text-muted)">}</div>
+      <label class="label">Function body <span class="req">*</span></label>
+      <div class="calc-code">
+        <div class="calc-code-line">function calculate(ctx) {</div>
+        <textarea class="input" id="calcScript" spellcheck="false" oninput="state._calc.script=this.value">${_kvEscape(c.script)}</textarea>
+        <div class="calc-code-line">}</div>
       </div>
-      <button type="button" class="btn btn-secondary btn-sm" style="margin-top:12px" onclick="testScriptFunction()">Test script function</button>
-      <div id="calcScriptResult" style="display:none;margin-top:12px;padding:12px 14px;border:1px solid var(--border);border-radius:8px;background:var(--bg)"></div>
-    </div>`;
+    </div>
+    <div class="field"><button type="button" class="btn btn-secondary btn-sm" onclick="testScriptFunction()">${li('play')} Test script function</button>
+      <div id="calcScriptResult" class="calc-result" style="display:none"></div></div>`);
 }
 function renderFormulaBuilder(c) {
   const chips = c.formula.length ? c.formula.map((t, i) => {
     const isParam = CALC_PARAMS.includes(t);
-    const isOp = CALC_OPS.includes(t);
-    const st = isParam ? 'background:var(--primary-soft);color:var(--primary);border-color:var(--primary)'
-      : isOp ? 'background:var(--bg-hover);color:var(--text);border-color:var(--border-strong)'
-      : 'background:var(--surface);color:var(--text);border-color:var(--border-strong)';
     const label = isParam ? `[${t}]` : (t === '*' ? '×' : t);
-    return `<span style="display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:6px;border:1px solid;${st};font-size:13px;font-weight:500;font-family:'SF Mono',Menlo,monospace">${label}<span onclick="calcRemoveToken(${i})" style="opacity:.6;cursor:pointer">×</span></span>`;
-  }).join('') : `<span style="color:var(--text-subtle);font-size:13px">Add parameters, operators, or numbers below.</span>`;
+    return `<span class="calc-token${isParam ? ' is-param' : ''}">${label}<button type="button" aria-label="Remove" onclick="calcRemoveToken(${i})">×</button></span>`;
+  }).join('') : `<span class="calc-hint">Add parameters, operators or numbers below.</span>`;
   const paramBtns = CALC_PARAMS.filter(pm => c.inputs[pm]).map(pm => `<button type="button" class="btn btn-secondary btn-sm" onclick="calcAddToken('${pm}')">${pm}</button>`).join('');
-  const opBtns = CALC_OPS.map(o => `<button type="button" class="btn btn-secondary btn-sm" style="min-width:38px" onclick="calcAddToken('${o}')">${o === '*' ? '×' : o}</button>`).join('');
+  const opBtns = CALC_OPS.map(o => `<button type="button" class="btn btn-secondary btn-sm calc-op" onclick="calcAddToken('${o}')">${o === '*' ? '×' : o}</button>`).join('');
   const preview = calcEval(c.formula);
-  return `
-    <div style="border:1px solid var(--border);border-radius:8px;padding:14px;min-height:54px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">${chips}</div>
-    <div style="font-size:12px;color:var(--text-muted);margin:12px 0 6px">Parameters</div>
-    <div style="display:flex;flex-wrap:wrap;gap:6px">${paramBtns || '<span style="color:var(--text-subtle);font-size:12.5px">No inputs selected</span>'}</div>
-    <div style="font-size:12px;color:var(--text-muted);margin:12px 0 6px">Operators</div>
-    <div style="display:flex;flex-wrap:wrap;gap:6px">${opBtns}</div>
-    <div style="display:flex;gap:6px;margin-top:12px">
-      <input class="input" id="calcNumInput" placeholder="Number e.g. 32" style="flex:1" />
-      <button type="button" class="btn btn-secondary btn-sm" onclick="calcAddNumber()">Add number</button>
-      <button type="button" class="btn btn-ghost btn-sm" onclick="calcClearFormula()">Clear</button>
-    </div>
-    <div style="margin-top:16px;padding:14px 16px;border-radius:10px;background:var(--success-soft);display:flex;align-items:center;justify-content:space-between">
-      <span style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--success)">Live preview</span>
-      <span style="font-size:22px;font-weight:700;color:var(--success)">${preview === null ? '-' : preview}</span>
-    </div>`;
+  return calcCard('sigma', 'Formula', `
+      <div class="field"><div class="calc-formula">${chips}</div></div>
+      <div class="field"><label class="label">Parameters</label><div class="calc-btns">${paramBtns || '<span class="calc-hint">No inputs selected</span>'}</div></div>
+      <div class="field"><label class="label">Operators</label><div class="calc-btns">${opBtns}</div></div>
+      <div class="field"><label class="label">Number</label><div class="calc-num">
+        <input class="input" id="calcNumInput" inputmode="decimal" placeholder="e.g. 32" />
+        <button type="button" class="btn btn-secondary btn-sm" onclick="calcAddNumber()">Add number</button>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="calcClearFormula()">Clear</button>
+      </div></div>`)
+    + calcCard('activity', 'Live preview', `<div class="field"><div class="calc-preview">${preview === null ? '—' : preview}</div><div class="calc-hint">Worked out from sample readings.</div></div>`, 't4');
 }
 function renderCalcBody() {
   const cont = document.getElementById('calcBody');
@@ -10722,22 +10773,17 @@ function renderCalcBody() {
   const c = state._calc;
   let html = '';
   if (c.step === 1) {
-    html = `<div class="field"><label class="label">Name <span class="req">*</span></label><input class="input" value="${_kvEscape(c.name)}" oninput="state._calc.name=this.value" placeholder="e.g. Temperature °C" /></div>
-      <div class="field"><label class="label">Type <span class="req">*</span></label>
-        <div style="display:flex;gap:24px;margin-top:6px">
-          <label style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:14px"><input type="radio" name="calcType" value="simple" ${(c.type||'simple')==='simple'?'checked':''} onchange="state._calc.type=this.value" style="accent-color:var(--primary)" /> Simple</label>
-          <label style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:14px"><input type="radio" name="calcType" value="script" ${c.type==='script'?'checked':''} onchange="state._calc.type=this.value" style="accent-color:var(--primary)" /> Script</label>
-        </div></div>`;
+    const type = (v, icon, name, sub) => `<label class="calc-choice${(c.type || 'simple') === v ? ' on' : ''}"><input type="radio" name="calcType" value="${v}" ${(c.type || 'simple') === v ? 'checked' : ''} onchange="state._calc.type=this.value;renderCalcStepper();renderCalcBody()" />${li(icon)}<span><b>${name}</b><small>${sub}</small></span></label>`;
+    html = calcCard('tag', 'Parameter details', `
+      <div class="field"><label class="label">Name <span class="req">*</span></label><input class="input" value="${_kvEscape(c.name)}" oninput="state._calc.name=this.value" placeholder="e.g. Temperature °C" /></div>
+      <div class="field"><label class="label">Type <span class="req">*</span></label><div class="calc-choices">
+        ${type('simple', 'sigma', 'Simple', 'Build a formula by clicking')}
+        ${type('script', 'code', 'Script', 'Write a function')}
+      </div></div>`);
   } else if (c.step === 2) {
-    const opts = CALC_PARAMS.map(pm => `<label style="display:flex;align-items:center;gap:10px;padding:11px 14px;border:1px solid var(--border);border-radius:8px;margin-bottom:8px;cursor:pointer"><input type="checkbox" class="check" ${c.inputs[pm] ? 'checked' : ''} onchange="calcToggleInput('${pm}')" /><span style="font-size:14px">${pm}</span></label>`).join('');
-    html = `${opts}`;
-  } else if (c.step === 3) {
-    html = (c.type === 'script') ? renderScriptEditor(c) : renderFormulaBuilder(c);
+    html = calcCard('sliders-horizontal', 'Input parameters', `<div class="field">${CALC_PARAMS.map(pm => `<label class="calc-choice${c.inputs[pm] ? ' on' : ''}"><input type="checkbox" class="check" ${c.inputs[pm] ? 'checked' : ''} onchange="calcToggleInput('${pm}')" /><span><b>${pm}</b><small>Sample reading ${CALC_SAMPLES[pm]}</small></span></label>`).join('')}</div>`, 't2');
   } else {
-    const stores = ['Telemetry', 'KPI', 'Dashboard Only'];
-    const chk = stores.map(s => `<label style="display:flex;align-items:center;gap:10px;padding:11px 14px;border:1px solid var(--border);border-radius:8px;margin-bottom:8px;cursor:pointer"><input type="checkbox" class="check" ${c.store[s] ? 'checked' : ''} onchange="calcToggleStore('${s}')" /><span style="font-size:14px">${s}</span></label>`).join('');
-    html = `<div class="field"><label class="label">Derived parameter name <span class="req">*</span></label><input class="input" value="${_kvEscape(c.saveName || c.name)}" oninput="state._calc.saveName=this.value" placeholder="Temperature °C" /></div>
-      <div class="field"><label class="label">Store as</label>${chk}</div>`;
+    html = (c.type === 'script') ? renderScriptEditor(c) : renderFormulaBuilder(c);
   }
   cont.innerHTML = html;
   if (window.lucide) window.lucide.createIcons();
