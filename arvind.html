@@ -3214,27 +3214,25 @@
   html body #userRows td .cell-user-sub { max-width: none; }
 
   /* Users table: checkbox + Name stay fixed while the table scrolls sideways */
-  html body .tbl-wrap:has(#userRows) th:nth-child(1), html body #userRows td:nth-child(1) { position: sticky; left: 0; z-index: 3; width: 44px; min-width: 44px; max-width: 44px; box-sizing: border-box; }
-  html body .tbl-wrap:has(#userRows) th:nth-child(2), html body #userRows td:nth-child(2) { position: sticky; left: 44px; z-index: 3; min-width: 230px; border-right: 1px solid transparent !important; }
-  html body .tbl-wrap.is-scrolled:has(#userRows) th:nth-child(2), html body .tbl-wrap.is-scrolled #userRows td:nth-child(2) { border-right-color: #C5D0E0 !important; }
-  html body .tbl-wrap:has(#userRows) th:nth-child(2)::after, html body #userRows td:nth-child(2)::after { content: ""; position: absolute; top: 0; bottom: 0; right: -9px; width: 9px; pointer-events: none; opacity: 0; transition: opacity .15s; background: linear-gradient(90deg, rgba(16,24,40,.16), rgba(16,24,40,0)); }
-  html body .tbl-wrap.is-scrolled:has(#userRows) th:nth-child(2)::after, html body .tbl-wrap.is-scrolled #userRows td:nth-child(2)::after { opacity: 1; }
+  html body .tbl-wrap:has(#userRows) th:nth-child(1), html body #userRows td:nth-child(1) { position: sticky; left: 0; z-index: 3; min-width: 230px; border-right: 1px solid transparent !important; }
+  html body .tbl-wrap.is-scrolled:has(#userRows) th:nth-child(1), html body .tbl-wrap.is-scrolled #userRows td:nth-child(1) { border-right-color: #C5D0E0 !important; }
+  html body .tbl-wrap:has(#userRows) th:nth-child(1)::after, html body #userRows td:nth-child(1)::after { content: ""; position: absolute; top: 0; bottom: 0; right: -9px; width: 9px; pointer-events: none; opacity: 0; transition: opacity .15s; background: linear-gradient(90deg, rgba(16,24,40,.16), rgba(16,24,40,0)); }
+  html body .tbl-wrap.is-scrolled:has(#userRows) th:nth-child(1)::after, html body .tbl-wrap.is-scrolled #userRows td:nth-child(1)::after { opacity: 1; }
 
   /* Clients table: checkbox + Name stay fixed while the table scrolls sideways */
-  html body .tbl-wrap:has(#customerRows) th:nth-child(1), html body #customerRows td:nth-child(1) { position: sticky; left: 0; z-index: 3; width: 44px; min-width: 44px; max-width: 44px; box-sizing: border-box; }
-  html body .tbl-wrap:has(#customerRows) th:nth-child(2), html body #customerRows td:nth-child(2) { position: sticky; left: 44px; z-index: 3; min-width: 230px; border-right: 1px solid transparent !important; }
-  html body .tbl-wrap.is-scrolled:has(#customerRows) th:nth-child(2), html body .tbl-wrap.is-scrolled #customerRows td:nth-child(2) { border-right-color: #C5D0E0 !important; }
-  html body .tbl-wrap:has(#customerRows) th:nth-child(2)::after, html body #customerRows td:nth-child(2)::after { content: ""; position: absolute; top: 0; bottom: 0; right: -9px; width: 9px; pointer-events: none; opacity: 0; transition: opacity .15s; background: linear-gradient(90deg, rgba(16,24,40,.16), rgba(16,24,40,0)); }
-  html body .tbl-wrap.is-scrolled:has(#customerRows) th:nth-child(2)::after, html body .tbl-wrap.is-scrolled #customerRows td:nth-child(2)::after { opacity: 1; }
+  html body .tbl-wrap:has(#customerRows) th:nth-child(1), html body #customerRows td:nth-child(1) { position: sticky; left: 0; z-index: 3; min-width: 230px; border-right: 1px solid transparent !important; }
+  html body .tbl-wrap.is-scrolled:has(#customerRows) th:nth-child(1), html body .tbl-wrap.is-scrolled #customerRows td:nth-child(1) { border-right-color: #C5D0E0 !important; }
+  html body .tbl-wrap:has(#customerRows) th:nth-child(1)::after, html body #customerRows td:nth-child(1)::after { content: ""; position: absolute; top: 0; bottom: 0; right: -9px; width: 9px; pointer-events: none; opacity: 0; transition: opacity .15s; background: linear-gradient(90deg, rgba(16,24,40,.16), rgba(16,24,40,0)); }
+  html body .tbl-wrap.is-scrolled:has(#customerRows) th:nth-child(1)::after, html body .tbl-wrap.is-scrolled #customerRows td:nth-child(1)::after { opacity: 1; }
   html body #customerRows td { white-space: nowrap; }
-  html body #customerRows td:nth-child(1), html body #customerRows td:nth-child(2) { background: #fff; }
-  html body #customerRows tr:nth-child(even) td:nth-child(1), html body #customerRows tr:nth-child(even) td:nth-child(2) { background: #F7F9FC; }
-  html body #customerRows tr:hover td:nth-child(1), html body #customerRows tr:hover td:nth-child(2) { background: #EEF3FC; }
-  html body .tbl-wrap:has(#customerRows) th:nth-child(1), html body .tbl-wrap:has(#customerRows) th:nth-child(2) { background: #E1EAF8 !important; z-index: 4; }
-  html body #userRows td:nth-child(1), html body #userRows td:nth-child(2) { background: #fff; }
-  html body #userRows tr:nth-child(even) td:nth-child(1), html body #userRows tr:nth-child(even) td:nth-child(2) { background: #F7F9FC; }
-  html body #userRows tr:hover td:nth-child(1), html body #userRows tr:hover td:nth-child(2) { background: #EEF3FC; }
-  html body .tbl-wrap:has(#userRows) th:nth-child(1), html body .tbl-wrap:has(#userRows) th:nth-child(2) { background: #E1EAF8 !important; z-index: 4; }
+  html body #customerRows td:nth-child(1) { background: #fff; }
+  html body #customerRows tr:nth-child(even) td:nth-child(1) { background: #F7F9FC; }
+  html body #customerRows tr:hover td:nth-child(1) { background: #EEF3FC; }
+  html body .tbl-wrap:has(#customerRows) th:nth-child(1) { background: #E1EAF8 !important; z-index: 4; }
+  html body #userRows td:nth-child(1) { background: #fff; }
+  html body #userRows tr:nth-child(even) td:nth-child(1) { background: #F7F9FC; }
+  html body #userRows tr:hover td:nth-child(1) { background: #EEF3FC; }
+  html body .tbl-wrap:has(#userRows) th:nth-child(1) { background: #E1EAF8 !important; z-index: 4; }
   /* Users table: Actions stay fixed on the right while the table scrolls sideways */
   html body .tbl-wrap:has(#userRows) th:last-child, html body #userRows td:last-child { position: sticky; right: 0; z-index: 3; width: 150px; min-width: 150px; box-sizing: border-box; border-left: 1px solid #DDE4EF !important; }
   html body .tbl-wrap:has(#userRows) th:last-child { text-align: left !important; }
@@ -4558,17 +4556,9 @@
             <div class="filter-wrap"><button class="chip-select" id="filterLocationBtn" onclick="toggleFilter('location', this)">Industry <span class="caret">▾</span></button></div>
             <button class="chip-select" id="clearFiltersBtn" onclick="clearAllFilters()" style="display:none;color:var(--danger);border-color:var(--danger)">Clear all</button>
           </div>
-          <div class="bulk-bar" id="bulkBar">
-            <span><span class="count">3</span> selected</span><span class="sep">·</span>
-            <button class="bulk-btn">Assign role</button>
-            <button class="bulk-btn">Deactivate</button>
-            <button class="bulk-btn">Export</button>
-            <button class="bulk-btn close" onclick="clearSelection()"><i data-lucide="x"></i></button>
-          </div>
           <div class="tbl-wrap">
             <table>
               <thead><tr>
-                <th style="width:36px"><input type="checkbox" class="check" onchange="toggleAll(this)" /></th>
                 <th>Name <span class="sort">▲</span></th>
                 <th>Enterprise</th>
                 <th class="client-col">Client</th>
@@ -4782,7 +4772,6 @@
             <table>
               <thead>
                 <tr>
-                  <th style="width:40px"><input type="checkbox" /></th>
                   <th>Client name</th>
                   <th>Email</th>
                   <th>Country</th>
@@ -4842,7 +4831,6 @@
             <table>
               <thead>
                 <tr>
-                  <th style="width:40px"><input type="checkbox" /></th>
                   <th>Name</th>
                   <th style="min-width:200px">Client</th>
                   <th>Protocol</th>
@@ -7003,7 +6991,6 @@ function renderDeviceTelemetryTab(d) {
       <table class="tel-table">
         <thead>
           <tr>
-            <th style="width:48px"><input type="checkbox" /></th>
             <th>Last update time</th>
             <th>Key <span class="tel-sort-arrow">↑</span></th>
             <th>Value</th>
@@ -7013,14 +7000,13 @@ function renderDeviceTelemetryTab(d) {
         <tbody>
           ${visible.length ? visible.map(r => `
             <tr>
-              <td><input type="checkbox" /></td>
               <td>${r.time}</td>
               <td><span class="tel-key-cell"><span>${r.key}</span><span class="chart-ico">${li('line-chart')}</span></span></td>
               <td>${r.value}</td>
               <td><button class="tel-row-del" title="Delete" onclick="deleteTelemetryRow('${r.id}')">${li('trash-2')}</button></td>
             </tr>
           `).join('') : `
-            <tr><td colspan="5" style="padding:40px;text-align:center;color:var(--text-muted)">No telemetry data yet.</td></tr>
+            <tr><td colspan="4" style="padding:40px;text-align:center;color:var(--text-muted)">No telemetry data yet.</td></tr>
           `}
         </tbody>
       </table>
@@ -7294,7 +7280,6 @@ function renderDeviceAttributesTab(d) {
       <table class="tel-table">
         <thead>
           <tr>
-            <th style="width:48px"><input type="checkbox" /></th>
             <th>Last update time</th>
             <th>Key <span class="tel-sort-arrow">↓</span></th>
             <th>Value</th>
@@ -7304,14 +7289,13 @@ function renderDeviceAttributesTab(d) {
         <tbody>
           ${visible.length ? visible.map(r => `
             <tr>
-              <td><input type="checkbox" /></td>
               <td>${r.time}</td>
               <td>${_kvEscape(r.key)}</td>
               <td>${_kvEscape(r.value)}</td>
               <td><button class="row-edit" title="Edit" onclick="editAttribute('${r.id}')">${li('pencil')}</button></td>
             </tr>
           `).join('') : `
-            <tr><td colspan="5" style="padding:40px;text-align:center;color:var(--text-muted)">No ${scope} attributes yet.</td></tr>
+            <tr><td colspan="4" style="padding:40px;text-align:center;color:var(--text-muted)">No ${scope} attributes yet.</td></tr>
           `}
         </tbody>
       </table>
@@ -9594,7 +9578,7 @@ function renderCustomersPage() {
     if (cityF !== 'all') _tags.push(_kvEscape(cityF));
     if (stF !== 'all') _tags.push(stF === 'active' ? 'Active' : 'Inactive');
     const _filtered = _tags.length > 0;
-    tbody.innerHTML = `<tr><td colspan="11"><div class="cc-empty">
+    tbody.innerHTML = `<tr><td colspan="10"><div class="cc-empty">
       <div class="cc-empty-ico">${li(_filtered ? 'search-x' : 'users')}</div>
       <div class="cc-empty-title">${_filtered ? 'No clients match your filters' : 'No clients yet'}</div>
       <div class="cc-empty-sub">${_filtered ? 'Try a different search or remove a filter to see more clients.' : 'Add your first client to start onboarding users, industries and devices.'}</div>
@@ -9610,7 +9594,6 @@ function renderCustomersPage() {
 
   tbody.innerHTML = list.map(c => `
     <tr class="row-clickable" onclick="viewCustomer('${c.id}')">
-      <td onclick="event.stopPropagation()"><input type="checkbox" /></td>
       <td><div class="cell-user">${clientAvatar(c, 28)}<div class="cell-user-name">${_kvEscape(c.title)}</div></div></td>
       <td style="color:var(--text-muted)">${_kvEscape(c.email || '')}</td>
       <td style="color:var(--text-muted)">${_kvEscape(c.country || '')}</td>
@@ -10071,7 +10054,7 @@ function renderDeviceProfilesPage() {
   const tbody = document.getElementById('deviceProfileRows');
   if (!tbody) return;
   if (!list.length) {
-    tbody.innerHTML = `<tr><td colspan="8"><div class="empty-state">
+    tbody.innerHTML = `<tr><td colspan="7"><div class="empty-state">
       <div style="font-size:15px;font-weight:500;color:var(--text);margin-bottom:4px">No device profiles match</div>
       <div style="font-size:13px;color:var(--text-muted)">Try adjusting your search or add a profile.</div>
       <div style="margin-top:14px"><button class="btn btn-primary btn-sm" onclick="addDeviceProfile()">+ Add device profile</button></div>
@@ -10081,7 +10064,6 @@ function renderDeviceProfilesPage() {
 
   tbody.innerHTML = list.map(p => `
     <tr class="row-clickable" onclick="openDeviceProfileDetails('${p.id}')">
-      <td onclick="event.stopPropagation()"><input type="checkbox" /></td>
       <td>${_kvEscape(p.name)}</td>
       <td style="color:var(--text-muted)">${_kvEscape(p.client || '-')}</td>
       <td><span class="chip proto-chip proto-${protocolOf(p).toLowerCase()}">${protocolOf(p)}</span></td>
@@ -10290,7 +10272,6 @@ function renderAlarmRulesTab(owner, kind) {
   const rules = owner.alarmRules || [];
   const rows = rules.length ? rules.map(r => `
     <tr>
-      <td onclick="event.stopPropagation()"><input type="checkbox" class="check" /></td>
       <td style="color:var(--text-muted)">${r.createdTime}</td>
       <td><span style="font-weight:500">${_kvEscape(r.alarmType)}</span></td>
       <td>${severityChip(r.severity)}</td>
@@ -10302,7 +10283,7 @@ function renderAlarmRulesTab(owner, kind) {
       </td>
     </tr>
   `).join('') : `
-    <tr><td colspan="6">
+    <tr><td colspan="5">
       <div class="empty-state" style="text-align:center;padding:44px 20px">
         <div style="font-size:14px;font-weight:500;color:var(--text);margin-bottom:4px">No alarm rules yet</div>
         <div style="font-size:13px;color:var(--text-muted)">Add a rule to raise alarms.</div>
@@ -10318,7 +10299,6 @@ function renderAlarmRulesTab(owner, kind) {
       <div class="tbl-wrap">
         <table>
           <thead><tr>
-            <th style="width:36px"><input type="checkbox" class="check" /></th>
             <th>Created time</th>
             <th>Alarm type</th>
             <th>Severities</th>
@@ -12137,7 +12117,6 @@ function renderGatewayDetails() {
   const sevColor = s => s === 'Critical' ? 'var(--danger)' : s === 'Major' ? 'var(--warn)' : 'var(--text-muted)';
   const alarmRows = alarms.length ? alarms.map(a => `
     <tr>
-      <td style="width:36px"><input type="checkbox" /></td>
       <td style="color:var(--text-muted)">${_kvEscape(a.created)}</td>
       <td>${_kvEscape(a.type)}</td>
       <td><span style="font-weight:600;color:${sevColor(a.severity)}">${_kvEscape(a.severity)}</span></td>
@@ -12146,7 +12125,7 @@ function renderGatewayDetails() {
         ? '<span class="chip chip-pending"><span class="dot"></span>Active</span>'
         : '<span class="chip chip-active"><span class="dot"></span>Cleared</span>'}</td>
     </tr>`).join('')
-    : `<tr><td colspan="6" style="padding:48px 22px;text-align:center;color:var(--text-muted)">No alarms found</td></tr>`;
+    : `<tr><td colspan="5" style="padding:48px 22px;text-align:center;color:var(--text-muted)">No alarms found</td></tr>`;
 
   c.innerHTML = `
     <div style="display:flex;align-items:center;justify-content:space-between;background:var(--primary);color:#fff;border-radius:var(--radius-lg);padding:12px 18px;margin-bottom:16px">
@@ -12187,7 +12166,7 @@ function renderGatewayDetails() {
             <div style="display:flex;gap:14px;color:var(--text-subtle)">${li('search')}${li('list-filter')}</div>
           </div>
           <div class="tbl-wrap"><table>
-            <thead><tr><th style="width:36px"><input type="checkbox" /></th><th>Created time</th><th>Type</th><th>Severity</th><th>details</th><th>Status</th></tr></thead>
+            <thead><tr><th>Created time</th><th>Type</th><th>Severity</th><th>details</th><th>Status</th></tr></thead>
             <tbody>${alarmRows}</tbody>
           </table></div>
           <div class="tbl-footer"><div>${alarms.length} alarm(s)</div><div class="pager"><button disabled style="opacity:.4;cursor:default">&lsaquo;</button><button class="active">1</button><button disabled style="opacity:.4;cursor:default">&rsaquo;</button></div><div><select class="select-sm"><option>10 per page</option><option>25 per page</option></select></div></div>
@@ -15029,7 +15008,6 @@ function renderUsers() {
     const idx = users.indexOf(u);
     return `
     <tr class="row-clickable" onclick="openUserDetails(${idx})">
-      <td onclick="event.stopPropagation()"><input type="checkbox" class="check" onchange="rowSelect()" /></td>
       <td><div class="cell-user"><div class="avatar avatar-28" style="--av:${avatarColor(u.name)}">${u.init}</div><div><div class="cell-user-name">${u.name}</div><div class="cell-user-sub">${u.email}</div></div></div></td>
       <td style="color:var(--text-muted)">${u.enterprise || 'Dynamic Looms'}</td>
       <td class="client-col" style="color:var(--text-muted)">${u.client}</td>
@@ -15052,7 +15030,7 @@ function renderUsers() {
   const tbody = document.getElementById('userRows');
   tbody.innerHTML = list.length
     ? rows
-    : `<tr><td colspan="12"><div class="empty-state">
+    : `<tr><td colspan="10"><div class="empty-state">
          <div style="font-size:15px;font-weight:500;color:var(--text);margin-bottom:4px">No users match your filters</div>
          <div style="font-size:13px">Try adjusting your search or clearing filters.</div>
          <div style="margin-top:14px"><button class="btn btn-secondary btn-sm" onclick="clearAllFilters();clearSearch()">Clear all filters</button></div>
@@ -15067,7 +15045,6 @@ function renderUsers() {
   }
 
   renderFilterChips();
-  rowSelect();
   const countEl2 = document.getElementById('usersCount');
   if (countEl2) countEl2.textContent = '(' + users.length.toLocaleString() + ')';
 }
@@ -15301,20 +15278,6 @@ function deleteUser(idx) {
     }
   );
 }
-function rowSelect() {
-  const n = document.querySelectorAll('#userRows input[type=checkbox]:checked').length;
-  document.getElementById('bulkBar').classList.toggle('show', n > 0);
-  const el = document.querySelector('#bulkBar .count'); if (el) el.textContent = n;
-}
-function toggleAll(el) {
-  document.querySelectorAll('#userRows input[type=checkbox]').forEach(c => c.checked = el.checked);
-  rowSelect();
-}
-function clearSelection() {
-  document.querySelectorAll('#userRows input[type=checkbox]').forEach(c => c.checked = false);
-  rowSelect();
-}
-
 /* ============================================================
    Roles - list + matrix
    ============================================================ */
