@@ -3593,6 +3593,14 @@
   html body #gatewayDrawer .cc-card { padding-bottom: 14px; }
   html body #gatewayDrawer .gw-row { display: grid; grid-template-columns: minmax(0, 1fr) 110px; gap: 10px; }
 
+  /* side sheets: slimmer header and footer on all of them */
+  html:root body :is(.drawer, #_) .drawer-head { min-height: 48px; padding-top: 7px; padding-bottom: 7px; }
+  html:root body :is(.drawer, #_) .drawer-foot { min-height: 0; padding-top: 8px; padding-bottom: 8px; }
+  html:root body :is(.drawer, #_) .drawer-head .icon-btn { width: 32px; height: 32px; flex: none; }
+  /* the close tooltip opens downwards, so the top edge of the screen can't cut it off */
+  html:root body :is(.drawer, #_) .drawer-head [data-tip]:hover::after { top: calc(100% + 6px); bottom: auto; left: auto; right: 0; transform: none; animation: none; }
+  html:root body :is(.drawer, #_) .drawer-head [data-tip]:hover::before { top: 100%; bottom: auto; border-top-color: transparent; border-bottom-color: rgba(11, 18, 32, 0.92); }
+
   /* Roles list: accent line on the selected role */
   html body .role-item.active { box-shadow: inset 4px 0 0 #1F4E9E !important; }
 
