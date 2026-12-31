@@ -4003,6 +4003,28 @@
   html body #ncDrawer .int-off { padding: 9px 12px; border: 1px solid #E3E8F0; background: #F3F5F9; font-size: 13px; }
   html body #ncDrawer .input::placeholder, html body #ncDrawer .textarea::placeholder { color: #9AA4B2 !important; }
 
+  /* one colour per notification channel: list, sheet and details page */
+  html body .nc-chip.nc-c-Email:not(#_):not(#_) { background: #EEF4FF !important; border-color: #BBD0F7 !important; }
+  html body .nc-chip.nc-c-Email:not(#_):not(#_), html body .nc-chip.nc-c-Email:not(#_):not(#_) *, html body .nd-ch.nc-c-Email:not(#_):not(#_) svg, html body .nd-ch.nc-c-Email:not(#_):not(#_) svg *, html body #ncDrawer .nc-pill.nc-c-Email:not(#_):not(#_) svg, html body #ncDrawer .nc-pill.nc-c-Email:not(#_):not(#_) svg * { color: #1F4E9E !important; }
+  html body #ncDrawer .nc-pill.nc-c-Email.on:not(#_):not(#_) { background: #EEF4FF !important; border-color: #1F4E9E !important; }
+  html body #ncDrawer .nc-pill.nc-c-Email.on:not(#_):not(#_), html body #ncDrawer .nc-pill.nc-c-Email.on:not(#_):not(#_) * { color: #1F4E9E !important; }
+  html body .nc-chip.nc-c-SMS:not(#_):not(#_) { background: #FFF6E5 !important; border-color: #F5D9A8 !important; }
+  html body .nc-chip.nc-c-SMS:not(#_):not(#_), html body .nc-chip.nc-c-SMS:not(#_):not(#_) *, html body .nd-ch.nc-c-SMS:not(#_):not(#_) svg, html body .nd-ch.nc-c-SMS:not(#_):not(#_) svg *, html body #ncDrawer .nc-pill.nc-c-SMS:not(#_):not(#_) svg, html body #ncDrawer .nc-pill.nc-c-SMS:not(#_):not(#_) svg * { color: #B45309 !important; }
+  html body #ncDrawer .nc-pill.nc-c-SMS.on:not(#_):not(#_) { background: #FFF6E5 !important; border-color: #B45309 !important; }
+  html body #ncDrawer .nc-pill.nc-c-SMS.on:not(#_):not(#_), html body #ncDrawer .nc-pill.nc-c-SMS.on:not(#_):not(#_) * { color: #B45309 !important; }
+  html body .nc-chip.nc-c-WhatsApp:not(#_):not(#_) { background: #EDFBF2 !important; border-color: #BBE5C8 !important; }
+  html body .nc-chip.nc-c-WhatsApp:not(#_):not(#_), html body .nc-chip.nc-c-WhatsApp:not(#_):not(#_) *, html body .nd-ch.nc-c-WhatsApp:not(#_):not(#_) svg, html body .nd-ch.nc-c-WhatsApp:not(#_):not(#_) svg *, html body #ncDrawer .nc-pill.nc-c-WhatsApp:not(#_):not(#_) svg, html body #ncDrawer .nc-pill.nc-c-WhatsApp:not(#_):not(#_) svg * { color: #15803D !important; }
+  html body #ncDrawer .nc-pill.nc-c-WhatsApp.on:not(#_):not(#_) { background: #EDFBF2 !important; border-color: #15803D !important; }
+  html body #ncDrawer .nc-pill.nc-c-WhatsApp.on:not(#_):not(#_), html body #ncDrawer .nc-pill.nc-c-WhatsApp.on:not(#_):not(#_) * { color: #15803D !important; }
+  html body .nc-chip.nc-c-Push:not(#_):not(#_) { background: #F8F0FF !important; border-color: #DDBDF5 !important; }
+  html body .nc-chip.nc-c-Push:not(#_):not(#_), html body .nc-chip.nc-c-Push:not(#_):not(#_) *, html body .nd-ch.nc-c-Push:not(#_):not(#_) svg, html body .nd-ch.nc-c-Push:not(#_):not(#_) svg *, html body #ncDrawer .nc-pill.nc-c-Push:not(#_):not(#_) svg, html body #ncDrawer .nc-pill.nc-c-Push:not(#_):not(#_) svg * { color: #7E22CE !important; }
+  html body #ncDrawer .nc-pill.nc-c-Push.on:not(#_):not(#_) { background: #F8F0FF !important; border-color: #7E22CE !important; }
+  html body #ncDrawer .nc-pill.nc-c-Push.on:not(#_):not(#_), html body #ncDrawer .nc-pill.nc-c-Push.on:not(#_):not(#_) * { color: #7E22CE !important; }
+  html body .nc-chip.nc-c-Webhook:not(#_):not(#_) { background: #FDF0F6 !important; border-color: #F5C2D9 !important; }
+  html body .nc-chip.nc-c-Webhook:not(#_):not(#_), html body .nc-chip.nc-c-Webhook:not(#_):not(#_) *, html body .nd-ch.nc-c-Webhook:not(#_):not(#_) svg, html body .nd-ch.nc-c-Webhook:not(#_):not(#_) svg *, html body #ncDrawer .nc-pill.nc-c-Webhook:not(#_):not(#_) svg, html body #ncDrawer .nc-pill.nc-c-Webhook:not(#_):not(#_) svg * { color: #BE185D !important; }
+  html body #ncDrawer .nc-pill.nc-c-Webhook.on:not(#_):not(#_) { background: #FDF0F6 !important; border-color: #BE185D !important; }
+  html body #ncDrawer .nc-pill.nc-c-Webhook.on:not(#_):not(#_), html body #ncDrawer .nc-pill.nc-c-Webhook.on:not(#_):not(#_) * { color: #BE185D !important; }
+
   /* Roles list: accent line on the selected role */
   html body .role-item.active { box-shadow: inset 4px 0 0 #1F4E9E !important; }
 
@@ -12933,7 +12955,7 @@ function renderNotifConfig() {
     .sort((a, b) => (get(a) > get(b) ? 1 : get(a) < get(b) ? -1 : 0) * ncSort.dir);
   const th = (label, key) => key ? `<th><button type="button" class="nc-sort" onclick="ncSortBy('${key}')">${label}${li(ncSort.key !== key ? 'arrow-up-down' : ncSort.dir > 0 ? 'arrow-up' : 'arrow-down')}</button></th>` : `<th>${label}</th>`;
   document.getElementById('ncHead').innerHTML = `<tr>${th('Configuration', 'name')}${th('Channels')}${th('Template')}${th('Status', 'status')}${th('Last modified', 'modified')}${th('Actions')}</tr>`;
-  const chips = c => `<div class="nc-chips">${c.channels.map(x => `<span class="chip nc-chip">${li(NC_CHANNELS[x])}${x}</span>`).join('')}</div>`;
+  const chips = c => `<div class="nc-chips">${c.channels.map(x => `<span class="chip nc-chip nc-c-${x}">${li(NC_CHANNELS[x])}${x}</span>`).join('')}</div>`;
   body.innerHTML = list.map(c => `<tr tabindex="0" onclick="ncDetails('${c.id}')" onkeydown="if(event.key==='Enter'&&event.target===this)ncDetails('${c.id}')">
       <td><div class="cell-user"><div class="dev-ico">${li(c.escalation ? 'trending-up' : 'bell')}</div><div>
         <div class="cell-user-name nc-name">${_kvEscape(c.name)}${c.escalation ? '<span class="chip nc-chip nc-kind">Escalation</span>' : ''}</div>
@@ -12993,7 +13015,7 @@ function renderNotifDetails() {
         <button class="icon-btn" title="Delete" aria-label="Delete" onclick="ncDelete('${c.id}')" style="color:var(--danger)">${li('trash-2')}</button></div></section>
     <div class="nd-grid">
       ${card('info', 'Details', row('Used as', c.escalation ? 'Escalation configuration' : 'Regular notification') + row('Severity', esc(c.severity.join(', '))) + row('Last modified', ncAgo(c.modified)) + row('Modified by', esc(c.by)))}
-      ${card('radio', 'Channels', c.channels.map(x => row(`<span class="nd-ch">${li(NC_CHANNELS[x])}${x}${c.preferred.includes(x) ? '<span class="chip nd-pref">Preferred</span>' : ''}</span>`,
+      ${card('radio', 'Channels', c.channels.map(x => row(`<span class="nd-ch nc-c-${x}">${li(NC_CHANNELS[x])}${x}${c.preferred.includes(x) ? '<span class="chip nd-pref">Preferred</span>' : ''}</span>`,
         x === 'Webhook' ? esc((c.providers.Webhook || {}).url) || '—' : esc((c.providers[x] || {}).mode || 'Platform default'))).join(''))}
       ${card('file-text', 'Template', row('Template name', esc(c.template)) + row('Subject', esc(c.subject) || '—') + `<div class="nd-label">Message body</div><div class="nd-box">${esc(c.body)}</div>
         <div class="nd-label">Preview with sample values</div><div class="nd-box">${c.subject ? `<b>${esc(ncFill(c.subject))}</b>\n` : ''}${esc(ncFill(c.body))}</div>`, 'nd-wide')}
@@ -13045,7 +13067,7 @@ function ncProviderFields(ch) {
 function ncRender() {
   const w = ncDraft, box = document.getElementById('ncBody'); if (!box) return;
   const esc = v => _kvEscape(v || ''), req = '<span class="req">*</span>';
-  const pills = (key, list) => `<div class="nc-pills">${list.map(c => `<button type="button" class="nc-pill${w[key].includes(c) ? ' on' : ''}" aria-pressed="${w[key].includes(c)}" data-k="${key}" data-v="${c}" onclick="ncIn('${key}','${c}')">${li(NC_CHANNELS[c])}${c}</button>`).join('')}</div>`;
+  const pills = (key, list) => `<div class="nc-pills">${list.map(c => `<button type="button" class="nc-pill nc-c-${c}${w[key].includes(c) ? ' on' : ''}" aria-pressed="${w[key].includes(c)}" data-k="${key}" data-v="${c}" onclick="ncIn('${key}','${c}')">${li(NC_CHANNELS[c])}${c}</button>`).join('')}</div>`;
   const toggle = (k, label) => `<div class="nc-toggle"><span>${label}</span><div class="switch${w[k] ? ' on' : ''}" role="switch" aria-checked="${w[k]}" aria-label="${label}" tabindex="0" id="ncT-${k}" onclick="ncFlip('${k}')" onkeydown="if(event.key===' '||event.key==='Enter'){event.preventDefault();ncFlip('${k}')}"></div></div>`;
   box.innerHTML = otaCard('info', 'General information', `
       <div class="field"><label class="label">Configuration name ${req}</label><input class="input" id="ncName" value="${esc(w.name)}" placeholder="Critical plant alerts" oninput="ncSet('name',this.value)" /></div>
