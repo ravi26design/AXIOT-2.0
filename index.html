@@ -3737,6 +3737,7 @@
   /* add package sheet */
   html:root body #otaDrawer .drawer-body { padding: 0; gap: 0; }
   html:root body #otaDrawer #otaSteps { display: flex; align-items: center; flex: none; margin: 0; padding: 12px 16px; background: #fff; border: solid var(--border); border-width: 0 0 1px; }
+  html:root body #otaDrawer #otaSteps[style*="none"] { display: none; }
   html:root body #otaDrawer #otaBody { display: flex; flex-direction: column; flex: none; gap: 14px; padding: 14px 16px; }
   html body #otaDrawer .ota-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
   html body #otaDrawer .ota-hint { margin: -6px 0 12px; font-size: 12px; color: #6B7280 !important; }
@@ -12023,6 +12024,7 @@ function renderOtaPage() {
       return `<tr><td>${pack(p)}</td><td>${_kvEscape(p.profile)}</td><td>${p.type}</td><td>${p.size}</td><td>${on} of ${devs.length}</td>
         <td>${run ? otaStatusChip(run.status) : otaStatusChip('Not sent')}</td><td>${p.added}</td>
         <td><div class="row-actions"><button class="icon-btn ota-send" title="Send update" aria-label="Send update" onclick="otaOpen('${p.id}')">${li('send')}</button>
+        <button class="icon-btn" title="Edit" aria-label="Edit" onclick="otaEdit('${p.id}')">${li('pencil')}</button>
         <button class="icon-btn" title="Delete" aria-label="Delete" onclick="otaDelete('${p.id}')" style="color:var(--danger)">${li('trash-2')}</button></div></td></tr>`;
     });
     empty = 'No packages yet. Add one to update devices over the air.';
@@ -12074,6 +12076,21 @@ function otaOpen(pkgId) {
   document.body.appendChild(back); document.body.appendChild(a);
   otaRender();
   requestAnimationFrame(() => { back.classList.add('open'); a.classList.add('open'); });
+}
+function otaEdit(id) {
+  const p = otaPkg(id); if (!p) return;
+  otaOpen();
+  Object.assign(state._ota, { editing: id, title: p.title, version: p.version, reports: p.reports === p.version ? '' : p.reports, profile: p.profile, type: p.type, notes: p.notes, size: p.size,
+    source: p.url ? 'url' : 'file', url: p.url || '', fileName: p.url ? '' : (p.fileName || p.title.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + p.version + '.bin') });
+  document.querySelector('#otaDrawer .drawer-title').textContent = 'Edit package';
+  document.querySelector('#otaDrawer .drawer-sub').textContent = 'Change the package details or replace its file.';
+  otaRender();
+}
+function otaSaveEdit() {
+  const w = state._ota, p = otaPkg(w.editing);
+  Object.assign(p, { title: w.title.trim(), version: w.version.trim(), reports: (w.reports || w.version).trim(), profile: w.profile, type: w.type, notes: w.notes.trim(),
+    url: w.source === 'url' ? w.url.trim() : '', fileName: w.source === 'file' ? w.fileName : '', size: w.source === 'file' ? w.size : '—' });
+  otaClose(); renderOtaPage(); toast('Package updated', 'success');
 }
 function otaClose(now) {
   document.querySelectorAll('[data-ota]').forEach(e => {
@@ -12137,7 +12154,8 @@ function otaRender() {
         ${row('Send to', w.devices.length ? w.devices.length + (w.devices.length === 1 ? ' device' : ' devices') : 'No devices for now')}</div>`);
   }
   document.getElementById('otaBack').style.visibility = w.step > (w.existing ? 2 : 1) ? '' : 'hidden';
-  document.getElementById('otaNext').textContent = w.step < 3 ? 'Continue →' : w.existing ? 'Send update' : w.devices.length ? 'Add and send' : 'Add package';
+  document.getElementById('otaSteps').style.display = w.editing ? 'none' : '';
+  document.getElementById('otaNext').textContent = w.editing ? 'Save changes' : w.step < 3 ? 'Continue →' : w.existing ? 'Send update' : w.devices.length ? 'Add and send' : 'Add package';
   if (window.lucide) window.lucide.createIcons();
 }
 function otaNext() {
@@ -12146,7 +12164,7 @@ function otaNext() {
     const missing = !w.title.trim() ? 'Title' : !w.version.trim() ? 'Version' : !w.profile ? 'Device profile' : !w.notes.trim() ? 'What changed'
       : (w.source === 'file' ? !w.fileName && 'A file' : !/^https?:\/\/\S+$/i.test(w.url.trim()) && 'A valid file URL');
     if (missing) { toast(missing + ' is required', 'danger'); return; }
-    return otaGo(2);
+    return w.editing ? otaSaveEdit() : otaGo(2);
   }
   if (w.step === 2) {
     if (w.existing && !w.devices.length) { toast('Select at least one device', 'danger'); return; }
@@ -12157,7 +12175,7 @@ function otaNext() {
   let id = w.existing;
   if (!id) {
     id = 'pk-' + Date.now();
-    OTA_PACKAGES.unshift({ id, title: w.title.trim(), version: w.version.trim(), reports: (w.reports || w.version).trim(), profile: w.profile, type: w.type, size: w.source === 'file' ? w.size : '—', added: now, notes: w.notes.trim() });
+    OTA_PACKAGES.unshift({ id, title: w.title.trim(), version: w.version.trim(), reports: (w.reports || w.version).trim(), profile: w.profile, type: w.type, size: w.source === 'file' ? w.size : '—', url: w.source === 'url' ? w.url.trim() : '', fileName: w.source === 'file' ? w.fileName : '', added: now, notes: w.notes.trim() });
   }
   if (w.devices.length) OTA_UPDATES.unshift({ id: 'up-' + Date.now(), pkg: id, total: w.devices.length, done: 0, status: 'In progress', started: now });
   state.otaTab = w.devices.length ? 'updates' : 'packages';
