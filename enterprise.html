@@ -3847,6 +3847,63 @@
   html body #intDrawer .int-help summary { cursor: pointer; }
   html body #intDrawer media (max-width: 600px) { html body #intDrawer .pw-step:not(.active) .pw-step-label { display: none; } html body #intDrawer .int-url-row { grid-template-columns: 1fr; } }
 
+  /* models page */
+  html body #screen-models .ml-top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; flex: none; margin-bottom: 12px; }
+  html body #screen-models .ml-top .search-box { flex: 1 1 220px; max-width: 320px; }
+  html body #screen-models .ml-filter { width: 160px; }
+  html body #screen-models .ml-add { margin-left: auto; }
+  html body #screen-models td .row-actions { justify-content: flex-start; }
+  html body #screen-models .ml-sub { max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  html body #screen-models .ml-mode.is-bin { background: #EEF4FF !important; border-color: #C7D8F8 !important; }
+  html body #screen-models .ml-mode.is-bin:not(#_),   html body #screen-models .ml-mode.is-bin:not(#_) * { color: #1F4E9E !important; }
+  html body #screen-models .ml-mode.is-bin .dot { background: #2B5CAD !important; }
+  html body #screen-models .ml-mode.is-multi { background: #F8F0FF !important; border-color: #E5CCF7 !important; }
+  html body #screen-models .ml-mode.is-multi:not(#_),   html body #screen-models .ml-mode.is-multi:not(#_) * { color: #7E22CE !important; }
+  html body #screen-models .ml-mode.is-multi .dot { background: #9333EA !important; }
+  html body #screen-models .ml-locked { opacity: .4; }
+  html body #mlDrawer .ml-note { display: flex; gap: 10px; margin-bottom: 14px; padding: 12px; border: 1px dashed #C7D2E3; background: #F9FAFD; font-size: 12.5px; line-height: 1.5; }
+  html body #mlDrawer .ml-note > svg { width: 18px; height: 18px; flex: none; }
+  html body #mlDrawer .input::placeholder, html body #mlDrawer .textarea::placeholder { color: #9AA4B2 !important; }
+  html body #mlDrawer .ml-first { margin: 0 0 12px; }
+  html body #mlDrawer .input:disabled, html body #mlDrawer .textarea:disabled { background: #F3F5F9; }
+  html body #mlDrawer #mlSave:disabled { opacity: .45; cursor: default; }
+  html:root body #mlDrawer .drawer-body { padding: 0; gap: 0; }
+  html:root body #mlDrawer #mlSteps { display: flex; align-items: center; flex: none; margin: 0; padding: 12px 16px; background: #fff; border: solid var(--border); border-width: 0 0 1px; }
+  html:root body #mlDrawer #mlSteps[style*="none"] { display: none; }
+  html body #mlDrawer .drawer-sub:empty { display: none; }
+  html:root body #mlDrawer #mlBody { display: flex; flex-direction: column; flex: none; gap: 14px; padding: 14px 16px; }
+  html body #mlDrawer .ota-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+  html body #mlDrawer .ota-hint { margin: -6px 0 12px; font-size: 12px; color: #6B7280 !important; }
+  html body #mlDrawer .ota-radios { display: flex; flex-wrap: wrap; gap: 20px; }
+  html body #mlDrawer .ota-radio { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-size: 13px; }
+  html body #mlDrawer input[type="radio"], html body #mlDrawer input[type="checkbox"] { accent-color: #1F4E9E; flex: none; }
+  html body #mlDrawer .ota-drop { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 22px 12px; border: 1px dashed #B9CCF0; background: #F9FAFD; cursor: pointer; text-align: center; font-size: 13px; overflow-wrap: anywhere; }
+  html body #mlDrawer .ota-drop input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  html body #mlDrawer .ota-drop:focus-within { border-color: #1F4E9E; }
+  html body #mlDrawer .ota-drop svg { width: 24px; height: 24px; }
+  html body #mlDrawer .ota-drop small, html body #mlDrawer .ota-dev small { display: block; font-size: 12px; color: #6B7280 !important; }
+  html body #mlDrawer .ota-drop .ota-link { color: #1F4E9E !important; }
+  html body #mlDrawer .ota-pick-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; font-size: 12.5px; }
+  html body #mlDrawer .ota-dev { display: flex; align-items: center; gap: 10px; padding: 9px 12px; margin-bottom: 8px; border: 1px solid #E3E8F0; cursor: pointer; }
+  html body #mlDrawer .ota-dev.on { border-color: #1F4E9E; background: #EEF4FF; }
+  html body #mlDrawer .ota-dev span { flex: 1; min-width: 0; }
+  html body #mlDrawer .ota-dev b { display: block; font-size: 13px; font-weight: 600; }
+  html body #mlDrawer .ota-dev em { font-style: normal; font-size: 12px; }
+  html body #mlDrawer .ota-review { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid #EEF1F6; font-size: 13px; }
+  html body #mlDrawer .ota-review span { color: #6B7280 !important; }
+  html body #mlDrawer .ota-review b { font-weight: 600; text-align: right; min-width: 0; overflow-wrap: anywhere; }
+  html body #mlDrawer .ota-empty { padding: 24px 10px 30px; }
+  html body #mlDrawer .drawer-head { align-items: center; min-height: 64px; padding: 0 22px; }
+  html body #mlDrawer .drawer-body { background: #F3F5F9; padding: 14px 16px; display: flex; flex-direction: column; gap: 14px; }
+  html body #mlDrawer .cc-card { flex: none; background: #fff; border: 1px solid var(--border); border-radius: 0; padding: 14px 16px 2px; margin: 0; }
+  html body #mlDrawer .cc-title { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; margin-bottom: 14px; }
+  html body #mlDrawer .cc-title.t1, html body #mlDrawer .cc-title.t1 * { color: #1F4E9E !important; stroke: #1F4E9E; }
+  html body #mlDrawer .cc-title.t2, html body #mlDrawer .cc-title.t2 * { color: #0D9488 !important; stroke: #0D9488; }
+  html body #mlDrawer .cc-title.t4, html body #mlDrawer .cc-title.t4 * { color: #16A34A !important; stroke: #16A34A; }
+  html body #mlDrawer .cc-title svg { width: 18px; height: 18px; }
+  html body #mlDrawer .cc-title.t2, html body #mlDrawer .cc-title.t2 * { color: #0D9488 !important; }
+  html body #mlDrawer .cc-card { padding-bottom: 14px; }
+
   /* Roles list: accent line on the selected role */
   html body .role-item.active { box-shadow: inset 4px 0 0 #1F4E9E !important; }
 
@@ -5406,6 +5463,26 @@
   </div>
 </div>
 
+<!-- MODELS SCREEN -->
+<div class="screen" id="screen-models">
+  <div class="app">
+    <aside class="sidebar" data-sidebar></aside>
+    <div class="main">
+      <header class="topbar" data-topbar></header>
+      <div class="content">
+        <div class="ml-top">
+          <div class="search-box"><i data-lucide="search"></i><input id="mlSearch" placeholder="Search models…" oninput="renderModels()" /></div>
+          <div class="ml-filter"><select class="select" id="mlType" aria-label="Type" onchange="renderModels()"><option value="">All types</option><option>Binary</option><option>Multi-class</option></select></div>
+          <button class="btn btn-primary ml-add" onclick="mlUpload()"><i data-lucide="upload"></i> Upload model</button>
+        </div>
+        <div class="panel">
+          <div class="tbl-wrap"><table><thead><tr><th>Model</th><th>Mode</th><th>Latest version</th><th>Status</th><th>Deployed on</th><th>Inspected</th><th>Actions</th></tr></thead><tbody id="mlRows"></tbody></table></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- GATEWAYS SCREEN -->
 <div class="screen" id="screen-gateways">
   <div class="app">
@@ -6237,7 +6314,7 @@ const NAV = [
       { key: 'gateways',       label: 'Gateways',        ico: li('share-2'),      screen: 'gateways' },
       { key: 'otaUpdates',     label: 'OTA Updates',     ico: li('cloud-upload'), screen: 'otaUpdates' },
       { key: 'integrations',   label: 'Integrations',    ico: li('link'),         screen: 'integrations' },
-      { key: 'models',         label: 'Models',          ico: li('bot'),          comingSoon: true }
+      { key: 'models',         label: 'Models',          ico: li('bot'),          screen: 'models' }
     ]
   },
   {
@@ -6739,6 +6816,7 @@ function renderTopbar() {
     gateways: 'Gateways',
     otaUpdates: 'OTA Updates',
     integrations: 'Integrations',
+    models: 'Models',
     userDetails: '',
     deviceDetails: ''
   };
@@ -7240,11 +7318,11 @@ function getDeviceTelemetry(d) {
 
 function renderDeviceTelemetryTab(d) {
   state.telemetryPage    = state.telemetryPage    || 1;
-  state.telemetryPerPage = state.telemetryPerPage || 10;
+  state.telemetryPerPage = state.telemetryPerPage || 20;
 
   const all   = getDeviceTelemetry(d);
   const total = all.length;
-  const per   = state.telemetryPerPage;
+  const per   = total > 20 ? state.telemetryPerPage : Math.max(total, 1);
   const totalPages = Math.max(1, Math.ceil(total / per));
   if (state.telemetryPage > totalPages) state.telemetryPage = totalPages;
   const start   = (state.telemetryPage - 1) * per;
@@ -7309,7 +7387,7 @@ function renderDeviceTelemetryTab(d) {
           `}
         </tbody>
       </table>
-      <div class="tbl-footer">
+      ${total > 20 ? `<div class="tbl-footer">
         <div>${total === 0 ? '0 of 0' : `${start + 1}–${Math.min(start + per, total)} of ${total}`}</div>
         <div class="pager">
           <button onclick="setTelemetryPage(${page - 1})" ${page === 1 ? 'disabled style="opacity:.4;cursor:default"' : ''}>&lsaquo;</button>
@@ -7318,10 +7396,10 @@ function renderDeviceTelemetryTab(d) {
         </div>
         <div>
           <select class="select-sm" onchange="setTelemetryPerPage(this.value)">
-            ${[10, 25, 50, 100].map(n => `<option value="${n}" ${per === n ? 'selected' : ''}>${n} per page</option>`).join('')}
+            ${[20, 50, 100].map(n => `<option value="${n}" ${per === n ? 'selected' : ''}>${n} per page</option>`).join('')}
           </select>
         </div>
-      </div>
+      </div>` : ''}
     </div>
   `;
 }
@@ -7528,12 +7606,12 @@ function setAttributesPerPage(n) { state.attributesPerPage = parseInt(n, 10) || 
 function renderDeviceAttributesTab(d) {
   state.attributesScope   = state.attributesScope   || 'server';
   state.attributesPage    = state.attributesPage    || 1;
-  state.attributesPerPage = state.attributesPerPage || 10;
+  state.attributesPerPage = state.attributesPerPage || 20;
 
   const scope = state.attributesScope;
   const all   = getDeviceAttributes(d, scope);
   const total = all.length;
-  const per   = state.attributesPerPage;
+  const per   = total > 20 ? state.attributesPerPage : Math.max(total, 1);
   const totalPages = Math.max(1, Math.ceil(total / per));
   if (state.attributesPage > totalPages) state.attributesPage = totalPages;
   const start   = (state.attributesPage - 1) * per;
@@ -7596,7 +7674,7 @@ function renderDeviceAttributesTab(d) {
           `}
         </tbody>
       </table>
-      <div class="tbl-footer">
+      ${total > 20 ? `<div class="tbl-footer">
         <div>${total === 0 ? '0 of 0' : `${start + 1}–${Math.min(start + per, total)} of ${total}`}</div>
         <div class="pager">
           <button onclick="setAttributesPage(${page - 1})" ${page === 1 ? 'disabled style="opacity:.4;cursor:default"' : ''}>&lsaquo;</button>
@@ -7605,10 +7683,10 @@ function renderDeviceAttributesTab(d) {
         </div>
         <div>
           <select class="select-sm" onchange="setAttributesPerPage(this.value)">
-            ${[10, 25, 50, 100].map(n => `<option value="${n}" ${per === n ? 'selected' : ''}>${n} per page</option>`).join('')}
+            ${[20, 50, 100].map(n => `<option value="${n}" ${per === n ? 'selected' : ''}>${n} per page</option>`).join('')}
           </select>
         </div>
-      </div>
+      </div>` : ''}
     </div>
   `;
 }
@@ -7846,13 +7924,13 @@ function renderDeviceCalcTab(d) {
 }
 function renderDeviceCalculatedTab(d) {
   state.calculatedPage    = state.calculatedPage    || 1;
-  state.calculatedPerPage = state.calculatedPerPage || 10;
+  state.calculatedPerPage = state.calculatedPerPage || 20;
   if (!state._calcCache) state._calcCache = {};
   if (!state._calcCache[d.id]) state._calcCache[d.id] = [];
 
   const all = state._calcCache[d.id];
   const total = all.length;
-  const per = state.calculatedPerPage;
+  const per = total > 20 ? state.calculatedPerPage : Math.max(total, 1);
   const totalPages = Math.max(1, Math.ceil(total / per));
   if (state.calculatedPage > totalPages) state.calculatedPage = totalPages;
   const start = (state.calculatedPage - 1) * per;
@@ -7911,7 +7989,7 @@ function renderDeviceCalculatedTab(d) {
           `}
         </tbody>
       </table>
-      <div class="tbl-footer">
+      ${total > 20 ? `<div class="tbl-footer">
         <div>${total === 0 ? '0 of 0' : `${start + 1}–${Math.min(start + per, total)} of ${total}`}</div>
         <div class="pager">
           <button onclick="setCalculatedPage(${page - 1})" ${page === 1 ? 'disabled style="opacity:.4;cursor:default"' : ''}>&lsaquo;</button>
@@ -7920,10 +7998,10 @@ function renderDeviceCalculatedTab(d) {
         </div>
         <div>
           <select class="select-sm" onchange="setCalculatedPerPage(this.value)">
-            ${[10, 25, 50, 100].map(n => `<option value="${n}" ${per === n ? 'selected' : ''}>${n} per page</option>`).join('')}
+            ${[20, 50, 100].map(n => `<option value="${n}" ${per === n ? 'selected' : ''}>${n} per page</option>`).join('')}
           </select>
         </div>
-      </div>
+      </div>` : ''}
     </div>
   `;
 }
@@ -12550,6 +12628,127 @@ function intNext() {
   toast(w.isNew ? (item.testedSig ? 'Integration saved. Enable it to start sending.' : 'Integration saved. Test it before enabling.') : 'Integration updated', 'success');
 }
 
+/* ============================================================
+   Models: uploaded ONNX models and the profiles they run on
+   ============================================================ */
+const ML_MODELS = [
+  { id: 'ml-1', name: 'rf_model_b_14feat_old_nov_1', mode: 'Binary', version: 1, features: 10, classes: ['healthy', 'faulty'], writesTo: 'health_state', inspected: '2026-12-02', desc: 'Random forest that says whether a unit is healthy or faulty.', on: 'thermostat' },
+  { id: 'ml-2', name: 'stage2_rf_fault_type_w05', mode: 'Multi-class', version: 1, features: 10, classes: ['Condenser block', 'Cooling coil block', 'Evaporator leak', 'Fan fault'], writesTo: 'fault_type', inspected: '2026-12-17', desc: 'Second stage model that names the type of fault.', on: 'Tanks-GSR' }
+];
+let mlDraft = null;
+function mlProfilesOf(m) { return DEVICE_PROFILES.filter(p => (!VIEW_CLIENT || p.client === VIEW_CLIENT) && (p.models || []).some(x => x.name === m.name)); }
+/* seeded once the page has finished building its sample profiles, so each sample model sits on one profile */
+let mlSeeded = false;
+function mlSeed() {
+  if (mlSeeded) return; mlSeeded = true;
+  ML_MODELS.forEach(m => { const p = DEVICE_PROFILES.find(x => x.name === m.on); if (p && !(p.models || []).some(x => x.name === m.name)) (p.models = p.models || []).push({ name: m.name, writesTo: m.writesTo, active: true }); });
+}
+window.addEventListener('load', mlSeed);
+function mlDate(s) { const [y, m, d] = s.split('-'); return `${+d} ${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][m - 1]} ${y}`; }
+function mlModeChip(mode) { return `<span class="chip ml-mode ${mode === 'Binary' ? 'is-bin' : 'is-multi'}"><span class="dot"></span>${mode}</span>`; }
+function mlCount(n) { return n + (n === 1 ? ' profile' : ' profiles'); }
+function renderModels() {
+  const body = document.getElementById('mlRows'); if (!body) return;
+  mlSeed();
+  const q = document.getElementById('mlSearch').value.trim().toLowerCase(), type = document.getElementById('mlType').value;
+  const all = ML_MODELS.filter(m => (!type || m.mode === type) && (!q || m.name.toLowerCase().includes(q)));
+  body.innerHTML = all.map(m => {
+    const n = mlProfilesOf(m).length, sub = `${m.features} features · ${m.classes.join(', ')}`;
+    return `<tr><td><div class="cell-user"><div class="dev-ico">${li('bot')}</div><div><div class="cell-user-name">${_kvEscape(m.name)}</div><div class="cell-user-sub ml-sub" title="${_kvEscape(sub)}">${_kvEscape(sub)}</div></div></div></td>
+      <td>${mlModeChip(m.mode)}</td><td>v${m.version}</td><td><span class="chip chip-active"><span class="dot"></span>Inspected</span></td><td>${mlCount(n)}</td><td>${mlDate(m.inspected)}</td>
+      <td><div class="row-actions">
+        <button class="icon-btn" title="View" aria-label="View" onclick="mlView('${m.id}')">${li('eye')}</button>
+        <button class="icon-btn" title="Deploy to profiles" aria-label="Deploy to profiles" onclick="mlDeploy('${m.id}')">${li('link')}</button>
+        <button class="icon-btn${n ? ' ml-locked' : ''}" title="${n ? 'Remove it from its profiles first' : 'Delete'}" aria-label="Delete" onclick="mlDelete('${m.id}')" style="color:var(--danger)">${li('trash-2')}</button></div></td></tr>`;
+  }).join('') || `<tr><td colspan="7"><div class="ota-empty">${li('bot')}<span>${ML_MODELS.length ? 'No models match your search.' : 'No models yet.'}</span>${ML_MODELS.length ? '' : `<button class="btn btn-primary btn-sm" onclick="mlUpload()">${li('upload')} Upload model</button>`}</div></td></tr>`;
+  if (window.lucide) window.lucide.createIcons();
+}
+function mlSheet(title, body, foot) {
+  mlClose(true);
+  const back = document.createElement('div');
+  back.className = 'drawer-backdrop'; back.id = 'mlDrawerBackdrop'; back.dataset.ml = '1'; back.onclick = () => mlClose();
+  const a = document.createElement('aside');
+  a.className = 'drawer'; a.id = 'mlDrawer'; a.dataset.ml = '1';
+  a.innerHTML = `<div class="drawer-head"><div><div class="drawer-title">${_kvEscape(title)}</div></div>
+      <button class="icon-btn" title="Close" aria-label="Close" onclick="mlClose()">${li('x')}</button></div>
+    <div class="drawer-body"><div id="mlBody">${body}</div></div>${foot ? `<div class="drawer-foot">${foot}</div>` : ''}`;
+  document.body.appendChild(back); document.body.appendChild(a);
+  if (window.lucide) window.lucide.createIcons();
+  requestAnimationFrame(() => { back.classList.add('open'); a.classList.add('open'); });
+}
+function mlClose(now) {
+  document.querySelectorAll('[data-ml]').forEach(e => {
+    if (now) return e.remove();
+    e.classList.remove('open'); setTimeout(() => e.remove(), 260);
+  });
+}
+function mlUpload() {
+  mlDraft = { file: '', size: '', name: '', mode: '', desc: '' };
+  mlSheet('Upload model', '', `<button class="btn btn-primary" id="mlSave" onclick="mlSave()">Save model</button>`);
+  mlUploadRender();
+}
+function mlUploadRender() {
+  const w = mlDraft, esc = v => _kvEscape(v || ''), off = w.file ? '' : 'disabled';
+  document.getElementById('mlBody').innerHTML = otaCard('file-up', 'Model file', `
+      <div class="field"><label class="label">File <span class="req">*</span></label>
+        <label class="ota-drop" ondragover="event.preventDefault()" ondrop="event.preventDefault();mlPick(event.dataTransfer.files[0])">
+          <input type="file" accept=".onnx" onchange="mlPick(this.files[0])" />${li('cloud-upload')}
+          ${w.file ? `<b>${esc(w.file)}</b><small>${w.size} · click to replace</small>` : '<span><b class="ota-link">Click to upload</b> or drag and drop</span><small>ONNX model with its model card inside, up to 50 MB</small>'}</label></div>
+      <div class="ota-row">
+        <div class="field"><label class="label">Name <span class="req">*</span></label><input class="input" id="mlName" value="${esc(w.name)}" placeholder="Read from the file" ${off} oninput="mlDraft.name=this.value" /></div>
+        <div class="field"><label class="label">Mode</label><input class="input" id="mlMode" value="${esc(w.mode)}" placeholder="Read from the file" disabled /></div></div>
+      <div class="field"><label class="label">Description</label><textarea class="textarea" id="mlDesc" rows="4" placeholder="Read from the file" ${off} oninput="mlDraft.desc=this.value">${esc(w.desc)}</textarea></div>
+      <div class="ml-note">${li('file-digit')}<div>${w.file ? 'In this prototype the model card is simulated: the name and mode are taken from the file name.' : 'Choose the file. AXIoT checks it and reads its model card; you then name and save the model.'}</div></div>`);
+  document.getElementById('mlSave').disabled = !w.file;
+  if (window.lucide) window.lucide.createIcons();
+}
+function mlPick(file) {
+  if (!file) return;
+  if (!/\.onnx$/i.test(file.name)) { toast('Choose an .onnx file', 'danger'); return; }
+  if (file.size > 50 * 1024 * 1024) { toast('The file is larger than 50 MB', 'danger'); return; }
+  const name = file.name.replace(/\.onnx$/i, '');
+  Object.assign(mlDraft, { file: file.name, name, mode: /type|multi|class/i.test(name) ? 'Multi-class' : 'Binary', desc: mlDraft.desc,
+    size: file.size >= 1048576 ? (file.size / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(file.size / 1024)) + ' KB' });
+  mlUploadRender();
+}
+function mlSave() {
+  const w = mlDraft, name = w.name.trim();
+  if (!w.file) return;
+  if (!name) { toast('Name is required', 'danger'); return; }
+  if (ML_MODELS.some(m => m.name.toLowerCase() === name.toLowerCase())) { toast('A model with this name already exists', 'danger'); return; }
+  const d = new Date(), z = v => String(v).padStart(2, '0'), multi = w.mode === 'Multi-class';
+  ML_MODELS.unshift({ id: 'ml-' + Date.now(), name, mode: w.mode, version: 1, features: 10, classes: multi ? ['Class A', 'Class B', 'Class C'] : ['healthy', 'faulty'],
+    writesTo: multi ? 'fault_type' : 'health_state', inspected: `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}`, desc: w.desc.trim() });
+  mlClose(); renderModels(); toast('Model saved', 'success');
+}
+function mlView(id) {
+  const m = ML_MODELS.find(x => x.id === id), on = mlProfilesOf(m);
+  const row = (k, v) => `<div class="ota-review"><span>${k}</span><b>${v}</b></div>`;
+  mlSheet(m.name, otaCard('bot', 'Model details', `<div class="field">${row('Mode', m.mode)}${row('Latest version', 'v' + m.version)}${row('Status', 'Inspected')}${row('Inspected', mlDate(m.inspected))}
+      ${row('Features', m.features)}${row('Classes', _kvEscape(m.classes.join(', ')))}${row('Writes to', _kvEscape(m.writesTo))}${row('Deployed on', on.length ? _kvEscape(on.map(p => p.name).join(', ')) : 'No profiles')}
+      ${m.desc ? row('Description', _kvEscape(m.desc)) : ''}</div>`), '');
+}
+function mlDeploy(id) {
+  const m = ML_MODELS.find(x => x.id === id), on = mlProfilesOf(m);
+  mlSheet('Deploy model', otaCard('layers', 'Device profiles', `<div class="ota-hint ml-first">${_kvEscape(m.name)} runs on the devices of every ticked profile.</div>
+      <div class="field">${otaProfiles().map(p => { const has = on.includes(p); return `<label class="ota-dev${has ? ' on' : ''}"><input type="checkbox" value="${p.id}" ${has ? 'checked' : ''} onchange="this.closest('label').classList.toggle('on',this.checked)" /><span><b>${_kvEscape(p.name)}</b><small>${_kvEscape(p.client)}</small></span></label>`; }).join('')}</div>`),
+    `<button class="btn btn-primary" id="mlDeploySave" onclick="mlDeploySave('${id}')">Save</button>`);
+}
+function mlDeploySave(id) {
+  const m = ML_MODELS.find(x => x.id === id);
+  document.querySelectorAll('#mlDrawer input[type="checkbox"]').forEach(box => {
+    const p = DEVICE_PROFILES.find(x => x.id === box.value), at = (p.models || []).findIndex(x => x.name === m.name);
+    if (box.checked && at < 0) (p.models = p.models || []).push({ name: m.name, writesTo: m.writesTo, active: true });
+    if (!box.checked && at >= 0) p.models.splice(at, 1);
+  });
+  mlClose(); renderModels(); toast('Deployment updated', 'success');
+}
+function mlDelete(id) {
+  const m = ML_MODELS.find(x => x.id === id); if (!m) return;
+  if (mlProfilesOf(m).length) { toast('Remove it from its profiles first', 'danger'); return; }
+  confirmDialog(`Delete model "${m.name}"?`, 'This cannot be undone.', () => { ML_MODELS.splice(ML_MODELS.indexOf(m), 1); renderModels(); toast('Model deleted', 'danger'); });
+}
+
 function renderGatewaysPage() {
   const q = (document.getElementById('gatewaySearch') && document.getElementById('gatewaySearch').value || '').toLowerCase();
   GATEWAYS.forEach(gwFill);
@@ -13059,7 +13258,7 @@ function renderDashboardsPage() {
   if (meta) meta.textContent = total ? `${start + 1} - ${start + pageList.length} of ${total} dashboards` : '0 dashboards';
   const pager = document.getElementById('dashboardPager');
   const perSel = document.getElementById('dashboardPerPage');
-  if (pager) pager.style.display = paged ? '' : 'none';
+  if (pager) { pager.style.display = paged ? '' : 'none'; pager.closest('.tbl-footer').style.display = paged ? '' : 'none'; }
   if (perSel) perSel.parentElement.style.display = paged ? '' : 'none';
   if (pager && paged) {
     let h = `<button ${state.dashPage === 1 ? 'disabled style="opacity:.4;cursor:default"' : ''} onclick="state.dashPage--;renderDashboardsPage()">&lsaquo;</button>`;
@@ -15388,6 +15587,7 @@ function switchScreen(name) {
   if (name === 'gateways')       renderGatewaysPage();
   if (name === 'otaUpdates')     renderOtaPage();
   if (name === 'integrations')   renderIntegrations();
+  if (name === 'models')         renderModels();
   if (name === 'dashboards')     renderDashboardsPage();
   if (name === 'dashboardCanvas') renderDashboardCanvas();
   if (name === 'enterprises')    renderEnterprisesPage();
@@ -16682,15 +16882,19 @@ document.addEventListener('keydown', e => {
 <script>
 /* Pagination for every list page: appears only when a list has more than 20 rows. */
 (function paginateLists() {
-  var LISTS = [['userRows', 'users'], ['deviceRows', 'devices'], ['industryRows', 'industries'], ['customerRows', 'clients'], ['deviceProfileRows', 'device profiles'], ['gatewayRows', 'gateways'], ['enterpriseRows', 'enterprises']];
-  LISTS.forEach(function (cfg) {
-    var tbody = document.getElementById(cfg[0]); if (!tbody) return;
-    var wrap = tbody.closest('.tbl-wrap'); if (!wrap) return;
-    var panel = wrap.parentElement;
-    Array.prototype.forEach.call(panel.querySelectorAll('.tbl-footer'), function (f) { f.style.display = 'none'; });
+  /* one rule for every list table: pagination shows only when there are more than 20 rows */
+  var NAMES = { userRows: 'users', deviceRows: 'devices', industryRows: 'industries', customerRows: 'clients', deviceProfileRows: 'device profiles', gatewayRows: 'gateways', enterpriseRows: 'enterprises', otaRows: 'items', intRows: 'integrations', mlRows: 'models' };
+  var FIND = '.tbl-wrap > table > tbody, table.dv-tbl > tbody, table.ud-table > tbody, table.hist-msg-tbl > tbody';
+  /* these have their own paging, or are not lists */
+  var SKIP = '.drawer, #screen-dashboardCanvas, #screen-dashboards, .tel-card, .wtbl, .matrix-table';
+  function attach(tbody) {
+    if (tbody.dataset.lp || tbody.closest(SKIP)) return;
+    var table = tbody.parentElement, wrap = table.parentElement.matches('.tbl-wrap, .dv-scroll') ? table.parentElement : table;
+    tbody.dataset.lp = '1';
+    Array.prototype.forEach.call(wrap.parentElement.querySelectorAll(':scope > .tbl-footer'), function (f) { f.style.display = 'none'; });
     var foot = document.createElement('div'); foot.className = 'tbl-footer lp-footer';
     wrap.insertAdjacentElement('afterend', foot);
-    var page = 1, per = 20, lastTotal = -1;
+    var page = 1, per = 20, lastTotal = -1, name = NAMES[tbody.id] || 'rows';
     function apply() {
       var rows = Array.prototype.slice.call(tbody.children);
       var empty = rows.length === 1 && rows[0].querySelector('td[colspan]');
@@ -16700,20 +16904,24 @@ document.addEventListener('keydown', e => {
       if (page > pages) page = pages;
       var start = (page - 1) * size;
       if (!empty) rows.forEach(function (r, i) { r.style.display = (i >= start && i < start + size) ? '' : 'none'; });
-      var html = '<div>' + (total ? (start + 1) + ' - ' + Math.min(start + size, total) + ' of ' + total : '0') + ' ' + cfg[1] + '</div>';
-      if (paged) {
-        html += '<div class="pager"><button type="button" data-p="' + (page - 1) + '"' + (page === 1 ? ' disabled style="opacity:.4;cursor:default"' : '') + '>&lsaquo;</button>';
-        for (var p = 1; p <= pages; p++) html += '<button type="button" data-p="' + p + '" class="' + (p === page ? 'active' : '') + '">' + p + '</button>';
-        html += '<button type="button" data-p="' + (page + 1) + '"' + (page === pages ? ' disabled style="opacity:.4;cursor:default"' : '') + '>&rsaquo;</button></div>';
-        html += '<div><select class="select-sm">' + [20, 50, 100].map(function (n) { return '<option value="' + n + '"' + (n === per ? ' selected' : '') + '>' + n + ' per page</option>'; }).join('') + '</select></div>';
-      }
+      foot.style.display = paged ? '' : 'none';
+      if (!paged) { foot.innerHTML = ''; return; }
+      var off = ' disabled style="opacity:.4;cursor:default"';
+      var html = '<div>' + (start + 1) + ' - ' + Math.min(start + size, total) + ' of ' + total + ' ' + name + '</div>';
+      html += '<div class="pager"><button type="button" data-p="' + (page - 1) + '"' + (page === 1 ? off : '') + '>&lsaquo;</button>';
+      for (var p = 1; p <= pages; p++) html += '<button type="button" data-p="' + p + '" class="' + (p === page ? 'active' : '') + '">' + p + '</button>';
+      html += '<button type="button" data-p="' + (page + 1) + '"' + (page === pages ? off : '') + '>&rsaquo;</button></div>';
+      html += '<div><select class="select-sm">' + [20, 50, 100].map(function (n) { return '<option value="' + n + '"' + (n === per ? ' selected' : '') + '>' + n + ' per page</option>'; }).join('') + '</select></div>';
       foot.innerHTML = html;
     }
     foot.addEventListener('click', function (e) { var b = e.target.closest('button[data-p]'); if (!b || b.disabled) return; page = +b.getAttribute('data-p'); apply(); });
     foot.addEventListener('change', function (e) { if (e.target.tagName === 'SELECT') { per = +e.target.value; page = 1; apply(); } });
     new MutationObserver(apply).observe(tbody, { childList: true });
     apply();
-  });
+  }
+  function scan() { Array.prototype.forEach.call(document.querySelectorAll(FIND), attach); }
+  new MutationObserver(scan).observe(document.body, { childList: true, subtree: true });
+  scan();
 })();
 </script>
 <script>
