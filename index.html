@@ -3904,6 +3904,26 @@
   html body #mlDrawer .cc-title.t2, html body #mlDrawer .cc-title.t2 * { color: #0D9488 !important; }
   html body #mlDrawer .cc-card { padding-bottom: 14px; }
 
+  /* notification configuration details page */
+  html body #screen-notifDetails .nd-card { background: #fff; border: 1px solid #E3E8F0; padding: 16px 18px; min-width: 0; }
+  html body #screen-notifDetails .nd-hero { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 14px; }
+  html body #screen-notifDetails .nd-who { flex: 1; min-width: 180px; }
+  html body #screen-notifDetails .nd-name { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 16px; }
+  html body #screen-notifDetails .nd-who p { margin: 3px 0 0; font-size: 12.5px; color: #6B7280 !important; }
+  html body #screen-notifDetails .nd-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+  html body #screen-notifDetails .nd-wide { grid-column: 1 / -1; }
+  html body #screen-notifDetails .nd-card h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: 14px; }
+  html body #screen-notifDetails .nd-card h3:not(#_), html body #screen-notifDetails .nd-card h3:not(#_) * { color: #1F4E9E !important; }
+  html body #screen-notifDetails .nd-card h3 svg { width: 16px; height: 16px; }
+  html body #screen-notifDetails .nd-row { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid #EEF1F6; font-size: 13px; }
+  html body #screen-notifDetails .nd-row > span, html body #screen-notifDetails .nd-label { color: #6B7280 !important; }
+  html body #screen-notifDetails .nd-row > b { font-weight: 600; text-align: right; min-width: 0; overflow-wrap: anywhere; }
+  html body #screen-notifDetails .nd-ch { display: inline-flex; align-items: center; gap: 7px; }
+  html body #screen-notifDetails .nd-ch svg { width: 14px; height: 14px; }
+  html body #screen-notifDetails .nd-pref { border: 1px solid #F5D9A8 !important; background: #FFF7E8 !important; font-size: 10.5px; }
+  html body #screen-notifDetails .nd-label { margin: 12px 0 5px; font-size: 12px; }
+  html body #screen-notifDetails .nd-box { padding: 10px 12px; border: 1px solid #E3E8F0; background: #F9FAFD; font-size: 13px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  html body #screen-notifConfig #ncRows tr { cursor: pointer; }
   /* notification configuration page */
   html body #screen-notifConfig .nc-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; flex: none; margin-bottom: 12px; }
   html body #screen-notifConfig .nc-tabs { display: flex; gap: 10px; min-width: 0; overflow-x: auto; }
@@ -3933,8 +3953,6 @@
   html body #screen-notifConfig .nc-chip { display: inline-flex; align-items: center; gap: 5px; border: 1px solid #BBD0F7 !important; background: #EEF4FF !important; }
   html body #screen-notifConfig .nc-chip:not(#_), html body #screen-notifConfig .nc-chip:not(#_) * { color: #1F4E9E !important; }
   html body #screen-notifConfig .nc-chip svg { width: 12px; height: 12px; }
-  html body #screen-notifConfig .nc-chip .nc-star { fill: #F59E0B; }
-  html body #screen-notifConfig .nc-chip .nc-star, html body #screen-notifConfig .nc-chip .nc-star * { color: #F59E0B !important; }
   html body #screen-notifConfig .nc-kind { font-size: 10.5px; }
   html body #ncDrawer .drawer-sub:empty { display: none; }
   html:root body #ncDrawer #ncBody { display: flex; flex-direction: column; flex: none; gap: 14px; padding: 14px 16px; }
@@ -5591,6 +5609,17 @@
   </div>
 </div>
 
+<!-- NOTIFICATION DETAILS SCREEN -->
+<div class="screen" id="screen-notifDetails">
+  <div class="app">
+    <aside class="sidebar" data-sidebar></aside>
+    <div class="main">
+      <header class="topbar" data-topbar></header>
+      <div class="content" id="ndBody"></div>
+    </div>
+  </div>
+</div>
+
 <!-- GATEWAYS SCREEN -->
 <div class="screen" id="screen-gateways">
   <div class="app">
@@ -6948,6 +6977,9 @@ function renderTopbar() {
   } else if (state.currentScreen === 'gatewayDetails') {
     const x = GATEWAYS.find(i => i.id === state.detailsGatewayId);
     titleHtml = crumb('gateways', 'Gateways', x && x.name);
+  } else if (state.currentScreen === 'notifDetails') {
+    const x = NC_CONFIGS.find(i => i.id === state.detailsNotifId);
+    titleHtml = crumb('notifConfig', 'Notification Configuration', x && x.name);
   } else if (state.currentScreen === 'dashboardCanvas') {
     const _cd = (typeof DASHBOARDS !== 'undefined') ? DASHBOARDS.find(x => x.id === state.canvasDashId) : null;
     titleHtml = `<div class="dv-head"><button class="dv-back" title="Back to dashboards" onclick="switchScreen('dashboards')">${li('arrow-left')}</button><div class="dv-crumb"><span class="k">Dashboard</span><span class="n">${_cd ? _kvEscape(_cd.title) : ''}</span></div></div>`;
@@ -12866,7 +12898,21 @@ const NC_VARS = { IncidentId: 'INC-1042', DeviceName: 'Boiler B-07', DeviceGroup
 const ncDaysAgo = n => Date.now() - n * 86400000;
 const NC_CONFIGS = [
   { id: 'nc-1', name: 'PH Critical Alert', desc: 'PH Critical Alert', channels: ['Email'], preferred: ['Email'], template: 'PH Critical Alert', subject: '[{{Severity}}] {{DeviceName}} — {{Parameter}} out of range', body: '{{Parameter}} is {{TriggerValue}}, past the limit of {{Threshold}}.', severity: ['Critical'], escalation: false, active: true, by: 'Ravi Prasad', modified: ncDaysAgo(21), providers: {} },
-  { id: 'nc-2', name: 'Report Schedule Config', desc: '', channels: ['Email'], preferred: ['Email'], template: 'Report Delivery Email', subject: '{{ReportName}} is ready', body: 'Your report {{ReportName}} is attached.', severity: ['Information'], escalation: false, active: true, by: 'Super Admin', modified: ncDaysAgo(107), providers: {} }
+  { id: 'nc-2', name: 'Report Schedule Config', desc: '', channels: ['Email'], preferred: ['Email'], template: 'Report Delivery Email', subject: '{{ReportName}} is ready', body: 'Your report {{ReportName}} is attached.', severity: ['Information'], escalation: false, active: true, by: 'Super Admin', modified: ncDaysAgo(107), providers: {} },
+  ...[
+    ['Boiler High Temperature', 'Boiler temperature is above the safe limit', 'Email,SMS', 'SMS', 'Boiler temperature SMS', 'Critical,Emergency', false, true, 'Ravi Prasad', 2],
+    ['Tank Level Low', 'Water tank level has dropped below 20%', 'SMS,WhatsApp', 'WhatsApp', 'Tank level WhatsApp', 'Warning', false, true, 'Ravi Prasad', 4],
+    ['Unacknowledged Critical Alert', 'Raised when nobody acknowledges in 15 minutes', 'SMS,Push', 'SMS', 'Escalation SMS', 'Critical', true, true, 'Super Admin', 6],
+    ['Device Offline', 'A device has stopped sending readings', 'Email,Push', 'Push', 'Device offline push', 'Warning', false, true, 'Axis Analytics', 9],
+    ['Pump Vibration Warning', 'Vibration is higher than usual', 'Email', 'Email', 'Vibration email', 'Warning', false, true, 'Ravi Prasad', 14],
+    ['ERP Incident Webhook', 'Sends every incident to the ERP system', 'Webhook', 'Webhook', 'Incident JSON', 'Critical,Warning', false, true, 'Super Admin', 28],
+    ['Night Shift Escalation', 'Backup contact for alerts after 10 pm', 'WhatsApp,SMS', 'WhatsApp', 'Night shift message', 'Emergency', true, false, 'Ravi Prasad', 41],
+    ['Energy Peak Notice', 'Power demand is close to the contract limit', 'Email', 'Email', 'Peak demand email', 'Information', false, true, 'Axis Analytics', 63],
+    ['Plant Emergency Broadcast', 'Tells the whole plant team at once', 'Email,SMS,WhatsApp,Push', 'SMS', 'Emergency broadcast', 'Emergency', true, true, 'Super Admin', 88],
+    ['Filter Maintenance Reminder', 'Filter is due for cleaning', 'Push', 'Push', 'Maintenance push', 'Information', false, false, 'Ravi Prasad', 132]
+  ].map(([name, desc, channels, preferred, template, severity, escalation, active, by, days], i) => ({ id: 'nc-' + (i + 3), name, desc, channels: channels.split(','), preferred: [preferred], template,
+    subject: '[{{Severity}}] {{DeviceName}}', body: '{{AlertRule}} on {{DeviceName}}: {{Parameter}} is {{TriggerValue}}.', severity: severity.split(','), escalation, active, by, modified: ncDaysAgo(days),
+    providers: channels.includes('Webhook') ? { Webhook: { url: 'https://erp.example.com/hooks/incidents' } } : {} }))
 ];
 let ncSort = { key: 'modified', dir: -1 }, ncDraft = null;
 function ncAgo(t) { const d = Math.floor((Date.now() - t) / 86400000); return d < 1 ? 'Today' : d + ' d ago'; }
@@ -12887,16 +12933,15 @@ function renderNotifConfig() {
     .sort((a, b) => (get(a) > get(b) ? 1 : get(a) < get(b) ? -1 : 0) * ncSort.dir);
   const th = (label, key) => key ? `<th><button type="button" class="nc-sort" onclick="ncSortBy('${key}')">${label}${li(ncSort.key !== key ? 'arrow-up-down' : ncSort.dir > 0 ? 'arrow-up' : 'arrow-down')}</button></th>` : `<th>${label}</th>`;
   document.getElementById('ncHead').innerHTML = `<tr>${th('Configuration', 'name')}${th('Channels')}${th('Template')}${th('Status', 'status')}${th('Last modified', 'modified')}${th('Actions')}</tr>`;
-  const chips = c => `<div class="nc-chips">${c.channels.map(x => { const star = c.preferred.includes(x); return `<span class="chip nc-chip"${star ? ' title="Preferred channel"' : ''}>${li(NC_CHANNELS[x])}${x}${star ? li('star').replace('data-lucide=', 'class="nc-star" data-lucide=') : ''}</span>`; }).join('')}</div>`;
-  body.innerHTML = list.map(c => `<tr>
+  const chips = c => `<div class="nc-chips">${c.channels.map(x => `<span class="chip nc-chip">${li(NC_CHANNELS[x])}${x}</span>`).join('')}</div>`;
+  body.innerHTML = list.map(c => `<tr tabindex="0" onclick="ncDetails('${c.id}')" onkeydown="if(event.key==='Enter'&&event.target===this)ncDetails('${c.id}')">
       <td><div class="cell-user"><div class="dev-ico">${li(c.escalation ? 'trending-up' : 'bell')}</div><div>
         <div class="cell-user-name nc-name">${_kvEscape(c.name)}${c.escalation ? '<span class="chip nc-chip nc-kind">Escalation</span>' : ''}</div>
         <div class="cell-user-sub nc-sub" title="${_kvEscape(c.desc)}">${_kvEscape(c.desc || 'No description')}</div></div></div></td>
       <td>${chips(c)}</td><td>${_kvEscape(c.template)}</td>
       <td><span class="chip ${c.active ? 'chip-active' : 'chip-inactive'}"><span class="dot"></span>${c.active ? 'Active' : 'Inactive'}</span></td>
       <td><div>${ncAgo(c.modified)}</div><div class="cell-user-sub">by ${_kvEscape(c.by)}</div></td>
-      <td><div class="row-actions">
-        <button class="icon-btn" title="View" aria-label="View" onclick="ncView('${c.id}')">${li('eye')}</button>
+      <td onclick="event.stopPropagation()"><div class="row-actions">
         <button class="icon-btn" title="Edit" aria-label="Edit" onclick="ncOpen('${c.id}')">${li('pencil')}</button>
         <button class="icon-btn" title="Delete" aria-label="Delete" onclick="ncDelete('${c.id}')" style="color:var(--danger)">${li('trash-2')}</button></div></td></tr>`).join('')
     || `<tr><td colspan="6"><div class="ota-empty">${li('bell')}<span>${NC_CONFIGS.length ? 'No configurations match your filters.' : 'No notification configurations yet.'}</span></div></td></tr>`;
@@ -12904,7 +12949,7 @@ function renderNotifConfig() {
 }
 function ncDelete(id) {
   const c = NC_CONFIGS.find(x => x.id === id); if (!c) return;
-  confirmDialog(`Delete configuration "${c.name}"?`, 'No more notifications will be sent with it.', () => { NC_CONFIGS.splice(NC_CONFIGS.indexOf(c), 1); renderNotifConfig(); toast('Configuration deleted', 'danger'); });
+  confirmDialog(`Delete configuration "${c.name}"?`, 'No more notifications will be sent with it.', () => { NC_CONFIGS.splice(NC_CONFIGS.indexOf(c), 1); renderNotifConfig(); if (state.currentScreen === 'notifDetails') switchScreen('notifConfig'); toast('Configuration deleted', 'danger'); });
 }
 function ncSheet(title, body, foot) {
   ncClose(true);
@@ -12927,12 +12972,33 @@ function ncClose(now) {
 }
 function ncBlank() { return { id: null, name: '', desc: '', channels: [], preferred: [], template: '', subject: '', body: '', severity: [], escalation: false, active: true, providers: {} }; }
 function ncFill(text) { return String(text || '').replace(/\{\{(\w+)\}\}/g, (m, k) => NC_VARS[k] != null ? NC_VARS[k] : m); }
-function ncView(id) {
-  const c = NC_CONFIGS.find(x => x.id === id);
-  const row = (k, v) => `<div class="ota-review"><span>${k}</span><b>${v}</b></div>`;
-  ncSheet(c.name, otaCard('info', 'Details', `<div class="field">${row('Description', _kvEscape(c.desc || '—'))}${row('Status', c.active ? 'Active' : 'Inactive')}${row('Used as', c.escalation ? 'Escalation configuration' : 'Regular notification')}
-      ${row('Channels', c.channels.join(', '))}${row('Preferred', c.preferred.join(', ') || '—')}${row('Severity', c.severity.join(', '))}${row('Last modified', `${ncAgo(c.modified)} by ${_kvEscape(c.by)}`)}</div>`)
-    + otaCard('file-text', _kvEscape(c.template), `<div class="field"><div class="nc-preview">${c.subject ? `<b>${_kvEscape(ncFill(c.subject))}</b>` : ''}<p>${_kvEscape(ncFill(c.body))}</p></div><div class="ota-hint int-under">Shown with sample values.</div></div>`), '');
+function ncDetails(id) {
+  state.detailsNotifId = id;
+  switchScreen('notifDetails');
+}
+function renderNotifDetails() {
+  const box = document.getElementById('ndBody'), c = NC_CONFIGS.find(x => x.id === state.detailsNotifId);
+  if (!box) return;
+  if (!c) { switchScreen('notifConfig'); return; }
+  /* the menu is drawn on the list screen; this page shows a copy of it */
+  const from = document.querySelector('#screen-notifConfig [data-sidebar]'), to = document.querySelector('#screen-notifDetails [data-sidebar]');
+  if (from && to) to.innerHTML = from.innerHTML;
+  const esc = v => _kvEscape(v || ''), row = (k, v) => `<div class="nd-row"><span>${k}</span><b>${v}</b></div>`;
+  const card = (icon, title, inner, cls) => `<section class="nd-card ${cls || ''}"><h3>${li(icon)}${title}</h3>${inner}</section>`;
+  box.innerHTML = `
+    <section class="nd-card nd-hero"><div class="dev-ico">${li(c.escalation ? 'trending-up' : 'bell')}</div>
+      <div class="nd-who"><div class="nd-name"><b>${esc(c.name)}</b><span class="chip ${c.active ? 'chip-active' : 'chip-inactive'}"><span class="dot"></span>${c.active ? 'Active' : 'Inactive'}</span></div>
+        <p>${esc(c.desc) || 'No description'}</p></div>
+      <div class="row-actions"><button class="icon-btn" title="Edit" aria-label="Edit" onclick="ncOpen('${c.id}')">${li('pencil')}</button>
+        <button class="icon-btn" title="Delete" aria-label="Delete" onclick="ncDelete('${c.id}')" style="color:var(--danger)">${li('trash-2')}</button></div></section>
+    <div class="nd-grid">
+      ${card('info', 'Details', row('Used as', c.escalation ? 'Escalation configuration' : 'Regular notification') + row('Severity', esc(c.severity.join(', '))) + row('Last modified', ncAgo(c.modified)) + row('Modified by', esc(c.by)))}
+      ${card('radio', 'Channels', c.channels.map(x => row(`<span class="nd-ch">${li(NC_CHANNELS[x])}${x}${c.preferred.includes(x) ? '<span class="chip nd-pref">Preferred</span>' : ''}</span>`,
+        x === 'Webhook' ? esc((c.providers.Webhook || {}).url) || '—' : esc((c.providers[x] || {}).mode || 'Platform default'))).join(''))}
+      ${card('file-text', 'Template', row('Template name', esc(c.template)) + row('Subject', esc(c.subject) || '—') + `<div class="nd-label">Message body</div><div class="nd-box">${esc(c.body)}</div>
+        <div class="nd-label">Preview with sample values</div><div class="nd-box">${c.subject ? `<b>${esc(ncFill(c.subject))}</b>\n` : ''}${esc(ncFill(c.body))}</div>`, 'nd-wide')}
+    </div>`;
+  if (window.lucide) window.lucide.createIcons();
 }
 function ncOpen(id) {
   const c = id && NC_CONFIGS.find(x => x.id === id);
@@ -13012,6 +13078,7 @@ function ncSave(stay) {
   Object.assign(data, { id: data.id || 'nc-' + Date.now(), by: 'Ravi Prasad', modified: Date.now() });
   if (cur) Object.assign(cur, data); else NC_CONFIGS.unshift(data);
   renderNotifConfig();
+  if (state.currentScreen === 'notifDetails') { state.detailsNotifId = data.id; renderNotifDetails(); renderTopbar(); }
   toast(cur ? 'Configuration updated' : 'Configuration created', 'success');
   if (!stay) return ncClose();
   w.id = data.id; const now = Object.assign(ncBlank(), JSON.parse(JSON.stringify(data))); delete now.by; delete now.modified; w.start = JSON.stringify(now);
@@ -15806,7 +15873,7 @@ const _SCREEN_KEY = 'axiot_screen_' + location.pathname;
 const _SCREEN_CTX = {
   deviceDetails: 'detailsDeviceId', deviceProfileDetails: 'detailsDeviceProfileId',
   gatewayDetails: 'detailsGatewayId', enterpriseDetails: 'detailsEnterpriseId',
-  userDetails: 'detailsUserIdx', dashboardCanvas: 'canvasDashId'
+  userDetails: 'detailsUserIdx', dashboardCanvas: 'canvasDashId', notifDetails: 'detailsNotifId'
 };
 function _persistScreen(name) {
   try {
@@ -15827,6 +15894,7 @@ function restoreScreen() {
     if (n === 'enterpriseDetails'    && id != null) return openEnterpriseDetails(id);
     if (n === 'userDetails'          && id != null) return openUserDetails(id);
     if (n === 'dashboardCanvas'      && id != null) return openDashboardCanvas(id);
+    if (n === 'notifDetails'         && id != null) return ncDetails(id);
     if (document.getElementById('screen-' + n)) switchScreen(n);
   } catch (e) { /* stale id -> stay on default screen */ }
 }
@@ -15845,6 +15913,7 @@ function switchScreen(name) {
   if (name === 'deviceProfileDetails') activeForSidebar = 'deviceProfiles';
   if (name === 'enterpriseDetails')    activeForSidebar = 'enterprises';
   if (name === 'gatewayDetails')       activeForSidebar = 'gateways';
+  if (name === 'notifDetails')         activeForSidebar = 'notifConfig';
   if (name === 'dashboardCanvas')      activeForSidebar = 'dashboards';
   renderSidebar(activeForSidebar);
   renderTopbar();
@@ -15858,6 +15927,7 @@ function switchScreen(name) {
   if (name === 'integrations')   renderIntegrations();
   if (name === 'models')         renderModels();
   if (name === 'notifConfig')    renderNotifConfig();
+  if (name === 'notifDetails')   renderNotifDetails();
   if (name === 'dashboards')     renderDashboardsPage();
   if (name === 'dashboardCanvas') renderDashboardCanvas();
   if (name === 'enterprises')    renderEnterprisesPage();
