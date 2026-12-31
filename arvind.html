@@ -3717,7 +3717,8 @@
   html body #screen-deviceDetails .mc-legend u { width: 10px; height: 10px; background: #2B5CAD; }
 
   /* OTA updates page */
-  html body #screen-otaUpdates .ota-tabs { display: flex; gap: 10px; flex: none; margin-bottom: 12px; overflow-x: auto; }
+  html body #screen-otaUpdates .ota-tabs { display: flex; gap: 10px; min-width: 0; overflow-x: auto; }
+  html body #screen-otaUpdates .ota-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; flex: none; margin-bottom: 12px; }
   html body #screen-otaUpdates .ota-tab { display: inline-flex; align-items: center; gap: 7px; flex: none; padding: 9px 16px; background: #fff; border: 1px solid #E3E8F0; border-radius: 8px; font: 600 12.5px inherit; font-family: inherit; cursor: pointer; }
   html body #screen-otaUpdates .ota-tab svg { width: 15px; height: 15px; }
   html body #screen-otaUpdates .ota-tab.active { background: #1F4E9E; border-color: #1F4E9E; }
@@ -3738,6 +3739,7 @@
   html:root body #otaDrawer .drawer-body { padding: 0; gap: 0; }
   html:root body #otaDrawer #otaSteps { display: flex; align-items: center; flex: none; margin: 0; padding: 12px 16px; background: #fff; border: solid var(--border); border-width: 0 0 1px; }
   html:root body #otaDrawer #otaSteps[style*="none"] { display: none; }
+  html body #otaDrawer .drawer-sub:empty { display: none; }
   html:root body #otaDrawer #otaBody { display: flex; flex-direction: column; flex: none; gap: 14px; padding: 14px 16px; }
   html body #otaDrawer .ota-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
   html body #otaDrawer .ota-hint { margin: -6px 0 12px; font-size: 12px; color: #6B7280 !important; }
@@ -5291,7 +5293,10 @@
     <div class="main">
       <header class="topbar" data-topbar></header>
       <div class="content">
-        <div class="ota-tabs" id="otaTabs"></div>
+        <div class="ota-top">
+          <div class="ota-tabs" id="otaTabs"></div>
+          <button class="btn btn-primary ota-add" onclick="otaOpen()"><i data-lucide="plus"></i> Add package</button>
+        </div>
         <div class="panel">
           <div class="toolbar">
             <div class="search-box">
@@ -5300,7 +5305,6 @@
             </div>
             <div class="ota-filter"><select class="select" id="otaType" aria-label="Type" onchange="renderOtaPage()"><option value="">All types</option><option>Firmware</option><option>Software</option></select></div>
             <div class="ota-filter"><select class="select" id="otaProfile" aria-label="Profile" onchange="renderOtaPage()"></select></div>
-            <button class="btn btn-primary ota-add" onclick="otaOpen()"><i data-lucide="plus"></i> Add package</button>
           </div>
           <div class="tbl-wrap"><table><thead id="otaHead"></thead><tbody id="otaRows"></tbody></table></div>
         </div>
@@ -12070,7 +12074,7 @@ function otaOpen(pkgId) {
   a.className = 'drawer'; a.id = 'otaDrawer'; a.dataset.ota = '1';
   a.innerHTML = `
     <div class="drawer-head"><div><div class="drawer-title">${p ? 'Send update' : 'Add package'}</div>
-      <div class="drawer-sub">${p ? 'Choose the devices to send it to.' : 'Add a firmware or software version, then choose the devices to send it to.'}</div></div>
+      <div class="drawer-sub">${p ? 'Choose the devices to send it to.' : ''}</div></div>
       <button class="icon-btn" title="Close" aria-label="Close" onclick="otaClose()">${li('x')}</button></div>
     <div class="drawer-body"><div class="pw-steps" id="otaSteps"></div><div id="otaBody"></div></div>
     <div class="drawer-foot"><button class="btn btn-secondary" id="otaBack" onclick="otaGo(state._ota.step - 1)" style="margin-right:auto">← Back</button>
