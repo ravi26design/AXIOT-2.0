@@ -4025,6 +4025,213 @@
   html body #ncDrawer .nc-pill.nc-c-Webhook.on:not(#_):not(#_) { background: #FDF0F6 !important; border-color: #BE185D !important; }
   html body #ncDrawer .nc-pill.nc-c-Webhook.on:not(#_):not(#_), html body #ncDrawer .nc-pill.nc-c-Webhook.on:not(#_):not(#_) * { color: #BE185D !important; }
 
+  /* incidents list and details */
+  html body #screen-incidents .nc-top { display: flex; flex: none; margin-bottom: 12px; }
+  html body #screen-incidents .nc-tabs { display: flex; gap: 10px; min-width: 0; overflow-x: auto; }
+  html body #screen-incidents .nc-tab { display: inline-flex; align-items: center; gap: 7px; flex: none; padding: 9px 14px; background: #fff; border: 1px solid #E3E8F0; border-radius: 8px; font-family: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+  html body #screen-incidents .nc-tab svg { width: 15px; height: 15px; }
+  html body #screen-incidents .nc-tab em { min-width: 20px; padding: 1px 6px; border-radius: 999px; background: #EEF1F6; font-style: normal; font-size: 11px; text-align: center; }
+  html body #screen-incidents .nc-tab.active { background: #1F4E9E; border-color: #1F4E9E; }
+  html body #screen-incidents .nc-tab.active:not(#_), html body #screen-incidents .nc-tab.active:not(#_) * { color: #fff !important; }
+  html body #screen-incidents .nc-tab.active em { background: rgba(255,255,255,.2); }
+  html body #screen-incidents .toolbar { flex-wrap: wrap; gap: 8px; }
+  html body #screen-incidents .toolbar .search-box { flex: 1 1 230px; max-width: 320px; }
+  html body #screen-incidents .nc-filter { width: 150px; }
+  html body #screen-incidents .nc-clear svg { width: 14px; height: 14px; }
+  html body #screen-incidents .tbl-wrap table { min-width: 1000px; }
+  html body #screen-incidents td, html body #screen-incidents th { white-space: nowrap; }
+  html body #screen-incidents td:not(#_), html body #screen-incidents th:not(#_) { padding-left: 9px !important; padding-right: 9px !important; }
+  html body #screen-incidents th:first-child, html body #screen-incidents td:first-child:not([colspan]) { position: sticky; left: 0; z-index: 2; }
+  html body #screen-incidents th:last-child, html body #screen-incidents td:last-child:not([colspan]) { position: sticky; right: 0; z-index: 2; border-left: 1px solid #EEF1F6; }
+  html body #screen-incidents th:first-child, html body #screen-incidents th:last-child { background: #E1EAF9; }
+  html body #screen-incidents td:first-child:not([colspan]), html body #screen-incidents td:last-child:not([colspan]) { background: #fff; }
+  html body #screen-incidents tbody tr:nth-child(even) td:first-child, html body #screen-incidents tbody tr:nth-child(even) td:last-child { background: #F9FAFD; }
+  html body #screen-incidents #inRows tr { cursor: pointer; }
+  html body #screen-incidents td .row-actions { justify-content: flex-start; }
+  html body #screen-incidents .nc-sort { display: inline-flex; align-items: center; gap: 4px; padding: 0; background: none; border: 0; font: inherit; text-transform: inherit; letter-spacing: inherit; cursor: pointer; }
+  html body #screen-incidents .nc-sort, html body #screen-incidents .nc-sort * { color: inherit !important; }
+  html body #screen-incidents .nc-sort svg { width: 13px; height: 13px; }
+  html body #screen-incidents .in-id { display: flex; align-items: center; gap: 6px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  html body #screen-incidents .in-copy { display: inline-grid; place-items: center; padding: 2px; background: none; border: 0; cursor: pointer; }
+  html body #screen-incidents .in-copy svg { width: 13px; height: 13px; }
+  html body #screen-incidents .in-link, html body #screen-incidentDetails .in-link { font-weight: 600; text-decoration: none; }
+  html body #screen-incidents .in-link:not(#_), html body #screen-incidentDetails .in-link:not(#_) { color: #1F4E9E !important; }
+  html body #screen-incidents .in-ack:not(#_), html body .in-ack:not(#_) *, html body #screen-incidentDetails .in-ack:not(#_), html body .in-ack:not(#_) * { color: #1F4E9E !important; }
+  html body #screen-incidents .in-res:not(#_), html body .in-res:not(#_) *, html body #screen-incidentDetails .in-res:not(#_), html body .in-res:not(#_) * { color: #15803D !important; }
+  html body .chip.in-sev-Emergency:not(#_):not(#_) { border: 1px solid #B42318 !important; background: #B42318 !important; }
+  html body .chip.in-sev-Emergency:not(#_):not(#_), html body .chip.in-sev-Emergency:not(#_):not(#_) * { color: #FFFFFF !important; }
+  html body .chip.in-sev-Emergency .dot { background: #FFFFFF !important; }
+  html body .chip.in-sev-Critical:not(#_):not(#_) { border: 1px solid #F5C2BC !important; background: #FDF0EE !important; }
+  html body .chip.in-sev-Critical:not(#_):not(#_), html body .chip.in-sev-Critical:not(#_):not(#_) * { color: #B42318 !important; }
+  html body .chip.in-sev-Critical .dot { background: #B42318 !important; }
+  html body .chip.in-sev-Warning:not(#_):not(#_) { border: 1px solid #F5D9A8 !important; background: #FFF6E5 !important; }
+  html body .chip.in-sev-Warning:not(#_):not(#_), html body .chip.in-sev-Warning:not(#_):not(#_) * { color: #B45309 !important; }
+  html body .chip.in-sev-Warning .dot { background: #B45309 !important; }
+  html body .chip.in-sev-Information:not(#_):not(#_) { border: 1px solid #BBD0F7 !important; background: #EEF4FF !important; }
+  html body .chip.in-sev-Information:not(#_):not(#_), html body .chip.in-sev-Information:not(#_):not(#_) * { color: #1F4E9E !important; }
+  html body .chip.in-sev-Information .dot { background: #1F4E9E !important; }
+  html body .chip.in-st-Open:not(#_):not(#_) { border: 1px solid #F5C2BC !important; background: #FDF0EE !important; }
+  html body .chip.in-st-Open:not(#_):not(#_), html body .chip.in-st-Open:not(#_):not(#_) * { color: #B42318 !important; }
+  html body .chip.in-st-Open .dot { background: #B42318 !important; }
+  html body .chip.in-st-Acknowledged:not(#_):not(#_) { border: 1px solid #BBD0F7 !important; background: #EEF4FF !important; }
+  html body .chip.in-st-Acknowledged:not(#_):not(#_), html body .chip.in-st-Acknowledged:not(#_):not(#_) * { color: #1F4E9E !important; }
+  html body .chip.in-st-Acknowledged .dot { background: #1F4E9E !important; }
+  html body .chip.in-st-Resolved:not(#_):not(#_) { border: 1px solid #BBE5C8 !important; background: #EDFBF2 !important; }
+  html body .chip.in-st-Resolved:not(#_):not(#_), html body .chip.in-st-Resolved:not(#_):not(#_) * { color: #15803D !important; }
+  html body .chip.in-st-Resolved .dot { background: #15803D !important; }
+  html body #screen-incidentDetails .nd-card { background: #fff; border: 1px solid #E3E8F0; padding: 16px 18px; min-width: 0; }
+  html body #screen-incidentDetails .nd-hero { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 14px; }
+  html body #screen-incidentDetails .nd-who { flex: 1; min-width: 180px; }
+  html body #screen-incidentDetails .nd-name { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 16px; }
+  html body #screen-incidentDetails .nd-who p { margin: 3px 0 0; font-size: 12.5px; color: #6B7280 !important; }
+  html body #screen-incidentDetails .nd-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+  html body #screen-incidentDetails .nd-card h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: 14px; }
+  html body #screen-incidentDetails .nd-card h3:not(#_), html body #screen-incidentDetails .nd-card h3:not(#_) * { color: #1F4E9E !important; }
+  html body #screen-incidentDetails .nd-card h3 svg { width: 16px; height: 16px; }
+  html body #screen-incidentDetails .nd-row { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid #EEF1F6; font-size: 13px; }
+  html body #screen-incidentDetails .nd-row > span { color: #6B7280 !important; }
+  html body #screen-incidentDetails .nd-row > b { font-weight: 600; text-align: right; min-width: 0; overflow-wrap: anywhere; }
+  html body #screen-incidentDetails .in-line { list-style: none; margin: 4px 0 0; padding: 0; }
+  html body #screen-incidentDetails .in-line li { position: relative; padding: 0 0 16px 22px; font-size: 13px; }
+  html body #screen-incidentDetails .in-line li::before { content: ""; position: absolute; left: 0; top: 3px; width: 11px; height: 11px; border: 2px solid #C7D0DD; border-radius: 50%; background: #fff; box-sizing: border-box; z-index: 1; }
+  html body #screen-incidentDetails .in-line li::after { content: ""; position: absolute; left: 5px; top: 12px; bottom: -3px; width: 1px; background: #E3E8F0; }
+  html body #screen-incidentDetails .in-line li:last-child::after { display: none; }
+  html body #screen-incidentDetails .in-line li.done::before { border-color: #1F4E9E; background: #1F4E9E; }
+  html body #screen-incidentDetails .in-line span { display: block; margin-top: 2px; font-size: 12px; color: #6B7280 !important; }
+
+  /* alert rules: list, details, five-step sheet */
+  html body #screen-alertRules .nc-top { display: flex; flex: none; margin-bottom: 12px; }
+  html body #screen-alertRules .nc-tabs { display: flex; gap: 10px; min-width: 0; overflow-x: auto; }
+  html body #screen-alertRules .nc-tab { display: inline-flex; align-items: center; gap: 7px; flex: none; padding: 9px 14px; background: #fff; border: 1px solid #E3E8F0; border-radius: 8px; font-family: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+  html body #screen-alertRules .nc-tab svg { width: 15px; height: 15px; }
+  html body #screen-alertRules .nc-tab em { min-width: 20px; padding: 1px 6px; border-radius: 999px; background: #EEF1F6; font-style: normal; font-size: 11px; text-align: center; }
+  html body #screen-alertRules .nc-tab.active { background: #1F4E9E; border-color: #1F4E9E; }
+  html body #screen-alertRules .nc-tab.active:not(#_), html body #screen-alertRules .nc-tab.active:not(#_) * { color: #fff !important; }
+  html body #screen-alertRules .nc-tab.active em { background: rgba(255,255,255,.2); }
+  html body #screen-alertRules .toolbar { flex-wrap: wrap; gap: 8px; }
+  html body #screen-alertRules .toolbar .search-box { flex: 1 1 230px; max-width: 320px; }
+  html body #screen-alertRules .nc-filter { width: 150px; }
+  html body #screen-alertRules .nc-clear svg { width: 14px; height: 14px; }
+  html body #screen-alertRules .tbl-wrap table { min-width: 1000px; }
+  html body #screen-alertRules td, html body #screen-alertRules th { white-space: nowrap; }
+  html body #screen-alertRules td:not(#_), html body #screen-alertRules th:not(#_) { padding-left: 9px !important; padding-right: 9px !important; }
+  html body #screen-alertRules th:first-child, html body #screen-alertRules td:first-child:not([colspan]) { position: sticky; left: 0; z-index: 2; }
+  html body #screen-alertRules th:last-child, html body #screen-alertRules td:last-child:not([colspan]) { position: sticky; right: 0; z-index: 2; border-left: 1px solid #EEF1F6; }
+  html body #screen-alertRules th:first-child, html body #screen-alertRules th:last-child { background: #E1EAF9; }
+  html body #screen-alertRules td:first-child:not([colspan]), html body #screen-alertRules td:last-child:not([colspan]) { background: #fff; }
+  html body #screen-alertRules tbody tr:nth-child(even) td:first-child, html body #screen-alertRules tbody tr:nth-child(even) td:last-child { background: #F9FAFD; }
+  html body #screen-alertRules #arRows tr { cursor: pointer; }
+  html body #screen-alertRules td .row-actions { justify-content: flex-start; }
+  html body #screen-alertRules .nc-sort { display: inline-flex; align-items: center; gap: 4px; padding: 0; background: none; border: 0; font: inherit; text-transform: inherit; letter-spacing: inherit; cursor: pointer; }
+  html body #screen-alertRules .nc-sort, html body #screen-alertRules .nc-sort * { color: inherit !important; }
+  html body #screen-alertRules .nc-sort svg { width: 13px; height: 13px; }
+  html body #screen-alertRules .in-id { display: flex; align-items: center; gap: 6px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  html body #screen-alertRules .in-copy { display: inline-grid; place-items: center; padding: 2px; background: none; border: 0; cursor: pointer; }
+  html body #screen-alertRules .in-copy svg { width: 13px; height: 13px; }
+  html body #screen-alertRules .in-link, html body #screen-alertDetails .in-link { font-weight: 600; text-decoration: none; }
+  html body #screen-alertRules .in-link:not(#_), html body #screen-alertDetails .in-link:not(#_) { color: #1F4E9E !important; }
+  html body #screen-alertRules .in-ack:not(#_), html body .in-ack:not(#_) *, html body #screen-alertDetails .in-ack:not(#_), html body .in-ack:not(#_) * { color: #1F4E9E !important; }
+  html body #screen-alertRules .in-res:not(#_), html body .in-res:not(#_) *, html body #screen-alertDetails .in-res:not(#_), html body .in-res:not(#_) * { color: #15803D !important; }
+  html body #screen-alertDetails .nd-card { background: #fff; border: 1px solid #E3E8F0; padding: 16px 18px; min-width: 0; }
+  html body #screen-alertDetails .nd-hero { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 14px; }
+  html body #screen-alertDetails .nd-who { flex: 1; min-width: 180px; }
+  html body #screen-alertDetails .nd-name { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 16px; }
+  html body #screen-alertDetails .nd-who p { margin: 3px 0 0; font-size: 12.5px; color: #6B7280 !important; }
+  html body #screen-alertDetails .nd-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+  html body #screen-alertDetails .nd-card h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: 14px; }
+  html body #screen-alertDetails .nd-card h3:not(#_), html body #screen-alertDetails .nd-card h3:not(#_) * { color: #1F4E9E !important; }
+  html body #screen-alertDetails .nd-card h3 svg { width: 16px; height: 16px; }
+  html body #screen-alertDetails .nd-row { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid #EEF1F6; font-size: 13px; }
+  html body #screen-alertDetails .nd-row > span { color: #6B7280 !important; }
+  html body #screen-alertDetails .nd-row > b { font-weight: 600; text-align: right; min-width: 0; overflow-wrap: anywhere; }
+  html body #screen-alertDetails .in-line { list-style: none; margin: 4px 0 0; padding: 0; }
+  html body #screen-alertDetails .in-line li { position: relative; padding: 0 0 16px 22px; font-size: 13px; }
+  html body #screen-alertDetails .in-line li::before { content: ""; position: absolute; left: 0; top: 3px; width: 11px; height: 11px; border: 2px solid #C7D0DD; border-radius: 50%; background: #fff; box-sizing: border-box; z-index: 1; }
+  html body #screen-alertDetails .in-line li::after { content: ""; position: absolute; left: 5px; top: 12px; bottom: -3px; width: 1px; background: #E3E8F0; }
+  html body #screen-alertDetails .in-line li:last-child::after { display: none; }
+  html body #screen-alertDetails .in-line li.done::before { border-color: #1F4E9E; background: #1F4E9E; }
+  html body #screen-alertDetails .in-line span { display: block; margin-top: 2px; font-size: 12px; color: #6B7280 !important; }
+  html:root body #arDrawer .drawer-body { padding: 0; gap: 0; }
+  html:root body #arDrawer #arSteps { display: flex; align-items: center; flex: none; margin: 0; padding: 12px 16px; background: #fff; border: solid var(--border); border-width: 0 0 1px; }
+  html:root body #arDrawer #arSteps[style*="none"] { display: none; }
+  html body #arDrawer .drawer-sub:empty { display: none; }
+  html:root body #arDrawer #arBody { display: flex; flex-direction: column; flex: none; gap: 14px; padding: 14px 16px; }
+  html body #arDrawer .ota-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+  html body #arDrawer .ota-hint { margin: -6px 0 12px; font-size: 12px; color: #6B7280 !important; }
+  html body #arDrawer .ota-radios { display: flex; flex-wrap: wrap; gap: 20px; }
+  html body #arDrawer .ota-radio { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-size: 13px; }
+  html body #arDrawer input[type="radio"], html body #arDrawer input[type="checkbox"] { accent-color: #1F4E9E; flex: none; }
+  html body #arDrawer .ota-drop { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 22px 12px; border: 1px dashed #B9CCF0; background: #F9FAFD; cursor: pointer; text-align: center; font-size: 13px; overflow-wrap: anywhere; }
+  html body #arDrawer .ota-drop input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  html body #arDrawer .ota-drop:focus-within { border-color: #1F4E9E; }
+  html body #arDrawer .ota-drop svg { width: 24px; height: 24px; }
+  html body #arDrawer .ota-drop small, html body #arDrawer .ota-dev small { display: block; font-size: 12px; color: #6B7280 !important; }
+  html body #arDrawer .ota-drop .ota-link { color: #1F4E9E !important; }
+  html body #arDrawer .ota-pick-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; font-size: 12.5px; }
+  html body #arDrawer .ota-dev { display: flex; align-items: center; gap: 10px; padding: 9px 12px; margin-bottom: 8px; border: 1px solid #E3E8F0; cursor: pointer; }
+  html body #arDrawer .ota-dev.on { border-color: #1F4E9E; background: #EEF4FF; }
+  html body #arDrawer .ota-dev span { flex: 1; min-width: 0; }
+  html body #arDrawer .ota-dev b { display: block; font-size: 13px; font-weight: 600; }
+  html body #arDrawer .ota-dev em { font-style: normal; font-size: 12px; }
+  html body #arDrawer .ota-review { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid #EEF1F6; font-size: 13px; }
+  html body #arDrawer .ota-review span { color: #6B7280 !important; }
+  html body #arDrawer .ota-review b { font-weight: 600; text-align: right; min-width: 0; overflow-wrap: anywhere; }
+  html body #arDrawer .ota-empty { padding: 24px 10px 30px; }
+  html body #arDrawer .drawer-head { align-items: center; min-height: 64px; padding: 0 22px; }
+  html body #arDrawer .drawer-body { background: #F3F5F9; padding: 14px 16px; display: flex; flex-direction: column; gap: 14px; }
+  html body #arDrawer .cc-card { flex: none; background: #fff; border: 1px solid var(--border); border-radius: 0; padding: 14px 16px 2px; margin: 0; }
+  html body #arDrawer .cc-title { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; margin-bottom: 14px; }
+  html body #arDrawer .cc-title.t1, html body #arDrawer .cc-title.t1 * { color: #1F4E9E !important; stroke: #1F4E9E; }
+  html body #arDrawer .cc-title.t2, html body #arDrawer .cc-title.t2 * { color: #0D9488 !important; stroke: #0D9488; }
+  html body #arDrawer .cc-title.t4, html body #arDrawer .cc-title.t4 * { color: #16A34A !important; stroke: #16A34A; }
+  html body #arDrawer .cc-title svg { width: 18px; height: 18px; }
+  html body #arDrawer .cc-title.t2, html body #arDrawer .cc-title.t2 * { color: #0D9488 !important; }
+  html body #arDrawer .cc-card { padding-bottom: 14px; }
+  html body #arDrawer .int-under { margin: 5px 0 0; }
+  html body #arDrawer .int-off { padding: 9px 12px; border: 1px solid #E3E8F0; background: #F3F5F9; font-size: 13px; color: #6B7280 !important; }
+  html body #arDrawer .int-url-row { display: grid; grid-template-columns: minmax(0, 1fr) 120px; gap: 10px; }
+  html body #arDrawer .int-head-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 32px; gap: 8px; align-items: center; margin-bottom: 8px; }
+  html body #arDrawer .int-head-labels { margin-bottom: 0; }
+  html body #arDrawer .int-note { display: flex; gap: 9px; margin-bottom: 14px; padding: 10px 12px; border: 1px solid #E3E8F0; background: #F9FAFD; font-size: 12.5px; line-height: 1.5; }
+  html body #arDrawer .int-note > svg { width: 15px; height: 15px; flex: none; margin-top: 2px; }
+  html body #arDrawer .int-note.warn { border-color: #F5D9A8; background: #FFF7E8; }
+  html body #arDrawer .int-note.ok { border-color: #BBE5C8; background: #F0FDF4; }
+  html body #arDrawer .int-count { margin-bottom: 10px; font-size: 12px; text-align: right; color: #6B7280 !important; }
+  html body #arDrawer .int-multi summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 12px; border: 1px solid #CBD5E1; border-radius: 6px; font-size: 13px; cursor: pointer; list-style: none; }
+  html body #arDrawer .int-multi summary::-webkit-details-marker { display: none; }
+  html body #arDrawer .int-multi summary svg { width: 15px; height: 15px; }
+  html body #arDrawer .int-list { max-height: 240px; overflow-y: auto; margin-top: 6px; padding: 8px; border: 1px solid #E3E8F0; }
+  html body #arDrawer .int-list > .btn { margin-bottom: 8px; }
+  html body #arDrawer .int-estimate { padding: 9px 12px; background: #ECFDF3; font-size: 13px; }
+  html body #arDrawer .int-msg-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  html body #arDrawer .int-link { padding: 0; background: none; border: 0; font: inherit; font-size: 12.5px; text-decoration: underline; cursor: pointer; }
+  html body #arDrawer .int-link:not(#_) { color: #1F4E9E !important; }
+  html body #arDrawer .int-code { font-family: 'SF Mono', Menlo, monospace !important; font-size: 12px !important; white-space: pre; }
+  html body #arDrawer .int-help { padding: 10px 12px; border: 1px solid #E3E8F0; background: #F9FAFD; font-size: 12.5px; overflow-wrap: anywhere; }
+  html body #arDrawer .int-help summary { cursor: pointer; }
+  html body #arDrawer media (max-width: 600px) { html body #arDrawer .pw-step:not(.active) .pw-step-label { display: none; } html body #arDrawer .int-url-row { grid-template-columns: 1fr; } }
+  html body #screen-alertRules .nc-top { justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  html body #screen-alertRules .ar-sub { max-width: 270px; overflow: hidden; text-overflow: ellipsis; }
+  html body #screen-alertDetails .ar-level { margin-top: 10px; font-size: 12.5px; font-weight: 700; }
+  html body #screen-alertDetails .ar-none { padding: 9px 0; font-size: 13px; color: #6B7280 !important; }
+  html body #arDrawer .ar-none { padding: 16px; margin-bottom: 10px; border: 1px dashed #D5DCE8; text-align: center; font-size: 13px; color: #6B7280 !important; }
+  html body #arDrawer .ar-who, html body #arDrawer .ar-toggle, html body #arDrawer .ar-box-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  html body #arDrawer .ar-who { padding: 8px 12px; margin-bottom: 8px; border: 1px solid #E3E8F0; }
+  html body #arDrawer .ar-who b, html body #arDrawer .ar-toggle b { display: block; font-size: 13px; overflow-wrap: anywhere; }
+  html body #arDrawer .ar-who small, html body #arDrawer .ar-toggle small { display: block; margin-top: 2px; font-size: 12px; color: #6B7280 !important; }
+  html body #arDrawer .ar-add { display: grid; grid-template-columns: 140px minmax(0, 1fr) auto; gap: 8px; margin-bottom: 12px; }
+  html body #arDrawer .ar-toggle { margin-bottom: 12px; }
+  html body #arDrawer .ar-toggle .switch { flex: none; cursor: pointer; }
+  html body #arDrawer .ar-box { padding: 10px 12px 0; margin-bottom: 10px; border: 1px solid #E3E8F0; }
+  html body #arDrawer .ar-box-head { margin-bottom: 8px; font-size: 13px; }
+  html body #arDrawer .ar-vars { padding: 10px 0 2px; font-size: 13px; }
+  html body #arDrawer .nc-chip { display: inline-flex; align-items: center; gap: 5px; border-width: 1px !important; border-style: solid !important; }
+  html body #arDrawer .nc-chip svg { width: 12px; height: 12px; }
+  html body #arDrawer .ar-vars > span { color: #6B7280 !important; }
+  html body #arDrawer .ar-vars > div { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+  html body #arDrawer .ar-vars em { padding: 2px 8px; border: 1px solid #E3E8F0; background: #F9FAFD; font-style: normal; font-size: 11.5px; }
+  @media (max-width: 600px) { html body #arDrawer .ar-add { grid-template-columns: 1fr; } }
+
   /* Roles list: accent line on the selected role */
   html body .role-item.active { box-shadow: inset 4px 0 0 #1F4E9E !important; }
 
@@ -5642,6 +5849,75 @@
   </div>
 </div>
 
+<!-- INCIDENTS SCREENS -->
+<div class="screen" id="screen-incidents">
+  <div class="app">
+    <aside class="sidebar" data-sidebar></aside>
+    <div class="main">
+      <header class="topbar" data-topbar></header>
+      <div class="content">
+        <div class="nc-top"><div class="nc-tabs" id="inTabs"></div></div>
+        <div class="panel">
+          <div class="toolbar">
+            <div class="search-box"><i data-lucide="search"></i><input id="inSearch" placeholder="Search by incident ID or rule name…" oninput="renderIncidents()" /></div>
+            <div class="nc-filter"><select class="select" id="inEnt" aria-label="Enterprise" onchange="renderIncidents()"><option value="">All enterprises</option></select></div>
+            <div class="nc-filter"><select class="select" id="inClient" aria-label="Client" onchange="renderIncidents()"><option value="">All clients</option></select></div>
+            <div class="nc-filter"><select class="select" id="inDevice" aria-label="Device" onchange="renderIncidents()"><option value="">All devices</option></select></div>
+            <div class="nc-filter"><select class="select" id="inSeverity" aria-label="Severity" onchange="renderIncidents()"><option value="">All severities</option><option value="Emergency">Emergency</option><option value="Critical">Critical</option><option value="Warning">Warning</option><option value="Information">Information</option></select></div>
+            <div class="nc-filter"><select class="select" id="inWhen" aria-label="Date range" onchange="renderIncidents()"><option value="">Any time</option><option value="1">Last 24 hours</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select></div>
+            <button class="btn btn-secondary nc-clear" id="inClear" onclick="inResetFilters()" style="display:none"><i data-lucide="x"></i> Clear filters</button>
+          </div>
+          <div class="tbl-wrap"><table><thead id="inHead"></thead><tbody id="inRows"></tbody></table></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="screen" id="screen-incidentDetails">
+  <div class="app">
+    <aside class="sidebar" data-sidebar></aside>
+    <div class="main">
+      <header class="topbar" data-topbar></header>
+      <div class="content" id="inBody"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ALERT RULES SCREENS -->
+<div class="screen" id="screen-alertRules">
+  <div class="app">
+    <aside class="sidebar" data-sidebar></aside>
+    <div class="main">
+      <header class="topbar" data-topbar></header>
+      <div class="content">
+        <div class="nc-top"><div class="nc-tabs" id="arTabs"></div>
+          <button class="btn btn-primary" id="arNew" onclick="arOpen()"><i data-lucide="plus"></i> New rule</button></div>
+        <div class="panel">
+          <div class="toolbar">
+            <div class="search-box"><i data-lucide="search"></i><input id="arSearch" placeholder="Search rules by name…" oninput="renderAlertRules()" /></div>
+            <div class="nc-filter"><select class="select" id="arClient" aria-label="Client" onchange="renderAlertRules()"><option value="">All clients</option></select></div>
+            <div class="nc-filter"><select class="select" id="arDevice" aria-label="Device" onchange="renderAlertRules()"><option value="">All devices</option></select></div>
+            <div class="nc-filter"><select class="select" id="arSevFilter" aria-label="Severity" onchange="renderAlertRules()"><option value="">All severities</option><option value="Emergency">Emergency</option><option value="Critical">Critical</option><option value="Warning">Warning</option><option value="Information">Information</option></select></div>
+            <button class="btn btn-secondary nc-clear" id="arClear" onclick="arResetFilters()" style="display:none"><i data-lucide="x"></i> Clear filters</button>
+          </div>
+          <div class="tbl-wrap"><table><thead id="arHead"></thead><tbody id="arRows"></tbody></table></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="screen" id="screen-alertDetails">
+  <div class="app">
+    <aside class="sidebar" data-sidebar></aside>
+    <div class="main">
+      <header class="topbar" data-topbar></header>
+      <div class="content" id="adBody"></div>
+    </div>
+  </div>
+</div>
+
 <!-- GATEWAYS SCREEN -->
 <div class="screen" id="screen-gateways">
   <div class="app">
@@ -6480,8 +6756,8 @@ const NAV = [
     key: 'monitoring', label: 'Monitoring', ico: li('activity'), group: true,
     children: [
       { key: 'notifConfig',     label: 'Notification Configuration', ico: li('bell'),                screen: 'notifConfig' },
-      { key: 'incidents',       label: 'Incidents',                  ico: li('triangle-alert'),      comingSoon: true },
-      { key: 'alertRules',      label: 'Alert rules',                ico: li('sliders-horizontal'),  comingSoon: true },
+      { key: 'incidents',       label: 'Incidents',                  ico: li('triangle-alert'),      screen: 'incidents' },
+      { key: 'alertRules',      label: 'Alert rules',                ico: li('sliders-horizontal'),  screen: 'alertRules' },
       { key: 'reportTemplates', label: 'Report Templates',           ico: li('file-chart-column'),   comingSoon: true },
       { key: 'exportHistory',   label: 'Export History',             ico: li('history'),             comingSoon: true }
     ]
@@ -6976,7 +7252,7 @@ function renderTopbar() {
     otaUpdates: 'OTA Updates',
     integrations: 'Integrations',
     models: 'Models',
-    notifConfig: 'Notification Configuration',
+    incidents: 'Incidents', alertRules: 'Alert rules', notifConfig: 'Notification Configuration',
     userDetails: '',
     deviceDetails: ''
   };
@@ -7002,6 +7278,11 @@ function renderTopbar() {
   } else if (state.currentScreen === 'notifDetails') {
     const x = NC_CONFIGS.find(i => i.id === state.detailsNotifId);
     titleHtml = crumb('notifConfig', 'Notification Configuration', x && x.name);
+  } else if (state.currentScreen === 'incidentDetails') {
+    titleHtml = crumb('incidents', 'Incidents', state.detailsIncidentId);
+  } else if (state.currentScreen === 'alertDetails') {
+    const x = ALERT_RULES.find(i => i.id === state.detailsRuleId);
+    titleHtml = crumb('alertRules', 'Alert rules', x && x.name);
   } else if (state.currentScreen === 'dashboardCanvas') {
     const _cd = (typeof DASHBOARDS !== 'undefined') ? DASHBOARDS.find(x => x.id === state.canvasDashId) : null;
     titleHtml = `<div class="dv-head"><button class="dv-back" title="Back to dashboards" onclick="switchScreen('dashboards')">${li('arrow-left')}</button><div class="dv-crumb"><span class="k">Dashboard</span><span class="n">${_cd ? _kvEscape(_cd.title) : ''}</span></div></div>`;
@@ -13109,6 +13390,369 @@ function ncSave(stay) {
   document.querySelector('#ncDrawer .drawer-title').textContent = 'Edit notification configuration';
 }
 
+/* ============================================================
+   Incidents (sample data; acknowledge and resolve only change this page)
+   ============================================================ */
+const INCIDENTS = [];
+let inSort = { key: 'opened', dir: -1 };
+const IN_SEV = { Emergency: 0, Critical: 1, Warning: 2, Information: 3 };
+const inEnterprise = client => ({ 'Arvind': 'Arvind Group', 'NovaWeave KK': 'NovaWeave Holdings', 'Helio Energies': 'Helio Energies Group' })[client] || 'Dynamic Looms';
+function inSeed() {
+  if (INCIDENTS.length) return;
+  const pool = VIEW_CLIENT ? DEVICES.filter(d => d.client === VIEW_CLIENT) : DEVICES.filter((d, i) => i % 3 === 0);
+  if (!pool.length) return;
+  [['PH Critical Alert Rule', 'pH', '7.7 pH', '7.5 pH', 'Critical', 'Acknowledged', 500],
+   ['Boiler Over Temperature', 'Temperature', '212 °C', '200 °C', 'Emergency', 'Open', 3],
+   ['Low Tank Level', 'Tank level', '18 %', '20 %', 'Warning', 'Open', 9],
+   ['High Vibration', 'Vibration', '9.4 mm/s', '7 mm/s', 'Critical', 'Open', 20],
+   ['Pressure Drop', 'Pressure', '2.1 bar', '3 bar', 'Warning', 'Acknowledged', 31],
+   ['Power Peak', 'Active power', '486 kW', '450 kW', 'Information', 'Resolved', 52],
+   ['Humidity Out Of Range', 'Humidity', '78 %', '70 %', 'Warning', 'Resolved', 76],
+   ['Motor Over Current', 'Current', '41 A', '36 A', 'Critical', 'Resolved', 121],
+   ['Flow Rate Low', 'Flow rate', '11 m³/h', '15 m³/h', 'Warning', 'Open', 170],
+   ['Device Offline', 'Heartbeat', '15 min', '5 min', 'Information', 'Resolved', 250],
+   ['PH Critical Alert Rule', 'pH', '8.9 pH', '7.5 pH', 'Critical', 'Resolved', 340],
+   ['Boiler Over Temperature', 'Temperature', '205 °C', '200 °C', 'Emergency', 'Resolved', 610],
+   ['Low Tank Level', 'Tank level', '12 %', '20 %', 'Warning', 'Resolved', 820],
+   ['High Vibration', 'Vibration', '7.6 mm/s', '7 mm/s', 'Warning', 'Resolved', 1100]
+  ].forEach(([rule, parameter, value, limit, severity, status, hours], i) => {
+    const d = pool[i % pool.length], opened = Date.now() - hours * 3600000 - i * 137000;
+    INCIDENTS.push({ id: String(2289574901 + i * 7919), rule, parameter, value, limit, severity, status, opened,
+      device: d.id, deviceName: d.name, client: d.client, location: d.location, enterprise: inEnterprise(d.client),
+      ackAt: status === 'Open' ? null : opened + Math.min(hours, 2) * 900000, ackBy: status === 'Open' ? '' : 'Ravi Prasad',
+      resolvedAt: status === 'Resolved' ? opened + (42 + (i * 137) % 600) * 60000 : null, resolvedBy: status === 'Resolved' ? 'Ravi Prasad' : '' });
+  });
+}
+const inDate = t => new Date(t).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) + ', ' + new Date(t).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+const inAgo = t => { const m = Math.floor((Date.now() - t) / 60000); return m < 60 ? m + ' min ago' : m < 1440 ? Math.floor(m / 60) + ' h ago' : Math.floor(m / 1440) + ' d ago'; };
+const inMs = c => (c.resolvedAt || Date.now()) - c.opened;
+const inDur = c => { const m = Math.floor(inMs(c) / 60000), d = Math.floor(m / 1440), h = Math.floor(m / 60) % 24; return d ? `${d}d ${h}h` : h ? `${h}h ${m % 60}m` : `${m}m`; };
+const inSevChip = s => `<span class="chip in-sev in-sev-${s}">${s}</span>`;
+const inStatusChip = s => `<span class="chip in-st in-st-${s}"><span class="dot"></span>${s}</span>`;
+const inActions = c => `${c.status === 'Open' ? `<button class="icon-btn in-ack" title="Acknowledge" aria-label="Acknowledge" onclick="inAck('${c.id}')">${li('check')}</button>` : ''}${c.status !== 'Resolved' ? `<button class="icon-btn in-res" title="Resolve" aria-label="Resolve" onclick="inResolve('${c.id}')">${li('circle-check-big')}</button>` : ''}`;
+function inCopy(id) { if (navigator.clipboard) navigator.clipboard.writeText(id).catch(() => {}); toast('Incident ID copied', 'success'); }
+function inRefresh() { if (state.currentScreen === 'incidentDetails') renderIncidentDetails(); else renderIncidents(); }
+function inAck(id) {
+  const c = INCIDENTS.find(x => x.id === id); if (!c) return;
+  Object.assign(c, { status: 'Acknowledged', ackAt: Date.now(), ackBy: 'Ravi Prasad' }); inRefresh(); toast('Incident acknowledged', 'success');
+}
+function inResolve(id) {
+  const c = INCIDENTS.find(x => x.id === id); if (!c) return;
+  confirmDialog(`Resolve incident ${c.id}?`, `${c.rule} on ${c.deviceName} will be closed.`, () => { Object.assign(c, { status: 'Resolved', resolvedAt: Date.now(), resolvedBy: 'Ravi Prasad' }); inRefresh(); toast('Incident resolved', 'success'); });
+}
+function inSortBy(key) { inSort = { key, dir: inSort.key === key ? -inSort.dir : (key === 'opened' || key === 'duration' ? -1 : 1) }; renderIncidents(); }
+function inTab(k) { state.inStatus = k; renderIncidents(); }
+const IN_FILTERS = ['inSearch', 'inEnt', 'inClient', 'inDevice', 'inSeverity', 'inWhen'];
+function inResetFilters() { IN_FILTERS.forEach(i => document.getElementById(i).value = ''); renderIncidents(); }
+function renderIncidents() {
+  const body = document.getElementById('inRows'); if (!body) return;
+  inSeed();
+  [['inEnt', 'enterprise'], ['inClient', 'client'], ['inDevice', 'deviceName']].forEach(([id, key]) => {
+    const el = document.getElementById(id);
+    if (el.options.length === 1) [...new Set(INCIDENTS.map(c => c[key]))].sort().forEach(v => el.add(new Option(v, v)));
+    if (VIEW_CLIENT && key !== 'deviceName') el.closest('.nc-filter').style.display = 'none';
+  });
+  const val = id => document.getElementById(id).value, q = val('inSearch').trim().toLowerCase(), tab = state.inStatus || '', wh = +val('inWhen');
+  document.getElementById('inTabs').innerHTML = [['', 'layers', 'All'], ['Open', 'circle-alert', 'Open'], ['Acknowledged', 'check', 'Acknowledged'], ['Resolved', 'circle-check-big', 'Resolved']]
+    .map(([k, i, l]) => `<button type="button" class="nc-tab${tab === k ? ' active' : ''}" data-kind="${k}" onclick="inTab('${k}')">${li(i)}${l}<em>${INCIDENTS.filter(c => !k || c.status === k).length}</em></button>`).join('');
+  document.getElementById('inClear').style.display = IN_FILTERS.some(val) ? '' : 'none';
+  const get = { id: c => c.id, severity: c => IN_SEV[c.severity], status: c => c.status, opened: c => c.opened, duration: inMs }[inSort.key];
+  const list = INCIDENTS.filter(c => (!q || (c.id + ' ' + c.rule).toLowerCase().includes(q)) && (!tab || c.status === tab) && (!val('inEnt') || c.enterprise === val('inEnt'))
+    && (!val('inClient') || c.client === val('inClient')) && (!val('inDevice') || c.deviceName === val('inDevice')) && (!val('inSeverity') || c.severity === val('inSeverity'))
+    && (!wh || Date.now() - c.opened <= wh * 86400000))
+    .sort((a, b) => (get(a) > get(b) ? 1 : get(a) < get(b) ? -1 : 0) * inSort.dir);
+  const th = (label, key) => key ? `<th><button type="button" class="nc-sort" onclick="inSortBy('${key}')">${label}${li(inSort.key !== key ? 'arrow-up-down' : inSort.dir > 0 ? 'arrow-up' : 'arrow-down')}</button></th>` : `<th>${label}</th>`;
+  document.getElementById('inHead').innerHTML = `<tr>${th('Incident', 'id')}${th('Device')}${th('Trigger')}${th('Severity', 'severity')}${th('Status', 'status')}${th('Open time', 'opened')}${th('Duration', 'duration')}${th('Actions')}</tr>`;
+  body.innerHTML = list.map(c => `<tr tabindex="0" onclick="inDetails('${c.id}')" onkeydown="if(event.key==='Enter'&&event.target===this)inDetails('${c.id}')">
+      <td><div class="in-id">${c.id}<button class="in-copy" title="Copy ID" aria-label="Copy ID" onclick="event.stopPropagation();inCopy('${c.id}')">${li('copy')}</button></div><div class="cell-user-sub">${_kvEscape(c.rule)}</div></td>
+      <td><a class="in-link" href="#" onclick="event.preventDefault();event.stopPropagation();openDeviceDetails('${c.device}')">${_kvEscape(c.deviceName)}</a><div class="cell-user-sub">${_kvEscape(c.client + ' / ' + c.location)}</div></td>
+      <td><div class="cell-user-name">${c.value}</div><div class="cell-user-sub">${c.parameter}</div></td>
+      <td>${inSevChip(c.severity)}</td><td>${inStatusChip(c.status)}</td>
+      <td><div>${inDate(c.opened)}</div><div class="cell-user-sub">${inAgo(c.opened)}</div></td>
+      <td>${inDur(c)}</td>
+      <td onclick="event.stopPropagation()"><div class="row-actions">${inActions(c) || '—'}</div></td></tr>`).join('')
+    || `<tr><td colspan="8"><div class="ota-empty">${li('triangle-alert')}<span>${INCIDENTS.length ? 'No incidents match your filters.' : 'No incidents yet.'}</span></div></td></tr>`;
+  if (window.lucide) window.lucide.createIcons();
+}
+function inDetails(id) { state.detailsIncidentId = id; switchScreen('incidentDetails'); }
+function renderIncidentDetails() {
+  const box = document.getElementById('inBody'); if (!box) return;
+  inSeed();
+  const c = INCIDENTS.find(x => x.id === state.detailsIncidentId);
+  if (!c) { switchScreen('incidents'); return; }
+  const from = document.querySelector('#screen-incidents [data-sidebar]'), to = document.querySelector('#screen-incidentDetails [data-sidebar]');
+  if (from && to) to.innerHTML = from.innerHTML;
+  const row = (k, v) => `<div class="nd-row"><span>${k}</span><b>${v}</b></div>`;
+  const card = (icon, title, inner) => `<section class="nd-card"><h3>${li(icon)}${title}</h3>${inner}</section>`;
+  const step = (label, at, by) => `<li class="${at ? 'done' : ''}"><b>${label}</b><span>${at ? inDate(at) + (by ? ' · ' + by : '') : 'Pending'}</span></li>`;
+  box.innerHTML = `
+    <section class="nd-card nd-hero"><div class="dev-ico">${li('triangle-alert')}</div>
+      <div class="nd-who"><div class="nd-name"><b>${_kvEscape(c.rule)}</b>${inSevChip(c.severity)}${inStatusChip(c.status)}</div><p>Incident ${c.id}</p></div>
+      <div class="row-actions">${inActions(c)}</div></section>
+    <div class="nd-grid">
+      ${card('activity', 'Trigger', row('Parameter', c.parameter) + row('Trigger value', c.value) + row('Limit', c.limit) + row('Duration', inDur(c)))}
+      ${card('cpu', 'Source', row('Device', `<a class="in-link" href="#" onclick="event.preventDefault();openDeviceDetails('${c.device}')">${_kvEscape(c.deviceName)}</a>`) + row('Location', _kvEscape(c.location)) + row('Client', _kvEscape(c.client)) + row('Enterprise', c.enterprise))}
+      ${card('history', 'Timeline', `<ol class="in-line">${step('Opened', c.opened)}${step('Acknowledged', c.ackAt, c.ackBy)}${step('Resolved', c.resolvedAt, c.resolvedBy)}</ol>`)}
+    </div>`;
+  if (window.lucide) window.lucide.createIcons();
+}
+
+/* ============================================================
+   Alert rules (sample data; nothing is evaluated or sent)
+   ============================================================ */
+const ALERT_RULES = [];
+let arSort = { key: 'created', dir: -1 };
+const AR_SEV = ['Emergency', 'Critical', 'Warning', 'Information'];
+const AR_COND = ['Above', 'Below', 'Equal to', 'Between', 'Outside'];
+const AR_STEPS = ['Scope', 'Condition', 'Severity', 'Notify', 'Escalation'];
+const AR_TYPES = ['Role', 'User', 'External email'];
+const arRange = c => c === 'Between' || c === 'Outside';
+const arCondText = r => `${r.condition} ${r.value}${arRange(r.condition) ? ' and ' + r.value2 : ''}`;
+const arProfileOf = d => d.deviceProfile || '';
+const arConfig = id => NC_CONFIGS.find(c => c.id === id);
+const arRoles = client => [...new Set(state.roles.filter(r => !r.client || r.client === client).map(r => r.name))];
+const arUsers = client => [...new Set(users.filter(u => !u.client || u.client === client).map(u => u.name))];
+function arSeed() {
+  if (ALERT_RULES.length) return;
+  const pool = (VIEW_CLIENT ? DEVICES.filter(d => d.client === VIEW_CLIENT) : DEVICES).filter(d => arProfileOf(d) && intReadings(d.id).length);
+  if (!pool.length) return;
+  const configs = NC_CONFIGS.filter(c => !c.escalation), up = NC_CONFIGS.find(c => c.escalation);
+  [['PH Critical Alert Rule', 'Water pH has left the safe band', 'Above', '7.5', '', 'Critical', true, 21],
+   ['High Temperature Limit', 'Protects the process from overheating', 'Above', '85', '', 'Emergency', true, 4],
+   ['Low Level Warning', 'Refill before the tank runs dry', 'Below', '20', '', 'Warning', true, 9],
+   ['Flow Band Monitor', 'Flow should stay inside the design band', 'Outside', '15', '60', 'Warning', false, 33],
+   ['Vibration Watch', 'Early sign of bearing wear', 'Above', '7', '', 'Critical', true, 47],
+   ['Peak Demand Notice', 'Close to the contract demand', 'Above', '450', '', 'Information', false, 80]
+  ].forEach(([name, desc, condition, value, value2, severity, enabled, days], i) => {
+    const d = pool[(i * 5) % pool.length], label = ['pH', 'Temperature', 'Tank level', 'Flow rate', 'Vibration', 'Active power'][i];
+    ALERT_RULES.push({ id: 'ar-' + (i + 1), name, desc, client: d.client, profile: arProfileOf(d), devices: [d.id], param: label, condition, value, value2, severity,
+      sustain: 5, cooldown: 30, config: (configs[i % configs.length] || {}).id || '', recipients: [{ type: 'Role', value: arRoles(d.client)[0] || 'Administrator' }],
+      escalate: i < 2 && !!up, levels: i < 2 && up ? [{ after: 15, config: up.id, type: 'External email', value: 'shift.lead@example.com' }] : [], enabled, by: 'Ravi Prasad', created: Date.now() - days * 86400000 });
+  });
+}
+const arDeviceName = id => (DEVICES.find(d => d.id === id) || {}).name || '—';
+const arDeviceText = r => r.devices.length > 1 ? `${arDeviceName(r.devices[0])} +${r.devices.length - 1}` : arDeviceName(r.devices[0]);
+const arParam = k => String(k || '').replace(/_/g, ' ');
+const arState = r => `<span class="chip ${r.enabled ? 'chip-active' : 'chip-inactive'}"><span class="dot"></span>${r.enabled ? 'Enabled' : 'Disabled'}</span>`;
+const arActions = r => `<button class="icon-btn" title="Edit" aria-label="Edit" onclick="arOpen('${r.id}')">${li('pencil')}</button>
+  <button class="icon-btn" title="${r.enabled ? 'Disable' : 'Enable'}" aria-label="${r.enabled ? 'Disable' : 'Enable'}" onclick="arToggle('${r.id}')">${li(r.enabled ? 'circle-pause' : 'circle-play')}</button>
+  <button class="icon-btn" title="Delete" aria-label="Delete" onclick="arDelete('${r.id}')" style="color:var(--danger)">${li('trash-2')}</button>`;
+function arRefresh() { if (state.currentScreen === 'alertDetails') { renderAlertDetails(); renderTopbar(); } else renderAlertRules(); }
+function arToggle(id) { const r = ALERT_RULES.find(x => x.id === id); if (!r) return; r.enabled = !r.enabled; arRefresh(); toast(r.enabled ? 'Rule enabled' : 'Rule disabled', 'success'); }
+function arDelete(id) {
+  const r = ALERT_RULES.find(x => x.id === id); if (!r) return;
+  confirmDialog(`Delete rule "${r.name}"?`, 'No more alerts will be raised by it.', () => { ALERT_RULES.splice(ALERT_RULES.indexOf(r), 1); if (state.currentScreen === 'alertDetails') switchScreen('alertRules'); else renderAlertRules(); toast('Rule deleted', 'danger'); });
+}
+function arSortBy(key) { arSort = { key, dir: arSort.key === key ? -arSort.dir : (key === 'created' ? -1 : 1) }; renderAlertRules(); }
+function arTab(k) { state.arStatus = k; renderAlertRules(); }
+const AR_FILTERS = ['arSearch', 'arClient', 'arDevice', 'arSevFilter'];
+function arResetFilters() { AR_FILTERS.forEach(i => document.getElementById(i).value = ''); renderAlertRules(); }
+function renderAlertRules() {
+  const body = document.getElementById('arRows'); if (!body) return;
+  arSeed();
+  const fill = (id, list) => { const el = document.getElementById(id), keep = el.value; while (el.options.length > 1) el.remove(1); list.sort().forEach(v => el.add(new Option(v, v))); el.value = list.includes(keep) ? keep : ''; };
+  fill('arClient', [...new Set(ALERT_RULES.map(r => r.client))]);
+  fill('arDevice', [...new Set(ALERT_RULES.flatMap(r => r.devices.map(arDeviceName)))]);
+  if (VIEW_CLIENT) document.getElementById('arClient').closest('.nc-filter').style.display = 'none';
+  const val = id => document.getElementById(id).value, q = val('arSearch').trim().toLowerCase(), tab = state.arStatus || '';
+  document.getElementById('arTabs').innerHTML = [['', 'layers', 'All'], ['on', 'circle-play', 'Enabled'], ['off', 'circle-pause', 'Disabled']]
+    .map(([k, i, l]) => `<button type="button" class="nc-tab${tab === k ? ' active' : ''}" data-kind="${k}" onclick="arTab('${k}')">${li(i)}${l}<em>${ALERT_RULES.filter(r => !k || r.enabled === (k === 'on')).length}</em></button>`).join('');
+  document.getElementById('arClear').style.display = AR_FILTERS.some(val) ? '' : 'none';
+  const get = { name: r => r.name.toLowerCase(), severity: r => AR_SEV.indexOf(r.severity), created: r => r.created }[arSort.key];
+  const list = ALERT_RULES.filter(r => (!q || r.name.toLowerCase().includes(q)) && (!tab || r.enabled === (tab === 'on')) && (!val('arClient') || r.client === val('arClient'))
+    && (!val('arDevice') || r.devices.map(arDeviceName).includes(val('arDevice'))) && (!val('arSevFilter') || r.severity === val('arSevFilter')))
+    .sort((a, b) => (get(a) > get(b) ? 1 : get(a) < get(b) ? -1 : 0) * arSort.dir);
+  const th = (label, key) => key ? `<th><button type="button" class="nc-sort" onclick="arSortBy('${key}')">${label}${li(arSort.key !== key ? 'arrow-up-down' : arSort.dir > 0 ? 'arrow-up' : 'arrow-down')}</button></th>` : `<th>${label}</th>`;
+  document.getElementById('arHead').innerHTML = `<tr>${th('Rule name', 'name')}${th('Device')}${th('Condition')}${th('Severity', 'severity')}${th('Status')}${th('Created', 'created')}${th('Actions')}</tr>`;
+  body.innerHTML = list.map(r => `<tr tabindex="0" onclick="arDetails('${r.id}')" onkeydown="if(event.key==='Enter'&&event.target===this)arDetails('${r.id}')">
+      <td><div class="cell-user-name">${_kvEscape(r.name)}</div><div class="cell-user-sub ar-sub">${_kvEscape(r.desc || 'No description')}</div></td>
+      <td><div class="cell-user-name">${_kvEscape(arDeviceText(r))}</div><div class="cell-user-sub">${_kvEscape(r.client)}</div></td>
+      <td><div class="cell-user-name">${_kvEscape(arCondText(r))}</div><div class="cell-user-sub">${_kvEscape(arParam(r.param))}</div></td>
+      <td>${inSevChip(r.severity)}</td><td>${arState(r)}</td>
+      <td><div>${inDate(r.created)}</div><div class="cell-user-sub">by ${_kvEscape(r.by)}</div></td>
+      <td onclick="event.stopPropagation()"><div class="row-actions">${arActions(r)}</div></td></tr>`).join('')
+    || `<tr><td colspan="7"><div class="ota-empty">${li('sliders-horizontal')}<span>${ALERT_RULES.length ? 'No rules match your filters.' : 'No alert rules yet.'}</span></div></td></tr>`;
+  if (window.lucide) window.lucide.createIcons();
+}
+function arDetails(id) { state.detailsRuleId = id; switchScreen('alertDetails'); }
+function renderAlertDetails() {
+  const box = document.getElementById('adBody'); if (!box) return;
+  arSeed();
+  const r = ALERT_RULES.find(x => x.id === state.detailsRuleId);
+  if (!r) { switchScreen('alertRules'); return; }
+  const from = document.querySelector('#screen-alertRules [data-sidebar]'), to = document.querySelector('#screen-alertDetails [data-sidebar]');
+  if (from && to) to.innerHTML = from.innerHTML;
+  const esc = v => _kvEscape(v == null ? '' : String(v));
+  const row = (k, v) => `<div class="nd-row"><span>${k}</span><b>${v}</b></div>`;
+  const card = (icon, title, inner) => `<section class="nd-card"><h3>${li(icon)}${title}</h3>${inner}</section>`;
+  const link = id => { const c = arConfig(id); return c ? `<a class="in-link" href="#" onclick="event.preventDefault();ncDetails('${c.id}')">${esc(c.name)}</a>` : '—'; };
+  box.innerHTML = `
+    <section class="nd-card nd-hero"><div class="dev-ico">${li('sliders-horizontal')}</div>
+      <div class="nd-who"><div class="nd-name"><b>${esc(r.name)}</b>${inSevChip(r.severity)}${arState(r)}</div><p>${esc(r.desc) || 'No description'}</p></div>
+      <div class="row-actions">${arActions(r)}</div></section>
+    <div class="nd-grid">
+      ${card('cpu', 'Scope', row('Client', esc(r.client)) + row('Device profile', esc(r.profile)) + row('Devices', r.devices.map(d => esc(arDeviceName(d))).join('<br>')))}
+      ${card('activity', 'Condition', row('Parameter', esc(arParam(r.param))) + row('Raise when', esc(arCondText(r))) + row('Sustained for', r.sustain + ' min') + row('Cooldown', r.cooldown + ' min'))}
+      ${card('bell', 'Notify', row('Notification config', link(r.config)) + r.recipients.map(x => row(x.type, esc(x.value))).join(''))}
+      ${card('trending-up', 'Escalation', r.escalate && r.levels.length ? r.levels.map((l, i) => `<div class="ar-level">Level ${i + 1}</div>` + row('After', l.after + ' min') + row('Notification config', link(l.config)) + row(l.type, esc(l.value))).join('') : '<div class="ar-none">Escalation is off.</div>')}
+    </div>`;
+  if (window.lucide) window.lucide.createIcons();
+}
+
+/* ---------- New / edit rule: five steps ---------- */
+function arOpen(id) {
+  arSeed(); arClose(true);
+  const r = id && ALERT_RULES.find(x => x.id === id);
+  const blank = { name: '', desc: '', client: VIEW_CLIENT || '', profile: '', devices: [], param: '', condition: 'Above', value: '', value2: '', severity: 'Critical', sustain: 5, cooldown: 30, config: '', recipients: [], escalate: false, levels: [] };
+  state._ar = Object.assign(blank, r ? JSON.parse(JSON.stringify(r)) : {}, { step: 1, editing: r ? id : null, open: false, rType: 'Role', rValue: '' });
+  const back = document.createElement('div');
+  back.className = 'drawer-backdrop'; back.id = 'arDrawerBackdrop'; back.dataset.ar = '1'; back.onclick = () => arClose();
+  const a = document.createElement('aside');
+  a.className = 'drawer'; a.id = 'arDrawer'; a.dataset.ar = '1';
+  a.innerHTML = `
+    <div class="drawer-head"><div><div class="drawer-title">${r ? 'Edit alert rule' : 'New alert rule'}</div></div>
+      <button class="icon-btn" title="Close" aria-label="Close" onclick="arClose()">${li('x')}</button></div>
+    <div class="drawer-body"><div class="pw-steps" id="arSteps"></div><div id="arBody"></div></div>
+    <div class="drawer-foot"><button class="btn btn-secondary" id="arBack" onclick="arGo(state._ar.step - 1)" style="margin-right:auto">← Back</button>
+      <button class="btn btn-primary" id="arNext" onclick="arNext()"></button></div>`;
+  document.body.appendChild(back); document.body.appendChild(a);
+  arRender();
+  requestAnimationFrame(() => { back.classList.add('open'); a.classList.add('open'); });
+}
+function arClose(now) {
+  document.querySelectorAll('[data-ar]').forEach(e => {
+    if (now) return e.remove();
+    e.classList.remove('open'); setTimeout(() => e.remove(), 260);
+  });
+}
+function arGo(n) { state._ar.step = n; state._ar.open = false; arRender(); document.querySelector('#arDrawer .drawer-body').scrollTop = 0; }
+function arSet(k, v, redraw) {
+  const w = state._ar; w[k] = v;
+  if (k === 'client') { w.profile = ''; w.devices = []; w.param = ''; w.recipients = []; w.rValue = ''; }
+  if (k === 'profile') { w.devices = []; w.param = ''; }
+  if (k === 'rType') w.rValue = '';
+  if (redraw) arRender();
+}
+const arDeviceList = () => DEVICES.filter(d => d.client === state._ar.client && arProfileOf(d) === state._ar.profile);
+function arPick(i) {
+  const w = state._ar, all = arDeviceList().map(d => d.id);
+  if (i < 0) w.devices = w.devices.length === all.length ? [] : all;
+  else { const at = w.devices.indexOf(all[i]); if (at < 0) w.devices.push(all[i]); else w.devices.splice(at, 1); }
+  if (!intParamsOf(w.devices).includes(w.param)) w.param = '';
+  arRender();
+}
+function arRecipientError(type, value, list) {
+  if (!value) return type === 'External email' ? 'Enter an email address' : 'Pick a ' + type.toLowerCase();
+  if (type === 'External email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return 'Enter a valid email address';
+  if (list.some(x => x.type === type && x.value === value)) return 'Already added';
+  return '';
+}
+function arAddRecipient() {
+  const w = state._ar, value = String(w.rValue).trim(), err = arRecipientError(w.rType, value, w.recipients);
+  if (err) return toast(err, 'danger');
+  w.recipients.push({ type: w.rType, value }); w.rValue = ''; arRender();
+}
+function arDropRecipient(i) { state._ar.recipients.splice(i, 1); arRender(); }
+function arFlip() { const w = state._ar; w.escalate = !w.escalate; if (w.escalate && !w.levels.length) arAddLevel(); else arRender(); }
+function arLevel(i, k, v, redraw) { const l = state._ar.levels[i]; l[k] = v; if (k === 'type') l.value = ''; if (redraw) arRender(); }
+function arAddLevel() { state._ar.levels.push({ after: 15 * (state._ar.levels.length + 1), config: '', type: 'Role', value: '' }); arRender(); }
+function arDropLevel(i) { const w = state._ar; w.levels.splice(i, 1); if (!w.levels.length) w.escalate = false; arRender(); }
+function arRender() {
+  const w = state._ar, body = document.getElementById('arBody'); if (!body) return;
+  document.getElementById('arSteps').innerHTML = AR_STEPS.map((l, i) => {
+    const n = i + 1, st = n < w.step ? 'done' : n === w.step ? 'active' : 'idle';
+    return `<div class="pw-step ${st}" ${n < w.step ? `onclick="arGo(${n})" style="cursor:pointer"` : ''}><span class="pw-step-num">${n < w.step ? li('check') : n}</span><span class="pw-step-label">${l}</span></div>${i < 4 ? '<div class="pw-step-line"></div>' : ''}`;
+  }).join('');
+  const esc = v => _kvEscape(v == null ? '' : String(v));
+  const req = '<span class="req">*</span>';
+  const options = (list, val, first) => (first ? `<option value="">${first}</option>` : '') + list.map(v => { const [value, label] = Array.isArray(v) ? v : [v, v]; return `<option value="${esc(value)}" ${value === val ? 'selected' : ''}>${esc(label)}</option>`; }).join('');
+  const field = (label, control, hint) => `<div class="field"><label class="label">${label}</label>${control}${hint ? `<div class="ota-hint int-under">${hint}</div>` : ''}</div>`;
+  const input = (key, id, ph, extra) => `<input class="input" id="${id}" value="${esc(w[key])}" placeholder="${esc(ph)}" oninput="arSet('${key}',this.value)" ${extra || ''} />`;
+  const select = (key, id, list, first, extra) => `<select class="select" id="${id}" onchange="arSet('${key}',this.value,true)" ${extra || ''}>${options(list, w[key], first)}</select>`;
+  const picker = (type, value, onchange, id) => type === 'External email'
+    ? `<input class="input" type="email" id="${id}" aria-label="Email address" placeholder="name@company.com" value="${esc(value)}" oninput="${onchange}" />`
+    : `<select class="select" id="${id}" aria-label="${type}" onchange="${onchange}">${options(type === 'Role' ? arRoles(w.client) : arUsers(w.client), value, type === 'Role' ? 'Pick a role…' : 'Pick a user…')}</select>`;
+  const configs = esc_ => NC_CONFIGS.filter(c => c.escalation === esc_ && c.active).map(c => [c.id, c.name]);
+  if (w.step === 1) {
+    const profiles = [...new Set(DEVICES.filter(d => d.client === w.client).map(arProfileOf).filter(Boolean))];
+    const list = w.profile ? arDeviceList() : [], n = w.devices.length;
+    const devices = !list.length ? '<div class="int-off">Pick a device profile first</div>'
+      : `<details class="int-multi" ${w.open ? 'open' : ''}><summary onclick="event.preventDefault();arSet('open', !state._ar.open, true)"><span>${n ? `${n} of ${list.length} devices selected` : 'Add a device…'}</span>${li('chevron-down')}</summary>
+          <div class="int-list"><button type="button" class="btn btn-secondary btn-sm" onclick="arPick(-1)">${n === list.length ? 'Clear all' : 'Select all'}</button>
+          ${list.map((d, i) => `<label class="ota-dev${w.devices.includes(d.id) ? ' on' : ''}"><input type="checkbox" ${w.devices.includes(d.id) ? 'checked' : ''} onchange="arPick(${i})" /><span><b>${esc(d.name)}</b><small>${esc(d.location)}</small></span></label>`).join('')}</div></details>`;
+    body.innerHTML = otaCard('cpu', 'What to watch',
+        field('Name ' + req, input('name', 'alrName', 'e.g. COD discharge limit'))
+      + field('Description', input('desc', 'arDesc', 'What this rule is for'))
+      + `<div class="ota-row">${field('Enterprise ' + req, `<div class="int-off">${esc(w.client ? inEnterprise(w.client) : 'Set by the client')}</div>`)}
+          ${field('Client ' + req, VIEW_CLIENT ? `<div class="int-off">${esc(w.client)}</div>` : select('client', 'arDrClient', CLIENTS, 'Pick a client…'))}</div>`
+      + field('Device profile ' + req, select('profile', 'arProfile', profiles, 'Pick a device profile…', w.client ? '' : 'disabled'))
+      + field('Devices ' + req, devices));
+  } else if (w.step === 2) {
+    const params = [...new Set([...intParamsOf(w.devices), ...(w.param ? [w.param] : [])])].map(k => [k, arParam(k)]);
+    body.innerHTML = otaCard('activity', 'When to raise it',
+        field('Parameter ' + req, select('param', 'arParamSel', params, 'Pick a parameter…'))
+      + `<div class="ota-row">${field('Condition ' + req, select('condition', 'arCond', AR_COND))}${field((arRange(w.condition) ? 'From ' : 'Value ') + req, input('value', 'arValue', 'value', 'type="number" step="any"'))}
+          ${arRange(w.condition) ? field('To ' + req, input('value2', 'arValue2', 'value', 'type="number" step="any"')) : ''}</div>`);
+  } else if (w.step === 3) {
+    body.innerHTML = otaCard('triangle-alert', 'How serious',
+        field('Severity ' + req, select('severity', 'arSev', AR_SEV))
+      + `<div class="ota-row">${field('Sustained duration (minutes) ' + req, input('sustain', 'arSustain', '5', 'type="number" min="0"'), 'The reading must stay past the limit this long.')}
+          ${field('Cooldown duration (minutes) ' + req, input('cooldown', 'arCool', '30', 'type="number" min="0"'), 'Wait this long before raising it again.')}</div>`);
+  } else if (w.step === 4) {
+    const c = arConfig(w.config), row = (k, v) => `<div class="ota-review"><span>${k}</span><b>${v}</b></div>`;
+    const chips = list => list.map(x => `<span class="chip nc-chip nc-c-${x}">${li(NC_CHANNELS[x])}${x}</span>`).join(' ') || '—';
+    const preview = !c ? '' : row('Channels', chips(c.channels)) + row('Template', esc(c.template)) + row('Subject', esc(c.subject) || '—') + row('Body', esc(c.body))
+      + row('WhatsApp approved name', '—') + row('Version', c.version || 1) + row('Preferred channels', chips(c.preferred)) + row('Severities', c.severity.map(inSevChip).join(' '))
+      + `<div class="ar-vars"><span>Supported variables</span><div>${Object.keys(NC_VARS).map(v => `<em>${v}</em>`).join('')}</div></div>`;
+    body.innerHTML = otaCard('bell', 'Who to tell', field('Notification config ' + req, select('config', 'arConfigSel', configs(false), 'Pick a notification config…')) + preview)
+      + otaCard('users', 'Recipients',
+        (w.recipients.map((x, i) => `<div class="ar-who"><div><b>${esc(x.value)}</b><small>${x.type}</small></div><button type="button" class="icon-btn" title="Remove" aria-label="Remove" onclick="arDropRecipient(${i})" style="color:var(--danger)">${li('trash-2')}</button></div>`).join('') || '<div class="ar-none">Nobody yet. Add at least one recipient.</div>')
+        + `<div class="ar-add"><select class="select" id="arType" aria-label="Recipient type" onchange="arSet('rType',this.value,true)">${options(AR_TYPES, w.rType)}</select>
+            ${picker(w.rType, w.rValue, "arSet('rValue',this.value)", 'arWho')}<button type="button" class="btn btn-secondary" id="arAdd" onclick="arAddRecipient()">${li('plus')} Add</button></div>`);
+  } else {
+    const levels = !w.escalate ? '' : w.levels.map((l, i) => `<div class="ar-box"><div class="ar-box-head"><b>Level ${i + 1}</b><button type="button" class="icon-btn" title="Remove level" aria-label="Remove level" onclick="arDropLevel(${i})" style="color:var(--danger)">${li('trash-2')}</button></div>
+        <div class="ota-row">${field('Escalate after (minutes) ' + req, `<input class="input" type="number" min="1" id="arAfter${i}" value="${esc(l.after)}" oninput="arLevel(${i},'after',this.value)" />`)}
+          ${field('Notification config ' + req, `<select class="select" id="arLc${i}" onchange="arLevel(${i},'config',this.value)">${options(configs(true), l.config, 'Pick a config…')}</select>`)}</div>
+        <div class="ota-row">${field('Recipient type ' + req, `<select class="select" id="arLt${i}" onchange="arLevel(${i},'type',this.value,true)">${options(AR_TYPES, l.type)}</select>`)}
+          ${field('Recipient ' + req, picker(l.type, l.value, `arLevel(${i},'value',this.value)`, 'arLv' + i))}</div></div>`).join('')
+      + `<button type="button" class="btn btn-secondary btn-sm" id="arAddLevel" onclick="arAddLevel()">${li('plus')} Add level</button>`;
+    body.innerHTML = otaCard('trending-up', 'Escalation',
+      `<div class="ar-toggle"><div><b>Escalation configuration</b><small>If nobody acts on the first notification, tell the next person after a delay.</small></div>
+         <div class="switch${w.escalate ? ' on' : ''}" role="switch" aria-checked="${w.escalate}" aria-label="Escalation configuration" tabindex="0" id="arEsc" onclick="arFlip()" onkeydown="if(event.key===' '||event.key==='Enter'){event.preventDefault();arFlip()}"></div></div>${levels}`);
+  }
+  document.getElementById('arBack').style.visibility = w.step > 1 ? '' : 'hidden';
+  document.getElementById('arNext').textContent = w.step < 5 ? 'Continue →' : w.editing ? 'Save rule' : 'Create rule';
+  if (window.lucide) window.lucide.createIcons();
+}
+function arCheck(step) {
+  const w = state._ar, num = v => String(v).trim() !== '' && !isNaN(+v);
+  if (step === 1) return !w.name.trim() ? 'Enter a rule name' : !w.client ? 'Pick a client' : !w.profile ? 'Pick a device profile' : !w.devices.length ? 'Add at least one device' : '';
+  if (step === 2) return !w.param ? 'Pick a parameter' : !num(w.value) || (arRange(w.condition) && !num(w.value2)) ? 'Enter the value' : arRange(w.condition) && +w.value >= +w.value2 ? '“To” must be higher than “From”' : '';
+  if (step === 3) return !num(w.sustain) || !num(w.cooldown) || +w.sustain < 0 || +w.cooldown < 0 ? 'Enter both durations in minutes' : '';
+  if (step === 4) return !w.config ? 'Pick a notification config' : !w.recipients.length ? 'Add at least one recipient' : '';
+  if (step === 5 && w.escalate) {
+    let last = 0;
+    for (const [i, l] of w.levels.entries()) {
+      const err = !num(l.after) || +l.after <= last ? 'the delay must be longer than the one before' : !l.config ? 'pick a notification config' : arRecipientError(l.type, String(l.value).trim(), []);
+      if (err) return `Level ${i + 1}: ${err.charAt(0).toLowerCase() + err.slice(1)}`;
+      last = +l.after;
+    }
+  }
+  return '';
+}
+function arNext() {
+  const w = state._ar;
+  for (let s = 1; s <= w.step; s++) { const err = arCheck(s); if (err) { toast(err, 'danger'); if (s !== w.step) arGo(s); return; } }
+  if (w.step < 5) return arGo(w.step + 1);
+  const keys = ['name', 'desc', 'client', 'profile', 'devices', 'param', 'condition', 'value', 'value2', 'severity', 'sustain', 'cooldown', 'config', 'recipients', 'escalate', 'levels'];
+  const data = Object.fromEntries(keys.map(k => [k, w[k]])); data.name = data.name.trim();
+  if (!data.escalate) data.levels = [];
+  const old = ALERT_RULES.find(x => x.id === w.editing);
+  if (old) Object.assign(old, data); else ALERT_RULES.push(Object.assign(data, { id: 'ar-' + Date.now(), enabled: true, by: 'Ravi Prasad', created: Date.now() }));
+  arClose(); arRefresh();
+  toast(old ? 'Rule updated' : 'Rule created', 'success');
+}
+
 function renderGatewaysPage() {
   const q = (document.getElementById('gatewaySearch') && document.getElementById('gatewaySearch').value || '').toLowerCase();
   GATEWAYS.forEach(gwFill);
@@ -15897,7 +16541,7 @@ const _SCREEN_KEY = 'axiot_screen_' + location.pathname;
 const _SCREEN_CTX = {
   deviceDetails: 'detailsDeviceId', deviceProfileDetails: 'detailsDeviceProfileId',
   gatewayDetails: 'detailsGatewayId', enterpriseDetails: 'detailsEnterpriseId',
-  userDetails: 'detailsUserIdx', dashboardCanvas: 'canvasDashId', notifDetails: 'detailsNotifId'
+  userDetails: 'detailsUserIdx', dashboardCanvas: 'canvasDashId', notifDetails: 'detailsNotifId', incidentDetails: 'detailsIncidentId', alertDetails: 'detailsRuleId'
 };
 function _persistScreen(name) {
   try {
@@ -15919,6 +16563,8 @@ function restoreScreen() {
     if (n === 'userDetails'          && id != null) return openUserDetails(id);
     if (n === 'dashboardCanvas'      && id != null) return openDashboardCanvas(id);
     if (n === 'notifDetails'         && id != null) return ncDetails(id);
+    if (n === 'incidentDetails'      && id != null) return inDetails(id);
+    if (n === 'alertDetails'         && id != null) return arDetails(id);
     if (document.getElementById('screen-' + n)) switchScreen(n);
   } catch (e) { /* stale id -> stay on default screen */ }
 }
@@ -15938,6 +16584,8 @@ function switchScreen(name) {
   if (name === 'enterpriseDetails')    activeForSidebar = 'enterprises';
   if (name === 'gatewayDetails')       activeForSidebar = 'gateways';
   if (name === 'notifDetails')         activeForSidebar = 'notifConfig';
+  if (name === 'incidentDetails')      activeForSidebar = 'incidents';
+  if (name === 'alertDetails')         activeForSidebar = 'alertRules';
   if (name === 'dashboardCanvas')      activeForSidebar = 'dashboards';
   renderSidebar(activeForSidebar);
   renderTopbar();
@@ -15952,6 +16600,10 @@ function switchScreen(name) {
   if (name === 'models')         renderModels();
   if (name === 'notifConfig')    renderNotifConfig();
   if (name === 'notifDetails')   renderNotifDetails();
+  if (name === 'incidents')      renderIncidents();
+  if (name === 'incidentDetails') renderIncidentDetails();
+  if (name === 'alertRules')     renderAlertRules();
+  if (name === 'alertDetails')   renderAlertDetails();
   if (name === 'dashboards')     renderDashboardsPage();
   if (name === 'dashboardCanvas') renderDashboardCanvas();
   if (name === 'enterprises')    renderEnterprisesPage();
@@ -17247,7 +17899,7 @@ document.addEventListener('keydown', e => {
 /* Pagination for every list page: appears only when a list has more than 20 rows. */
 (function paginateLists() {
   /* one rule for every list table: pagination shows only when there are more than 20 rows */
-  var NAMES = { userRows: 'users', deviceRows: 'devices', industryRows: 'industries', customerRows: 'clients', deviceProfileRows: 'device profiles', gatewayRows: 'gateways', enterpriseRows: 'enterprises', otaRows: 'items', intRows: 'integrations', mlRows: 'models', ncRows: 'configurations' };
+  var NAMES = { userRows: 'users', deviceRows: 'devices', industryRows: 'industries', customerRows: 'clients', deviceProfileRows: 'device profiles', gatewayRows: 'gateways', enterpriseRows: 'enterprises', otaRows: 'items', intRows: 'integrations', mlRows: 'models', ncRows: 'configurations', inRows: 'incidents', arRows: 'rules' };
   var FIND = '.tbl-wrap > table > tbody, table.dv-tbl > tbody, table.ud-table > tbody, table.hist-msg-tbl > tbody';
   /* these have their own paging, or are not lists */
   var SKIP = '.drawer, #screen-dashboardCanvas, #screen-dashboards, .tel-card, .wtbl, .matrix-table';
