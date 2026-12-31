@@ -3826,7 +3826,8 @@
   html body #intDrawer .int-under { margin: 5px 0 0; }
   html body #intDrawer .int-off { padding: 9px 12px; border: 1px solid #E3E8F0; background: #F3F5F9; font-size: 13px; color: #6B7280 !important; }
   html body #intDrawer .int-url-row { display: grid; grid-template-columns: minmax(0, 1fr) 120px; gap: 10px; }
-  html body #intDrawer .int-head-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 8px; align-items: center; margin-bottom: 8px; }
+  html body #intDrawer .int-head-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 32px; gap: 8px; align-items: center; margin-bottom: 8px; }
+  html body #intDrawer .int-head-labels { margin-bottom: 0; }
   html body #intDrawer .int-note { display: flex; gap: 9px; margin-bottom: 14px; padding: 10px 12px; border: 1px solid #E3E8F0; background: #F9FAFD; font-size: 12.5px; line-height: 1.5; }
   html body #intDrawer .int-note > svg { width: 15px; height: 15px; flex: none; margin-top: 2px; }
   html body #intDrawer .int-note.warn { border-color: #F5D9A8; background: #FFF7E8; }
@@ -12448,9 +12449,9 @@ function intRender() {
          <div class="ota-row">${field('Content type ' + req, select('contentType', 'intType', INT_TYPES))}${field('Timeout (seconds) ' + req, input('timeout', 'intTimeout', '30', 'type="number" min="1" max="120"'), '1–120 seconds.')}</div>`)
       + otaCard('key-round', 'How they identify us', field('Authentication ' + req, select('auth', 'intAuth', INT_AUTH)) + auth
         + note('warn', 'eye-off', '<b>Secrets are write-only.</b> Once saved they show as dots and are never shown again or written to the delivery log.'))
-      + otaCard('list-plus', 'Extra headers', `<div class="field">${w.headers.map((h, i) => `<div class="int-head-row">
-          <input class="input" aria-label="Header name" placeholder="Header name" value="${esc(h.name)}" oninput="intHeader(${i},'name',this.value)" />
-          <input class="input" aria-label="Header value" placeholder="Value" value="${esc(h.value)}" oninput="intHeader(${i},'value',this.value)" />
+      + otaCard('list-plus', 'Extra headers', `<div class="field">${w.headers.length ? '<div class="int-head-row int-head-labels"><span class="label">Header</span><span class="label">Value</span></div>' : ''}${w.headers.map((h, i) => `<div class="int-head-row">
+          <input class="input" aria-label="Header name" placeholder="X-Site-Code" value="${esc(h.name)}" oninput="intHeader(${i},'name',this.value)" />
+          <input class="input" aria-label="Header value" placeholder="site_519" value="${esc(h.value)}" oninput="intHeader(${i},'value',this.value)" />
           <button type="button" class="icon-btn" title="Remove" aria-label="Remove" onclick="intDropHeader(${i})" style="color:var(--danger)">${li('trash-2')}</button></div>`).join('')}
           <button type="button" class="btn btn-secondary btn-sm" id="intAddHeader" onclick="intAddHeader()">${li('plus')} Add header</button></div>`);
   } else if (w.step === 3) {
