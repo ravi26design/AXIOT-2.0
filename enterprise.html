@@ -3905,36 +3905,37 @@
   html body #mlDrawer .cc-card { padding-bottom: 14px; }
 
   /* notification configuration page */
-  html body #screen-notifConfig .nc-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; flex: none; margin-bottom: 12px; }
-  html body #screen-notifConfig .nc-top .search-box { flex: 1 1 240px; max-width: 340px; }
-  html body #screen-notifConfig .nc-filter { width: 148px; }
-  html body #screen-notifConfig .nc-refresh svg { width: 15px; height: 15px; }
-  html body #screen-notifConfig .nc-add { margin-left: auto; }
-  html body #screen-notifConfig .tbl-wrap table { min-width: 1150px; }
+  html body #screen-notifConfig .nc-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; flex: none; margin-bottom: 12px; }
+  html body #screen-notifConfig .nc-tabs { display: flex; gap: 10px; min-width: 0; overflow-x: auto; }
+  html body #screen-notifConfig .nc-tab { display: inline-flex; align-items: center; gap: 7px; flex: none; padding: 9px 14px; background: #fff; border: 1px solid #E3E8F0; border-radius: 8px; font-family: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+  html body #screen-notifConfig .nc-tab svg { width: 15px; height: 15px; }
+  html body #screen-notifConfig .nc-tab em { min-width: 20px; padding: 1px 6px; border-radius: 999px; background: #EEF1F6; font-style: normal; font-size: 11px; text-align: center; }
+  html body #screen-notifConfig .nc-tab.active { background: #1F4E9E; border-color: #1F4E9E; }
+  html body #screen-notifConfig .nc-tab.active:not(#_), html body #screen-notifConfig .nc-tab.active:not(#_) * { color: #fff !important; }
+  html body #screen-notifConfig .nc-tab.active em { background: rgba(255,255,255,.2); }
+  html body #screen-notifConfig .toolbar { flex-wrap: wrap; gap: 8px; }
+  html body #screen-notifConfig .toolbar .search-box { flex: 1 1 240px; max-width: 360px; }
+  html body #screen-notifConfig .nc-filter { width: 150px; }
+  html body #screen-notifConfig .nc-clear svg { width: 14px; height: 14px; }
+  html body #screen-notifConfig .tbl-wrap table { min-width: 820px; }
   html body #screen-notifConfig td, html body #screen-notifConfig th { white-space: nowrap; }
-  html body #screen-notifConfig td:not(#_), html body #screen-notifConfig th:not(#_) { padding-left: 9px !important; padding-right: 9px !important; }
-  html body #screen-notifConfig th, html body #screen-notifConfig .nc-sort { letter-spacing: .02em; }
   html body #screen-notifConfig th:first-child, html body #screen-notifConfig td:first-child:not([colspan]) { position: sticky; left: 0; z-index: 2; }
   html body #screen-notifConfig td:first-child:not([colspan]) { background: #fff; }
   html body #screen-notifConfig th:first-child { background: #E1EAF9; }
-  html body #screen-notifConfig th:last-child, html body #screen-notifConfig td:last-child:not([colspan]) { position: sticky; right: 0; z-index: 2; box-shadow: none; border-left: 1px solid #EEF1F6; }
-  html body #screen-notifConfig th:last-child { background: #E1EAF9; }
-  html body #screen-notifConfig td:last-child:not([colspan]) { background: #fff; }
-  html body #screen-notifConfig tbody tr:nth-child(even) td:first-child, html body #screen-notifConfig tbody tr:nth-child(even) td:last-child { background: #F9FAFD; }
+  html body #screen-notifConfig tbody tr:nth-child(even) td:first-child { background: #F9FAFD; }
   html body #screen-notifConfig td .row-actions { justify-content: flex-start; }
-  html body #screen-notifConfig .nc-desc { display: inline-block; max-width: 180px; overflow: hidden; text-overflow: ellipsis; vertical-align: middle; }
+  html body #screen-notifConfig .nc-sub { max-width: 300px; overflow: hidden; text-overflow: ellipsis; }
+  html body #screen-notifConfig .nc-name { display: flex; align-items: center; gap: 8px; }
   html body #screen-notifConfig .nc-sort { display: inline-flex; align-items: center; gap: 5px; padding: 0; background: none; border: 0; font: inherit; text-transform: inherit; letter-spacing: inherit; cursor: pointer; }
   html body #screen-notifConfig .nc-sort, html body #screen-notifConfig .nc-sort * { color: inherit !important; }
   html body #screen-notifConfig .nc-sort svg { width: 13px; height: 13px; }
   html body #screen-notifConfig .nc-chips { display: flex; gap: 6px; }
-  html body #screen-notifConfig .nc-chip { display: inline-flex; align-items: center; gap: 5px; border: 1px solid #D8DFEA !important; background: #F5F7FA !important; }
+  html body #screen-notifConfig .nc-chip { display: inline-flex; align-items: center; gap: 5px; border: 1px solid #BBD0F7 !important; background: #EEF4FF !important; }
+  html body #screen-notifConfig .nc-chip:not(#_), html body #screen-notifConfig .nc-chip:not(#_) * { color: #1F4E9E !important; }
   html body #screen-notifConfig .nc-chip svg { width: 12px; height: 12px; }
-  html body #screen-notifConfig .nc-chip.nc-blue { background: #EEF4FF !important; border-color: #BBD0F7 !important; }
-  html body #screen-notifConfig .nc-chip.nc-blue:not(#_), html body #screen-notifConfig .nc-chip.nc-blue:not(#_) * { color: #1F4E9E !important; }
-  html body #screen-notifConfig .nc-kind { margin-top: 4px; font-size: 11px; }
-  html:root body #ncDrawer .drawer-body { padding: 0; gap: 0; }
-  html:root body #ncDrawer #ncSteps { display: flex; align-items: center; flex: none; margin: 0; padding: 12px 16px; background: #fff; border: solid var(--border); border-width: 0 0 1px; }
-  html:root body #ncDrawer #ncSteps[style*="none"] { display: none; }
+  html body #screen-notifConfig .nc-chip .nc-star { fill: #F59E0B; }
+  html body #screen-notifConfig .nc-chip .nc-star, html body #screen-notifConfig .nc-chip .nc-star * { color: #F59E0B !important; }
+  html body #screen-notifConfig .nc-kind { font-size: 10.5px; }
   html body #ncDrawer .drawer-sub:empty { display: none; }
   html:root body #ncDrawer #ncBody { display: flex; flex-direction: column; flex: none; gap: 14px; padding: 14px 16px; }
   html body #ncDrawer .ota-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
@@ -5571,16 +5572,18 @@
       <header class="topbar" data-topbar></header>
       <div class="content">
         <div class="nc-top">
-          <div class="search-box"><i data-lucide="search"></i><input id="ncSearch" placeholder="Search by name, template or description…" oninput="renderNotifConfig()" /></div>
-          <div class="nc-filter"><select class="select" id="ncStatus" aria-label="Status" onchange="renderNotifConfig()"><option value="">All statuses</option><option value="Active">Active</option><option value="Inactive">Inactive</option></select></div>
-          <div class="nc-filter"><select class="select" id="ncChannel" aria-label="Channel" onchange="renderNotifConfig()"><option value="">All channels</option><option value="Email">Email</option><option value="SMS">SMS</option><option value="WhatsApp">WhatsApp</option><option value="Push">Push</option><option value="Webhook">Webhook</option></select></div>
-          <div class="nc-filter"><select class="select" id="ncPref" aria-label="Preferred" onchange="renderNotifConfig()"><option value="">All preferred</option><option value="Email">Email</option><option value="SMS">SMS</option><option value="WhatsApp">WhatsApp</option><option value="Push">Push</option><option value="Webhook">Webhook</option></select></div>
-          <div class="nc-filter"><select class="select" id="ncEsc" aria-label="Escalation" onchange="renderNotifConfig()"><option value="">Any escalation</option><option value="yes">Escalation only</option><option value="no">Regular only</option></select></div>
-          <div class="nc-filter"><select class="select" id="ncWhen" aria-label="Last modified" onchange="renderNotifConfig()"><option value="">Any time</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option></select></div>
-          <button class="btn btn-secondary nc-refresh" title="Reset filters" aria-label="Reset filters" onclick="ncResetFilters()"><i data-lucide="rotate-cw"></i></button>
+          <div class="nc-tabs" id="ncTabs"></div>
           <button class="btn btn-primary nc-add" onclick="ncOpen()"><i data-lucide="plus"></i> Create Notification Configuration</button>
         </div>
         <div class="panel">
+          <div class="toolbar">
+            <div class="search-box"><i data-lucide="search"></i><input id="ncSearch" placeholder="Search by name, template or description…" oninput="renderNotifConfig()" /></div>
+            <div class="nc-filter"><select class="select" id="ncStatus" aria-label="Status" onchange="renderNotifConfig()"><option value="">All statuses</option><option value="Active">Active</option><option value="Inactive">Inactive</option></select></div>
+            <div class="nc-filter"><select class="select" id="ncChannel" aria-label="Channel" onchange="renderNotifConfig()"><option value="">All channels</option><option value="Email">Email</option><option value="SMS">SMS</option><option value="WhatsApp">WhatsApp</option><option value="Push">Push</option><option value="Webhook">Webhook</option></select></div>
+            <div class="nc-filter"><select class="select" id="ncPref" aria-label="Preferred" onchange="renderNotifConfig()"><option value="">All preferred</option><option value="Email">Email</option><option value="SMS">SMS</option><option value="WhatsApp">WhatsApp</option><option value="Push">Push</option><option value="Webhook">Webhook</option></select></div>
+            <div class="nc-filter"><select class="select" id="ncWhen" aria-label="Last modified" onchange="renderNotifConfig()"><option value="">Any time</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option></select></div>
+            <button class="btn btn-secondary nc-clear" id="ncClear" onclick="ncResetFilters()" style="display:none"><i data-lucide="x"></i> Clear filters</button>
+          </div>
           <div class="tbl-wrap"><table><thead id="ncHead"></thead><tbody id="ncRows"></tbody></table></div>
         </div>
       </div>
@@ -12870,25 +12873,34 @@ let ncSort = { key: 'modified', dir: -1 }, ncDraft = null;
 function ncAgo(t) { const d = Math.floor((Date.now() - t) / 86400000); return d < 1 ? 'Today' : d + ' d ago'; }
 function ncChips(list, tone) { return list.length ? `<div class="nc-chips">${list.map(c => `<span class="chip nc-chip ${tone}">${li(NC_CHANNELS[c])}${c}</span>`).join('')}</div>` : '—'; }
 function ncSortBy(key) { ncSort = { key, dir: ncSort.key === key ? -ncSort.dir : key === 'modified' ? -1 : 1 }; renderNotifConfig(); }
-function ncResetFilters() { ['ncSearch', 'ncStatus', 'ncChannel', 'ncPref', 'ncEsc', 'ncWhen'].forEach(id => { const e = document.getElementById(id); e.value = ''; if (e.tagName === 'SELECT') e.dispatchEvent(new Event('change')); }); renderNotifConfig(); }
+function ncResetFilters() { ['ncSearch', 'ncStatus', 'ncChannel', 'ncPref', 'ncWhen'].forEach(id => { const e = document.getElementById(id); e.value = ''; if (e.tagName === 'SELECT') e.dispatchEvent(new Event('change')); }); renderNotifConfig(); }
+function ncKindTab(k) { state.ncKind = k; renderNotifConfig(); }
+function ncFiltered() { return ['ncSearch', 'ncStatus', 'ncChannel', 'ncPref', 'ncWhen'].some(id => document.getElementById(id).value); }
 function renderNotifConfig() {
   const body = document.getElementById('ncRows'); if (!body) return;
-  const val = id => document.getElementById(id).value, q = val('ncSearch').trim().toLowerCase(), st = val('ncStatus'), ch = val('ncChannel'), pr = val('ncPref'), es = val('ncEsc'), wh = +val('ncWhen');
-  const get = { name: c => c.name.toLowerCase(), status: c => c.active ? 'active' : 'inactive', by: c => c.by.toLowerCase(), modified: c => c.modified }[ncSort.key];
+  const val = id => document.getElementById(id).value, q = val('ncSearch').trim().toLowerCase(), st = val('ncStatus'), ch = val('ncChannel'), pr = val('ncPref'), wh = +val('ncWhen'), kind = state.ncKind || '';
+  document.getElementById('ncTabs').innerHTML = [['', 'layers', 'All', NC_CONFIGS.length], ['no', 'bell', 'Notification', NC_CONFIGS.filter(c => !c.escalation).length], ['yes', 'trending-up', 'Escalation', NC_CONFIGS.filter(c => c.escalation).length]]
+    .map(([k, i, l, n]) => `<button type="button" class="nc-tab${kind === k ? ' active' : ''}" data-kind="${k}" onclick="ncKindTab('${k}')">${li(i)}${l}<em>${n}</em></button>`).join('');
+  document.getElementById('ncClear').style.display = ncFiltered() ? '' : 'none';
+  const get = { name: c => c.name.toLowerCase(), status: c => c.active ? 'active' : 'inactive', modified: c => c.modified }[ncSort.key];
   const list = NC_CONFIGS.filter(c => (!q || (c.name + ' ' + c.template + ' ' + c.desc).toLowerCase().includes(q)) && (!st || (c.active ? 'Active' : 'Inactive') === st)
-    && (!ch || c.channels.includes(ch)) && (!pr || c.preferred.includes(pr)) && (!es || c.escalation === (es === 'yes')) && (!wh || Date.now() - c.modified <= (wh + 0.5) * 86400000))
+    && (!ch || c.channels.includes(ch)) && (!pr || c.preferred.includes(pr)) && (!kind || c.escalation === (kind === 'yes')) && (!wh || Date.now() - c.modified <= (wh + 0.5) * 86400000))
     .sort((a, b) => (get(a) > get(b) ? 1 : get(a) < get(b) ? -1 : 0) * ncSort.dir);
   const th = (label, key) => key ? `<th><button type="button" class="nc-sort" onclick="ncSortBy('${key}')">${label}${li(ncSort.key !== key ? 'arrow-up-down' : ncSort.dir > 0 ? 'arrow-up' : 'arrow-down')}</button></th>` : `<th>${label}</th>`;
-  document.getElementById('ncHead').innerHTML = `<tr>${th('Configuration name', 'name')}${th('Description')}${th('Channels')}${th('Template')}${th('Preferred channels')}${th('Status', 'status')}${th('Last modified by', 'by')}${th('Last modified', 'modified')}${th('Actions')}</tr>`;
+  document.getElementById('ncHead').innerHTML = `<tr>${th('Configuration', 'name')}${th('Channels')}${th('Template')}${th('Status', 'status')}${th('Last modified', 'modified')}${th('Actions')}</tr>`;
+  const chips = c => `<div class="nc-chips">${c.channels.map(x => { const star = c.preferred.includes(x); return `<span class="chip nc-chip"${star ? ' title="Preferred channel"' : ''}>${li(NC_CHANNELS[x])}${x}${star ? li('star').replace('data-lucide=', 'class="nc-star" data-lucide=') : ''}</span>`; }).join('')}</div>`;
   body.innerHTML = list.map(c => `<tr>
-      <td><div class="cell-user-name">${_kvEscape(c.name)}</div><span class="chip nc-chip nc-kind">${li(c.escalation ? 'trending-up' : 'bell')}${c.escalation ? 'Escalation' : 'Notification'}</span></td>
-      <td><span class="nc-desc" title="${_kvEscape(c.desc)}">${_kvEscape(c.desc || '—')}</span></td><td>${ncChips(c.channels, 'nc-blue')}</td><td>${_kvEscape(c.template)}</td><td>${ncChips(c.preferred, 'nc-grey')}</td>
-      <td><span class="chip ${c.active ? 'chip-active' : 'chip-inactive'}"><span class="dot"></span>${c.active ? 'Active' : 'Inactive'}</span></td><td>${_kvEscape(c.by)}</td><td>${ncAgo(c.modified)}</td>
+      <td><div class="cell-user"><div class="dev-ico">${li(c.escalation ? 'trending-up' : 'bell')}</div><div>
+        <div class="cell-user-name nc-name">${_kvEscape(c.name)}${c.escalation ? '<span class="chip nc-chip nc-kind">Escalation</span>' : ''}</div>
+        <div class="cell-user-sub nc-sub" title="${_kvEscape(c.desc)}">${_kvEscape(c.desc || 'No description')}</div></div></div></td>
+      <td>${chips(c)}</td><td>${_kvEscape(c.template)}</td>
+      <td><span class="chip ${c.active ? 'chip-active' : 'chip-inactive'}"><span class="dot"></span>${c.active ? 'Active' : 'Inactive'}</span></td>
+      <td><div>${ncAgo(c.modified)}</div><div class="cell-user-sub">by ${_kvEscape(c.by)}</div></td>
       <td><div class="row-actions">
         <button class="icon-btn" title="View" aria-label="View" onclick="ncView('${c.id}')">${li('eye')}</button>
         <button class="icon-btn" title="Edit" aria-label="Edit" onclick="ncOpen('${c.id}')">${li('pencil')}</button>
         <button class="icon-btn" title="Delete" aria-label="Delete" onclick="ncDelete('${c.id}')" style="color:var(--danger)">${li('trash-2')}</button></div></td></tr>`).join('')
-    || `<tr><td colspan="9"><div class="ota-empty">${li('bell')}<span>${NC_CONFIGS.length ? 'No configurations match your filters.' : 'No notification configurations yet.'}</span></div></td></tr>`;
+    || `<tr><td colspan="6"><div class="ota-empty">${li('bell')}<span>${NC_CONFIGS.length ? 'No configurations match your filters.' : 'No notification configurations yet.'}</span></div></td></tr>`;
   if (window.lucide) window.lucide.createIcons();
 }
 function ncDelete(id) {
