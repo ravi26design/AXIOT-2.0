@@ -3716,6 +3716,61 @@
   html body #screen-deviceDetails .mc-legend { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 16px 14px; font-size: 12px; }
   html body #screen-deviceDetails .mc-legend u { width: 10px; height: 10px; background: #2B5CAD; }
 
+  /* OTA updates page */
+  html body #screen-otaUpdates .ota-tabs { display: flex; gap: 10px; flex: none; margin-bottom: 12px; overflow-x: auto; }
+  html body #screen-otaUpdates .ota-tab { display: inline-flex; align-items: center; gap: 7px; flex: none; padding: 9px 16px; background: #fff; border: 1px solid #E3E8F0; border-radius: 8px; font: 600 12.5px inherit; font-family: inherit; cursor: pointer; }
+  html body #screen-otaUpdates .ota-tab svg { width: 15px; height: 15px; }
+  html body #screen-otaUpdates .ota-tab.active { background: #1F4E9E; border-color: #1F4E9E; }
+  html body #screen-otaUpdates .ota-tab.active:not(#_), html body #screen-otaUpdates .ota-tab.active:not(#_) * { color: #fff !important; }
+  html body #screen-otaUpdates .toolbar { flex-wrap: wrap; }
+  html body #screen-otaUpdates .ota-filter { width: 160px; }
+  html body #screen-otaUpdates .ota-add { margin-left: auto; }
+  html body #screen-otaUpdates td .row-actions { justify-content: flex-start; }
+  html body #screen-otaUpdates .ota-send:not(#_), html body #screen-otaUpdates .ota-send:not(#_) * { color: #15803D !important; }
+  html body #screen-otaUpdates .ota-stop:not(#_), html body #screen-otaUpdates .ota-stop:not(#_) * { color: #B45309 !important; }
+  html body #screen-otaUpdates .ota-bar { width: 130px; height: 6px; background: #E8EEF8; }
+  html body #screen-otaUpdates .ota-bar u { display: block; height: 100%; background: #2B5CAD; }
+  html body #screen-otaUpdates .ota-pc { font-size: 11.5px; color: #6B7280 !important; }
+  .ota-empty { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 44px 20px; text-align: center; font-size: 13px; }
+  .ota-empty > svg { width: 34px; height: 34px; opacity: .35; }
+
+  /* add package sheet */
+  html:root body #otaDrawer .drawer-body { padding: 0; gap: 0; }
+  html:root body #otaDrawer #otaSteps { display: flex; align-items: center; flex: none; margin: 0; padding: 12px 16px; background: #fff; border: solid var(--border); border-width: 0 0 1px; }
+  html:root body #otaDrawer #otaBody { display: flex; flex-direction: column; flex: none; gap: 14px; padding: 14px 16px; }
+  html body #otaDrawer .ota-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+  html body #otaDrawer .ota-hint { margin: -6px 0 12px; font-size: 12px; color: #6B7280 !important; }
+  html body #otaDrawer .ota-radios { display: flex; flex-wrap: wrap; gap: 20px; }
+  html body #otaDrawer .ota-radio { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-size: 13px; }
+  html body #otaDrawer input[type="radio"], html body #otaDrawer input[type="checkbox"] { accent-color: #1F4E9E; flex: none; }
+  html body #otaDrawer .ota-drop { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 22px 12px; border: 1px dashed #B9CCF0; background: #F9FAFD; cursor: pointer; text-align: center; font-size: 13px; overflow-wrap: anywhere; }
+  html body #otaDrawer .ota-drop input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  html body #otaDrawer .ota-drop:focus-within { border-color: #1F4E9E; }
+  html body #otaDrawer .ota-drop svg { width: 24px; height: 24px; }
+  html body #otaDrawer .ota-drop small, html body #otaDrawer .ota-dev small { display: block; font-size: 12px; color: #6B7280 !important; }
+  html body #otaDrawer .ota-drop .ota-link { color: #1F4E9E !important; }
+  html body #otaDrawer .ota-pick-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; font-size: 12.5px; }
+  html body #otaDrawer .ota-dev { display: flex; align-items: center; gap: 10px; padding: 9px 12px; margin-bottom: 8px; border: 1px solid #E3E8F0; cursor: pointer; }
+  html body #otaDrawer .ota-dev.on { border-color: #1F4E9E; background: #EEF4FF; }
+  html body #otaDrawer .ota-dev span { flex: 1; min-width: 0; }
+  html body #otaDrawer .ota-dev b { display: block; font-size: 13px; font-weight: 600; }
+  html body #otaDrawer .ota-dev em { font-style: normal; font-size: 12px; }
+  html body #otaDrawer .ota-review { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid #EEF1F6; font-size: 13px; }
+  html body #otaDrawer .ota-review span { color: #6B7280 !important; }
+  html body #otaDrawer .ota-review b { font-weight: 600; text-align: right; min-width: 0; overflow-wrap: anywhere; }
+  html body #otaDrawer .ota-empty { padding: 24px 10px 30px; }
+
+  html body #otaDrawer .drawer-head { align-items: center; min-height: 64px; padding: 0 22px; }
+  html body #otaDrawer .drawer-body { background: #F3F5F9; padding: 14px 16px; display: flex; flex-direction: column; gap: 14px; }
+  html body #otaDrawer .cc-card { flex: none; background: #fff; border: 1px solid var(--border); border-radius: 0; padding: 14px 16px 2px; margin: 0; }
+  html body #otaDrawer .cc-title { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; margin-bottom: 14px; }
+  html body #otaDrawer .cc-title.t1, html body #otaDrawer .cc-title.t1 * { color: #1F4E9E !important; stroke: #1F4E9E; }
+  html body #otaDrawer .cc-title.t2, html body #otaDrawer .cc-title.t2 * { color: #0D9488 !important; stroke: #0D9488; }
+  html body #otaDrawer .cc-title.t4, html body #otaDrawer .cc-title.t4 * { color: #16A34A !important; stroke: #16A34A; }
+  html body #otaDrawer .cc-title svg { width: 18px; height: 18px; }
+  html body #otaDrawer .cc-title.t2, html body #otaDrawer .cc-title.t2 * { color: #0D9488 !important; }
+  html body #otaDrawer .cc-card { padding-bottom: 14px; }
+
   /* Roles list: accent line on the selected role */
   html body .role-item.active { box-shadow: inset 4px 0 0 #1F4E9E !important; }
 
@@ -5228,6 +5283,31 @@
   </div>
 </aside>
 
+<!-- OTA UPDATES SCREEN -->
+<div class="screen" id="screen-otaUpdates">
+  <div class="app">
+    <aside class="sidebar" data-sidebar></aside>
+    <div class="main">
+      <header class="topbar" data-topbar></header>
+      <div class="content">
+        <div class="ota-tabs" id="otaTabs"></div>
+        <div class="panel">
+          <div class="toolbar">
+            <div class="search-box">
+              <i data-lucide="search"></i>
+              <input id="otaSearch" placeholder="Search title or version…" oninput="renderOtaPage()" />
+            </div>
+            <div class="ota-filter"><select class="select" id="otaType" aria-label="Type" onchange="renderOtaPage()"><option value="">All types</option><option>Firmware</option><option>Software</option></select></div>
+            <div class="ota-filter"><select class="select" id="otaProfile" aria-label="Profile" onchange="renderOtaPage()"></select></div>
+            <button class="btn btn-primary ota-add" onclick="otaOpen()"><i data-lucide="plus"></i> Add package</button>
+          </div>
+          <div class="tbl-wrap"><table><thead id="otaHead"></thead><tbody id="otaRows"></tbody></table></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- GATEWAYS SCREEN -->
 <div class="screen" id="screen-gateways">
   <div class="app">
@@ -6057,7 +6137,7 @@ const NAV = [
       { key: 'deviceProfiles', label: 'Device profiles', ico: li('layers'),       screen: 'deviceProfiles' },
       { key: 'devices',        label: 'Devices',         ico: SVG.devices,        screen: 'devices' },
       { key: 'gateways',       label: 'Gateways',        ico: li('share-2'),      screen: 'gateways' },
-      { key: 'otaUpdates',     label: 'OTA Updates',     ico: li('cloud-upload'), comingSoon: true },
+      { key: 'otaUpdates',     label: 'OTA Updates',     ico: li('cloud-upload'), screen: 'otaUpdates' },
       { key: 'integrations',   label: 'Integrations',    ico: li('link'),         comingSoon: true },
       { key: 'models',         label: 'Models',          ico: li('bot'),          comingSoon: true }
     ]
@@ -6559,6 +6639,7 @@ function renderTopbar() {
     customers: 'Clients',
     deviceProfiles: 'Device profiles',
     gateways: 'Gateways',
+    otaUpdates: 'OTA Updates',
     userDetails: '',
     deviceDetails: ''
   };
@@ -11900,6 +11981,190 @@ function gwToggle(id) {
   toast(g.status === 'Active' ? 'Gateway resumed' : 'Gateway paused', 'success');
 }
 
+/* ============================================================
+   OTA updates: packages, update runs and the Add package flow
+   ============================================================ */
+const OTA_PACKAGES = [
+  { id: 'pk-1', title: 'Gateway controller firmware', version: '2.4.0', reports: '2.4.0', profile: 'default', type: 'Firmware', size: '1.8 MB', added: '2026-12-18 10:40', notes: 'Stability fixes' },
+  { id: 'pk-2', title: 'Flow meter firmware', version: '3.1.2', reports: '3.1.2', profile: 'Flow-Meter', type: 'Firmware', size: '940 KB', added: '2026-12-22 16:05', notes: 'Better pulse counting' },
+  { id: 'pk-3', title: 'Thermostat software', version: '1.9.0', reports: '1.9.0', profile: 'thermostat', type: 'Software', size: '4.2 MB', added: '2026-12-28 09:30', notes: 'New schedule screen' }
+];
+const OTA_UPDATES = [
+  { id: 'up-1', pkg: 'pk-1', total: 6, done: 6, status: 'Completed', started: '2026-12-18 11:00' },
+  { id: 'up-2', pkg: 'pk-2', total: 6, done: 4, status: 'In progress', started: '2026-12-30 14:20' }
+];
+function otaPkg(id) { return OTA_PACKAGES.find(p => p.id === id); }
+function otaProfiles() { return DEVICE_PROFILES.filter(p => !VIEW_CLIENT || p.client === VIEW_CLIENT); }
+function otaDevices(profile) { return DEVICES.filter(d => d.deviceProfile === profile); }
+function otaLastRun(id) { return OTA_UPDATES.find(u => u.pkg === id); }
+function otaStatusChip(s) {
+  const tone = { Completed: 'chip-active', 'In progress': 'chip-pending', Stopped: 'chip-inactive' }[s] || 'chip-inactive';
+  return `<span class="chip ${tone}"><span class="dot"></span>${s}</span>`;
+}
+function otaTab(t) { state.otaTab = t; renderOtaPage(); }
+function renderOtaPage() {
+  const tab = state.otaTab || 'packages';
+  const tabs = document.getElementById('otaTabs'); if (!tabs) return;
+  tabs.innerHTML = [['packages', 'package', 'Packages'], ['updates', 'refresh-cw', 'Updates']]
+    .map(([k, i, l]) => `<button type="button" class="ota-tab${tab === k ? ' active' : ''}" onclick="otaTab('${k}')">${li(i)}${l}</button>`).join('');
+  const sel = document.getElementById('otaProfile'), keep = sel.value, names = otaProfiles().map(p => p.name);
+  if (sel.options.length !== names.length + 1) {
+    sel.innerHTML = '<option value="">All profiles</option>' + names.map(n => `<option value="${_kvEscape(n)}">${_kvEscape(n)}</option>`).join('');
+    sel.value = names.includes(keep) ? keep : '';
+  }
+  const q = document.getElementById('otaSearch').value.trim().toLowerCase(), type = document.getElementById('otaType').value, prof = sel.value;
+  const match = p => p && names.includes(p.profile) && (!type || p.type === type) && (!prof || p.profile === prof) && (!q || (p.title + ' ' + p.version).toLowerCase().includes(q));
+  const pack = p => `<div class="cell-user"><div class="dev-ico">${li('package')}</div><div><div class="cell-user-name">${_kvEscape(p.title)}</div><div class="cell-user-sub">v${_kvEscape(p.version)}</div></div></div>`;
+  let heads, rows, empty;
+  if (tab === 'packages') {
+    heads = ['Package', 'Profile', 'Type', 'Size', 'On devices', 'Update', 'Added', 'Actions'];
+    rows = OTA_PACKAGES.filter(match).map(p => {
+      const devs = otaDevices(p.profile), run = otaLastRun(p.id), on = run ? run.done : devs.filter(d => d.firmware === p.reports).length;
+      return `<tr><td>${pack(p)}</td><td>${_kvEscape(p.profile)}</td><td>${p.type}</td><td>${p.size}</td><td>${on} of ${devs.length}</td>
+        <td>${run ? otaStatusChip(run.status) : otaStatusChip('Not sent')}</td><td>${p.added}</td>
+        <td><div class="row-actions"><button class="icon-btn ota-send" title="Send update" aria-label="Send update" onclick="otaOpen('${p.id}')">${li('send')}</button>
+        <button class="icon-btn" title="Delete" aria-label="Delete" onclick="otaDelete('${p.id}')" style="color:var(--danger)">${li('trash-2')}</button></div></td></tr>`;
+    });
+    empty = 'No packages yet. Add one to update devices over the air.';
+  } else {
+    heads = ['Package', 'Profile', 'Devices', 'Progress', 'Status', 'Started', 'Actions'];
+    rows = OTA_UPDATES.filter(u => match(otaPkg(u.pkg))).map(u => {
+      const p = otaPkg(u.pkg), pc = u.total ? Math.round(u.done / u.total * 100) : 0;
+      return `<tr><td>${pack(p)}</td><td>${_kvEscape(p.profile)}</td><td>${u.total}</td>
+        <td><div class="ota-bar"><u style="width:${pc}%"></u></div><span class="ota-pc">${u.done} of ${u.total} updated</span></td>
+        <td>${otaStatusChip(u.status)}</td><td>${u.started}</td>
+        <td><div class="row-actions">${u.status === 'In progress' ? `<button class="icon-btn ota-stop" title="Stop update" aria-label="Stop update" onclick="otaStop('${u.id}')">${li('circle-stop')}</button>` : '—'}</div></td></tr>`;
+    });
+    empty = 'No updates yet. Send a package to your devices to see progress here.';
+  }
+  document.getElementById('otaHead').innerHTML = `<tr>${heads.map(h => `<th>${h}</th>`).join('')}</tr>`;
+  document.getElementById('otaRows').innerHTML = rows.join('') || `<tr><td colspan="${heads.length}"><div class="ota-empty">${li('package')}<span>${empty}</span>${tab === 'packages' ? `<button class="btn btn-primary btn-sm" onclick="otaOpen()">${li('plus')} Add package</button>` : ''}</div></td></tr>`;
+  if (window.lucide) window.lucide.createIcons();
+}
+function otaDelete(id) {
+  const p = otaPkg(id); if (!p) return;
+  confirmDialog(`Delete package "${p.title}"?`, 'Its update history is removed too.', () => {
+    OTA_PACKAGES.splice(OTA_PACKAGES.indexOf(p), 1);
+    for (let i = OTA_UPDATES.length - 1; i >= 0; i--) if (OTA_UPDATES[i].pkg === id) OTA_UPDATES.splice(i, 1);
+    renderOtaPage(); toast('Package deleted', 'danger');
+  });
+}
+function otaStop(id) {
+  const u = OTA_UPDATES.find(x => x.id === id); if (!u) return;
+  u.status = 'Stopped'; renderOtaPage(); toast('Update stopped', 'success');
+}
+
+const OTA_STEPS = ['Package', 'Devices', 'Confirm'];
+function otaOpen(pkgId) {
+  otaClose(true);
+  const p = pkgId && otaPkg(pkgId);
+  state._ota = p ? { step: 2, existing: p.id, title: p.title, version: p.version, reports: p.reports, profile: p.profile, type: p.type, notes: p.notes, source: 'file', size: p.size, devices: otaDevices(p.profile).map(d => d.id) }
+    : { step: 1, existing: null, title: '', version: '', reports: '', profile: '', type: 'Firmware', notes: '', source: 'file', fileName: '', size: '', url: '', devices: [] };
+  const back = document.createElement('div');
+  back.className = 'drawer-backdrop'; back.id = 'otaDrawerBackdrop'; back.dataset.ota = '1'; back.onclick = () => otaClose();
+  const a = document.createElement('aside');
+  a.className = 'drawer'; a.id = 'otaDrawer'; a.dataset.ota = '1';
+  a.innerHTML = `
+    <div class="drawer-head"><div><div class="drawer-title">${p ? 'Send update' : 'Add package'}</div>
+      <div class="drawer-sub">${p ? 'Choose the devices to send it to.' : 'Add a firmware or software version, then choose the devices to send it to.'}</div></div>
+      <button class="icon-btn" title="Close" aria-label="Close" onclick="otaClose()">${li('x')}</button></div>
+    <div class="drawer-body"><div class="pw-steps" id="otaSteps"></div><div id="otaBody"></div></div>
+    <div class="drawer-foot"><button class="btn btn-secondary" id="otaBack" onclick="otaGo(state._ota.step - 1)" style="margin-right:auto">← Back</button>
+      <button class="btn btn-primary" id="otaNext" onclick="otaNext()"></button></div>`;
+  document.body.appendChild(back); document.body.appendChild(a);
+  otaRender();
+  requestAnimationFrame(() => { back.classList.add('open'); a.classList.add('open'); });
+}
+function otaClose(now) {
+  document.querySelectorAll('[data-ota]').forEach(e => {
+    if (now) return e.remove();   /* a sheet still sliding out would otherwise keep the same ids */
+    e.classList.remove('open'); setTimeout(() => e.remove(), 260);
+  });
+}
+function otaGo(n) { state._ota.step = n; otaRender(); }
+function otaSet(k, v) { state._ota[k] = v; }
+function otaPickFile(file) {
+  if (!file) return;
+  if (!/\.(bin|hex)$/i.test(file.name)) { toast('Choose a .bin or .hex file', 'danger'); return; }
+  if (file.size > 16 * 1024 * 1024) { toast('The file is larger than 16 MB', 'danger'); return; }
+  state._ota.fileName = file.name;
+  state._ota.size = file.size >= 1048576 ? (file.size / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(file.size / 1024)) + ' KB';
+  otaRender();
+}
+function otaToggle(id) { const s = state._ota.devices, i = s.indexOf(id); if (i < 0) s.push(id); else s.splice(i, 1); otaRender(); }
+function otaToggleAll() { const w = state._ota, all = otaDevices(w.profile).map(d => d.id); w.devices = w.devices.length === all.length ? [] : all; otaRender(); }
+function otaCard(icon, title, body) { return `<div class="cc-card"><div class="cc-title t1">${li(icon)}${title}</div>${body}</div>`; }
+function otaRender() {
+  const w = state._ota, body = document.getElementById('otaBody'); if (!body) return;
+  document.getElementById('otaSteps').innerHTML = OTA_STEPS.map((l, i) => {
+    const n = i + 1, st = n < w.step ? 'done' : n === w.step ? 'active' : 'idle';
+    const click = n < w.step && !(w.existing && n === 1) ? `onclick="otaGo(${n})" style="cursor:pointer"` : '';
+    return `<div class="pw-step ${st}" ${click}><span class="pw-step-num">${n < w.step ? li('check') : n}</span><span class="pw-step-label">${l}</span></div>${i < 2 ? '<div class="pw-step-line"></div>' : ''}`;
+  }).join('');
+  const esc = v => _kvEscape(v || '');
+  const radio = (key, value, label) => `<label class="ota-radio"><input type="radio" name="ota-${key}" ${w[key] === value ? 'checked' : ''} onchange="otaSet('${key}','${value}');otaRender()" />${label}</label>`;
+  if (w.step === 1) {
+    body.innerHTML = otaCard('package', 'Package', `
+        <div class="field"><label class="label">Title <span class="req">*</span></label><input class="input" id="otaTitle" value="${esc(w.title)}" placeholder="e.g. Pump controller firmware" oninput="otaSet('title',this.value)" /></div>
+        <div class="ota-row">
+          <div class="field"><label class="label">Version <span class="req">*</span></label><input class="input" id="otaVersion" value="${esc(w.version)}" placeholder="e.g. 2.4.1" oninput="otaSet('version',this.value)" /></div>
+          <div class="field"><label class="label">Version the device reports</label><input class="input" id="otaReports" value="${esc(w.reports)}" placeholder="Same as version" oninput="otaSet('reports',this.value)" /></div>
+        </div>
+        <div class="ota-hint">The update counts as done when a device reports this exact value. Leave it empty if it’s the same as the version.</div>
+        <div class="field"><label class="label">Device profile <span class="req">*</span></label><select class="select" id="otaDp" onchange="otaSet('profile',this.value);otaSet('devices',[])">
+          <option value="">Select profile…</option>${otaProfiles().map(p => `<option value="${esc(p.name)}" ${w.profile === p.name ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select></div>
+        <div class="field"><label class="label">Type</label><div class="ota-radios">${radio('type', 'Firmware', 'Firmware')}${radio('type', 'Software', 'Software')}</div></div>
+        <div class="field"><label class="label">What changed <span class="req">*</span></label><textarea class="textarea" id="otaNotes" rows="4" placeholder="Fixes, new features, anything the people sending it should know…" oninput="otaSet('notes',this.value)">${esc(w.notes)}</textarea></div>`)
+      + otaCard('file-up', 'File', `
+        <div class="field"><div class="ota-radios">${radio('source', 'file', 'Upload a file')}${radio('source', 'url', 'External URL')}</div></div>
+        <div class="field">${w.source === 'file'
+          ? `<label class="ota-drop" ondragover="event.preventDefault()" ondrop="event.preventDefault();otaPickFile(event.dataTransfer.files[0])">
+              <input type="file" accept=".bin,.hex" onchange="otaPickFile(this.files[0])" />${li('cloud-upload')}
+              ${w.fileName ? `<b>${esc(w.fileName)}</b><small>${w.size} · click to replace</small>` : '<span><b class="ota-link">Click to upload</b> or drag and drop</span><small>.bin or .hex, up to 16 MB</small>'}</label>`
+          : `<label class="label">File URL <span class="req">*</span></label><input class="input" id="otaUrl" value="${esc(w.url)}" placeholder="https://…/firmware.bin" oninput="otaSet('url',this.value)" />`}</div>`);
+  } else if (w.step === 2) {
+    const devs = otaDevices(w.profile);
+    body.innerHTML = otaCard('cpu', 'Devices', devs.length ? `
+        <div class="ota-pick-head"><span>${w.devices.length} of ${devs.length} selected</span><button type="button" class="btn btn-secondary btn-sm" onclick="otaToggleAll()">${w.devices.length === devs.length ? 'Clear all' : 'Select all'}</button></div>
+        <div class="field">${devs.map(d => `<label class="ota-dev${w.devices.includes(d.id) ? ' on' : ''}"><input type="checkbox" ${w.devices.includes(d.id) ? 'checked' : ''} onchange="otaToggle('${d.id}')" />
+          <span><b>${esc(d.name)}</b><small>${esc(d.deviceId || d.serial || d.id)}</small></span><em>${d.firmware ? 'v' + esc(d.firmware) : 'Unknown'}</em></label>`).join('')}</div>`
+      : `<div class="ota-empty">${li('cpu')}<span>No devices use this profile yet. You can send the package later.</span></div>`);
+  } else {
+    const row = (k, v) => `<div class="ota-review"><span>${k}</span><b>${v}</b></div>`;
+    body.innerHTML = otaCard('circle-check', 'Review', `<div class="field">
+        ${row('Title', esc(w.title))}${row('Version', esc(w.version))}${row('Device reports', esc(w.reports || w.version))}${row('Device profile', esc(w.profile))}${row('Type', w.type)}
+        ${w.existing ? '' : row('File', esc(w.source === 'file' ? w.fileName + ' (' + w.size + ')' : w.url))}${row('What changed', esc(w.notes))}
+        ${row('Send to', w.devices.length ? w.devices.length + (w.devices.length === 1 ? ' device' : ' devices') : 'No devices for now')}</div>`);
+  }
+  document.getElementById('otaBack').style.visibility = w.step > (w.existing ? 2 : 1) ? '' : 'hidden';
+  document.getElementById('otaNext').textContent = w.step < 3 ? 'Continue →' : w.existing ? 'Send update' : w.devices.length ? 'Add and send' : 'Add package';
+  if (window.lucide) window.lucide.createIcons();
+}
+function otaNext() {
+  const w = state._ota;
+  if (w.step === 1) {
+    const missing = !w.title.trim() ? 'Title' : !w.version.trim() ? 'Version' : !w.profile ? 'Device profile' : !w.notes.trim() ? 'What changed'
+      : (w.source === 'file' ? !w.fileName && 'A file' : !/^https?:\/\/\S+$/i.test(w.url.trim()) && 'A valid file URL');
+    if (missing) { toast(missing + ' is required', 'danger'); return; }
+    return otaGo(2);
+  }
+  if (w.step === 2) {
+    if (w.existing && !w.devices.length) { toast('Select at least one device', 'danger'); return; }
+    return otaGo(3);
+  }
+  const d = new Date(), z = v => String(v).padStart(2, '0');
+  const now = `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`;
+  let id = w.existing;
+  if (!id) {
+    id = 'pk-' + Date.now();
+    OTA_PACKAGES.unshift({ id, title: w.title.trim(), version: w.version.trim(), reports: (w.reports || w.version).trim(), profile: w.profile, type: w.type, size: w.source === 'file' ? w.size : '—', added: now, notes: w.notes.trim() });
+  }
+  if (w.devices.length) OTA_UPDATES.unshift({ id: 'up-' + Date.now(), pkg: id, total: w.devices.length, done: 0, status: 'In progress', started: now });
+  state.otaTab = w.devices.length ? 'updates' : 'packages';
+  otaClose(); renderOtaPage();
+  toast(w.devices.length ? 'Update started' : 'Package added', 'success');
+}
+
 function renderGatewaysPage() {
   const q = (document.getElementById('gatewaySearch') && document.getElementById('gatewaySearch').value || '').toLowerCase();
   GATEWAYS.forEach(gwFill);
@@ -14736,6 +15001,7 @@ function switchScreen(name) {
   if (name === 'customers')      renderCustomersPage();
   if (name === 'deviceProfiles') renderDeviceProfilesPage();
   if (name === 'gateways')       renderGatewaysPage();
+  if (name === 'otaUpdates')     renderOtaPage();
   if (name === 'dashboards')     renderDashboardsPage();
   if (name === 'dashboardCanvas') renderDashboardCanvas();
   if (name === 'enterprises')    renderEnterprisesPage();
