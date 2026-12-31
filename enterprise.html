@@ -3774,6 +3774,54 @@
   html body #otaDrawer .cc-title.t2, html body #otaDrawer .cc-title.t2 * { color: #0D9488 !important; }
   html body #otaDrawer .cc-card { padding-bottom: 14px; }
 
+  /* integrations page */
+  html body #screen-integrations .int-top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; flex: none; margin-bottom: 12px; }
+  html body #screen-integrations .int-top .search-box { flex: 1 1 220px; max-width: 320px; }
+  html body #screen-integrations .int-filter { width: 170px; }
+  html body #screen-integrations .int-add { margin-left: auto; }
+  html body #screen-integrations td .row-actions { justify-content: flex-start; }
+  html body #screen-integrations .int-url { display: inline-block; max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: middle; font-family: 'SF Mono', Menlo, monospace; font-size: 12px; }
+  html body #screen-integrations .int-fail:not(#_) { color: #B91C1C !important; }
+  html body #screen-integrations .int-pause:not(#_), html body #screen-integrations .int-pause:not(#_) * { color: #B45309 !important; }
+  html body #screen-integrations .int-play:not(#_), html body #screen-integrations .int-play:not(#_) * { color: #15803D !important; }
+  .ota-empty small { font-size: 12.5px; color: #6B7280 !important; }
+  html:root body #intDrawer .drawer-body { padding: 0; gap: 0; }
+  html:root body #intDrawer #intSteps { display: flex; align-items: center; flex: none; margin: 0; padding: 12px 16px; background: #fff; border: solid var(--border); border-width: 0 0 1px; }
+  html:root body #intDrawer #intSteps[style*="none"] { display: none; }
+  html body #intDrawer .drawer-sub:empty { display: none; }
+  html:root body #intDrawer #intBody { display: flex; flex-direction: column; flex: none; gap: 14px; padding: 14px 16px; }
+  html body #intDrawer .ota-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+  html body #intDrawer .ota-hint { margin: -6px 0 12px; font-size: 12px; color: #6B7280 !important; }
+  html body #intDrawer .ota-radios { display: flex; flex-wrap: wrap; gap: 20px; }
+  html body #intDrawer .ota-radio { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-size: 13px; }
+  html body #intDrawer input[type="radio"], html body #intDrawer input[type="checkbox"] { accent-color: #1F4E9E; flex: none; }
+  html body #intDrawer .ota-drop { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 22px 12px; border: 1px dashed #B9CCF0; background: #F9FAFD; cursor: pointer; text-align: center; font-size: 13px; overflow-wrap: anywhere; }
+  html body #intDrawer .ota-drop input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  html body #intDrawer .ota-drop:focus-within { border-color: #1F4E9E; }
+  html body #intDrawer .ota-drop svg { width: 24px; height: 24px; }
+  html body #intDrawer .ota-drop small, html body #intDrawer .ota-dev small { display: block; font-size: 12px; color: #6B7280 !important; }
+  html body #intDrawer .ota-drop .ota-link { color: #1F4E9E !important; }
+  html body #intDrawer .ota-pick-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; font-size: 12.5px; }
+  html body #intDrawer .ota-dev { display: flex; align-items: center; gap: 10px; padding: 9px 12px; margin-bottom: 8px; border: 1px solid #E3E8F0; cursor: pointer; }
+  html body #intDrawer .ota-dev.on { border-color: #1F4E9E; background: #EEF4FF; }
+  html body #intDrawer .ota-dev span { flex: 1; min-width: 0; }
+  html body #intDrawer .ota-dev b { display: block; font-size: 13px; font-weight: 600; }
+  html body #intDrawer .ota-dev em { font-style: normal; font-size: 12px; }
+  html body #intDrawer .ota-review { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid #EEF1F6; font-size: 13px; }
+  html body #intDrawer .ota-review span { color: #6B7280 !important; }
+  html body #intDrawer .ota-review b { font-weight: 600; text-align: right; min-width: 0; overflow-wrap: anywhere; }
+  html body #intDrawer .ota-empty { padding: 24px 10px 30px; }
+  html body #intDrawer .drawer-head { align-items: center; min-height: 64px; padding: 0 22px; }
+  html body #intDrawer .drawer-body { background: #F3F5F9; padding: 14px 16px; display: flex; flex-direction: column; gap: 14px; }
+  html body #intDrawer .cc-card { flex: none; background: #fff; border: 1px solid var(--border); border-radius: 0; padding: 14px 16px 2px; margin: 0; }
+  html body #intDrawer .cc-title { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; margin-bottom: 14px; }
+  html body #intDrawer .cc-title.t1, html body #intDrawer .cc-title.t1 * { color: #1F4E9E !important; stroke: #1F4E9E; }
+  html body #intDrawer .cc-title.t2, html body #intDrawer .cc-title.t2 * { color: #0D9488 !important; stroke: #0D9488; }
+  html body #intDrawer .cc-title.t4, html body #intDrawer .cc-title.t4 * { color: #16A34A !important; stroke: #16A34A; }
+  html body #intDrawer .cc-title svg { width: 18px; height: 18px; }
+  html body #intDrawer .cc-title.t2, html body #intDrawer .cc-title.t2 * { color: #0D9488 !important; }
+  html body #intDrawer .cc-card { padding-bottom: 14px; }
+
   /* Roles list: accent line on the selected role */
   html body .role-item.active { box-shadow: inset 4px 0 0 #1F4E9E !important; }
 
@@ -5313,6 +5361,26 @@
   </div>
 </div>
 
+<!-- INTEGRATIONS SCREEN -->
+<div class="screen" id="screen-integrations">
+  <div class="app">
+    <aside class="sidebar" data-sidebar></aside>
+    <div class="main">
+      <header class="topbar" data-topbar></header>
+      <div class="content">
+        <div class="int-top">
+          <div class="search-box"><i data-lucide="search"></i><input id="intSearch" placeholder="Search name…" oninput="renderIntegrations()" /></div>
+          <div class="int-filter"><select class="select" id="intClient" aria-label="Client" onchange="renderIntegrations()"></select></div>
+          <button class="btn btn-primary int-add" onclick="intOpen()"><i data-lucide="plus"></i> New integration</button>
+        </div>
+        <div class="panel">
+          <div class="tbl-wrap"><table><thead><tr><th>Name</th><th>Sends to</th><th>Devices</th><th>Every</th><th>Last 24 h</th><th>Status</th><th>Actions</th></tr></thead><tbody id="intRows"></tbody></table></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- GATEWAYS SCREEN -->
 <div class="screen" id="screen-gateways">
   <div class="app">
@@ -6143,7 +6211,7 @@ const NAV = [
       { key: 'devices',        label: 'Devices',         ico: SVG.devices,        screen: 'devices' },
       { key: 'gateways',       label: 'Gateways',        ico: li('share-2'),      screen: 'gateways' },
       { key: 'otaUpdates',     label: 'OTA Updates',     ico: li('cloud-upload'), screen: 'otaUpdates' },
-      { key: 'integrations',   label: 'Integrations',    ico: li('link'),         comingSoon: true },
+      { key: 'integrations',   label: 'Integrations',    ico: li('link'),         screen: 'integrations' },
       { key: 'models',         label: 'Models',          ico: li('bot'),          comingSoon: true }
     ]
   },
@@ -6645,6 +6713,7 @@ function renderTopbar() {
     deviceProfiles: 'Device profiles',
     gateways: 'Gateways',
     otaUpdates: 'OTA Updates',
+    integrations: 'Integrations',
     userDetails: '',
     deviceDetails: ''
   };
@@ -12188,6 +12257,126 @@ function otaNext() {
   toast(w.devices.length ? 'Update started' : 'Package added', 'success');
 }
 
+/* ============================================================
+   Integrations: send device data to outside systems
+   ============================================================ */
+const INT_EVERY = ['1 minute', '5 minutes', '15 minutes', '1 hour', '1 day'];
+const INT_AUTH = ['None', 'API key', 'Bearer token'];
+const INTEGRATIONS = [
+  ['in-1', 'Pollution board upload', 'Arvind', 'https://portal.example.org/api/readings', 'API key', 4, '15 minutes', 96, 0, true],
+  ['in-2', 'ERP production sync', 'Arvind', 'https://erp.example.com/iot/ingest', 'Bearer token', 6, '1 hour', 24, 2, true],
+  ['in-3', 'Partner energy feed', 'Dynamic Looms', 'https://partner.example.net/energy', 'None', 2, '5 minutes', 0, 0, false]
+].map(([id, name, client, url, auth, n, every, sent, failed, enabled]) => ({ id, name, client, url, auth, every, sent, failed, enabled, devices: DEVICES.filter(d => d.client === client).slice(0, n).map(d => d.id) }));
+function intList() { return INTEGRATIONS.filter(i => !VIEW_CLIENT || i.client === VIEW_CLIENT); }
+function renderIntegrations() {
+  const body = document.getElementById('intRows'); if (!body) return;
+  const sel = document.getElementById('intClient');
+  if (!sel.options.length) sel.innerHTML = '<option value="">All clients</option>' + CLIENTS.map(c => `<option>${_kvEscape(c)}</option>`).join('');
+  sel.parentElement.style.display = VIEW_CLIENT ? 'none' : '';
+  const q = document.getElementById('intSearch').value.trim().toLowerCase(), client = sel.value;
+  const rows = intList().filter(i => (!client || i.client === client) && (!q || i.name.toLowerCase().includes(q))).map(i => `
+    <tr><td><div class="cell-user"><div class="dev-ico">${li('link')}</div><div><div class="cell-user-name">${_kvEscape(i.name)}</div><div class="cell-user-sub">${_kvEscape(i.client)}</div></div></div></td>
+      <td><span class="int-url" title="${_kvEscape(i.url)}">${_kvEscape(i.url)}</span></td><td>${i.devices.length}</td><td>${i.every}</td>
+      <td>${i.sent || i.failed ? `${i.sent} sent${i.failed ? ` · <span class="int-fail">${i.failed} failed</span>` : ''}` : '—'}</td>
+      <td><span class="chip ${i.enabled ? 'chip-active' : 'chip-inactive'}"><span class="dot"></span>${i.enabled ? 'Enabled' : 'Disabled'}</span></td>
+      <td><div class="row-actions">
+        <button class="icon-btn ${i.enabled ? 'int-pause' : 'int-play'}" title="${i.enabled ? 'Disable' : 'Enable'}" aria-label="${i.enabled ? 'Disable' : 'Enable'}" onclick="intToggle('${i.id}')">${li(i.enabled ? 'pause' : 'play')}</button>
+        <button class="icon-btn" title="Edit" aria-label="Edit" onclick="intOpen('${i.id}')">${li('pencil')}</button>
+        <button class="icon-btn" title="Delete" aria-label="Delete" onclick="intDelete('${i.id}')" style="color:var(--danger)">${li('trash-2')}</button></div></td></tr>`);
+  const none = !intList().length;
+  body.innerHTML = rows.join('') || `<tr><td colspan="7"><div class="ota-empty">${li('link')}<span>${none ? 'No integrations yet.' : 'No integrations match your search.'}</span>${none ? `<small>Send device data to a partner, a regulator portal or your ERP. Nothing is sent until you enable it.</small><button class="btn btn-primary btn-sm" onclick="intOpen()">${li('plus')} New integration</button>` : ''}</div></td></tr>`;
+  if (window.lucide) window.lucide.createIcons();
+}
+function intToggle(id) { const i = INTEGRATIONS.find(x => x.id === id); i.enabled = !i.enabled; renderIntegrations(); toast(i.enabled ? 'Integration enabled' : 'Integration disabled', 'success'); }
+function intDelete(id) {
+  const i = INTEGRATIONS.find(x => x.id === id); if (!i) return;
+  confirmDialog(`Delete integration "${i.name}"?`, 'No more data will be sent to it.', () => { INTEGRATIONS.splice(INTEGRATIONS.indexOf(i), 1); renderIntegrations(); toast('Integration deleted', 'danger'); });
+}
+
+const INT_STEPS = ['Destination', 'Data', 'Confirm'];
+function intOpen(id) {
+  intClose(true);
+  const i = id && INTEGRATIONS.find(x => x.id === id);
+  state._int = i ? { step: 1, editing: id, name: i.name, client: i.client, url: i.url, auth: i.auth, key: '', every: i.every, devices: i.devices.slice() }
+    : { step: 1, editing: null, name: '', client: VIEW_CLIENT || '', url: '', auth: 'None', key: '', every: '15 minutes', devices: [] };
+  const back = document.createElement('div');
+  back.className = 'drawer-backdrop'; back.id = 'intDrawerBackdrop'; back.dataset.int = '1'; back.onclick = () => intClose();
+  const a = document.createElement('aside');
+  a.className = 'drawer'; a.id = 'intDrawer'; a.dataset.int = '1';
+  a.innerHTML = `
+    <div class="drawer-head"><div><div class="drawer-title">${i ? 'Edit integration' : 'New integration'}</div></div>
+      <button class="icon-btn" title="Close" aria-label="Close" onclick="intClose()">${li('x')}</button></div>
+    <div class="drawer-body"><div class="pw-steps" id="intSteps"></div><div id="intBody"></div></div>
+    <div class="drawer-foot"><button class="btn btn-secondary" id="intBack" onclick="intGo(state._int.step - 1)" style="margin-right:auto">← Back</button>
+      <button class="btn btn-primary" id="intNext" onclick="intNext()"></button></div>`;
+  document.body.appendChild(back); document.body.appendChild(a);
+  intRender();
+  requestAnimationFrame(() => { back.classList.add('open'); a.classList.add('open'); });
+}
+function intClose(now) {
+  document.querySelectorAll('[data-int]').forEach(e => {
+    if (now) return e.remove();
+    e.classList.remove('open'); setTimeout(() => e.remove(), 260);
+  });
+}
+function intGo(n) { state._int.step = n; intRender(); }
+function intSet(k, v) { state._int[k] = v; }
+function intDevices() { return DEVICES.filter(d => d.client === state._int.client); }
+function intToggleDevice(id) { const s = state._int.devices, i = s.indexOf(id); if (i < 0) s.push(id); else s.splice(i, 1); intRender(); }
+function intToggleAll() { const w = state._int, all = intDevices().map(d => d.id); w.devices = w.devices.length === all.length ? [] : all; intRender(); }
+function intRender() {
+  const w = state._int, body = document.getElementById('intBody'); if (!body) return;
+  document.getElementById('intSteps').innerHTML = INT_STEPS.map((l, i) => {
+    const n = i + 1, st = n < w.step ? 'done' : n === w.step ? 'active' : 'idle';
+    return `<div class="pw-step ${st}" ${n < w.step ? `onclick="intGo(${n})" style="cursor:pointer"` : ''}><span class="pw-step-num">${n < w.step ? li('check') : n}</span><span class="pw-step-label">${l}</span></div>${i < 2 ? '<div class="pw-step-line"></div>' : ''}`;
+  }).join('');
+  const esc = v => _kvEscape(v || '');
+  const options = (list, val) => list.map(v => `<option ${v === val ? 'selected' : ''}>${esc(v)}</option>`).join('');
+  if (w.step === 1) {
+    body.innerHTML = otaCard('link', 'Integration', `
+        <div class="field"><label class="label">Name <span class="req">*</span></label><input class="input" id="intName" value="${esc(w.name)}" placeholder="e.g. ERP production sync" oninput="intSet('name',this.value)" /></div>
+        ${VIEW_CLIENT ? '' : `<div class="field"><label class="label">Client <span class="req">*</span></label><select class="select" id="intDrClient" onchange="intSet('client',this.value);intSet('devices',[])"><option value="">Select client…</option>${options(CLIENTS, w.client)}</select></div>`}`)
+      + otaCard('send', 'Sends to', `
+        <div class="field"><label class="label">URL <span class="req">*</span></label><input class="input" id="intUrl" value="${esc(w.url)}" placeholder="https://erp.example.com/iot/ingest" oninput="intSet('url',this.value)" /></div>
+        <div class="field"><label class="label">Authentication</label><select class="select" id="intAuth" onchange="intSet('auth',this.value);intRender()">${options(INT_AUTH, w.auth)}</select></div>
+        ${w.auth === 'None' ? '' : `<div class="field"><label class="label">${w.auth} ${w.editing ? '' : '<span class="req">*</span>'}</label><input class="input" type="password" autocomplete="new-password" id="intKey" value="${esc(w.key)}" placeholder="${w.editing ? 'Leave empty to keep the saved one' : 'Paste it here'}" oninput="intSet('key',this.value)" /></div>`}`);
+  } else if (w.step === 2) {
+    const devs = intDevices();
+    body.innerHTML = otaCard('clock', 'Schedule', `<div class="field"><label class="label">Send every</label><select class="select" id="intEvery" onchange="intSet('every',this.value)">${options(INT_EVERY, w.every)}</select></div>`)
+      + otaCard('cpu', 'Devices', devs.length ? `
+        <div class="ota-pick-head"><span>${w.devices.length} of ${devs.length} selected</span><button type="button" class="btn btn-secondary btn-sm" onclick="intToggleAll()">${w.devices.length === devs.length ? 'Clear all' : 'Select all'}</button></div>
+        <div class="field">${devs.map(d => `<label class="ota-dev${w.devices.includes(d.id) ? ' on' : ''}"><input type="checkbox" ${w.devices.includes(d.id) ? 'checked' : ''} onchange="intToggleDevice('${d.id}')" />
+          <span><b>${esc(d.name)}</b><small>${esc(d.location)}</small></span></label>`).join('')}</div>`
+      : `<div class="ota-empty">${li('cpu')}<span>This client has no devices yet.</span></div>`);
+  } else {
+    const row = (k, v) => `<div class="ota-review"><span>${k}</span><b>${v}</b></div>`;
+    const cur = w.editing && INTEGRATIONS.find(x => x.id === w.editing);
+    body.innerHTML = otaCard('circle-check', 'Review', `<div class="field">${row('Name', esc(w.name))}${row('Client', esc(w.client))}${row('Sends to', esc(w.url))}${row('Authentication', w.auth)}${row('Every', w.every)}${row('Devices', w.devices.length)}</div>
+      <div class="ota-hint">${cur && cur.enabled ? 'This integration is enabled. Changes apply from the next send.' : 'Nothing is sent until you enable it.'}</div>`);
+  }
+  document.getElementById('intBack').style.visibility = w.step > 1 ? '' : 'hidden';
+  document.getElementById('intNext').textContent = w.step < 3 ? 'Continue →' : w.editing ? 'Save changes' : 'Create integration';
+  if (window.lucide) window.lucide.createIcons();
+}
+function intNext() {
+  const w = state._int, cur = w.editing && INTEGRATIONS.find(x => x.id === w.editing);
+  if (w.step === 1) {
+    const needKey = w.auth !== 'None' && !w.key.trim() && !(cur && cur.auth === w.auth);
+    const missing = !w.name.trim() ? 'Name' : !w.client ? 'Client' : !/^https?:\/\/\S+$/i.test(w.url.trim()) ? 'A valid URL' : needKey ? w.auth : '';
+    if (missing) { toast(missing + ' is required', 'danger'); return; }
+    return intGo(2);
+  }
+  if (w.step === 2) {
+    if (!w.devices.length) { toast('Select at least one device', 'danger'); return; }
+    return intGo(3);
+  }
+  const data = { name: w.name.trim(), client: w.client, url: w.url.trim(), auth: w.auth, every: w.every, devices: w.devices.slice() };
+  if (cur) Object.assign(cur, data);
+  else INTEGRATIONS.unshift(Object.assign({ id: 'in-' + Date.now(), sent: 0, failed: 0, enabled: false }, data));
+  intClose(); renderIntegrations();
+  toast(cur ? 'Integration updated' : 'Integration created. Enable it to start sending.', 'success');
+}
+
 function renderGatewaysPage() {
   const q = (document.getElementById('gatewaySearch') && document.getElementById('gatewaySearch').value || '').toLowerCase();
   GATEWAYS.forEach(gwFill);
@@ -15025,6 +15214,7 @@ function switchScreen(name) {
   if (name === 'deviceProfiles') renderDeviceProfilesPage();
   if (name === 'gateways')       renderGatewaysPage();
   if (name === 'otaUpdates')     renderOtaPage();
+  if (name === 'integrations')   renderIntegrations();
   if (name === 'dashboards')     renderDashboardsPage();
   if (name === 'dashboardCanvas') renderDashboardCanvas();
   if (name === 'enterprises')    renderEnterprisesPage();
