@@ -3904,6 +3904,86 @@
   html body #mlDrawer .cc-title.t2, html body #mlDrawer .cc-title.t2 * { color: #0D9488 !important; }
   html body #mlDrawer .cc-card { padding-bottom: 14px; }
 
+  /* notification configuration page */
+  html body #screen-notifConfig .nc-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; flex: none; margin-bottom: 12px; }
+  html body #screen-notifConfig .nc-top .search-box { flex: 1 1 240px; max-width: 340px; }
+  html body #screen-notifConfig .nc-filter { width: 148px; }
+  html body #screen-notifConfig .nc-refresh svg { width: 15px; height: 15px; }
+  html body #screen-notifConfig .nc-add { margin-left: auto; }
+  html body #screen-notifConfig .tbl-wrap table { min-width: 1150px; }
+  html body #screen-notifConfig td, html body #screen-notifConfig th { white-space: nowrap; }
+  html body #screen-notifConfig td:not(#_), html body #screen-notifConfig th:not(#_) { padding-left: 9px !important; padding-right: 9px !important; }
+  html body #screen-notifConfig th, html body #screen-notifConfig .nc-sort { letter-spacing: .02em; }
+  html body #screen-notifConfig th:first-child, html body #screen-notifConfig td:first-child:not([colspan]) { position: sticky; left: 0; z-index: 2; }
+  html body #screen-notifConfig td:first-child:not([colspan]) { background: #fff; }
+  html body #screen-notifConfig th:first-child { background: #E1EAF9; }
+  html body #screen-notifConfig th:last-child, html body #screen-notifConfig td:last-child:not([colspan]) { position: sticky; right: 0; z-index: 2; box-shadow: none; border-left: 1px solid #EEF1F6; }
+  html body #screen-notifConfig th:last-child { background: #E1EAF9; }
+  html body #screen-notifConfig td:last-child:not([colspan]) { background: #fff; }
+  html body #screen-notifConfig tbody tr:nth-child(even) td:first-child, html body #screen-notifConfig tbody tr:nth-child(even) td:last-child { background: #F9FAFD; }
+  html body #screen-notifConfig td .row-actions { justify-content: flex-start; }
+  html body #screen-notifConfig .nc-desc { display: inline-block; max-width: 180px; overflow: hidden; text-overflow: ellipsis; vertical-align: middle; }
+  html body #screen-notifConfig .nc-sort { display: inline-flex; align-items: center; gap: 5px; padding: 0; background: none; border: 0; font: inherit; text-transform: inherit; letter-spacing: inherit; cursor: pointer; }
+  html body #screen-notifConfig .nc-sort, html body #screen-notifConfig .nc-sort * { color: inherit !important; }
+  html body #screen-notifConfig .nc-sort svg { width: 13px; height: 13px; }
+  html body #screen-notifConfig .nc-chips { display: flex; gap: 6px; }
+  html body #screen-notifConfig .nc-chip { display: inline-flex; align-items: center; gap: 5px; border: 1px solid #D8DFEA !important; background: #F5F7FA !important; }
+  html body #screen-notifConfig .nc-chip svg { width: 12px; height: 12px; }
+  html body #screen-notifConfig .nc-chip.nc-blue { background: #EEF4FF !important; border-color: #BBD0F7 !important; }
+  html body #screen-notifConfig .nc-chip.nc-blue:not(#_), html body #screen-notifConfig .nc-chip.nc-blue:not(#_) * { color: #1F4E9E !important; }
+  html body #screen-notifConfig .nc-kind { margin-top: 4px; font-size: 11px; }
+  html:root body #ncDrawer .drawer-body { padding: 0; gap: 0; }
+  html:root body #ncDrawer #ncSteps { display: flex; align-items: center; flex: none; margin: 0; padding: 12px 16px; background: #fff; border: solid var(--border); border-width: 0 0 1px; }
+  html:root body #ncDrawer #ncSteps[style*="none"] { display: none; }
+  html body #ncDrawer .drawer-sub:empty { display: none; }
+  html:root body #ncDrawer #ncBody { display: flex; flex-direction: column; flex: none; gap: 14px; padding: 14px 16px; }
+  html body #ncDrawer .ota-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+  html body #ncDrawer .ota-hint { margin: -6px 0 12px; font-size: 12px; color: #6B7280 !important; }
+  html body #ncDrawer .ota-radios { display: flex; flex-wrap: wrap; gap: 20px; }
+  html body #ncDrawer .ota-radio { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-size: 13px; }
+  html body #ncDrawer input[type="radio"], html body #ncDrawer input[type="checkbox"] { accent-color: #1F4E9E; flex: none; }
+  html body #ncDrawer .ota-drop { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 22px 12px; border: 1px dashed #B9CCF0; background: #F9FAFD; cursor: pointer; text-align: center; font-size: 13px; overflow-wrap: anywhere; }
+  html body #ncDrawer .ota-drop input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  html body #ncDrawer .ota-drop:focus-within { border-color: #1F4E9E; }
+  html body #ncDrawer .ota-drop svg { width: 24px; height: 24px; }
+  html body #ncDrawer .ota-drop small, html body #ncDrawer .ota-dev small { display: block; font-size: 12px; color: #6B7280 !important; }
+  html body #ncDrawer .ota-drop .ota-link { color: #1F4E9E !important; }
+  html body #ncDrawer .ota-pick-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; font-size: 12.5px; }
+  html body #ncDrawer .ota-dev { display: flex; align-items: center; gap: 10px; padding: 9px 12px; margin-bottom: 8px; border: 1px solid #E3E8F0; cursor: pointer; }
+  html body #ncDrawer .ota-dev.on { border-color: #1F4E9E; background: #EEF4FF; }
+  html body #ncDrawer .ota-dev span { flex: 1; min-width: 0; }
+  html body #ncDrawer .ota-dev b { display: block; font-size: 13px; font-weight: 600; }
+  html body #ncDrawer .ota-dev em { font-style: normal; font-size: 12px; }
+  html body #ncDrawer .ota-review { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid #EEF1F6; font-size: 13px; }
+  html body #ncDrawer .ota-review span { color: #6B7280 !important; }
+  html body #ncDrawer .ota-review b { font-weight: 600; text-align: right; min-width: 0; overflow-wrap: anywhere; }
+  html body #ncDrawer .ota-empty { padding: 24px 10px 30px; }
+  html body #ncDrawer .drawer-head { align-items: center; min-height: 64px; padding: 0 22px; }
+  html body #ncDrawer .drawer-body { background: #F3F5F9; padding: 14px 16px; display: flex; flex-direction: column; gap: 14px; }
+  html body #ncDrawer .cc-card { flex: none; background: #fff; border: 1px solid var(--border); border-radius: 0; padding: 14px 16px 2px; margin: 0; }
+  html body #ncDrawer .cc-title { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; margin-bottom: 14px; }
+  html body #ncDrawer .cc-title.t1, html body #ncDrawer .cc-title.t1 * { color: #1F4E9E !important; stroke: #1F4E9E; }
+  html body #ncDrawer .cc-title.t2, html body #ncDrawer .cc-title.t2 * { color: #0D9488 !important; stroke: #0D9488; }
+  html body #ncDrawer .cc-title.t4, html body #ncDrawer .cc-title.t4 * { color: #16A34A !important; stroke: #16A34A; }
+  html body #ncDrawer .cc-title svg { width: 18px; height: 18px; }
+  html body #ncDrawer .cc-title.t2, html body #ncDrawer .cc-title.t2 * { color: #0D9488 !important; }
+  html body #ncDrawer .cc-card { padding-bottom: 14px; }
+  html body #ncDrawer .nc-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  html body #ncDrawer .nc-pill { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border: 1px solid #CBD5E1; border-radius: 999px; background: #fff; font: inherit; font-size: 12.5px; cursor: pointer; }
+  html body #ncDrawer .nc-pill svg { width: 13px; height: 13px; }
+  html body #ncDrawer .nc-pill.on { border-color: #1F4E9E; background: #EEF4FF; }
+  html body #ncDrawer .nc-pill.on:not(#_), html body #ncDrawer .nc-pill.on:not(#_) * { color: #1F4E9E !important; }
+  html body #ncDrawer .nc-toggle { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 600; }
+  html body #ncDrawer .nc-toggle .switch { flex: none; cursor: pointer; }
+  html body #ncDrawer .nc-vars { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; font-size: 12px; }
+  html body #ncDrawer .nc-vars button { padding: 3px 7px; border: 1px solid #E3E8F0; border-radius: 4px; background: #F9FAFD; font-family: 'SF Mono', Menlo, monospace; font-size: 11.5px; cursor: pointer; }
+  html body #ncDrawer .nc-vars button:not(#_) { color: #BE185D !important; }
+  html body #ncDrawer .nc-preview { margin-top: 10px; padding: 12px; border: 1px solid #E3E8F0; background: #F9FAFD; font-size: 13px; overflow-wrap: anywhere; white-space: pre-wrap; }
+  html body #ncDrawer .nc-preview p { margin: 4px 0 0; }
+  html body #ncDrawer .int-under { margin: 5px 0 0; }
+  html body #ncDrawer .int-off { padding: 9px 12px; border: 1px solid #E3E8F0; background: #F3F5F9; font-size: 13px; }
+  html body #ncDrawer .input::placeholder, html body #ncDrawer .textarea::placeholder { color: #9AA4B2 !important; }
+
   /* Roles list: accent line on the selected role */
   html body .role-item.active { box-shadow: inset 4px 0 0 #1F4E9E !important; }
 
@@ -5483,6 +5563,31 @@
   </div>
 </div>
 
+<!-- NOTIFICATION CONFIGURATION SCREEN -->
+<div class="screen" id="screen-notifConfig">
+  <div class="app">
+    <aside class="sidebar" data-sidebar></aside>
+    <div class="main">
+      <header class="topbar" data-topbar></header>
+      <div class="content">
+        <div class="nc-top">
+          <div class="search-box"><i data-lucide="search"></i><input id="ncSearch" placeholder="Search by name, template or description…" oninput="renderNotifConfig()" /></div>
+          <div class="nc-filter"><select class="select" id="ncStatus" aria-label="Status" onchange="renderNotifConfig()"><option value="">All statuses</option><option value="Active">Active</option><option value="Inactive">Inactive</option></select></div>
+          <div class="nc-filter"><select class="select" id="ncChannel" aria-label="Channel" onchange="renderNotifConfig()"><option value="">All channels</option><option value="Email">Email</option><option value="SMS">SMS</option><option value="WhatsApp">WhatsApp</option><option value="Push">Push</option><option value="Webhook">Webhook</option></select></div>
+          <div class="nc-filter"><select class="select" id="ncPref" aria-label="Preferred" onchange="renderNotifConfig()"><option value="">All preferred</option><option value="Email">Email</option><option value="SMS">SMS</option><option value="WhatsApp">WhatsApp</option><option value="Push">Push</option><option value="Webhook">Webhook</option></select></div>
+          <div class="nc-filter"><select class="select" id="ncEsc" aria-label="Escalation" onchange="renderNotifConfig()"><option value="">Any escalation</option><option value="yes">Escalation only</option><option value="no">Regular only</option></select></div>
+          <div class="nc-filter"><select class="select" id="ncWhen" aria-label="Last modified" onchange="renderNotifConfig()"><option value="">Any time</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option></select></div>
+          <button class="btn btn-secondary nc-refresh" title="Reset filters" aria-label="Reset filters" onclick="ncResetFilters()"><i data-lucide="rotate-cw"></i></button>
+          <button class="btn btn-primary nc-add" onclick="ncOpen()"><i data-lucide="plus"></i> Create Notification Configuration</button>
+        </div>
+        <div class="panel">
+          <div class="tbl-wrap"><table><thead id="ncHead"></thead><tbody id="ncRows"></tbody></table></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- GATEWAYS SCREEN -->
 <div class="screen" id="screen-gateways">
   <div class="app">
@@ -6320,7 +6425,7 @@ const NAV = [
   {
     key: 'monitoring', label: 'Monitoring', ico: li('activity'), group: true,
     children: [
-      { key: 'notifConfig',     label: 'Notification Configuration', ico: li('bell'),                comingSoon: true },
+      { key: 'notifConfig',     label: 'Notification Configuration', ico: li('bell'),                screen: 'notifConfig' },
       { key: 'incidents',       label: 'Incidents',                  ico: li('triangle-alert'),      comingSoon: true },
       { key: 'alertRules',      label: 'Alert rules',                ico: li('sliders-horizontal'),  comingSoon: true },
       { key: 'reportTemplates', label: 'Report Templates',           ico: li('file-chart-column'),   comingSoon: true },
@@ -6817,6 +6922,7 @@ function renderTopbar() {
     otaUpdates: 'OTA Updates',
     integrations: 'Integrations',
     models: 'Models',
+    notifConfig: 'Notification Configuration',
     userDetails: '',
     deviceDetails: ''
   };
@@ -12748,6 +12854,158 @@ function mlDelete(id) {
   confirmDialog(`Delete model "${m.name}"?`, 'This cannot be undone.', () => { ML_MODELS.splice(ML_MODELS.indexOf(m), 1); renderModels(); toast('Model deleted', 'danger'); });
 }
 
+/* ============================================================
+   Notification configuration: channels, template and delivery preferences
+   ============================================================ */
+const NC_CHANNELS = { Email: 'mail', SMS: 'message-square', WhatsApp: 'message-circle', Push: 'smartphone', Webhook: 'webhook' };
+const NC_SEVERITY = ['Emergency', 'Critical', 'Warning', 'Information'];
+const NC_VARS = { IncidentId: 'INC-1042', DeviceName: 'Boiler B-07', DeviceGroup: 'Chennai Plant', Parameter: 'pH', TriggerValue: '9.4', Threshold: '8.5', Severity: 'Critical', AlertRule: 'PH high', OccurredTime: '31 Dec 2026, 10:15', ReportName: 'Daily report' };
+const ncDaysAgo = n => Date.now() - n * 86400000;
+const NC_CONFIGS = [
+  { id: 'nc-1', name: 'PH Critical Alert', desc: 'PH Critical Alert', channels: ['Email'], preferred: ['Email'], template: 'PH Critical Alert', subject: '[{{Severity}}] {{DeviceName}} — {{Parameter}} out of range', body: '{{Parameter}} is {{TriggerValue}}, past the limit of {{Threshold}}.', severity: ['Critical'], escalation: false, active: true, by: 'Ravi Prasad', modified: ncDaysAgo(21), providers: {} },
+  { id: 'nc-2', name: 'Report Schedule Config', desc: '', channels: ['Email'], preferred: ['Email'], template: 'Report Delivery Email', subject: '{{ReportName}} is ready', body: 'Your report {{ReportName}} is attached.', severity: ['Information'], escalation: false, active: true, by: 'Super Admin', modified: ncDaysAgo(107), providers: {} }
+];
+let ncSort = { key: 'modified', dir: -1 }, ncDraft = null;
+function ncAgo(t) { const d = Math.floor((Date.now() - t) / 86400000); return d < 1 ? 'Today' : d + ' d ago'; }
+function ncChips(list, tone) { return list.length ? `<div class="nc-chips">${list.map(c => `<span class="chip nc-chip ${tone}">${li(NC_CHANNELS[c])}${c}</span>`).join('')}</div>` : '—'; }
+function ncSortBy(key) { ncSort = { key, dir: ncSort.key === key ? -ncSort.dir : key === 'modified' ? -1 : 1 }; renderNotifConfig(); }
+function ncResetFilters() { ['ncSearch', 'ncStatus', 'ncChannel', 'ncPref', 'ncEsc', 'ncWhen'].forEach(id => { const e = document.getElementById(id); e.value = ''; if (e.tagName === 'SELECT') e.dispatchEvent(new Event('change')); }); renderNotifConfig(); }
+function renderNotifConfig() {
+  const body = document.getElementById('ncRows'); if (!body) return;
+  const val = id => document.getElementById(id).value, q = val('ncSearch').trim().toLowerCase(), st = val('ncStatus'), ch = val('ncChannel'), pr = val('ncPref'), es = val('ncEsc'), wh = +val('ncWhen');
+  const get = { name: c => c.name.toLowerCase(), status: c => c.active ? 'active' : 'inactive', by: c => c.by.toLowerCase(), modified: c => c.modified }[ncSort.key];
+  const list = NC_CONFIGS.filter(c => (!q || (c.name + ' ' + c.template + ' ' + c.desc).toLowerCase().includes(q)) && (!st || (c.active ? 'Active' : 'Inactive') === st)
+    && (!ch || c.channels.includes(ch)) && (!pr || c.preferred.includes(pr)) && (!es || c.escalation === (es === 'yes')) && (!wh || Date.now() - c.modified <= (wh + 0.5) * 86400000))
+    .sort((a, b) => (get(a) > get(b) ? 1 : get(a) < get(b) ? -1 : 0) * ncSort.dir);
+  const th = (label, key) => key ? `<th><button type="button" class="nc-sort" onclick="ncSortBy('${key}')">${label}${li(ncSort.key !== key ? 'arrow-up-down' : ncSort.dir > 0 ? 'arrow-up' : 'arrow-down')}</button></th>` : `<th>${label}</th>`;
+  document.getElementById('ncHead').innerHTML = `<tr>${th('Configuration name', 'name')}${th('Description')}${th('Channels')}${th('Template')}${th('Preferred channels')}${th('Status', 'status')}${th('Last modified by', 'by')}${th('Last modified', 'modified')}${th('Actions')}</tr>`;
+  body.innerHTML = list.map(c => `<tr>
+      <td><div class="cell-user-name">${_kvEscape(c.name)}</div><span class="chip nc-chip nc-kind">${li(c.escalation ? 'trending-up' : 'bell')}${c.escalation ? 'Escalation' : 'Notification'}</span></td>
+      <td><span class="nc-desc" title="${_kvEscape(c.desc)}">${_kvEscape(c.desc || '—')}</span></td><td>${ncChips(c.channels, 'nc-blue')}</td><td>${_kvEscape(c.template)}</td><td>${ncChips(c.preferred, 'nc-grey')}</td>
+      <td><span class="chip ${c.active ? 'chip-active' : 'chip-inactive'}"><span class="dot"></span>${c.active ? 'Active' : 'Inactive'}</span></td><td>${_kvEscape(c.by)}</td><td>${ncAgo(c.modified)}</td>
+      <td><div class="row-actions">
+        <button class="icon-btn" title="View" aria-label="View" onclick="ncView('${c.id}')">${li('eye')}</button>
+        <button class="icon-btn" title="Edit" aria-label="Edit" onclick="ncOpen('${c.id}')">${li('pencil')}</button>
+        <button class="icon-btn" title="Delete" aria-label="Delete" onclick="ncDelete('${c.id}')" style="color:var(--danger)">${li('trash-2')}</button></div></td></tr>`).join('')
+    || `<tr><td colspan="9"><div class="ota-empty">${li('bell')}<span>${NC_CONFIGS.length ? 'No configurations match your filters.' : 'No notification configurations yet.'}</span></div></td></tr>`;
+  if (window.lucide) window.lucide.createIcons();
+}
+function ncDelete(id) {
+  const c = NC_CONFIGS.find(x => x.id === id); if (!c) return;
+  confirmDialog(`Delete configuration "${c.name}"?`, 'No more notifications will be sent with it.', () => { NC_CONFIGS.splice(NC_CONFIGS.indexOf(c), 1); renderNotifConfig(); toast('Configuration deleted', 'danger'); });
+}
+function ncSheet(title, body, foot) {
+  ncClose(true);
+  const back = document.createElement('div');
+  back.className = 'drawer-backdrop'; back.id = 'ncDrawerBackdrop'; back.dataset.nc = '1'; back.onclick = () => ncClose();
+  const a = document.createElement('aside');
+  a.className = 'drawer'; a.id = 'ncDrawer'; a.dataset.nc = '1';
+  a.innerHTML = `<div class="drawer-head"><div><div class="drawer-title">${_kvEscape(title)}</div></div>
+      <button class="icon-btn" title="Close" aria-label="Close" onclick="ncClose()">${li('x')}</button></div>
+    <div class="drawer-body"><div id="ncBody">${body}</div></div>${foot ? `<div class="drawer-foot">${foot}</div>` : ''}`;
+  document.body.appendChild(back); document.body.appendChild(a);
+  if (window.lucide) window.lucide.createIcons();
+  requestAnimationFrame(() => { back.classList.add('open'); a.classList.add('open'); });
+}
+function ncClose(now) {
+  document.querySelectorAll('[data-nc]').forEach(e => {
+    if (now) return e.remove();
+    e.classList.remove('open'); setTimeout(() => e.remove(), 260);
+  });
+}
+function ncBlank() { return { id: null, name: '', desc: '', channels: [], preferred: [], template: '', subject: '', body: '', severity: [], escalation: false, active: true, providers: {} }; }
+function ncFill(text) { return String(text || '').replace(/\{\{(\w+)\}\}/g, (m, k) => NC_VARS[k] != null ? NC_VARS[k] : m); }
+function ncView(id) {
+  const c = NC_CONFIGS.find(x => x.id === id);
+  const row = (k, v) => `<div class="ota-review"><span>${k}</span><b>${v}</b></div>`;
+  ncSheet(c.name, otaCard('info', 'Details', `<div class="field">${row('Description', _kvEscape(c.desc || '—'))}${row('Status', c.active ? 'Active' : 'Inactive')}${row('Used as', c.escalation ? 'Escalation configuration' : 'Regular notification')}
+      ${row('Channels', c.channels.join(', '))}${row('Preferred', c.preferred.join(', ') || '—')}${row('Severity', c.severity.join(', '))}${row('Last modified', `${ncAgo(c.modified)} by ${_kvEscape(c.by)}`)}</div>`)
+    + otaCard('file-text', _kvEscape(c.template), `<div class="field"><div class="nc-preview">${c.subject ? `<b>${_kvEscape(ncFill(c.subject))}</b>` : ''}<p>${_kvEscape(ncFill(c.body))}</p></div><div class="ota-hint int-under">Shown with sample values.</div></div>`), '');
+}
+function ncOpen(id) {
+  const c = id && NC_CONFIGS.find(x => x.id === id);
+  ncDraft = Object.assign(ncBlank(), c ? JSON.parse(JSON.stringify(c)) : {});
+  ncDraft.start = JSON.stringify(ncDraft); ncDraft.preview = false;
+  ncSheet(c ? 'Edit notification configuration' : 'Create notification configuration', '',
+    `<button class="btn btn-secondary" id="ncReset" onclick="ncReset()" style="margin-right:auto">Reset</button>
+     <button class="btn btn-secondary" id="ncSaveStay" onclick="ncSave(true)">Save &amp; continue</button>
+     <button class="btn btn-primary" id="ncSaveBtn" onclick="ncSave()">Save</button>`);
+  ncRender();
+}
+function ncReset() { const start = ncDraft.start; ncDraft = Object.assign(JSON.parse(start), { start, preview: false }); ncRender(); }
+function ncSet(k, v) { ncDraft[k] = v; if (ncDraft.preview && (k === 'subject' || k === 'body')) ncPreviewText(); }
+function ncFlip(k) { ncDraft[k] = !ncDraft[k]; ncRender(); }
+function ncIn(key, v) {
+  const s = ncDraft[key], i = s.indexOf(v); if (i < 0) s.push(v); else s.splice(i, 1);
+  if (key === 'channels') ncDraft.preferred = ncDraft.preferred.filter(x => ncDraft.channels.includes(x));
+  ncRender();
+}
+function ncProv(ch, k, v, redraw) { (ncDraft.providers[ch] = ncDraft.providers[ch] || {})[k] = v; if (redraw) ncRender(); }
+function ncVar(name) {
+  const t = document.getElementById('ncMsg'), tag = '{{' + name + '}}', a = t.selectionStart, b = t.selectionEnd;
+  t.value = t.value.slice(0, a) + tag + t.value.slice(b); t.focus(); t.selectionStart = t.selectionEnd = a + tag.length; ncSet('body', t.value);
+}
+function ncPreviewText() {
+  const box = document.getElementById('ncPreview'); if (!box) return;
+  box.innerHTML = (ncDraft.subject ? `<b>${_kvEscape(ncFill(ncDraft.subject))}</b>` : '') + `<p>${_kvEscape(ncFill(ncDraft.body)) || 'Write a message body to see it here.'}</p>`;
+}
+/* provider fields; secrets are typed here and never kept */
+function ncProviderFields(ch) {
+  const p = ncDraft.providers[ch] || {}, esc = v => _kvEscape(v || '');
+  const field = (label, control) => `<div class="field"><label class="label">${label}</label>${control}</div>`;
+  const input = (k, ph, type) => `<input class="input nc-p-${k}" ${type ? `type="${type}" autocomplete="new-password"` : ''} value="${type ? '' : esc(p[k])}" placeholder="${ph}" ${type ? '' : `oninput="ncProv('${ch}','${k}',this.value)"`} />`;
+  if (ch === 'Webhook') return field('Webhook URL <span class="req">*</span>', input('url', 'https://hooks.example.com/alerts')) + field('Signing secret', input('secret', 'Optional', 'password'));
+  const own = p.mode === 'Own provider';
+  const mode = field(ch + ' provider', `<select class="select nc-p-mode" onchange="ncProv('${ch}','mode',this.value,true)">${['Platform default', 'Own provider'].map(o => `<option ${(p.mode || 'Platform default') === o ? 'selected' : ''}>${o}</option>`).join('')}</select>`);
+  if (!own) return mode;
+  const extra = { Email: field('SMTP host', input('host', 'smtp.example.com')) + field('Port', input('port', '587')) + field('Username', input('user', 'Username')) + field('Password', input('secret', 'Saved values are not shown', 'password')),
+    SMS: field('Sender ID', input('sender', 'e.g. AXIOT')) + field('API key', input('secret', 'Saved values are not shown', 'password')),
+    WhatsApp: field('Phone number ID', input('sender', 'Phone number ID')) + field('Access token', input('secret', 'Saved values are not shown', 'password')),
+    Push: field('Server key', input('secret', 'Saved values are not shown', 'password')) }[ch];
+  return mode + `<div class="ota-row">${extra}</div>`;
+}
+function ncRender() {
+  const w = ncDraft, box = document.getElementById('ncBody'); if (!box) return;
+  const esc = v => _kvEscape(v || ''), req = '<span class="req">*</span>';
+  const pills = (key, list) => `<div class="nc-pills">${list.map(c => `<button type="button" class="nc-pill${w[key].includes(c) ? ' on' : ''}" aria-pressed="${w[key].includes(c)}" data-k="${key}" data-v="${c}" onclick="ncIn('${key}','${c}')">${li(NC_CHANNELS[c])}${c}</button>`).join('')}</div>`;
+  const toggle = (k, label) => `<div class="nc-toggle"><span>${label}</span><div class="switch${w[k] ? ' on' : ''}" role="switch" aria-checked="${w[k]}" aria-label="${label}" tabindex="0" id="ncT-${k}" onclick="ncFlip('${k}')" onkeydown="if(event.key===' '||event.key==='Enter'){event.preventDefault();ncFlip('${k}')}"></div></div>`;
+  box.innerHTML = otaCard('info', 'General information', `
+      <div class="field"><label class="label">Configuration name ${req}</label><input class="input" id="ncName" value="${esc(w.name)}" placeholder="Critical plant alerts" oninput="ncSet('name',this.value)" /></div>
+      <div class="field"><label class="label">Description</label><textarea class="textarea" id="ncDesc" rows="3" placeholder="What this configuration is for" oninput="ncSet('desc',this.value)">${esc(w.desc)}</textarea></div>
+      <div class="field">${toggle('active', 'Status')}</div>`)
+    + otaCard('radio', 'Notification channels ' + req, `<div class="field">${pills('channels', Object.keys(NC_CHANNELS))}</div>`)
+    + (w.channels.length ? otaCard('key-round', 'Provider authentication', w.channels.map(ncProviderFields).join('')) : '')
+    + otaCard('file-text', 'Notification template', `
+      <div class="field"><label class="label">Template name ${req}</label><input class="input" id="ncTpl" value="${esc(w.template)}" placeholder="Critical alert email" oninput="ncSet('template',this.value)" /></div>
+      <div class="field"><label class="label">Subject (optional)</label><input class="input" id="ncSubject" value="${esc(w.subject)}" placeholder="e.g. [Severity] DeviceName — Parameter out of range" oninput="ncSet('subject',this.value)" /></div>
+      <div class="field"><label class="label">Message body ${req}</label><textarea class="textarea" id="ncMsg" rows="6" placeholder="e.g. Parameter is TriggerValue, past the limit of Threshold. Use the variables below." oninput="ncSet('body',this.value)">${esc(w.body)}</textarea>
+        <div class="nc-vars"><span>Available variables:</span>${Object.keys(NC_VARS).map(v => `<button type="button" onclick="ncVar('${v}')">{{${v}}}</button>`).join('')}</div></div>
+      <div class="field"><button type="button" class="btn btn-secondary" id="ncPreviewBtn" onclick="ncFlip('preview')">${li('eye')} ${w.preview ? 'Hide preview' : 'Preview template'}</button>
+        ${w.preview ? '<div class="nc-preview" id="ncPreview"></div><div class="ota-hint int-under">Shown with sample values.</div>' : ''}</div>`)
+    + otaCard('sliders-horizontal', 'Notification preferences', `
+      <div class="field"><label class="label">Severity levels ${req}</label><div class="ota-radios">${NC_SEVERITY.map(s => `<label class="ota-radio"><input type="checkbox" value="${s}" ${w.severity.includes(s) ? 'checked' : ''} onchange="ncIn('severity','${s}')" />${s}</label>`).join('')}</div></div>
+      <div class="field"><label class="label">Preferred channels</label>${w.channels.length ? pills('preferred', w.channels) : '<div class="int-off">Select a notification channel first</div>'}</div>`)
+    + otaCard('trending-up', 'Escalation usage', `<div class="field">${toggle('escalation', 'Use as Escalation Configuration')}<div class="ota-hint int-under">A configuration is either a regular notification or an Alert Rule’s Escalation Configuration, never both.</div></div>`);
+  if (w.preview) ncPreviewText();
+  if (window.lucide) window.lucide.createIcons();
+}
+function ncSave(stay) {
+  const w = ncDraft, hook = (w.providers.Webhook || {}).url || '';
+  const missing = !w.name.trim() ? 'Configuration name' : !w.channels.length ? 'A notification channel' : w.channels.includes('Webhook') && !/^https:\/\/\S+$/i.test(hook.trim()) ? 'An https webhook URL'
+    : !w.template.trim() ? 'Template name' : !w.body.trim() ? 'Message body' : !w.severity.length ? 'A severity level' : '';
+  if (missing) { toast(missing + ' is required', 'danger'); return; }
+  const data = {}; Object.keys(ncBlank()).forEach(k => { data[k] = JSON.parse(JSON.stringify(w[k])); });
+  data.name = data.name.trim(); data.template = data.template.trim();
+  const cur = data.id && NC_CONFIGS.find(x => x.id === data.id);
+  Object.assign(data, { id: data.id || 'nc-' + Date.now(), by: 'Ravi Prasad', modified: Date.now() });
+  if (cur) Object.assign(cur, data); else NC_CONFIGS.unshift(data);
+  renderNotifConfig();
+  toast(cur ? 'Configuration updated' : 'Configuration created', 'success');
+  if (!stay) return ncClose();
+  w.id = data.id; const now = Object.assign(ncBlank(), JSON.parse(JSON.stringify(data))); delete now.by; delete now.modified; w.start = JSON.stringify(now);
+  document.querySelector('#ncDrawer .drawer-title').textContent = 'Edit notification configuration';
+}
+
 function renderGatewaysPage() {
   const q = (document.getElementById('gatewaySearch') && document.getElementById('gatewaySearch').value || '').toLowerCase();
   GATEWAYS.forEach(gwFill);
@@ -15587,6 +15845,7 @@ function switchScreen(name) {
   if (name === 'otaUpdates')     renderOtaPage();
   if (name === 'integrations')   renderIntegrations();
   if (name === 'models')         renderModels();
+  if (name === 'notifConfig')    renderNotifConfig();
   if (name === 'dashboards')     renderDashboardsPage();
   if (name === 'dashboardCanvas') renderDashboardCanvas();
   if (name === 'enterprises')    renderEnterprisesPage();
@@ -16882,7 +17141,7 @@ document.addEventListener('keydown', e => {
 /* Pagination for every list page: appears only when a list has more than 20 rows. */
 (function paginateLists() {
   /* one rule for every list table: pagination shows only when there are more than 20 rows */
-  var NAMES = { userRows: 'users', deviceRows: 'devices', industryRows: 'industries', customerRows: 'clients', deviceProfileRows: 'device profiles', gatewayRows: 'gateways', enterpriseRows: 'enterprises', otaRows: 'items', intRows: 'integrations', mlRows: 'models' };
+  var NAMES = { userRows: 'users', deviceRows: 'devices', industryRows: 'industries', customerRows: 'clients', deviceProfileRows: 'device profiles', gatewayRows: 'gateways', enterpriseRows: 'enterprises', otaRows: 'items', intRows: 'integrations', mlRows: 'models', ncRows: 'configurations' };
   var FIND = '.tbl-wrap > table > tbody, table.dv-tbl > tbody, table.ud-table > tbody, table.hist-msg-tbl > tbody';
   /* these have their own paging, or are not lists */
   var SKIP = '.drawer, #screen-dashboardCanvas, #screen-dashboards, .tel-card, .wtbl, .matrix-table';
