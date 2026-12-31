@@ -4222,6 +4222,11 @@
   html body #arDrawer .ar-add { display: grid; grid-template-columns: 140px minmax(0, 1fr) auto; gap: 8px; margin-bottom: 12px; }
   html body #arDrawer .ar-toggle { margin-bottom: 12px; }
   html body #arDrawer .ar-toggle .switch { flex: none; cursor: pointer; }
+  html body #arDrawer .ar-active { padding: 11px 12px; border: 1px solid #E3E8F0; background: #F9FAFD; }
+  html body #arDrawer textarea.input { height: auto; resize: vertical; }
+  html body #arDrawer .ar-mins { display: flex; align-items: center; gap: 8px; }
+  html body #arDrawer .ar-mins .input { min-width: 0; flex: 1; }
+  html body #arDrawer .ar-mins span { font-size: 12.5px; color: #6B7280 !important; }
   html body #arDrawer .ar-box { padding: 10px 12px 0; margin-bottom: 10px; border: 1px solid #E3E8F0; }
   html body #arDrawer .ar-box-head { margin-bottom: 8px; font-size: 13px; }
   html body #arDrawer .ar-vars { padding: 10px 0 2px; font-size: 13px; }
@@ -13603,7 +13608,7 @@ function renderAlertDetails() {
 function arOpen(id) {
   arSeed(); arClose(true);
   const r = id && ALERT_RULES.find(x => x.id === id);
-  const blank = { name: '', desc: '', client: VIEW_CLIENT || '', profile: '', devices: [], param: '', condition: 'Above', value: '', value2: '', severity: 'Critical', sustain: 5, cooldown: 30, config: '', recipients: [], escalate: false, levels: [] };
+  const blank = { name: '', desc: '', client: VIEW_CLIENT || '', profile: '', devices: [], param: '', condition: 'Above', value: '', value2: '', severity: 'Critical', sustain: 5, cooldown: 30, config: '', recipients: [], escalate: false, levels: [], enabled: true };
   state._ar = Object.assign(blank, r ? JSON.parse(JSON.stringify(r)) : {}, { step: 1, editing: r ? id : null, open: false, rType: 'Role', rValue: '' });
   const back = document.createElement('div');
   back.className = 'drawer-backdrop'; back.id = 'arDrawerBackdrop'; back.dataset.ar = '1'; back.onclick = () => arClose();
@@ -13653,6 +13658,7 @@ function arAddRecipient() {
   w.recipients.push({ type: w.rType, value }); w.rValue = ''; arRender();
 }
 function arDropRecipient(i) { state._ar.recipients.splice(i, 1); arRender(); }
+function arActivate() { const w = state._ar; w.enabled = !w.enabled; arRender(); }
 function arFlip() { const w = state._ar; w.escalate = !w.escalate; if (w.escalate && !w.levels.length) arAddLevel(); else arRender(); }
 function arLevel(i, k, v, redraw) { const l = state._ar.levels[i]; l[k] = v; if (k === 'type') l.value = ''; if (redraw) arRender(); }
 function arAddLevel() { state._ar.levels.push({ after: 15 * (state._ar.levels.length + 1), config: '', type: 'Role', value: '' }); arRender(); }
@@ -13682,11 +13688,13 @@ function arRender() {
           ${list.map((d, i) => `<label class="ota-dev${w.devices.includes(d.id) ? ' on' : ''}"><input type="checkbox" ${w.devices.includes(d.id) ? 'checked' : ''} onchange="arPick(${i})" /><span><b>${esc(d.name)}</b><small>${esc(d.location)}</small></span></label>`).join('')}</div></details>`;
     body.innerHTML = otaCard('cpu', 'What to watch',
         field('Name ' + req, input('name', 'alrName', 'e.g. COD discharge limit'))
-      + field('Description', input('desc', 'arDesc', 'What this rule is for'))
+      + field('Description', `<textarea class="input" id="arDesc" rows="3" placeholder="What this rule is for" oninput="arSet('desc',this.value)">${esc(w.desc)}</textarea>`)
       + `<div class="ota-row">${field('Enterprise ' + req, `<div class="int-off">${esc(w.client ? inEnterprise(w.client) : 'Set by the client')}</div>`)}
           ${field('Client ' + req, VIEW_CLIENT ? `<div class="int-off">${esc(w.client)}</div>` : select('client', 'arDrClient', CLIENTS, 'Pick a client…'))}</div>`
       + field('Device profile ' + req, select('profile', 'arProfile', profiles, 'Pick a device profile…', w.client ? '' : 'disabled'))
-      + field('Devices ' + req, devices));
+      + field('Devices ' + req, devices)
+      + `<div class="ar-toggle ar-active"><div><b>Activation</b></div>
+         <div class="switch${w.enabled ? ' on' : ''}" role="switch" aria-checked="${w.enabled}" aria-label="Activation" tabindex="0" id="arOn" onclick="arActivate()" onkeydown="if(event.key===' '||event.key==='Enter'){event.preventDefault();arActivate()}"></div></div>`);
   } else if (w.step === 2) {
     const params = [...new Set([...intParamsOf(w.devices), ...(w.param ? [w.param] : [])])].map(k => [k, arParam(k)]);
     body.innerHTML = otaCard('activity', 'When to raise it',
@@ -13696,8 +13704,8 @@ function arRender() {
   } else if (w.step === 3) {
     body.innerHTML = otaCard('triangle-alert', 'How serious',
         field('Severity ' + req, select('severity', 'arSev', AR_SEV))
-      + `<div class="ota-row">${field('Sustained duration (minutes) ' + req, input('sustain', 'arSustain', '5', 'type="number" min="0"'), 'The reading must stay past the limit this long.')}
-          ${field('Cooldown duration (minutes) ' + req, input('cooldown', 'arCool', '30', 'type="number" min="0"'), 'Wait this long before raising it again.')}</div>`);
+      + `<div class="ota-row">${field('Sustained duration ' + req, `<div class="ar-mins">${input('sustain', 'arSustain', '5', 'type="number" min="0"')}<span>minutes</span></div>`, 'The reading must stay past the limit this long.')}
+          ${field('Cooldown duration ' + req, `<div class="ar-mins">${input('cooldown', 'arCool', '30', 'type="number" min="0"')}<span>minutes</span></div>`, 'Wait this long before raising it again.')}</div>`);
   } else if (w.step === 4) {
     const c = arConfig(w.config), row = (k, v) => `<div class="ota-review"><span>${k}</span><b>${v}</b></div>`;
     const chips = list => list.map(x => `<span class="chip nc-chip nc-c-${x}">${li(NC_CHANNELS[x])}${x}</span>`).join(' ') || '—';
@@ -13744,11 +13752,11 @@ function arNext() {
   const w = state._ar;
   for (let s = 1; s <= w.step; s++) { const err = arCheck(s); if (err) { toast(err, 'danger'); if (s !== w.step) arGo(s); return; } }
   if (w.step < 5) return arGo(w.step + 1);
-  const keys = ['name', 'desc', 'client', 'profile', 'devices', 'param', 'condition', 'value', 'value2', 'severity', 'sustain', 'cooldown', 'config', 'recipients', 'escalate', 'levels'];
+  const keys = ['name', 'desc', 'client', 'profile', 'devices', 'param', 'condition', 'value', 'value2', 'severity', 'sustain', 'cooldown', 'config', 'recipients', 'escalate', 'levels', 'enabled'];
   const data = Object.fromEntries(keys.map(k => [k, w[k]])); data.name = data.name.trim();
   if (!data.escalate) data.levels = [];
   const old = ALERT_RULES.find(x => x.id === w.editing);
-  if (old) Object.assign(old, data); else ALERT_RULES.push(Object.assign(data, { id: 'ar-' + Date.now(), enabled: true, by: 'Ravi Prasad', created: Date.now() }));
+  if (old) Object.assign(old, data); else ALERT_RULES.push(Object.assign(data, { id: 'ar-' + Date.now(), by: 'Ravi Prasad', created: Date.now() }));
   arClose(); arRefresh();
   toast(old ? 'Rule updated' : 'Rule created', 'success');
 }
