@@ -3822,6 +3822,30 @@
   html body #intDrawer .cc-title.t2, html body #intDrawer .cc-title.t2 * { color: #0D9488 !important; }
   html body #intDrawer .cc-card { padding-bottom: 14px; }
 
+  /* new integration sheet */
+  html body #intDrawer .int-under { margin: 5px 0 0; }
+  html body #intDrawer .int-off { padding: 9px 12px; border: 1px solid #E3E8F0; background: #F3F5F9; font-size: 13px; color: #6B7280 !important; }
+  html body #intDrawer .int-url-row { display: grid; grid-template-columns: minmax(0, 1fr) 120px; gap: 10px; }
+  html body #intDrawer .int-head-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 8px; align-items: center; margin-bottom: 8px; }
+  html body #intDrawer .int-note { display: flex; gap: 9px; margin-bottom: 14px; padding: 10px 12px; border: 1px solid #E3E8F0; background: #F9FAFD; font-size: 12.5px; line-height: 1.5; }
+  html body #intDrawer .int-note > svg { width: 15px; height: 15px; flex: none; margin-top: 2px; }
+  html body #intDrawer .int-note.warn { border-color: #F5D9A8; background: #FFF7E8; }
+  html body #intDrawer .int-note.ok { border-color: #BBE5C8; background: #F0FDF4; }
+  html body #intDrawer .int-count { margin-bottom: 10px; font-size: 12px; text-align: right; color: #6B7280 !important; }
+  html body #intDrawer .int-multi summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 12px; border: 1px solid #CBD5E1; border-radius: 6px; font-size: 13px; cursor: pointer; list-style: none; }
+  html body #intDrawer .int-multi summary::-webkit-details-marker { display: none; }
+  html body #intDrawer .int-multi summary svg { width: 15px; height: 15px; }
+  html body #intDrawer .int-list { max-height: 240px; overflow-y: auto; margin-top: 6px; padding: 8px; border: 1px solid #E3E8F0; }
+  html body #intDrawer .int-list > .btn { margin-bottom: 8px; }
+  html body #intDrawer .int-estimate { padding: 9px 12px; background: #ECFDF3; font-size: 13px; }
+  html body #intDrawer .int-msg-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  html body #intDrawer .int-link { padding: 0; background: none; border: 0; font: inherit; font-size: 12.5px; text-decoration: underline; cursor: pointer; }
+  html body #intDrawer .int-link:not(#_) { color: #1F4E9E !important; }
+  html body #intDrawer .int-code { font-family: 'SF Mono', Menlo, monospace !important; font-size: 12px !important; white-space: pre; }
+  html body #intDrawer .int-help { padding: 10px 12px; border: 1px solid #E3E8F0; background: #F9FAFD; font-size: 12.5px; overflow-wrap: anywhere; }
+  html body #intDrawer .int-help summary { cursor: pointer; }
+  html body #intDrawer media (max-width: 600px) { html body #intDrawer .pw-step:not(.active) .pw-step-label { display: none; } html body #intDrawer .int-url-row { grid-template-columns: 1fr; } }
+
   /* Roles list: accent line on the selected role */
   html body .role-item.active { box-shadow: inset 4px 0 0 #1F4E9E !important; }
 
@@ -12261,14 +12285,43 @@ function otaNext() {
 /* ============================================================
    Integrations: send device data to outside systems
    ============================================================ */
-const INT_EVERY = ['1 minute', '5 minutes', '15 minutes', '1 hour', '1 day'];
-const INT_AUTH = ['None', 'API key', 'Bearer token'];
+const INT_AUTH = ['None', 'API key in a header', 'Bearer token', 'Basic auth'];
+const INT_TYPES = ['application/json', 'application/xml', 'application/x-www-form-urlencoded', 'text/plain'];
+const INT_TS = { 'ISO 8601 with offset': '2026-10-23T11:43:07+05:30', 'ISO 8601 UTC': '2026-10-23T06:13:07Z', 'Unix seconds': '1792736587', 'DD-MM-YYYY HH:mm:ss': '23-10-2026 11:43:07' };
+const INT_TZ = ['Asia/Kolkata', 'UTC', 'Asia/Dubai', 'Europe/London', 'America/New_York'];
+const INT_EXAMPLE = `[
+  {{#each devices}}
+  {
+    "station": {{device_code}},
+    "time": {{time}},
+    "readings": [
+      {{#each readings}}
+      { "name": {{name}}, "value": {{value}}, "unit": {{unit}} }
+      {{/each}}
+    ]
+  }
+  {{/each}}
+]`;
+function intReadings(id) { const d = DEVICES.find(x => x.id === id); try { return d ? getDeviceTelemetry(d) || [] : []; } catch (e) { return []; } }
+function intParamsOf(ids) { return [...new Set(ids.flatMap(id => intReadings(id).map(r => r.key)))].filter(Boolean); }
+function intBlank() {
+  return { name: '', client: VIEW_CLIENT || '', industry: '', desc: '', url: '', method: 'POST', contentType: INT_TYPES[0], timeout: 30, auth: 'None', headerName: 'X-API-Key', user: '', headers: [],
+    profile: '', devices: [], params: [], trigger: 'In batches', minutes: 15, sendAs: 'JSON body', message: INT_EXAMPLE, tsFormat: 'ISO 8601 with offset', tz: 'Asia/Kolkata', decimals: 2, encrypt: 'No' };
+}
+/* what and how it sends; a change here needs a new passing test */
+function intSig(i) { return JSON.stringify(['url', 'method', 'contentType', 'timeout', 'auth', 'headerName', 'user', 'headers', 'profile', 'devices', 'params', 'trigger', 'minutes', 'sendAs', 'message', 'tsFormat', 'tz', 'decimals', 'encrypt'].map(k => i[k])); }
 const INTEGRATIONS = [
-  ['in-1', 'Pollution board upload', 'Arvind', 'https://portal.example.org/api/readings', 'API key', 4, '15 minutes', 96, 0, true],
-  ['in-2', 'ERP production sync', 'Arvind', 'https://erp.example.com/iot/ingest', 'Bearer token', 6, '1 hour', 24, 2, true],
-  ['in-3', 'Partner energy feed', 'Dynamic Looms', 'https://partner.example.net/energy', 'None', 2, '5 minutes', 0, 0, false]
-].map(([id, name, client, url, auth, n, every, sent, failed, enabled]) => ({ id, name, client, url, auth, every, sent, failed, enabled, devices: DEVICES.filter(d => d.client === client).slice(0, n).map(d => d.id) }));
+  ['in-1', 'Pollution board upload', 'Arvind', 'Pump', 'https://portal.example.org/api/readings', 'API key in a header', 15, 96, 0, true],
+  ['in-2', 'ERP production sync', 'Arvind', 'thermostat', 'https://erp.example.com/iot/ingest', 'Bearer token', 60, 24, 2, true],
+  ['in-3', 'Partner energy feed', 'Dynamic Looms', 'default', 'https://partner.example.net/energy', 'None', 5, 0, 0, false]
+].map(([id, name, client, profile, url, auth, minutes, sent, failed, enabled]) => {
+  const devices = DEVICES.filter(d => d.client === client && d.deviceProfile === profile).map(d => d.id);
+  const i = Object.assign(intBlank(), { id, name, client, profile, url, auth, minutes, sent, failed, enabled, devices, params: intParamsOf(devices).slice(0, 2), hasSecret: auth !== 'None' });
+  i.testedSig = intSig(i); return i;
+});
 function intList() { return INTEGRATIONS.filter(i => !VIEW_CLIENT || i.client === VIEW_CLIENT); }
+function intEveryText(i) { return i.trigger === 'Every reading' ? 'Every reading' : i.minutes + (+i.minutes === 1 ? ' minute' : ' minutes'); }
+function intPerDay(i) { return i.trigger === 'Every reading' ? i.devices.length * 1440 : Math.floor(1440 / Math.max(1, +i.minutes || 1)); }
 function renderIntegrations() {
   const body = document.getElementById('intRows'); if (!body) return;
   const sel = document.getElementById('intClient');
@@ -12277,7 +12330,7 @@ function renderIntegrations() {
   const q = document.getElementById('intSearch').value.trim().toLowerCase(), client = sel.value;
   const rows = intList().filter(i => (!client || i.client === client) && (!q || i.name.toLowerCase().includes(q))).map(i => `
     <tr><td><div class="cell-user"><div class="dev-ico">${li('link')}</div><div><div class="cell-user-name">${_kvEscape(i.name)}</div><div class="cell-user-sub">${_kvEscape(i.client)}</div></div></div></td>
-      <td><span class="int-url" title="${_kvEscape(i.url)}">${_kvEscape(i.url)}</span></td><td>${i.devices.length}</td><td>${i.every}</td>
+      <td><span class="int-url" title="${_kvEscape(i.url)}">${_kvEscape(i.url)}</span></td><td>${i.devices.length}</td><td>${intEveryText(i)}</td>
       <td>${i.sent || i.failed ? `${i.sent} sent${i.failed ? ` · <span class="int-fail">${i.failed} failed</span>` : ''}` : '—'}</td>
       <td><span class="chip ${i.enabled ? 'chip-active' : 'chip-inactive'}"><span class="dot"></span>${i.enabled ? 'Enabled' : 'Disabled'}</span></td>
       <td><div class="row-actions">
@@ -12288,18 +12341,21 @@ function renderIntegrations() {
   body.innerHTML = rows.join('') || `<tr><td colspan="7"><div class="ota-empty">${li('link')}<span>${none ? 'No integrations yet.' : 'No integrations match your search.'}</span>${none ? `<small>Send device data to a partner, a regulator portal or your ERP. Nothing is sent until you enable it.</small><button class="btn btn-primary btn-sm" onclick="intOpen()">${li('plus')} New integration</button>` : ''}</div></td></tr>`;
   if (window.lucide) window.lucide.createIcons();
 }
-function intToggle(id) { const i = INTEGRATIONS.find(x => x.id === id); i.enabled = !i.enabled; renderIntegrations(); toast(i.enabled ? 'Integration enabled' : 'Integration disabled', 'success'); }
+function intToggle(id) {
+  const i = INTEGRATIONS.find(x => x.id === id);
+  if (!i.enabled && i.testedSig !== intSig(i)) { toast('Send a passing test request first. Open Edit, then Review.', 'danger'); return; }
+  i.enabled = !i.enabled; renderIntegrations(); toast(i.enabled ? 'Integration enabled' : 'Integration disabled', 'success');
+}
 function intDelete(id) {
   const i = INTEGRATIONS.find(x => x.id === id); if (!i) return;
   confirmDialog(`Delete integration "${i.name}"?`, 'No more data will be sent to it.', () => { INTEGRATIONS.splice(INTEGRATIONS.indexOf(i), 1); renderIntegrations(); toast('Integration deleted', 'danger'); });
 }
 
-const INT_STEPS = ['Destination', 'Data', 'Confirm'];
+const INT_STEPS = ['Basics', 'Connection', 'What to send', 'Format', 'Review'];
 function intOpen(id) {
   intClose(true);
   const i = id && INTEGRATIONS.find(x => x.id === id);
-  state._int = i ? { step: 1, editing: id, name: i.name, client: i.client, url: i.url, auth: i.auth, key: '', every: i.every, devices: i.devices.slice() }
-    : { step: 1, editing: null, name: '', client: VIEW_CLIENT || '', url: '', auth: 'None', key: '', every: '15 minutes', devices: [] };
+  state._int = Object.assign(intBlank(), i ? JSON.parse(JSON.stringify(i)) : {}, { step: 1, editing: i ? id : null, isNew: !i, secret: '', encKey: '', open: '', result: '' });
   const back = document.createElement('div');
   back.className = 'drawer-backdrop'; back.id = 'intDrawerBackdrop'; back.dataset.int = '1'; back.onclick = () => intClose();
   const a = document.createElement('aside');
@@ -12320,62 +12376,178 @@ function intClose(now) {
     e.classList.remove('open'); setTimeout(() => e.remove(), 260);
   });
 }
-function intGo(n) { state._int.step = n; intRender(); }
-function intSet(k, v) { state._int[k] = v; }
-function intDevices() { return DEVICES.filter(d => d.client === state._int.client); }
-function intToggleDevice(id) { const s = state._int.devices, i = s.indexOf(id); if (i < 0) s.push(id); else s.splice(i, 1); intRender(); }
-function intToggleAll() { const w = state._int, all = intDevices().map(d => d.id); w.devices = w.devices.length === all.length ? [] : all; intRender(); }
+function intGo(n) { state._int.step = n; state._int.open = ''; intRender(); document.querySelector('#intDrawer .drawer-body').scrollTop = 0; }
+function intSet(k, v, redraw) {
+  const w = state._int; w[k] = v;
+  if (k === 'client') { w.industry = ''; w.profile = ''; w.devices = []; w.params = []; }
+  if (k === 'industry' || k === 'profile') { if (k === 'industry') w.profile = ''; w.devices = []; w.params = []; }
+  if (redraw) intRender();
+}
+function intClientDevices() { const w = state._int; return DEVICES.filter(d => d.client === w.client && (!w.industry || d.industry === w.industry)); }
+function intChoices(key) {
+  const w = state._int;
+  return key === 'devices' ? intClientDevices().filter(d => d.deviceProfile === w.profile).map(d => ({ v: d.id, l: d.name, s: d.location }))
+    : intParamsOf(w.devices).map(k => ({ v: k, l: k.replace(/_/g, ' '), s: '' }));
+}
+function intPick(key, i) {
+  const w = state._int, v = i < 0 ? null : intChoices(key)[i].v;
+  if (i < 0) { const all = intChoices(key).map(c => c.v); w[key] = w[key].length === all.length ? [] : all; }
+  else { const at = w[key].indexOf(v); if (at < 0) w[key].push(v); else w[key].splice(at, 1); }
+  if (key === 'devices') { const ok = intParamsOf(w.devices); w.params = w.params.filter(p => ok.includes(p)); }
+  intRender();
+}
+function intMulti(key, label, waiting, noun, hint) {
+  const w = state._int, list = intChoices(key), esc = v => _kvEscape(v || '');
+  const head = `<label class="label">${label} <span class="req">*</span></label>`;
+  if (!list.length) return `<div class="field">${head}<div class="int-off">${waiting}</div>${hint ? `<div class="ota-hint int-under">${hint}</div>` : ''}</div>`;
+  const n = w[key].length;
+  return `<div class="field">${head}<details class="int-multi" ${w.open === key ? 'open' : ''}>
+      <summary onclick="event.preventDefault();intSet('open', state._int.open === '${key}' ? '' : '${key}', true)"><span>${n ? `${n} of ${list.length} ${noun} selected` : `Select ${noun}`}</span>${li('chevron-down')}</summary>
+      <div class="int-list"><button type="button" class="btn btn-secondary btn-sm" onclick="intPick('${key}', -1)">${n === list.length ? 'Clear all' : 'Select all'}</button>
+        ${list.map((c, i) => `<label class="ota-dev${w[key].includes(c.v) ? ' on' : ''}"><input type="checkbox" ${w[key].includes(c.v) ? 'checked' : ''} onchange="intPick('${key}', ${i})" /><span><b>${esc(c.l)}</b>${c.s ? `<small>${esc(c.s)}</small>` : ''}</span></label>`).join('')}</div>
+    </details>${hint ? `<div class="ota-hint int-under">${hint}</div>` : ''}</div>`;
+}
+function intHeader(i, k, v) { state._int.headers[i][k] = v; }
+function intAddHeader() { state._int.headers.push({ name: '', value: '' }); intRender(); }
+function intDropHeader(i) { state._int.headers.splice(i, 1); intRender(); }
+function intWarnings(w) {
+  const out = [];
+  w.devices.forEach(id => { const d = DEVICES.find(x => x.id === id), have = intReadings(id);
+    w.params.forEach(p => { if (!have.some(r => r.key === p && String(r.value == null ? '' : r.value) !== '')) out.push(`${d.name}: ${p} has no reading yet.`); }); });
+  return out;
+}
 function intRender() {
   const w = state._int, body = document.getElementById('intBody'); if (!body) return;
   document.getElementById('intSteps').innerHTML = INT_STEPS.map((l, i) => {
     const n = i + 1, st = n < w.step ? 'done' : n === w.step ? 'active' : 'idle';
-    return `<div class="pw-step ${st}" ${n < w.step ? `onclick="intGo(${n})" style="cursor:pointer"` : ''}><span class="pw-step-num">${n < w.step ? li('check') : n}</span><span class="pw-step-label">${l}</span></div>${i < 2 ? '<div class="pw-step-line"></div>' : ''}`;
+    return `<div class="pw-step ${st}" ${n < w.step ? `onclick="intGo(${n})" style="cursor:pointer"` : ''}><span class="pw-step-num">${n < w.step ? li('check') : n}</span><span class="pw-step-label">${l}</span></div>${i < 4 ? '<div class="pw-step-line"></div>' : ''}`;
   }).join('');
-  const esc = v => _kvEscape(v || '');
-  const options = (list, val) => list.map(v => `<option ${v === val ? 'selected' : ''}>${esc(v)}</option>`).join('');
+  const esc = v => _kvEscape(v == null ? '' : String(v));
+  const req = '<span class="req">*</span>';
+  const options = (list, val, first) => (first ? `<option value="">${first}</option>` : '') + list.map(v => `<option ${v === val ? 'selected' : ''}>${esc(v)}</option>`).join('');
+  const field = (label, control, hint) => `<div class="field"><label class="label">${label}</label>${control}${hint ? `<div class="ota-hint int-under">${hint}</div>` : ''}</div>`;
+  const input = (key, id, ph, extra) => `<input class="input" id="${id}" value="${esc(w[key])}" placeholder="${esc(ph)}" oninput="intSet('${key}',this.value)" ${extra || ''} />`;
+  const select = (key, id, list, first, extra) => `<select class="select" id="${id}" onchange="intSet('${key}',this.value,true)" ${extra || ''}>${options(list, w[key], first)}</select>`;
+  const secret = (key, id) => `<input class="input" type="password" autocomplete="new-password" id="${id}" value="${esc(w[key])}" placeholder="${w.hasSecret ? '•••••••• saved. Leave empty to keep it' : 'Paste it here'}" oninput="intSet('${key}',this.value)" />`;
+  const note = (tone, icon, text) => `<div class="int-note ${tone}">${li(icon)}<div>${text}</div></div>`;
   if (w.step === 1) {
-    body.innerHTML = otaCard('link', 'Integration', `
-        <div class="field"><label class="label">Name <span class="req">*</span></label><input class="input" id="intName" value="${esc(w.name)}" placeholder="e.g. ERP production sync" oninput="intSet('name',this.value)" /></div>
-        ${VIEW_CLIENT ? '' : `<div class="field"><label class="label">Client <span class="req">*</span></label><select class="select" id="intDrClient" onchange="intSet('client',this.value);intSet('devices',[])"><option value="">Select client…</option>${options(CLIENTS, w.client)}</select></div>`}`)
-      + otaCard('send', 'Sends to', `
-        <div class="field"><label class="label">URL <span class="req">*</span></label><input class="input" id="intUrl" value="${esc(w.url)}" placeholder="https://erp.example.com/iot/ingest" oninput="intSet('url',this.value)" /></div>
-        <div class="field"><label class="label">Authentication</label><select class="select" id="intAuth" onchange="intSet('auth',this.value);intRender()">${options(INT_AUTH, w.auth)}</select></div>
-        ${w.auth === 'None' ? '' : `<div class="field"><label class="label">${w.auth} ${w.editing ? '' : '<span class="req">*</span>'}</label><input class="input" type="password" autocomplete="new-password" id="intKey" value="${esc(w.key)}" placeholder="${w.editing ? 'Leave empty to keep the saved one' : 'Paste it here'}" oninput="intSet('key',this.value)" /></div>`}`);
+    const industries = [...new Set(DEVICES.filter(d => d.client === w.client).map(d => d.industry))];
+    body.innerHTML = otaCard('info', 'Basic information',
+        field('Name ' + req, input('name', 'intName', 'e.g. GPCB Portal — Pandesara'), 'What this integration is for. Shown in the list and in alerts.')
+      + `<div class="ota-row">${field('Enterprise ' + req, '<div class="int-off">Dynamic Looms</div>')}
+          ${field('Client ' + req, VIEW_CLIENT || !w.isNew || w.editing ? `<div class="int-off">${esc(w.client)}</div>` : select('client', 'intDrClient', CLIENTS, 'Select client…'))}</div>`
+      + field('Industry', select('industry', 'intIndustry', industries, 'All industries', w.client ? '' : 'disabled'), 'Optional. Only offers this industry’s devices in “What to send”.')
+      + field('Description', input('desc', 'intDesc', 'e.g. Fifteen-minute effluent upload to the state portal'))
+      + note('warn', 'lock', '<b>The client can’t be changed later.</b> It decides which devices this integration may send.'));
   } else if (w.step === 2) {
-    const devs = intDevices();
-    body.innerHTML = otaCard('clock', 'Schedule', `<div class="field"><label class="label">Send every</label><select class="select" id="intEvery" onchange="intSet('every',this.value)">${options(INT_EVERY, w.every)}</select></div>`)
-      + otaCard('cpu', 'Devices', devs.length ? `
-        <div class="ota-pick-head"><span>${w.devices.length} of ${devs.length} selected</span><button type="button" class="btn btn-secondary btn-sm" onclick="intToggleAll()">${w.devices.length === devs.length ? 'Clear all' : 'Select all'}</button></div>
-        <div class="field">${devs.map(d => `<label class="ota-dev${w.devices.includes(d.id) ? ' on' : ''}"><input type="checkbox" ${w.devices.includes(d.id) ? 'checked' : ''} onchange="intToggleDevice('${d.id}')" />
-          <span><b>${esc(d.name)}</b><small>${esc(d.location)}</small></span></label>`).join('')}</div>`
-      : `<div class="ota-empty">${li('cpu')}<span>This client has no devices yet.</span></div>`);
+    const auth = w.auth === 'None' ? note('', 'info', 'No credentials are sent.')
+      : w.auth === 'API key in a header' ? `<div class="ota-row">${field('Header name ' + req, input('headerName', 'intHeaderName', 'X-API-Key'))}${field('API key ' + req, secret('secret', 'intKey'))}</div>`
+      : w.auth === 'Bearer token' ? field('Token ' + req, secret('secret', 'intKey'))
+      : `<div class="ota-row">${field('Username ' + req, input('user', 'intUser', 'Username'))}${field('Password ' + req, secret('secret', 'intKey'))}</div>`;
+    body.innerHTML = otaCard('send', 'Where to send it',
+        `<div class="int-url-row">${field('URL ' + req, input('url', 'intUrl', 'https://api.partner.com/v1/readings'))}${field('Method ' + req, select('method', 'intMethod', ['POST', 'PUT', 'PATCH']))}</div>
+         <div class="ota-hint">Must be https. Private and internal addresses are refused.</div>
+         <div class="ota-row">${field('Content type ' + req, select('contentType', 'intType', INT_TYPES))}${field('Timeout (seconds) ' + req, input('timeout', 'intTimeout', '30', 'type="number" min="1" max="120"'), '1–120 seconds.')}</div>`)
+      + otaCard('key-round', 'How they identify us', field('Authentication ' + req, select('auth', 'intAuth', INT_AUTH)) + auth
+        + note('warn', 'eye-off', '<b>Secrets are write-only.</b> Once saved they show as dots and are never shown again or written to the delivery log.'))
+      + otaCard('list-plus', 'Extra headers', `<div class="field">${w.headers.map((h, i) => `<div class="int-head-row">
+          <input class="input" aria-label="Header name" placeholder="Header name" value="${esc(h.name)}" oninput="intHeader(${i},'name',this.value)" />
+          <input class="input" aria-label="Header value" placeholder="Value" value="${esc(h.value)}" oninput="intHeader(${i},'value',this.value)" />
+          <button type="button" class="icon-btn" title="Remove" aria-label="Remove" onclick="intDropHeader(${i})" style="color:var(--danger)">${li('trash-2')}</button></div>`).join('')}
+          <button type="button" class="btn btn-secondary btn-sm" id="intAddHeader" onclick="intAddHeader()">${li('plus')} Add header</button></div>`);
+  } else if (w.step === 3) {
+    const profiles = [...new Set(intClientDevices().map(d => d.deviceProfile))];
+    body.innerHTML = otaCard('cpu', 'What to send',
+        `<div class="int-count">${w.devices.length} devices · ${w.params.length} parameters</div>`
+      + field('Device profile ' + req, select('profile', 'intProfile', profiles, 'Select profile…'), `Only ${esc(w.client)}’s profiles. Changing it clears the devices and parameters below.`)
+      + intMulti('devices', 'Devices', 'Select a profile first', 'devices')
+      + intMulti('params', 'Parameters', 'Select devices first', 'parameters', 'Sent for every chosen device. Parameters the partner doesn’t expect usually get the whole message rejected.'))
+      + otaCard('clock', 'When to send',
+        `<div class="ota-row">${field('Trigger ' + req, select('trigger', 'intTrigger', ['In batches', 'Every reading']))}
+          ${w.trigger === 'In batches' ? field('Every (minutes) ' + req, `<input class="input" type="number" min="1" max="1440" id="intMinutes" value="${esc(w.minutes)}" oninput="intSet('minutes',this.value);document.getElementById('intEstimate').textContent=intPerDay(state._int).toLocaleString()+' per day'" />`) : ''}
+          ${field('Estimated', `<div class="int-estimate" id="intEstimate">${intPerDay(w).toLocaleString()} per day</div>`)}</div>`
+        + note('warn', 'gauge', '<b>Switch the trigger and watch the estimate.</b> “Every reading” for five devices is about 7,200 requests a day; batched every 15 minutes it’s 96.'));
+  } else if (w.step === 4) {
+    body.innerHTML = otaCard('braces', 'Output',
+        field('Send as ' + req, select('sendAs', 'intSendAs', ['JSON body', 'XML body', 'Form fields', 'Plain text']))
+      + `<div class="field"><div class="int-msg-head"><label class="label">Message ${req}</label><button type="button" class="int-link" id="intExample" onclick="intSet('message',INT_EXAMPLE,true)">Use the example</button></div>
+          <textarea class="textarea int-code" id="intMessage" rows="12" spellcheck="false" oninput="intSet('message',this.value)">${esc(w.message)}</textarea>
+          <div class="ota-hint int-under">Write the message they expect, with {{…}} where our values go.</div></div>
+        <div class="field"><details class="int-help"><summary>Placeholders, blocks and filters</summary><p><code>{{device_code}}</code> <code>{{time}}</code> <code>{{name}}</code> <code>{{value}}</code> <code>{{unit}}</code></p><p><code>{{#each devices}} … {{/each}}</code> repeats a block for each device. <code>{{#each readings}} … {{/each}}</code> repeats it for each parameter.</p></details></div>`
+      + `<div class="ota-row">${field('Timestamp format ' + req, `<select class="select" id="intTs" onchange="intSet('tsFormat',this.value)">${Object.keys(INT_TS).map(k => `<option value="${k}" ${w.tsFormat === k ? 'selected' : ''}>${k} (${INT_TS[k]})</option>`).join('')}</select>`, 'The commonest cause of a rejected payload.')}
+          ${field('Timezone ' + req, select('tz', 'intTz', INT_TZ))}</div>`
+      + field('Decimals (default) ' + req, input('decimals', 'intDecimals', '2', 'type="number" min="0" max="10"'), '0–10. Each parameter can override it in the mapping.'))
+      + otaCard('shield', 'Encryption', field('Encrypt the payload', select('encrypt', 'intEncrypt', ['No', 'AES-256-GCM']))
+        + (w.encrypt === 'No' ? note('', 'info', 'The payload is sent as-is, protected only by HTTPS. Fine for most partners.')
+          : field('Encryption key ' + req, secret('encKey', 'intEncKey'))));
   } else {
     const row = (k, v) => `<div class="ota-review"><span>${k}</span><b>${v}</b></div>`;
-    const cur = w.editing && INTEGRATIONS.find(x => x.id === w.editing);
-    body.innerHTML = otaCard('circle-check', 'Review', `<div class="field">${row('Name', esc(w.name))}${row('Client', esc(w.client))}${row('Sends to', esc(w.url))}${row('Authentication', w.auth)}${row('Every', w.every)}${row('Devices', w.devices.length)}</div>
-      <div class="ota-hint">${cur && cur.enabled ? 'This integration is enabled. Changes apply from the next send.' : 'Nothing is sent until you enable it.'}</div>`);
+    const cur = w.editing && INTEGRATIONS.find(x => x.id === w.editing), warns = intWarnings(w);
+    body.innerHTML = otaCard('circle-check', 'Summary', `<div class="field">${row('Name', esc(w.name))}${row('Client', esc(w.client))}${row('Sends to', esc(w.method + ' ' + w.url))}${row('Authentication', w.auth)}
+        ${row('Devices', `${esc(w.profile)} · ${w.devices.length} devices · ${w.params.length} parameters`)}${row('When', (w.trigger === 'Every reading' ? 'Every reading' : 'Every ' + esc(intEveryText(w))) + ` · ${intPerDay(w).toLocaleString()} requests a day`)}
+        ${row('Format', `${w.sendAs} · ${w.tsFormat} · ${w.tz} · ${w.encrypt === 'No' ? 'not encrypted' : w.encrypt}`)}${row('Saved', !cur ? 'Not yet. Saved (turned off) when you test or finish' : cur.enabled ? 'Saved and enabled' : 'Saved, turned off')}</div>`
+        + (warns.length ? note('warn', 'triangle-alert', `${warns.length} warnings in the preview, e.g. ${esc(warns[0])}`) : ''))
+      + otaCard('flask-conical', 'Test', `<div class="field"><button type="button" class="btn btn-secondary" id="intTest" onclick="intTest()">${li('send')} Save and send a test request</button>
+        <div class="ota-hint int-under">Saves first, then sends one test request. In this prototype the response is simulated, so nothing leaves the browser.</div></div>`
+        + (w.result ? note('ok', 'circle-check', w.result) : note('', 'shield', 'Save and pass a test first, then enable it from the list. A later change to what or how it sends needs a new passing test.')));
   }
   document.getElementById('intBack').style.visibility = w.step > 1 ? '' : 'hidden';
-  document.getElementById('intNext').textContent = w.step < 3 ? 'Continue →' : w.editing ? 'Save changes' : 'Create integration';
+  document.getElementById('intNext').textContent = w.step < 5 ? 'Continue →' : 'Save';
   if (window.lucide) window.lucide.createIcons();
 }
-function intNext() {
+function intBadUrl(u) {
+  let h; try { const x = new URL(u.trim()); if (x.protocol !== 'https:') return 'The URL must start with https://'; h = x.hostname; } catch (e) { return 'Enter a valid URL'; }
+  return /^(localhost|127\.|10\.|192\.168\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.|0\.|\[)|\.(local|internal|localhost)$/i.test(h) || !h.includes('.') ? 'Private and internal addresses are refused' : '';
+}
+function intCheck(step) {
+  const w = state._int, need = m => m + ' is required';
+  if (step === 1) return !w.name.trim() ? need('Name') : !w.client ? need('Client') : '';
+  if (step === 2) {
+    const t = +w.timeout;
+    if (!w.url.trim()) return need('URL');
+    if (intBadUrl(w.url)) return intBadUrl(w.url);
+    if (!(t >= 1 && t <= 120)) return 'Timeout must be 1 to 120 seconds';
+    if (w.auth === 'API key in a header' && !w.headerName.trim()) return need('Header name');
+    if (w.auth === 'Basic auth' && !w.user.trim()) return need('Username');
+    const cur = w.editing && INTEGRATIONS.find(x => x.id === w.editing);
+    return w.auth !== 'None' && !w.secret.trim() && !(w.hasSecret && (!cur || cur.auth === w.auth)) ? 'The key, token or password is required' : '';
+  }
+  if (step === 3) return !w.profile ? need('Device profile') : !w.devices.length ? 'Select at least one device' : !w.params.length ? 'Select at least one parameter'
+    : w.trigger === 'In batches' && !(+w.minutes >= 1 && +w.minutes <= 1440) ? 'Every must be 1 to 1440 minutes' : '';
+  if (step === 4) return !w.message.trim() ? need('Message') : String(w.decimals).trim() === '' || !(+w.decimals >= 0 && +w.decimals <= 10) ? 'Decimals must be 0 to 10'
+    : w.encrypt !== 'No' && !w.encKey.trim() && !w.hasEncKey ? need('Encryption key') : '';
+  return '';
+}
+/* saves without ever keeping the secrets themselves */
+function intSave() {
   const w = state._int, cur = w.editing && INTEGRATIONS.find(x => x.id === w.editing);
-  if (w.step === 1) {
-    const needKey = w.auth !== 'None' && !w.key.trim() && !(cur && cur.auth === w.auth);
-    const missing = !w.name.trim() ? 'Name' : !w.client ? 'Client' : !/^https?:\/\/\S+$/i.test(w.url.trim()) ? 'A valid URL' : needKey ? w.auth : '';
-    if (missing) { toast(missing + ' is required', 'danger'); return; }
-    return intGo(2);
+  const data = {}; Object.keys(intBlank()).forEach(k => { data[k] = JSON.parse(JSON.stringify(w[k])); });
+  data.name = data.name.trim(); data.url = data.url.trim(); data.headers = data.headers.filter(h => h.name.trim());
+  data.hasSecret = data.auth !== 'None'; data.hasEncKey = data.encrypt !== 'No';
+  const item = cur || Object.assign({ id: 'in-' + Date.now(), sent: 0, failed: 0, enabled: false, testedSig: '' });
+  Object.assign(item, data);
+  if (w.secret || w.encKey) item.testedSig = '';
+  if (item.testedSig !== intSig(item)) item.enabled = false;
+  if (!cur) INTEGRATIONS.unshift(item);
+  w.editing = item.id; w.hasSecret = item.hasSecret; w.hasEncKey = item.hasEncKey; w.secret = w.encKey = '';
+  renderIntegrations();
+  return item;
+}
+function intTest() {
+  const item = intSave(); item.testedSig = intSig(item);
+  state._int.result = '<b>Test passed.</b> Simulated response: 200 OK.';
+  renderIntegrations(); intRender();
+}
+function intNext() {
+  const w = state._int;
+  for (let s = 1; s <= Math.min(w.step, 4); s++) {
+    const err = intCheck(s);
+    if (err) { toast(err, 'danger'); if (s !== w.step) intGo(s); return; }
   }
-  if (w.step === 2) {
-    if (!w.devices.length) { toast('Select at least one device', 'danger'); return; }
-    return intGo(3);
-  }
-  const data = { name: w.name.trim(), client: w.client, url: w.url.trim(), auth: w.auth, every: w.every, devices: w.devices.slice() };
-  if (cur) Object.assign(cur, data);
-  else INTEGRATIONS.unshift(Object.assign({ id: 'in-' + Date.now(), sent: 0, failed: 0, enabled: false }, data));
-  intClose(); renderIntegrations();
-  toast(cur ? 'Integration updated' : 'Integration created. Enable it to start sending.', 'success');
+  if (w.step < 5) return intGo(w.step + 1);
+  const item = intSave();
+  intClose();
+  toast(w.isNew ? (item.testedSig ? 'Integration saved. Enable it to start sending.' : 'Integration saved. Test it before enabling.') : 'Integration updated', 'success');
 }
 
 function renderGatewaysPage() {
